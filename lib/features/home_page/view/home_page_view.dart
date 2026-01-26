@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:layan_plus/features/home_page/view/widgets/background_gradients.dart';
 import 'package:layan_plus/features/home_page/view/widgets/features_section.dart';
 import 'package:layan_plus/features/home_page/view/widgets/header.dart';
 import 'package:layan_plus/features/home_page/view/widgets/hero_section.dart';

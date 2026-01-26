@@ -6,6 +6,7 @@ import 'package:layan_plus/features/profile/view/profile_view.dart';
 
 import '../../../core/component/bottom_nav_bar.dart';
 import '../../home_page/view/home_page_view.dart';
+import '../../printables_screen/view/printable_screen_view.dart';
 import '../view_model/bottom_nav_bar_cubit.dart';
 
 class MainLayout extends StatelessWidget {
@@ -27,7 +28,7 @@ class _MainLayoutView extends StatelessWidget {
     HomePage(),
     ChallengeArenaScreen(),
     AdventureScreen(),
-    Text("data"),
+    PrintableScreens(),
     ProfileScreen(),
   ];
 

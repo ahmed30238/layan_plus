@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/images/images.dart';
 
 import '../home_page_view.dart';
@@ -117,7 +118,9 @@ class Header extends StatelessWidget {
                 PrimaryButton(
                   text: 'ابدأ الرحلة العائلية',
                   icon: Icons.rocket_launch,
-                  onTap: () {},
+                  onTap: () {
+                    context.push("/profile_selection_screen");
+                  },
                 ),
                 SizedBox(height: 12.h),
                 SecondaryButton(

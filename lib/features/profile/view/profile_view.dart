@@ -102,9 +102,6 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ],
             ),
-
-            // Bottom navigation
-            Positioned(bottom: 0, left: 0, right: 0, child: _buildBottomNav()),
           ],
         ),
       ),
@@ -766,111 +763,6 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildBottomNav() {
-    return ClipRRect(
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFF051628).withValues(alpha: 0.8),
-            border: Border(
-              top: BorderSide(color: Colors.white.withValues(alpha: 0.05)),
-            ),
-          ),
-          padding: EdgeInsets.only(
-            bottom: 8.h,
-            top: 8.h,
-            left: 24.w,
-            right: 24.w,
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _buildNavItem(Icons.home_rounded, 'الرئيسية', false),
-              _buildNavItem(Icons.public_rounded, 'عالمي', false),
-              SizedBox(
-                width: 64.r,
-                height: 64.r,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Positioned(
-                      top: -32.h,
-                      left: 0,
-                      right: 0,
-                      child: Container(
-                        width: 64.r,
-                        height: 64.r,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: const LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0xFFFFC107), Color(0xFFFFEB3B)],
-                          ),
-                          border: Border.all(
-                            color: const Color(0xFF051628),
-                            width: 4,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(
-                                0xFFFFC107,
-                              ).withValues(alpha: 0.4),
-                              blurRadius: 16,
-                              spreadRadius: 2,
-                            ),
-                          ],
-                        ),
-                        child: Icon(
-                          Icons.emoji_events_rounded,
-                          color: const Color(0xFF051628),
-                          size: 30.sp,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              _buildNavItem(Icons.print_rounded, 'المطبوعات', false),
-              _buildNavItem(Icons.person_rounded, 'ملفي', true),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(IconData icon, String label, bool isActive) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(
-          icon,
-          color: isActive ? const Color(0xFF2563EB) : Colors.grey[400],
-          size: 24.sp,
-          shadows: isActive
-              ? [
-                  Shadow(
-                    color: const Color(0xFF2563EB).withValues(alpha: 0.5),
-                    blurRadius: 8,
-                  ),
-                ]
-              : null,
-        ),
-        SizedBox(height: 4.h),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 10.sp,
-            color: isActive ? const Color(0xFF2563EB) : Colors.grey[400],
-            fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
-          ),
-        ),
-      ],
     );
   }
 }

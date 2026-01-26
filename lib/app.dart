@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:layan_plus/features/layout/view/layout_view.dart';
+
+import 'core/routing/router.dart';
 
 class LayanApp extends StatelessWidget {
   const LayanApp({super.key});
@@ -12,13 +13,14 @@ class LayanApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp(
+        return MaterialApp.router(
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
             fontFamily: 'Cairo',
             scaffoldBackgroundColor: const Color(0xFF051129),
           ),
-          home: const MainLayout(),
+          routerConfig: router,
+          // home: const MainLayout(),
           // home: const ChallengeArenaScreen(),
         );
       },
