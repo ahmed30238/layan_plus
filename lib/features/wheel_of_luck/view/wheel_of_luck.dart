@@ -1,7 +1,8 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'dart:ui';
-import 'dart:math' as math;
 
 // void main() {
 //   runApp(const WheelOfLuckApp());
@@ -112,7 +113,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                       Expanded(child: _buildMainContent()),
                     ],
                   ),
-                  _buildBottomNav(),
+                  // BottomNavBar(),
                   _buildHomeIndicator(),
                 ],
               ),
@@ -636,61 +637,6 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildBottomNav() {
-    return Positioned(
-      bottom: 24.h,
-      left: 16.w,
-      right: 16.w,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: Container(
-            height: 72.h,
-            decoration: BoxDecoration(
-              color: const Color(0xFF0B1D45).withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(24.r),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.37),
-                  blurRadius: 32,
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildNavItem(Icons.emoji_events, true),
-                _buildNavItem(Icons.public, false),
-                _buildNavItem(Icons.home, false),
-                _buildNavItem(Icons.print, false),
-                _buildNavItem(Icons.person, false),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildNavItem(IconData icon, bool isActive) {
-    return Container(
-      padding: EdgeInsets.all(8.w),
-      decoration: BoxDecoration(
-        color: isActive
-            ? const Color(0xFFFFC107).withValues(alpha: 0.2)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Icon(
-        icon,
-        size: 24.sp,
-        color: isActive ? const Color(0xFFFFC107) : Colors.grey.shade400,
       ),
     );
   }
