@@ -27,7 +27,7 @@ class _MainLayoutView extends StatelessWidget {
   static const _pages = [
     HomePage(),
     ChallengeArenaScreen(),
-    AdventureScreen(),
+    AdventureSelectionScreen(),
     PrintableScreens(),
     ProfileScreen(),
   ];

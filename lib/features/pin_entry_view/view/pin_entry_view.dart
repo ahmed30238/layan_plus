@@ -230,7 +230,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                           'https://lh3.googleusercontent.com/...',
                           // ← ضع رابط الصورة الحقيقي
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) =>
+                          errorBuilder: (_, _, _) =>
                               Container(color: Colors.blue[900]),
                         ),
                       ),

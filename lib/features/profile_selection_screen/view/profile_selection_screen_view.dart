@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'dart:ui';
 
 import 'package:layan_plus/core/images/images.dart';
@@ -82,7 +83,7 @@ class ProfileSelectionScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             // Header
-                            _buildHeader(),
+                            BuildHeader(),
                             SizedBox(height: 32.h),
 
                             // Student Profile Card
@@ -103,39 +104,6 @@ class ProfileSelectionScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [Image.asset(MyImages.logo(), width: 80.w, height: 30.h)],
-        ),
-        SizedBox(height: 16.h),
-        Text(
-          'من يتعلم اليوم؟',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 28.sp,
-            fontWeight: FontWeight.bold,
-            height: 1.2,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        SizedBox(height: 8.h),
-        Text(
-          'اختر الملف الشخصي للمتابعة',
-          style: TextStyle(
-            color: const Color(0xFFD1D5DB),
-            fontSize: 15.sp,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
     );
   }
 
@@ -301,6 +269,51 @@ class _GlassCardState extends State<GlassCard> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class BuildHeader extends StatelessWidget {
+  const BuildHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Align(
+          alignment: Alignment.topRight,
+          child: ElevatedButton(
+            onPressed: () => context.pop(),
+            child: Text("Back"),
+          ),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [Image.asset(MyImages.logo(), width: 80.w, height: 30.h)],
+        ),
+        SizedBox(height: 16.h),
+        Text(
+          'من يتعلم اليوم؟',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 28.sp,
+            fontWeight: FontWeight.bold,
+            height: 1.2,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        SizedBox(height: 8.h),
+        Text(
+          'اختر الملف الشخصي للمتابعة',
+          style: TextStyle(
+            color: const Color(0xFFD1D5DB),
+            fontSize: 15.sp,
+            fontWeight: FontWeight.w500,
+          ),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 }

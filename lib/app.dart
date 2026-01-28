@@ -13,15 +13,18 @@ class LayanApp extends StatelessWidget {
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
-        return MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            fontFamily: 'Cairo',
-            scaffoldBackgroundColor: const Color(0xFF051129),
+        return GestureDetector(
+          onTap: () => FocusManager.instance.primaryFocus!.unfocus,
+          child: MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            theme: ThemeData(
+              fontFamily: 'Cairo',
+              scaffoldBackgroundColor: const Color(0xFF051129),
+            ),
+            routerConfig: router,
+            // home: const MainLayout(),
+            // home: const ChallengeArenaScreen(),
           ),
-          routerConfig: router,
-          // home: const MainLayout(),
-          // home: const ChallengeArenaScreen(),
         );
       },
     );
