@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'dart:ui';
 
 class QuizResultsScreen extends StatefulWidget {
   const QuizResultsScreen({super.key});
@@ -41,10 +40,10 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
       duration: const Duration(seconds: 10),
       vsync: this,
     )..repeat(reverse: true);
-    _driftAnimation = Tween<Offset>(
-      begin: Offset.zero,
-      end: const Offset(15, -15),
-    ).animate(CurvedAnimation(parent: _driftController, curve: Curves.easeInOut));
+    _driftAnimation =
+        Tween<Offset>(begin: Offset.zero, end: const Offset(15, -15)).animate(
+          CurvedAnimation(parent: _driftController, curve: Curves.easeInOut),
+        );
 
     // Pulse animation (2 seconds)
     _pulseController = AnimationController(
@@ -97,10 +96,7 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
           decoration: BoxDecoration(
             color: const Color(0xFF020617), // navy-950
             borderRadius: BorderRadius.circular(40.r),
-            border: Border.all(
-              color: const Color(0xFF1F2937),
-              width: 8.w,
-            ),
+            border: Border.all(color: const Color(0xFF1F2937), width: 8.w),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.5),
@@ -123,7 +119,10 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
                     _buildHeader(),
                     Expanded(
                       child: SingleChildScrollView(
-                        padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 24.w,
+                          vertical: 8.h,
+                        ),
                         child: Column(
                           children: [
                             _buildTrophySection(),
@@ -174,10 +173,14 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
                 height: 350.h,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFF2563EB).withValues(alpha: _pulseAnimation.value),
+                  color: const Color(
+                    0xFF2563EB,
+                  ).withValues(alpha: _pulseAnimation.value),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF2563EB).withValues(alpha: _pulseAnimation.value),
+                      color: const Color(
+                        0xFF2563EB,
+                      ).withValues(alpha: _pulseAnimation.value),
                       blurRadius: 90.r,
                       spreadRadius: 20.r,
                     ),
@@ -308,7 +311,9 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.8),
               shape: isRectangle ? BoxShape.rectangle : BoxShape.circle,
-              borderRadius: isRectangle ? BorderRadius.circular(size / 4) : null,
+              borderRadius: isRectangle
+                  ? BorderRadius.circular(size / 4)
+                  : null,
               boxShadow: [
                 BoxShadow(
                   color: color.withValues(alpha: 0.5),
@@ -338,11 +343,23 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
           ),
           Row(
             children: [
-              Icon(Icons.signal_cellular_alt, color: Colors.white.withValues(alpha: 0.9), size: 14.sp),
+              Icon(
+                Icons.signal_cellular_alt,
+                color: Colors.white.withValues(alpha: 0.9),
+                size: 14.sp,
+              ),
               SizedBox(width: 4.w),
-              Icon(Icons.wifi, color: Colors.white.withValues(alpha: 0.9), size: 14.sp),
+              Icon(
+                Icons.wifi,
+                color: Colors.white.withValues(alpha: 0.9),
+                size: 14.sp,
+              ),
               SizedBox(width: 4.w),
-              Icon(Icons.battery_full, color: Colors.white.withValues(alpha: 0.9), size: 14.sp),
+              Icon(
+                Icons.battery_full,
+                color: Colors.white.withValues(alpha: 0.9),
+                size: 14.sp,
+              ),
             ],
           ),
         ],
@@ -375,7 +392,10 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
     );
   }
 
-  Widget _buildGlassButton({required IconData icon, required VoidCallback onTap}) {
+  Widget _buildGlassButton({
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(20.r),
@@ -412,7 +432,9 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFFBBF24).withValues(alpha: _pulseAnimation.value - 0.1),
+                      color: const Color(
+                        0xFFFBBF24,
+                      ).withValues(alpha: _pulseAnimation.value - 0.1),
                       blurRadius: 120.r,
                       spreadRadius: 20.r,
                     ),
@@ -440,9 +462,24 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
                   ],
                 ),
                 // Star decorations
-                _buildBouncingStar(top: -8.h, right: 8.w, size: 40.sp, delay: 200),
-                _buildBouncingStar(bottom: 16.h, left: -16.w, size: 30.sp, delay: 500),
-                _buildBouncingStar(top: 40.h, left: -24.w, size: 20.sp, delay: 700),
+                _buildBouncingStar(
+                  top: -8.h,
+                  right: 8.w,
+                  size: 40.sp,
+                  delay: 200,
+                ),
+                _buildBouncingStar(
+                  bottom: 16.h,
+                  left: -16.w,
+                  size: 30.sp,
+                  delay: 500,
+                ),
+                _buildBouncingStar(
+                  top: 40.h,
+                  left: -24.w,
+                  size: 20.sp,
+                  delay: 700,
+                ),
               ],
             ),
           ),
@@ -474,10 +511,7 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
               size: size,
               color: const Color(0xFFFEF3C7),
               shadows: [
-                Shadow(
-                  color: const Color(0xFFFEF3C7),
-                  blurRadius: 10.r,
-                ),
+                Shadow(color: const Color(0xFFFEF3C7), blurRadius: 10.r),
               ],
             ),
           );
@@ -518,12 +552,7 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
                     fontSize: 18.sp,
                     fontWeight: FontWeight.w500,
                     color: const Color(0xFFBFDBFE).withValues(alpha: 0.9),
-                    shadows: [
-                      Shadow(
-                        color: Colors.black,
-                        blurRadius: 4,
-                      ),
-                    ],
+                    shadows: [Shadow(color: Colors.black, blurRadius: 4)],
                   ),
                 ),
               ],
@@ -752,11 +781,7 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
                 ),
               ),
               SizedBox(width: 4.w),
-              Icon(
-                Icons.toll,
-                color: const Color(0xFFFCD34D),
-                size: 18.sp,
-              ),
+              Icon(Icons.toll, color: const Color(0xFFFCD34D), size: 18.sp),
             ],
           ),
         ),
@@ -774,10 +799,7 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
           topRight: Radius.circular(40.r),
         ),
         border: Border(
-          top: BorderSide(
-            color: Colors.white.withValues(alpha: 0.1),
-            width: 1,
-          ),
+          top: BorderSide(color: Colors.white.withValues(alpha: 0.1), width: 1),
         ),
         boxShadow: [
           BoxShadow(
@@ -824,11 +846,7 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.replay,
-              color: Colors.white,
-              size: 24.sp,
-            ),
+            Icon(Icons.replay, color: Colors.white, size: 24.sp),
             SizedBox(width: 8.w),
             Text(
               'إعادة اللعب',
