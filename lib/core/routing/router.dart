@@ -1,7 +1,16 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_password_view.dart';
+import 'package:layan_plus/features/auth/login/login_screen.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
+import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
+
+import '../../features/layout/view/layout_view.dart';
+import '../../features/parent_dashboard/view/dashboard_layout.dart';
+import '../../features/parent_dashboard/view/parent_dashboard_view.dart';
+import '../../features/parent_dashboard/view_model/navigation_cubit.dart';
 import '../../features/profile/view/profile_view.dart';
 import '../../features/profile_selection_screen/view/profile_selection_screen_view.dart';
 import '../../features/wheel_of_luck/view/wheel_of_luck.dart';
@@ -9,7 +18,7 @@ import '../../features/wheel_of_luck/view/wheel_of_luck.dart';
 final router = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const QuizResultsScreen()),
+    GoRoute(path: '/', builder: (context, state) => const MainLayout()),
     GoRoute(
       path: '/profile_selection_screen',
       builder: (context, state) {
@@ -27,6 +36,37 @@ final router = GoRouter(
     GoRoute(
       path: RoutePaths.pinEntryScreen,
       builder: (context, state) => ChildPinEntryScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.quizResultScreen,
+      builder: (context, state) => QuizResultsScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.subscriptionPlansPage,
+      builder: (context, state) => SubscriptionPlansPage(),
+    ),
+    GoRoute(
+      path: RoutePaths.profileSelectionView,
+      builder: (context, state) => ProfileSelectionScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.loginScreen,
+      builder: (context, state) => LoginScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.forgotPasswordView,
+      builder: (context, state) => ForgotPasswordScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.parentDashboard,
+      builder: (context, state) => ParentDashboard(),
+    ),
+    GoRoute(
+      path: RoutePaths.dashBoardLayout,
+      builder: (context, state) => BlocProvider(
+        create: (context) => DashBoardBottomNavCubit(),
+        child: DashBoardLayout(),
+      ),
     ),
   ],
   // Optional: Handle errors

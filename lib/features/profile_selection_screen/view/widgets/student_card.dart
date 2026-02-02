@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 
-import '../profile_selection_screen_view.dart';
+import 'glass_card.dart';
 
 class StudentCard extends StatelessWidget {
   const StudentCard({super.key});
@@ -100,7 +100,7 @@ class StudentCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12.r),
                 child: InkWell(
                   onTap: () {
-                    // Handle login
+                    context.push(RoutePaths.pinEntryScreen);
                   },
                   borderRadius: BorderRadius.circular(12.r),
                   child: Container(

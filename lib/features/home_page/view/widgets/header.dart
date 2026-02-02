@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/images/images.dart';
 
+import '../../../../core/routing/routes.dart';
 import '../home_page_view.dart';
 
 class Header extends StatelessWidget {
@@ -39,7 +40,12 @@ class Header extends StatelessWidget {
                     Image.asset(MyImages.logo(), width: 60.w, height: 40.h),
                   ],
                 ),
-                GlassButton(text: 'دخول', onTap: () {}),
+                GlassButton(
+                  text: 'دخول',
+                  onTap: () {
+                    context.push(RoutePaths.profileSelectionView);
+                  },
+                ),
               ],
             ),
           ),
