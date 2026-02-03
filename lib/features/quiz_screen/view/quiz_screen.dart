@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
 
+import 'package:go_router/go_router.dart';
+
 class QuizScreen extends StatefulWidget {
   const QuizScreen({super.key});
 
@@ -10,7 +12,7 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  int selectedAnswer = 0; // 0 = يونس (correct answer)
+  int selectedAnswer = 0;
   int score = 10;
   int currentQuestion = 3;
   int totalQuestions = 10;
@@ -145,7 +147,7 @@ class _QuizScreenState extends State<QuizScreen> {
           // Exit button (left side in RTL)
           GestureDetector(
             onTap: () {
-              // Handle exit
+              context.pop();
             },
             child: Row(
               children: [

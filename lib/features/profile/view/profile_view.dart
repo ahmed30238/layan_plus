@@ -12,7 +12,6 @@ class ProfileScreen extends StatelessWidget {
       child: Scaffold(
         body: Stack(
           children: [
-            // Background gradient blobs
             Positioned(
               top: -50.h,
               left: -50.w,
@@ -82,22 +81,18 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 _buildHeader(),
                 Expanded(
-                  child: SingleChildScrollView(
+                  child: ListView(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
                     physics: const BouncingScrollPhysics(),
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: Column(
-                        children: [
-                          SizedBox(height: 80.h),
-                          _buildProfileCard(),
-                          SizedBox(height: 24.h),
-                          _buildBadgesSection(),
-                          SizedBox(height: 24.h),
-                          _buildLeaderboard(),
-                          SizedBox(height: 100.h),
-                        ],
-                      ),
-                    ),
+                    children: [
+                      SizedBox(height: 80.h),
+                      _buildProfileCard(),
+                      SizedBox(height: 24.h),
+                      _buildBadgesSection(),
+                      SizedBox(height: 24.h),
+                      _buildLeaderboard(),
+                      SizedBox(height: 100.h),
+                    ],
                   ),
                 ),
               ],
@@ -131,7 +126,7 @@ class ProfileScreen extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildHeaderButton(Icons.arrow_forward_rounded),
+              _buildHeaderButton(Icons.arrow_back_rounded),
               Text(
                 'ملفي الشخصي',
                 style: TextStyle(
@@ -438,19 +433,22 @@ class ProfileScreen extends StatelessWidget {
         SizedBox(height: 16.h),
         SizedBox(
           height: 140.h,
-          child: ListView(
+          child: ListView.builder(
+            itemCount: 4,
+            itemBuilder: (context, index) =>
+                _buildBadge(Icons.menu_book_rounded, 'دودة كتب', Colors.purple),
+
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            children: [
-              _buildBadge(Icons.menu_book_rounded, 'دودة كتب', Colors.purple),
-              _buildBadge(Icons.handshake_rounded, 'سيد الأخلاق', Colors.teal),
-              _buildBadge(Icons.travel_explore_rounded, 'مستكشف', Colors.blue),
-              _buildBadge(
-                Icons.local_fire_department_rounded,
-                'تتابع ٧ أيام',
-                Colors.orange,
-              ),
-            ],
+            // children: [
+            //   _buildBadge(Icons.handshake_rounded, 'سيد الأخلاق', Colors.teal),
+            //   _buildBadge(Icons.travel_explore_rounded, 'مستكشف', Colors.blue),
+            //   _buildBadge(
+            //     Icons.local_fire_department_rounded,
+            //     'تتابع ٧ أيام',
+            //     Colors.orange,
+            //   ),
+            // ],
           ),
         ),
       ],

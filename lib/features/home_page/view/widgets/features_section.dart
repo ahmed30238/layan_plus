@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/home_page/view/widgets/nav_button.dart';
 import 'package:layan_plus/features/home_page/view/widgets/trending_card.dart';
+
+import '../../../../core/extensions/num.dart';
+import '../../../../core/routing/routes.dart';
 
 class FeaturesSection extends StatelessWidget {
   const FeaturesSection({super.key});
@@ -67,36 +71,21 @@ class FeaturesSection extends StatelessWidget {
           SizedBox(height: 16.h),
           SizedBox(
             height: 220.h,
-            child: ListView(
+            child: ListView.separated(
+              separatorBuilder: (context, index) => 16.pw,
+              itemBuilder: (context, index) => TrendingCard(
+                onTap: () => context.push(RoutePaths.profileSelectionView),
+                title: 'سيف الله المسلول',
+                rating: '5.0',
+                duration: '18 دقيقة',
+                imageUrl: 'https://picsum.photos/240/128?random=1',
+                tag: 'شائع',
+                tagColor: const Color(0xFFFFC600),
+              ),
+              itemCount: 4,
               scrollDirection: Axis.horizontal,
               reverse: true,
               padding: EdgeInsets.symmetric(horizontal: 24.w),
-              children: [
-                TrendingCard(
-                  title: 'سيف الله المسلول',
-                  rating: '5.0',
-                  duration: '18 دقيقة',
-                  imageUrl: 'https://picsum.photos/240/128?random=1',
-                  tag: 'شائع',
-                  tagColor: const Color(0xFFFFC600),
-                ),
-                SizedBox(width: 16.w),
-                TrendingCard(
-                  title: 'غابة اليقين',
-                  rating: '4.7',
-                  duration: '10 دقائق',
-                  imageUrl: 'https://picsum.photos/240/128?random=2',
-                ),
-                SizedBox(width: 16.w),
-                TrendingCard(
-                  title: 'حكمة الطيور',
-                  rating: '4.8',
-                  duration: '14 دقيقة',
-                  imageUrl: 'https://picsum.photos/240/128?random=3',
-                  tag: 'جديد',
-                  tagColor: Colors.blue.shade500,
-                ),
-              ],
             ),
           ),
         ],

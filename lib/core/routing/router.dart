@@ -5,6 +5,8 @@ import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_pass
 import 'package:layan_plus/features/auth/login/login_screen.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
+import 'package:layan_plus/features/quiz_screen/view/quiz_screen.dart';
+import 'package:layan_plus/features/quiz_selection_screen/view/quiz_selection_view.dart';
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
 
 import '../../features/layout/view/layout_view.dart';
@@ -60,7 +62,18 @@ final router = GoRouter(
     GoRoute(
       path: RoutePaths.parentDashboard,
       builder: (context, state) => ParentDashboard(),
+    ),    GoRoute(
+      path: RoutePaths.quizScreen,
+      builder: (context, state) => QuizScreen(),
     ),
+    GoRoute(
+      path: RoutePaths.quizSelectionScreen,
+      builder: (context, state) {
+        final title = state.extra as String?;
+        return QuizSelectionScreen(title: title ?? '');
+      },
+    ),
+
     GoRoute(
       path: RoutePaths.dashBoardLayout,
       builder: (context, state) => BlocProvider(

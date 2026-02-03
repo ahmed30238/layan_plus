@@ -7,4 +7,6 @@ class RoutePaths {
   static const forgotPasswordView = "/forgotPasswordView";
   static const parentDashboard = "/parentDashboard";
   static const dashBoardLayout = "/dashBoardLayout";
+  static const quizSelectionScreen = "/quizSelectionScreen";
+  static const quizScreen = "/quizScreen";
 }

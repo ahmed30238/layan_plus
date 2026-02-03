@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:layan_plus/features/challenge_arena/model/challenge_card_model.dart';
 import 'dart:ui';
+
+import 'package:layan_plus/features/challenge_arena/view/widgets/challenge_card.dart';
+
+import '../../../core/routing/routes.dart';
 
 class ChallengeArenaScreen extends StatelessWidget {
   const ChallengeArenaScreen({super.key});
@@ -276,185 +282,24 @@ class ChallengeArenaScreen extends StatelessWidget {
   }
 
   Widget _buildChallengeGrid() {
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 16.h,
-      crossAxisSpacing: 16.w,
-      childAspectRatio: 1.0,
-      children: [
-        _buildChallengeCard(
-          icon: Icons.quiz,
-          title: 'مسابقة الأنبياء',
-          questions: '3 أسئلة',
-          type: 'خيارات',
-          color: Colors.yellow,
-        ),
-        _buildChallengeCard(
-          icon: Icons.link,
-          title: 'وصل الكلمة',
-          questions: '4 أسئلة',
-          type: 'توصيل',
-          color: Colors.cyan,
-        ),
-        _buildChallengeCard(
-          icon: Icons.history_edu,
-          title: 'ذاكرة التاريخ',
-          questions: '3 أسئلة',
-          type: 'بطاقات',
-          color: Colors.green,
-        ),
-        _buildChallengeCard(
-          icon: Icons.cached,
-          title: 'عجلة الحظ',
-          questions: '4 أسئلة',
-          type: 'حظ',
-          color: Colors.purple,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildChallengeCard({
-    required IconData icon,
-    required String title,
-    required String questions,
-    required String type,
-    required Color color,
-  }) {
-    return GestureDetector(
-      onTap: () {},
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.05),
-              borderRadius: BorderRadius.circular(16.r),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-            ),
-            child: Stack(
-              children: [
-                Positioned(
-                  left: 16.w,
-                  top: 16.h,
-                  child: Container(
-                    width: 40.r,
-                    height: 40.r,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12.r),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          color.withValues(alpha: 0.2),
-                          color.withValues(alpha: 0.05),
-                        ],
-                      ),
-                      border: Border.all(color: color.withValues(alpha: 0.2)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: color.withValues(alpha: 0.1),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                    child: Icon(icon, color: color, size: 20.sp),
-                  ),
-                ),
-
-                // Content
-                Positioned(
-                  right: 16.w,
-                  left: 16.w,
-                  bottom: 16.h,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
-                      ),
-                      SizedBox(height: 6.h),
-                      Row(
-                        children: [
-                          Container(
-                            width: 6.r,
-                            height: 6.r,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: color,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: color.withValues(alpha: 0.6),
-                                  blurRadius: 8,
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(width: 6.w),
-                          Text(
-                            questions,
-                            style: TextStyle(
-                              fontSize: 11.sp,
-                              color: Colors.grey[400],
-                            ),
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            '•',
-                            style: TextStyle(
-                              fontSize: 11.sp,
-                              color: Colors.grey[600],
-                            ),
-                          ),
-                          SizedBox(width: 4.w),
-                          Text(
-                            type,
-                            style: TextStyle(
-                              fontSize: 11.sp,
-                              color: Colors.grey[400],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Glow effect
-                // Positioned(
-                //   right: -16.w,
-                //   bottom: -16.h,
-                //   child: Container(
-                //     width: 80.r,
-                //     height: 80.r,
-                //     decoration: BoxDecoration(
-                //       shape: BoxShape.circle,
-                //       gradient: RadialGradient(
-                //         colors: [
-                //           color.withValues(alpha: 0.1),
-                //           Colors.transparent,
-                //         ],
-                //       ),
-                //     ),
-                //     child: BackdropFilter(
-                //       filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                //       child: Container(),
-                //     ),
-                //   ),
-                // ),
-              ],
-            ),
-          ),
+    return GridView.builder(
+      itemBuilder: (context, index) => ChallengeCard(
+        model: challengeCardsList[index],
+        onTap: () => context.push(
+          RoutePaths.quizSelectionScreen,
+          extra: challengeCardsList[index].title,
         ),
       ),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 16.h,
+        crossAxisSpacing: 16.w,
+        childAspectRatio: 1.0,
+      ),
+      itemCount: challengeCardsList.length,
+
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
     );
   }
 }

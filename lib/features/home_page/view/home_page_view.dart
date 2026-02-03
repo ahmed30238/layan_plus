@@ -4,6 +4,8 @@ import 'package:layan_plus/features/home_page/view/widgets/features_section.dart
 import 'package:layan_plus/features/home_page/view/widgets/header.dart';
 import 'package:layan_plus/features/home_page/view/widgets/hero_section.dart';
 
+import '../../../core/extensions/num.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -14,8 +16,6 @@ class HomePage extends StatelessWidget {
       child: Scaffold(
         body: Stack(
           children: [
-            // BackgroundGradients(),
-
             Column(
               children: [
                 Expanded(
@@ -26,70 +26,18 @@ class HomePage extends StatelessWidget {
                         HeroSection(),
                         SizedBox(height: 32.h),
                         FeaturesSection(),
-                        SizedBox(height: 32.h),
-                        SizedBox(height: 100.h),
+                        132.ph,
                       ],
                     ),
                   ),
                 ),
               ],
             ),
-
-            // Bottom navigation
-            // BottomNavBar(
-            //   currentIndex: 0,
-            // ),
           ],
         ),
       ),
     );
   }
-
-  // Widget _buildBottomNav() {
-  //   return Positioned(
-  //     bottom: 0,
-  //     left: 0,
-  //     right: 0,
-  //     child: ClipRRect(
-  //       child: BackdropFilter(
-  //         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-  //         child: Container(
-  //           decoration: BoxDecoration(
-  //             color: const Color(0xFF051129).withValues(alpha: 0.7),
-  //             border: Border(
-  //               top: BorderSide(
-  //                 color: Colors.white.withValues(alpha: 0.08),
-  //                 width: 1,
-  //               ),
-  //             ),
-  //             boxShadow: [
-  //               BoxShadow(
-  //                 color: Colors.black.withValues(alpha: 0.2),
-  //                 blurRadius: 30,
-  //                 offset: const Offset(0, -5),
-  //               ),
-  //             ],
-  //           ),
-  //           padding: EdgeInsets.only(
-  //             left: 24.w,
-  //             right: 24.w,
-  //             top: 12.h,
-  //             bottom: 24.h,
-  //           ),
-  //           child: Row(
-  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //             children: [
-  //               NavItem(icon: Icons.home, label: 'الرئيسية', isActive: true),
-  //               NavItem(icon: Icons.auto_stories_outlined, label: 'المكتبة'),
-  //               NavItem(icon: Icons.card_giftcard, label: 'باقاتنا'),
-  //               NavItem(icon: Icons.person_outline, label: 'حسابي'),
-  //             ],
-  //           ),
-  //         ),
-  //       ),
-  //     ),
-  //   );
-  // }
 }
 
 class GlassButton extends StatelessWidget {
