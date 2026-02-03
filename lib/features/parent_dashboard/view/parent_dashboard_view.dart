@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit.dart';
 
 import '../../../core/images/images.dart';
@@ -62,9 +63,10 @@ class ParentDashboard extends StatelessWidget {
                       ),
                       SizedBox(height: 16.h),
 
-                      // Add Child Button
                       GlassButton(
-                        onTap: () {},
+                        onTap: () {
+                          AddChildPopup.show(context);
+                        },
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [

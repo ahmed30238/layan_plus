@@ -1,6 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 
 class ManageChildrenScreen extends StatelessWidget {
   const ManageChildrenScreen({super.key});
@@ -421,38 +422,41 @@ class _ProgressSection extends StatelessWidget {
 class _AddChildButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 80.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.15),
-          width: 2,
+    return InkWell(
+      onTap: () => AddChildPopup.show(context),
+      child: Container(
+        height: 80.h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.15),
+            width: 2,
+          ),
         ),
-      ),
-      child: Center(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40.w,
-              height: 40.w,
-              decoration: const BoxDecoration(
-                color: Color(0xFFFFC107),
-                shape: BoxShape.circle,
+        child: Center(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40.w,
+                height: 40.w,
+                decoration: const BoxDecoration(
+                  color: Color(0xFFFFC107),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.add, color: Color(0xFF0A192F)),
               ),
-              child: const Icon(Icons.add, color: Color(0xFF0A192F)),
-            ),
-            12.horizontalSpace,
-            Text(
-              'إضافة طفل آخر',
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+              12.horizontalSpace,
+              Text(
+                'إضافة طفل آخر',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
