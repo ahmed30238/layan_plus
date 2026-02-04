@@ -172,7 +172,14 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
                             subtitle: 'تحدَّ نفسك واجمع النقاط',
                             accentColor: const Color(0xFFFFB300),
                             onTap: () {
-                              context.push(RoutePaths.quizScreen);
+                              if (widget.title == "مسابقة الأنبياء") {
+                                context.push(RoutePaths.quizScreen);
+                              } else if (widget.title == "وصل الكلمة") {
+                                context.push(RoutePaths.wordGameView);
+                              } else if (widget.title == "ذاكرة التاريخ"){
+                                context.push(RoutePaths.triviaGame);
+
+                              }
                             },
                           ),
                         ],

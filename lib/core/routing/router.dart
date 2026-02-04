@@ -8,6 +8,8 @@ import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart'
 import 'package:layan_plus/features/quiz_screen/view/prophet_questions_competition_view.dart';
 import 'package:layan_plus/features/quiz_selection_screen/view/quiz_selection_view.dart';
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
+import 'package:layan_plus/features/trivia/trivia_cubit.dart';
+import 'package:layan_plus/features/trivia/trivia_page.dart';
 
 import '../../features/layout/view/layout_view.dart';
 import '../../features/parent_dashboard/view/dashboard_layout.dart';
@@ -16,6 +18,8 @@ import '../../features/parent_dashboard/view_model/navigation_cubit.dart';
 import '../../features/profile/view/profile_view.dart';
 import '../../features/profile_selection_screen/view/profile_selection_screen_view.dart';
 import '../../features/quiz_screen/view_model/quiz_cubit.dart';
+import '../../features/quiz_screen/view_model/word_game_cubit.dart';
+import '../../features/quiz_screen/word_game_view/word_game.dart';
 import '../../features/wheel_of_luck/view/wheel_of_luck.dart';
 
 final router = GoRouter(
@@ -69,6 +73,19 @@ final router = GoRouter(
       builder: (context, state) => BlocProvider(
         create: (context) => QuizCubit()..startQuiz(),
         child: ProphetsQuestionCompetitionView(),
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.wordGameView,
+      builder: (context, state) => BlocProvider(
+        create: (context) => WordGameCubit(),
+        child: const WordGameView(),
+      ),
+    ),    GoRoute(
+      path: RoutePaths.triviaGame,
+      builder: (context, state) => BlocProvider(
+        create: (context) => TriviaCubit(),
+        child: const TriviaPage(),
       ),
     ),
     GoRoute(

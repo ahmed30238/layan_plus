@@ -9,4 +9,6 @@ class RoutePaths {
   static const dashBoardLayout = "/dashBoardLayout";
   static const quizSelectionScreen = "/quizSelectionScreen";
   static const quizScreen = "/quizScreen";
+  static const wordGameView = "/wordGameView";
+  static const triviaGame = "/triviaGame";
 }
