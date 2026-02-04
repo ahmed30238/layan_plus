@@ -16,76 +16,77 @@ class ChallengeArenaScreen extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        body: Stack(
-          children: [
-            // Background gradient blobs
-            Positioned(
-              top: 80.h,
-              right: -40.w,
-              child: Container(
-                width: 300.w,
-                height: 300.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Colors.purple.withValues(alpha: 0.2),
-                      Colors.transparent,
-                    ],
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Positioned(
+                top: 80.h,
+                right: -40.w,
+                child: Container(
+                  width: 300.w,
+                  height: 300.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        Colors.purple.withValues(alpha: 0.2),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                    child: Container(),
                   ),
                 ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
-                  child: Container(),
-                ),
               ),
-            ),
-            Positioned(
-              bottom: 160.h,
-              left: -40.w,
-              child: Container(
-                width: 250.w,
-                height: 250.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Colors.blue.withValues(alpha: 0.2),
-                      Colors.transparent,
-                    ],
+              Positioned(
+                bottom: 160.h,
+                left: -40.w,
+                child: Container(
+                  width: 250.w,
+                  height: 250.h,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        Colors.blue.withValues(alpha: 0.2),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                    child: Container(),
                   ),
                 ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
-                  child: Container(),
-                ),
               ),
-            ),
-
-            // Main content
-            Column(
-              children: [
-                _buildHeader(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    physics: const BouncingScrollPhysics(),
-                    child: Padding(
-                      padding: EdgeInsets.all(20.r),
-                      child: Column(
-                        children: [
-                          SizedBox(height: 16.h),
-                          _buildTitle(),
-                          SizedBox(height: 32.h),
-                          _buildChallengeGrid(),
-                          SizedBox(height: 100.h),
-                        ],
+          
+              // Main content
+              Column(
+                children: [
+                  _buildHeader(),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Padding(
+                        padding: EdgeInsets.all(20.r),
+                        child: Column(
+                          children: [
+                            SizedBox(height: 16.h),
+                            _buildTitle(),
+                            SizedBox(height: 32.h),
+                            _buildChallengeGrid(),
+                            SizedBox(height: 100.h),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -5,7 +5,7 @@ import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_pass
 import 'package:layan_plus/features/auth/login/login_screen.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
-import 'package:layan_plus/features/quiz_screen/view/quiz_screen.dart';
+import 'package:layan_plus/features/quiz_screen/view/prophet_questions_competition_view.dart';
 import 'package:layan_plus/features/quiz_selection_screen/view/quiz_selection_view.dart';
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
 
@@ -15,6 +15,7 @@ import '../../features/parent_dashboard/view/parent_dashboard_view.dart';
 import '../../features/parent_dashboard/view_model/navigation_cubit.dart';
 import '../../features/profile/view/profile_view.dart';
 import '../../features/profile_selection_screen/view/profile_selection_screen_view.dart';
+import '../../features/quiz_screen/view_model/quiz_cubit.dart';
 import '../../features/wheel_of_luck/view/wheel_of_luck.dart';
 
 final router = GoRouter(
@@ -62,9 +63,13 @@ final router = GoRouter(
     GoRoute(
       path: RoutePaths.parentDashboard,
       builder: (context, state) => ParentDashboard(),
-    ),    GoRoute(
+    ),
+    GoRoute(
       path: RoutePaths.quizScreen,
-      builder: (context, state) => QuizScreen(),
+      builder: (context, state) => BlocProvider(
+        create: (context) => QuizCubit()..startQuiz(),
+        child: ProphetsQuestionCompetitionView(),
+      ),
     ),
     GoRoute(
       path: RoutePaths.quizSelectionScreen,
