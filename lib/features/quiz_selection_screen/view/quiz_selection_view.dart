@@ -179,6 +179,9 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
                               } else if (widget.title == "ذاكرة التاريخ"){
                                 context.push(RoutePaths.triviaGame);
 
+                              } else {
+
+                                context.push(RoutePaths.wheelOfLuck);
                               }
                             },
                           ),

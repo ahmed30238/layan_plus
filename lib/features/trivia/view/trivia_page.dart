@@ -3,14 +3,14 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:layan_plus/features/trivia/results_page.dart';
-import 'package:layan_plus/features/trivia/trivia_cubit.dart';
-import 'package:layan_plus/features/trivia/trivia_state.dart';
+import 'package:layan_plus/features/trivia/view/results_page.dart';
+import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
+import 'package:layan_plus/features/trivia/view_model/trivia_state.dart';
 
-import '../../core/component/back_button.dart';
-import '../parent_dashboard/view/parent_dashboard_view.dart';
-import 'animated_background.dart';
-import 'glass_container.dart';
+import '../../../core/component/back_button.dart';
+import '../../parent_dashboard/view/parent_dashboard_view.dart';
+import 'widgets/animated_background.dart';
+import 'widgets/glass_container.dart';
 
 class TriviaPage extends StatelessWidget {
   const TriviaPage({super.key});

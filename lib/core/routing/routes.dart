@@ -11,4 +11,5 @@ class RoutePaths {
   static const quizScreen = "/quizScreen";
   static const wordGameView = "/wordGameView";
   static const triviaGame = "/triviaGame";
+  static const wheelOfLuck = "/wheelOfLuck";
 }

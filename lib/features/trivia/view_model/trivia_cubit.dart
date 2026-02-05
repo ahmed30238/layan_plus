@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:layan_plus/features/trivia/trivia_state.dart';
+import 'package:layan_plus/features/trivia/view_model/trivia_state.dart';
 class TriviaCubit extends Cubit<TriviaState> {
   TriviaCubit() : super(TriviaInitial()) {
     _initialize();

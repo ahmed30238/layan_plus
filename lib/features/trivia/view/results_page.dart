@@ -2,8 +2,8 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:layan_plus/features/trivia/result_background.dart';
-import 'package:layan_plus/features/trivia/trivia_cubit.dart';
+import 'package:layan_plus/features/trivia/view/widgets/result_background.dart';
+import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 
 class ResultsPage extends StatelessWidget {
   final int totalPoints;
