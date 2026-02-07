@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/routing/router.dart';
@@ -19,18 +22,30 @@ class LayanApp extends StatelessWidget {
       builder: (context, child) {
         return GestureDetector(
           onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
-          child: MaterialApp.router(
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              fontFamily: 'Cairo',
-              textTheme: _buildTextTheme(),
-              scaffoldBackgroundColor: const Color(0xFF051129),
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: Platform.isIOS
+                ? SystemUiOverlayStyle.light
+                : SystemUiOverlayStyle(
+                    systemNavigationBarColor: Theme.of(
+                      context,
+                    ).colorScheme.onSurface,
+                    systemNavigationBarIconBrightness: Brightness.light,
+                    statusBarIconBrightness: Brightness.light,
+                    statusBarColor: Colors.transparent,
+                  ),
+            child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              debugShowCheckedModeBanner: false,
+              theme: ThemeData(
+                fontFamily: 'Cairo',
+                textTheme: _buildTextTheme(),
+                scaffoldBackgroundColor: const Color(0xFF051129),
+              ),
+              routerConfig: router,
+              // home: const MainLayout(),
+              // home: const ChallengeArenaScreen(),
             ),
-            routerConfig: router,
-            // home: const MainLayout(),
-            // home: const ChallengeArenaScreen(),
           ),
         );
       },

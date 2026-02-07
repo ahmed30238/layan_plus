@@ -3,15 +3,20 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_password_view.dart';
 import 'package:layan_plus/features/auth/login/login_screen.dart';
+import 'package:layan_plus/features/on_boarding/view/onboarding_page.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_questions_competition_view.dart';
 import 'package:layan_plus/features/quiz_selection_screen/view/quiz_selection_view.dart';
+import 'package:layan_plus/features/splash_screen/view/splash_screen.dart';
+import 'package:layan_plus/features/story_details_screen/view/story_details_screen.dart';
+import 'package:layan_plus/features/story_reader_screen/view/story_reader_screen.dart';
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 import 'package:layan_plus/features/trivia/view/trivia_page.dart';
 
 import '../../features/layout/view/layout_view.dart';
+import '../../features/on_boarding/view/onboarding_cubit.dart';
 import '../../features/parent_dashboard/view/dashboard_layout.dart';
 import '../../features/parent_dashboard/view/parent_dashboard_view.dart';
 import '../../features/parent_dashboard/view_model/navigation_cubit.dart';
@@ -20,13 +25,15 @@ import '../../features/profile_selection_screen/view/profile_selection_screen_vi
 import '../../features/quiz_screen/view_model/quiz_cubit.dart';
 import '../../features/quiz_screen/view_model/word_game_cubit.dart';
 import '../../features/quiz_screen/word_game_view/word_game.dart';
+import '../../features/story_details_screen/view/pre_reading_story.dart';
 import '../../features/wheel_of_luck/view/wheel_of_luck.dart';
 import '../../features/wheel_of_luck/view_model/wheel_of_luck_cubit.dart';
 
 final router = GoRouter(
-  initialLocation: '/',
+  initialLocation: RoutePaths.splashScreen,
   routes: [
     GoRoute(path: '/', builder: (context, state) => const MainLayout()),
+    // GoRoute(path: '/', builder: (context, state) => const MainLayout()),
     GoRoute(
       path: '/profile_selection_screen',
       builder: (context, state) {
@@ -44,6 +51,29 @@ final router = GoRouter(
     GoRoute(
       path: RoutePaths.pinEntryScreen,
       builder: (context, state) => ChildPinEntryScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.splashScreen,
+      builder: (context, state) => SplashScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.storyReaderScreen,
+      builder: (context, state) => StoryReaderScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.storyDetailsScreen,
+      builder: (context, state) => StoryDetailsScreen(),
+    ),
+    GoRoute(
+      path: RoutePaths.preReadingStory,
+      builder: (context, state) => PreReadingStory(),
+    ),
+    GoRoute(
+      path: RoutePaths.onBoardingScreen,
+      builder: (context, state) => BlocProvider(
+        create: (context) => OnboardingCubit(),
+        child: OnboardingPage(),
+      ),
     ),
     GoRoute(
       path: RoutePaths.quizResultScreen,

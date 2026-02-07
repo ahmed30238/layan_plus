@@ -27,7 +27,7 @@ class GlassContainer extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius ?? 16.r),
         border: Border.all(
-          color: Colors.white.withOpacity(0.1),
+          color: Colors.white.withValues(alpha: 0.1),
           width: 1,
         ),
       ),
@@ -37,7 +37,7 @@ class GlassContainer extends StatelessWidget {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: const Color(0xFF1e293b).withOpacity(0.4),
+              color: const Color(0xFF1e293b).withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(borderRadius ?? 16.r),
             ),
             child: child,

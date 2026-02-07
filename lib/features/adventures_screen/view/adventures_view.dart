@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
 
+import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/routing/routes.dart';
+
 class AdventureSelectionScreen extends StatefulWidget {
   const AdventureSelectionScreen({super.key});
 
@@ -382,7 +385,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
       padding: EdgeInsets.only(bottom: 24.h),
       child: GestureDetector(
         onTap: () {
-          // Handle card tap
+          context.push(RoutePaths.storyDetailsScreen);
         },
         child: Container(
           height: 320.h,

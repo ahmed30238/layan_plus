@@ -101,7 +101,7 @@ class ResultsPage extends StatelessWidget {
       duration: const Duration(seconds: 3),
       tween: Tween(begin: 0.8, end: 1.2),
       curve: Curves.easeInOut,
-      builder: (_, value, __) {
+      builder: (_, value, _) {
         return Transform.scale(
           scale: value,
           child: Opacity(
@@ -134,7 +134,7 @@ class ResultsPage extends StatelessWidget {
       duration: const Duration(seconds: 4),
       tween: Tween(begin: -6.0, end: 6.0),
       curve: Curves.easeInOut,
-      builder: (_, value, __) {
+      builder: (_, value, _) {
         return Transform.translate(
           offset: Offset(0, value),
           child: Opacity(

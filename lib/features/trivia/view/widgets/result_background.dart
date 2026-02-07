@@ -28,7 +28,7 @@ class ResultsBackground extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFFFFC107).withOpacity(0.15),
+                    const Color(0xFFFFC107).withValues(alpha: 0.15),
                     Colors.transparent,
                   ],
                   stops: const [0.0, 0.5],
@@ -47,7 +47,7 @@ class ResultsBackground extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: RadialGradient(
                   colors: [
-                    const Color(0xFF06B6D4).withOpacity(0.15),
+                    const Color(0xFF06B6D4).withValues(alpha: 0.15),
                     Colors.transparent,
                   ],
                   stops: const [0.0, 0.5],

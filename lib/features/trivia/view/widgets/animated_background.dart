@@ -69,7 +69,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF1e3a8a).withOpacity(0.2),
+                      const Color(0xFF1e3a8a).withValues(alpha: 0.2),
                       Colors.transparent,
                     ],
                   ),
@@ -93,7 +93,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF312e81).withOpacity(0.2),
+                      const Color(0xFF312e81).withValues(alpha: 0.2),
                       Colors.transparent,
                     ],
                   ),
@@ -117,7 +117,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      const Color(0xFF0f172a).withOpacity(0.4),
+                      const Color(0xFF0f172a).withValues(alpha: 0.4),
                       Colors.transparent,
                     ],
                   ),

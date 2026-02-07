@@ -12,4 +12,9 @@ class RoutePaths {
   static const wordGameView = "/wordGameView";
   static const triviaGame = "/triviaGame";
   static const wheelOfLuck = "/wheelOfLuck";
+  static const splashScreen = "/splashScreen";
+  static const onBoardingScreen = "/onBoardingScreen";
+  static const storyDetailsScreen = "/storyDetailsScreen";
+  static const preReadingStory = "/preReadingStory";
+  static const storyReaderScreen = "/storyReaderScreen";
 }
