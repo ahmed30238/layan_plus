@@ -1,5 +1,6 @@
 class RoutePaths {
   static const pinEntryScreen = "/pin_entry_screen";
+  static const homePath = '/';
   static const quizResultScreen = "/quizResultScreen";
   static const subscriptionPlansPage = "/subscriptionPlansPage";
   static const profileSelectionView = "/profileSelectionView";

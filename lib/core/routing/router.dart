@@ -32,7 +32,10 @@ import '../../features/wheel_of_luck/view_model/wheel_of_luck_cubit.dart';
 final router = GoRouter(
   initialLocation: RoutePaths.splashScreen,
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const MainLayout()),
+    GoRoute(
+      path: RoutePaths.homePath,
+      builder: (context, state) => const MainLayout(),
+    ),
     // GoRoute(path: '/', builder: (context, state) => const MainLayout()),
     GoRoute(
       path: '/profile_selection_screen',
