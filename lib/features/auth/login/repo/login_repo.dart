@@ -1,7 +1,5 @@
 import 'dart:developer';
 
-import 'package:dio/dio.dart';
-
 import '../../../../core/network/end_points.dart';
 import '../../../../core/network/network_call.dart';
 import '../model/login_model.dart';
@@ -14,13 +12,12 @@ class LoginRepo {
     final map = {"identifier": identifier, "password": password};
 
     final response = await NetworkCall().post(
-      path: EndPoints.login,
+      path: EndPoints.parentLogin,
       data: map,
     );
 
     log('Login payload: $map');
 
-    // ✅ تحقق إن الـ response مش null وإن data من نوع Map
     final data = response?.data;
 
     if (data == null || data is! Map<String, dynamic>) {

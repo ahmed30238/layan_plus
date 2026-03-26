@@ -1,9 +1,8 @@
 class EndPoints {
   EndPoints._();
 
-  static const login = "users/auth/login/";
-
-  static String geideaData({required String key}) => "setting?key=$key";
-  static const register = "register";
-  static const getPrograms = "programs?status=published";
+  static const parentLogin = "users/auth/login/";
+  static const parentSignUp = "users/auth/signup/";
+  static const refreshToken = "users/auth/refresh/";
+  static const switchToChild = "users/auth/switch-to-child/";
 }

@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:layan_plus/core/network/auth_interceptor.dart';
 import 'package:layan_plus/core/network/retry_interceptor.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/core/utils/token_util.dart';
@@ -17,6 +18,7 @@ class NetworkCall {
   NetworkCall._() {
     _dio.interceptors.addAll([
       RequestsInspectorInterceptor(),
+      AuthInterceptor(_dio),
       RetryInterceptor(dio: _dio),
     ]);
   }
