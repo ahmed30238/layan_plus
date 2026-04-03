@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
 
-import '../../../../core/routing/routes.dart';
+import '../../../../../core/routing/routes.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});

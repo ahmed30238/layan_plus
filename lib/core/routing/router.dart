@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_password_view.dart';
-import 'package:layan_plus/features/auth/login/login_screen.dart';
+import 'package:layan_plus/features/auth/login/view/login_screen.dart';
 import 'package:layan_plus/features/on_boarding/view/onboarding_page.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
