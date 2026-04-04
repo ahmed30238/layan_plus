@@ -5,9 +5,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/settings_tabbar.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
+import '../../view_model/dash_board_settings_state.dart';
 
-class ProfileSettingsScreen extends StatelessWidget {
+class ProfileSettingsScreen extends StatefulWidget {
   const ProfileSettingsScreen({super.key});
+
+  @override
+  State<ProfileSettingsScreen> createState() => _ProfileSettingsScreenState();
+}
+
+class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final cubit = context.read<DashBoardSettingsCubit>();
+    cubit.getProfile();
+    cubit.getSubscriptionStatus();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +44,6 @@ class ProfileSettingsScreen extends StatelessWidget {
               ),
             ),
           ),
-          // Decorative blurred circles
           Positioned(
             top: -80.h,
             left: -80.w,
@@ -59,36 +72,9 @@ class ProfileSettingsScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.indigo.shade900.withValues(alpha: 0.4),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.indigo.shade900.withValues(alpha: 0.4),
-                    blurRadius: 100.r,
-                    spreadRadius: 20.r,
-                  ),
-                ],
               ),
             ),
           ),
-          Positioned(
-            top: 270.h,
-            left: 94.w,
-            child: Container(
-              width: 160.w,
-              height: 160.h,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: const Color(0xFFFFC107).withValues(alpha: 0.05),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFFFFC107).withValues(alpha: 0.05),
-                    blurRadius: 60.r,
-                    spreadRadius: 10.r,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          // Main content
           SafeArea(
             child: Column(
               children: [
@@ -100,20 +86,21 @@ class ProfileSettingsScreen extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
                       child: Column(
                         children: [
-                          _buildUserCard(),
+                          BlocBuilder<DashBoardSettingsCubit,
+                              DashBoardSettingsState>(
+                            builder: (context, state) =>
+                                _buildUserCard(context),
+                          ),
                           SizedBox(height: 8.h),
                           _buildTitle(),
                           SizedBox(height: 16.h),
-                          SettingsTabBar(),
+                          const SettingsTabBar(),
                           SizedBox(height: 16.h),
                           BlocBuilder(
                             bloc: cubit,
                             builder: (context, state) =>
-                                cubit.dashBoardCurrentPage,
+                            cubit.dashBoardCurrentPage,
                           ),
-
-                          SizedBox(height: 24.h),
-                          // _buildFooter(),
                           SizedBox(height: 32.h),
                         ],
                       ),
@@ -134,7 +121,6 @@ class ProfileSettingsScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // Right side - notification icon
           Stack(
             children: [
               Container(
@@ -155,21 +141,15 @@ class ProfileSettingsScreen extends StatelessWidget {
                 child: Container(
                   width: 8.w,
                   height: 8.h,
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: Colors.red,
                     shape: BoxShape.circle,
-                    border: Border.all(
-                      color: const Color(0xFF0A1935),
-                      width: 1.5.w,
-                    ),
                   ),
                 ),
               ),
             ],
           ),
-          // Center - Logo
           Image.asset(MyImages.logo(), width: 50.w, height: 50.h),
-          // Left side - menu icon
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
@@ -187,7 +167,19 @@ class ProfileSettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildUserCard() {
+  Widget _buildUserCard(BuildContext context) {
+    final cubit = context.read<DashBoardSettingsCubit>();
+    final profile = cubit.getProfileModel;
+    final subscription = cubit.getSubscriptionStatusModel;
+
+    final fullName = [profile?.firstName, profile?.lastName]
+        .where((e) => e != null && e.isNotEmpty)
+        .join(' ');
+
+    final planLabel = subscription?.isSubscribed == true
+        ? 'مشترك'
+        : 'غير مشترك';
+
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF1E294B).withValues(alpha: 0.4),
@@ -213,7 +205,6 @@ class ProfileSettingsScreen extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // User info
                 Row(
                   children: [
                     Stack(
@@ -224,12 +215,17 @@ class ProfileSettingsScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(
-                                0xFFFFC107,
-                              ).withValues(alpha: 0.5),
+                              color: const Color(0xFFFFC107)
+                                  .withValues(alpha: 0.5),
                               width: 2.w,
                             ),
-                            image: const DecorationImage(
+                            image: profile?.avatar != null
+                                ? DecorationImage(
+                              image:
+                              NetworkImage(profile!.avatar as String),
+                              fit: BoxFit.cover,
+                            )
+                                : const DecorationImage(
                               image: NetworkImage(
                                 'https://lh3.googleusercontent.com/aida-public/AB6AXuC4wvWrgq_KBMpdeCa_YZYB4P1FyCI2AoswT3MPwtVKJgZMIS-FhoJt5Zw1lz9NY1mMGkeQN45dvamnJSRe0IAvfrJoQ5aIxmC_1Snw6nX3s9DAquyRryhIeR44uT7Q1Pa0aNKd2tkhFxNjgp_M6Cs6DTfwW1gdZYGS7q66QEOiHA4xoHv9qv0_aNrzJtUg0d6SBhwMvOrQ4Zv4Qr7nWqBBaK_3rUdkzl-IS_HtIbwGYFfyNYRGpWByf37v1HZ2nMFORh2Bgg0_NTA',
                               ),
@@ -260,7 +256,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'أحمد ح.',
+                          fullName.isNotEmpty ? fullName : '---',
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.bold,
@@ -268,7 +264,7 @@ class ProfileSettingsScreen extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'خطة العائلة',
+                          planLabel,
                           style: TextStyle(
                             fontSize: 12.sp,
                             color: Colors.grey.shade400,
@@ -278,7 +274,6 @@ class ProfileSettingsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                // Dashboard button
                 Container(
                   padding: EdgeInsets.symmetric(
                     horizontal: 12.w,

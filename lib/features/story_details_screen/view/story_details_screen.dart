@@ -1,12 +1,32 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/component/back_button.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/features/adventures_screen/adventures_models/get_adventures_retrieve_model.dart';
+import 'package:layan_plus/features/adventures_screen/adventures_models/get_adventures_stories_model.dart';
+import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
+import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
 import 'package:go_router/go_router.dart';
 
-class StoryDetailsScreen extends StatelessWidget {
-  const StoryDetailsScreen({super.key});
+class StoryDetailsScreen extends StatefulWidget {
+  final int adventureId;
+
+  const StoryDetailsScreen({super.key, required this.adventureId});
+
+  @override
+  State<StoryDetailsScreen> createState() => _StoryDetailsScreenState();
+}
+
+class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final cubit = context.read<AdventuresCubit>();
+    cubit.getAdventureRetrieve(adventureId: widget.adventureId);
+    cubit.getAdventureStories(adventureId: widget.adventureId);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,31 +36,89 @@ class StoryDetailsScreen extends StatelessWidget {
         body: SafeArea(
           child: Stack(
             children: [
-              // Main Content
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    SizedBox(height: 70.h), // Space for fixed header
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
+              BlocBuilder<AdventuresCubit, AdventuresState>(
+                builder: (context, state) {
+                  final cubit = context.read<AdventuresCubit>();
+                  final retrieve = cubit.adventureRetrieveModel;
+                  final stories = cubit.adventureStoriesList;
+
+                  // Loading
+                  if (state is AdventureRetrieveLoadingState ||
+                      state is AdventureStoriesLoadingState) {
+                    return const Center(
+                      child: CircularProgressIndicator(
+                        color: Color(0xFFFFC107),
+                      ),
+                    );
+                  }
+
+                  // Error
+                  if (state is AdventureRetrieveErrorState) {
+                    return Center(
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          HeroSection(),
-                          SizedBox(height: 32.h),
-                          _buildChaptersList(),
+                          Text(
+                            cubit.adventureRetrieveError ??
+                                'حدث خطأ غير متوقع',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 14.sp,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                          SizedBox(height: 16.h),
+                          ElevatedButton(
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFFFC107),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(1000.r),
+                              ),
+                            ),
+                            onPressed: () {
+                              cubit.getAdventureRetrieve(
+                                adventureId: widget.adventureId,
+                              );
+                              cubit.getAdventureStories(
+                                adventureId: widget.adventureId,
+                              );
+                            },
+                            child: Text(
+                              'إعادة المحاولة',
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14.sp,
+                              ),
+                            ),
+                          ),
                         ],
                       ),
+                    );
+                  }
+
+                  return SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        SizedBox(height: 70.h),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          child: Column(
+                            children: [
+                              HeroSection(retrieve: retrieve),
+                              SizedBox(height: 32.h),
+                              _buildChaptersList(stories ?? []),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 96.h),
+                      ],
                     ),
-                    SizedBox(height: 96.h), // Space for bottom nav
-                  ],
-                ),
+                  );
+                },
               ),
 
-              // Fixed Header (Glassmorphism)
               _buildGlassHeader(context),
-
-              // Fixed Bottom Navigation (Glassmorphism)
-              // Positioned(bottom: 0, left: 0, right: 0, child: _buildBottomNav()),
             ],
           ),
         ),
@@ -74,9 +152,8 @@ class StoryDetailsScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Back button
                     CustomBackButton(),
-                    SizedBox(width: 32.w), // Spacer for symmetry
+                    SizedBox(width: 32.w),
                   ],
                 ),
               ),
@@ -87,47 +164,49 @@ class StoryDetailsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildChaptersList() {
+  Widget _buildChaptersList(List<GetAdventuresStoriesModel> stories) {
+    if (stories.isEmpty) {
+      return Center(
+        child: Text(
+          'لا توجد فصول متاحة حالياً',
+          style: TextStyle(
+            color: const Color(0xFF9ca3af),
+            fontSize: 14.sp,
+          ),
+        ),
+      );
+    }
+
     return Column(
-      children: [
-        // Chapter 1 - Completed
-        ChapterItem(
-          title: 'عام الفيل',
-          description: 'جيش أبرهة يقترب من مكة لهدم الكعبة.',
-          chapterNumber: '١',
-          status: ChapterStatus.completed,
-        ),
-        SizedBox(height: 16.h),
+      children: List.generate(stories.length, (index) {
+        final story = stories[index];
+        final isCompleted = story.isCompleted ?? false;
+        final isFree = story.isFree ?? false;
 
-        // Chapter 2 - Completed
-        ChapterItem(
-          title: 'مولد القائد',
-          description: 'أحداث معجزة تحيط بمولد النبي محمد ﷺ.',
-          chapterNumber: '٢',
-          status: ChapterStatus.completed,
-        ),
-        SizedBox(height: 16.h),
+        final status = isCompleted
+            ? ChapterStatus.completed
+            : isFree
+            ? ChapterStatus.current
+            : ChapterStatus.locked;
 
-        // Chapter 3 - Current
-        ChapterItem(
-          title: 'غار حراء',
-          description: 'العزلة والتفكر ونزول الوحي جبريل عليه السلام.',
-          chapterNumber: '٣',
-          status: ChapterStatus.current,
-        ),
-        SizedBox(height: 16.h),
-
-        // Chapter 4 - Locked
-        ChapterItem(
-          title: 'الدعوة الجهرية',
-          description: 'بداية الدعوة للإسلام على جبل الصفا وسط المعارضة.',
-          chapterNumber: '٤',
-          status: ChapterStatus.locked,
-        ),
-      ],
+        return Padding(
+          padding: EdgeInsets.only(bottom: 16.h),
+          child: ChapterItem(
+            title: story.title?.ar ?? '',
+            description: story.description?.ar ?? '',
+            chapterNumber: '${index + 1}',
+            status: status,
+            onTap: status != ChapterStatus.locked
+                ? () => context.push(RoutePaths.preReadingStory)
+                : null,
+          ),
+        );
+      }),
     );
   }
 }
+
+// ---- Widgets ----
 
 class GlassCard extends StatelessWidget {
   final Widget child;
@@ -165,7 +244,6 @@ class GlassCard extends StatelessWidget {
   }
 }
 
-// Chapter Item Widget
 enum ChapterStatus { completed, current, locked }
 
 class ChapterItem extends StatelessWidget {
@@ -173,6 +251,7 @@ class ChapterItem extends StatelessWidget {
   final String description;
   final String chapterNumber;
   final ChapterStatus status;
+  final VoidCallback? onTap;
 
   const ChapterItem({
     super.key,
@@ -180,6 +259,7 @@ class ChapterItem extends StatelessWidget {
     required this.description,
     required this.chapterNumber,
     required this.status,
+    this.onTap,
   });
 
   @override
@@ -188,7 +268,7 @@ class ChapterItem extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: status != ChapterStatus.locked ? () {} : null,
+          onTap: onTap,
           borderRadius: BorderRadius.circular(16.r),
           child: Container(
             padding: EdgeInsets.all(16.r),
@@ -199,14 +279,13 @@ class ChapterItem extends StatelessWidget {
                   : Colors.transparent,
               border: status == ChapterStatus.current
                   ? Border.all(
-                      color: const Color(0xFFFFC107).withValues(alpha: 0.5),
-                      width: 1,
-                    )
+                color: const Color(0xFFFFC107).withValues(alpha: 0.5),
+                width: 1,
+              )
                   : null,
             ),
             child: Stack(
               children: [
-                // Current chapter glow effect
                 if (status == ChapterStatus.current)
                   Positioned(
                     right: -16.w,
@@ -217,19 +296,17 @@ class ChapterItem extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFC107),
                         borderRadius: BorderRadius.circular(2.r),
-                        boxShadow: [
+                        boxShadow: const [
                           BoxShadow(
-                            color: const Color(0xFFFFC107),
+                            color: Color(0xFFFFC107),
                             blurRadius: 2,
                           ),
                         ],
                       ),
                     ),
                   ),
-
                 Row(
                   children: [
-                    // Status Icon
                     Container(
                       width: 48.w,
                       height: 48.h,
@@ -242,26 +319,25 @@ class ChapterItem extends StatelessWidget {
                             : Colors.white.withValues(alpha: 0.05),
                         border: status == ChapterStatus.completed
                             ? Border.all(
-                                color: const Color(
-                                  0xFFFFC107,
-                                ).withValues(alpha: 0.3),
-                                width: 2,
-                              )
+                          color: const Color(0xFFFFC107)
+                              .withValues(alpha: 0.3),
+                          width: 2,
+                        )
                             : status == ChapterStatus.locked
                             ? Border.all(
-                                color: Colors.white.withValues(alpha: 0.1),
-                                width: 2,
-                              )
+                          color:
+                          Colors.white.withValues(alpha: 0.1),
+                          width: 2,
+                        )
                             : null,
                         boxShadow: status == ChapterStatus.current
                             ? [
-                                BoxShadow(
-                                  color: const Color(
-                                    0xFFFFC107,
-                                  ).withValues(alpha: 0.3),
-                                  blurRadius: 20,
-                                ),
-                              ]
+                          BoxShadow(
+                            color: const Color(0xFFFFC107)
+                                .withValues(alpha: 0.3),
+                            blurRadius: 20,
+                          ),
+                        ]
                             : null,
                       ),
                       child: Icon(
@@ -278,10 +354,7 @@ class ChapterItem extends StatelessWidget {
                         size: 24.sp,
                       ),
                     ),
-
                     SizedBox(width: 16.w),
-
-                    // Chapter Info
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,9 +380,8 @@ class ChapterItem extends StatelessWidget {
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w700,
                                   color: status == ChapterStatus.locked
-                                      ? const Color(
-                                          0xFFFFC107,
-                                        ).withValues(alpha: 0.7)
+                                      ? const Color(0xFFFFC107)
+                                      .withValues(alpha: 0.7)
                                       : const Color(0xFFFFC107),
                                 ),
                               ),
@@ -342,16 +414,21 @@ class ChapterItem extends StatelessWidget {
 }
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key});
+  final GetAdventuresRetrieveModel? retrieve;
+
+  const HeroSection({super.key, required this.retrieve});
 
   @override
   Widget build(BuildContext context) {
+    final progress = retrieve?.progress ?? 0;
+    final storyCount = retrieve?.storyCount ?? 0;
+    final currentChapter = ((progress / 100) * storyCount).round();
+
     return Column(
       children: [
         // Image with badges
         Stack(
           children: [
-            // Main Image
             Container(
               width: double.infinity,
               height: 375.h,
@@ -374,21 +451,21 @@ class HeroSection extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.network(
-                      'https://lh3.googleusercontent.com/aida-public/AB6AXuDaeAUIrJM9RXUQjgbb15snOaKDTI7N6QP15P0WTjnQW2U_L-pKhpd9cxPWhYyBi9t3pRjk7jwdI0vvfe_9ycvMwUTaPBiqUZjk-pDbKsEQbR_Sgbet3yJIuPpk1ep5YHfRul19yF41mNs0zg8pULIentmwkMYPhCsUw35n7-ilaZtuRdf0tn7Qy1VWX5Xap17OVv1J5sg0lmR_IejZxtytiz8Iq89ge10LwOj21kZLcgF02UyKHdnCSftpfFR2AfV8PezXyS7n0zc',
+                    retrieve?.imageUrl != null
+                        ? Image.network(
+                      retrieve!.imageUrl!,
                       fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: const Color(0xFF131a33),
-                          child: Icon(
-                            Icons.image,
-                            size: 64.sp,
-                            color: Colors.white30,
+                      errorBuilder: (context, error, stackTrace) =>
+                          Container(
+                            color: const Color(0xFF131a33),
+                            child: Icon(
+                              Icons.image,
+                              size: 64.sp,
+                              color: Colors.white30,
+                            ),
                           ),
-                        );
-                      },
-                    ),
-                    // Gradient overlay
+                    )
+                        : Container(color: const Color(0xFF131a33)),
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -406,148 +483,115 @@ class HeroSection extends StatelessWidget {
               ),
             ),
 
-            // Rating Badge (top right)
-            Positioned(
-              top: 16.h,
-              right: 16.w,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20.r),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF131a33).withValues(alpha: 0.8),
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(
-                        color: const Color.fromRGBO(255, 255, 255, 0.1),
-                        width: 1,
+            // Rating Badge
+            if (retrieve?.isNew == true)
+              Positioned(
+                top: 16.h,
+                right: 16.w,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 4.h,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.star,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF131a33).withValues(alpha: 0.8),
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(
+                          color: const Color.fromRGBO(255, 255, 255, 0.1),
+                          width: 1,
+                        ),
+                      ),
+                      child: Text(
+                        'جديد',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w700,
                           color: const Color(0xFFFFC107),
-                          size: 14.sp,
                         ),
-                        SizedBox(width: 4.w),
-                        Text(
-                          '٤.٩',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
 
-            // Category Badge (top left)
-            Positioned(
-              top: 16.h,
-              left: 16.w,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20.r),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 12.w,
-                      vertical: 4.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF131a33).withValues(alpha: 0.8),
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(
-                        color: const Color.fromRGBO(255, 255, 255, 0.1),
-                        width: 1,
+            // Trending Badge
+            if (retrieve?.isTrending == true)
+              Positioned(
+                top: 16.h,
+                left: 16.w,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 12.w,
+                        vertical: 4.h,
                       ),
-                    ),
-                    child: Text(
-                      'تاريخي',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFFFFC107),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF131a33).withValues(alpha: 0.8),
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(
+                          color: const Color.fromRGBO(255, 255, 255, 0.1),
+                          width: 1,
+                        ),
+                      ),
+                      child: Text(
+                        'رائج',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFFFFC107),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
-            ),
           ],
         ),
 
         SizedBox(height: 16.h),
 
-        // Title Section
-        Column(
-          children: [
-            Text(
-              'العصر الذهبي',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 40.sp,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-                height: 1.2,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 10,
-                  ),
-                ],
+        // Title
+        Text(
+          retrieve?.title?.ar ?? '',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 40.sp,
+            fontWeight: FontWeight.w800,
+            color: Colors.white,
+            height: 1.2,
+            shadows: [
+              Shadow(
+                color: Colors.black.withValues(alpha: 0.3),
+                blurRadius: 10,
               ),
-            ),
-            SizedBox(height: 4.h),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  'سيرة النبي محمد',
-                  style: TextStyle(
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFFFFC107),
-                  ),
-                ),
-                SizedBox(width: 8.w),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: const Color(0xFFFFC107),
-                      width: 1,
-                    ),
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                  child: Text(
-                    'ﷺ',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: const Color(0xFFFFC107),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
+
+        if (retrieve?.subtitle?.ar != null) ...[
+          SizedBox(height: 4.h),
+          Text(
+            retrieve!.subtitle!.ar!,
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFFFFC107),
+            ),
+          ),
+        ],
 
         SizedBox(height: 16.h),
 
         // Description
         Text(
-          'انغمس في اللحظات الحاسمة التي شكلت التاريخ. من أسواق مكة المزدحمة إلى هدوء غار حراء، اختبر السيرة كما لم تفعل من قبل.',
+          retrieve?.description?.ar ?? '',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 14.sp,
@@ -558,7 +602,7 @@ class HeroSection extends StatelessWidget {
 
         SizedBox(height: 24.h),
 
-        // Progress Card (Glassmorphism)
+        // Progress Card
         GlassCard(
           child: Padding(
             padding: EdgeInsets.all(20.r),
@@ -569,7 +613,7 @@ class HeroSection extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      '٢٥٪',
+                      '$progress٪',
                       style: TextStyle(
                         fontSize: 36.sp,
                         fontWeight: FontWeight.w900,
@@ -588,7 +632,7 @@ class HeroSection extends StatelessWidget {
                         ),
                         SizedBox(height: 4.h),
                         Text(
-                          'الفصل ٣ من ١٢',
+                          'الفصل $currentChapter من $storyCount',
                           style: TextStyle(
                             fontSize: 16.sp,
                             fontWeight: FontWeight.w700,
@@ -600,7 +644,6 @@ class HeroSection extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 12.h),
-                // Progress Bar
                 Container(
                   width: double.infinity,
                   height: 10.h,
@@ -610,16 +653,15 @@ class HeroSection extends StatelessWidget {
                   ),
                   child: FractionallySizedBox(
                     alignment: Alignment.centerRight,
-                    widthFactor: 0.25,
+                    widthFactor: (progress / 100).clamp(0.0, 1.0),
                     child: Container(
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFC107),
                         borderRadius: BorderRadius.circular(20.r),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(
-                              0xFFFFC107,
-                            ).withValues(alpha: 0.5),
+                            color:
+                            const Color(0xFFFFC107).withValues(alpha: 0.5),
                             blurRadius: 10,
                           ),
                         ],
@@ -639,28 +681,16 @@ class HeroSection extends StatelessWidget {
           color: const Color(0xFFFFC107),
           borderRadius: BorderRadius.circular(16.r),
           child: InkWell(
-            onTap: () {
-              context.push(RoutePaths.preReadingStory);
-            },
+            onTap: () => context.push(RoutePaths.preReadingStory),
             borderRadius: BorderRadius.circular(16.r),
             child: Container(
               width: double.infinity,
               padding: EdgeInsets.symmetric(vertical: 16.h),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFFFFC107).withValues(alpha: 0.2),
-                    blurRadius: 20,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'متابعة: الفصل ٣',
+                    'متابعة: الفصل $currentChapter',
                     style: TextStyle(
                       fontSize: 18.sp,
                       fontWeight: FontWeight.w900,
@@ -669,7 +699,7 @@ class HeroSection extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Transform.rotate(
-                    angle: 3.14159, // 180 degrees
+                    angle: 3.14159,
                     child: Icon(
                       Icons.play_arrow_rounded,
                       color: const Color(0xFF050B20),

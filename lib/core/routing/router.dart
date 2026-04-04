@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_password_view.dart';
 import 'package:layan_plus/features/auth/login/view/login_screen.dart';
 import 'package:layan_plus/features/on_boarding/view/onboarding_page.dart';
@@ -65,7 +66,13 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.storyDetailsScreen,
-      builder: (context, state) => StoryDetailsScreen(),
+      builder: (context, state) {
+        final data = state.extra as Map<String, dynamic>;
+        return BlocProvider(
+          create: (context) => AdventuresCubit(),
+          child: StoryDetailsScreen(adventureId: data['adventureId']),
+        );
+      },
     ),
     GoRoute(
       path: RoutePaths.preReadingStory,

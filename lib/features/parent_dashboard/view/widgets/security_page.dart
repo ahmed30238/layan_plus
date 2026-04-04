@@ -1,7 +1,8 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../view_model/dash_board_settings_cubit.dart';
+import '../../view_model/dash_board_settings_state.dart';
 
 class ChangePasswordScreen extends StatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -13,10 +14,10 @@ class ChangePasswordScreen extends StatefulWidget {
 class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     with SingleTickerProviderStateMixin {
   final TextEditingController _currentPasswordController =
-      TextEditingController();
+  TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
-      TextEditingController();
+  TextEditingController();
 
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
@@ -43,12 +44,49 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     super.dispose();
   }
 
+  void _handleSubmit(BuildContext context) {
+    final oldPassword = _currentPasswordController.text.trim();
+    final newPassword = _newPasswordController.text.trim();
+    final confirmPassword = _confirmPasswordController.text.trim();
+
+    if (oldPassword.isEmpty || newPassword.isEmpty || confirmPassword.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('يرجى تعبئة جميع الحقول'),
+          backgroundColor: Colors.orange,
+          behavior: SnackBarBehavior.floating,
+          shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+        ),
+      );
+      return;
+    }
+
+    if (newPassword != confirmPassword) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('كلمة المرور الجديدة غير متطابقة'),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+          shape:
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+        ),
+      );
+      return;
+    }
+
+    context.read<DashBoardSettingsCubit>().changePassword(
+      oldPassword: oldPassword,
+      newPassword: newPassword,
+      newPasswordConfirm: confirmPassword
+    );
+  }
+
   Widget _buildGlassInput({
     required TextEditingController controller,
     required String label,
     required String placeholder,
     required IconData icon,
-    required String fieldId,
   }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -82,18 +120,15 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                 fontSize: 16.sp,
               ),
               border: InputBorder.none,
-              contentPadding: EdgeInsets.symmetric(
-                horizontal: 20.w,
-                vertical: 16.h,
-              ),
+              contentPadding:
+              EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
               suffixIcon: Padding(
                 padding: EdgeInsets.only(left: 16.w),
-                child: Icon(icon, color: const Color(0xFF9CA3AF), size: 20.sp),
+                child:
+                Icon(icon, color: const Color(0xFF9CA3AF), size: 20.sp),
               ),
-              suffixIconConstraints: BoxConstraints(
-                minWidth: 40.w,
-                minHeight: 20.h,
-              ),
+              suffixIconConstraints:
+              BoxConstraints(minWidth: 40.w, minHeight: 20.h),
             ),
           ),
         ),
@@ -103,178 +138,181 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.all(16.w),
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: Container(
-            constraints: BoxConstraints(maxWidth: 448.w),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Glass Panel
-                Container(
-                  width: double.infinity,
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 24.w,
-                    vertical: 32.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(
-                      0xFF1E294F,
-                    ).withValues(alpha: 0.6),
-                    borderRadius: BorderRadius.circular(24.r),
-                    border: Border.all(
-                      color: Colors.white.withValues(alpha: 0.15),
-                      width: 1,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.37),
-                        blurRadius: 32,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
-                  ),
+    return BlocListener<DashBoardSettingsCubit, DashBoardSettingsState>(
+      listener: (context, state) {
+        if (state is ChangePasswordSuccessState) {
+          final message =
+              context.read<DashBoardSettingsCubit>().changePasswordModel?.message;
+          _currentPasswordController.clear();
+          _newPasswordController.clear();
+          _confirmPasswordController.clear();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(message ?? 'تم تغيير كلمة المرور بنجاح'),
+              backgroundColor: const Color(0xFF10B981),
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r)),
+            ),
+          );
+        }
+        if (state is ChangePasswordErrorState) {
+          final error =
+              context.read<DashBoardSettingsCubit>().changePasswordError;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(error ?? 'حدث خطأ'),
+              backgroundColor: Colors.red,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r)),
+            ),
+          );
+        }
+      },
+      child: BlocBuilder<DashBoardSettingsCubit, DashBoardSettingsState>(
+        builder: (context, state) {
+          final isLoading = state is ChangePasswordLoadingState;
+
+          return Center(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.all(16.w),
+              child: FadeTransition(
+                opacity: _fadeAnimation,
+                child: Container(
+                  constraints: BoxConstraints(maxWidth: 448.w),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Header Section
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(
-                            'تغيير كلمة المرور',
-                            style: TextStyle(
-                              fontSize: 24.sp,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              height: 1.2,
-                            ),
+                      Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 24.w, vertical: 32.h),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF1E294F).withValues(alpha: 0.6),
+                          borderRadius: BorderRadius.circular(24.r),
+                          border: Border.all(
+                            color: Colors.white.withValues(alpha: 0.15),
+                            width: 1,
                           ),
-                          SizedBox(height: 8.h),
-                          Text(
-                            'قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: const Color(0xFFD1D5DB),
-                              height: 1.5,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.37),
+                              blurRadius: 32,
+                              offset: const Offset(0, 8),
                             ),
-                            textAlign: TextAlign.right,
-                          ),
-                        ],
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              'تغيير كلمة المرور',
+                              style: TextStyle(
+                                fontSize: 24.sp,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              'قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: const Color(0xFFD1D5DB),
+                                height: 1.5,
+                              ),
+                              textAlign: TextAlign.right,
+                            ),
+                            SizedBox(height: 32.h),
+                            _buildGlassInput(
+                              controller: _currentPasswordController,
+                              label: 'كلمة المرور الحالية',
+                              placeholder: '••••••••',
+                              icon: Icons.lock,
+                            ),
+                            SizedBox(height: 24.h),
+                            _buildGlassInput(
+                              controller: _newPasswordController,
+                              label: 'كلمة المرور الجديدة',
+                              placeholder: '••••••••',
+                              icon: Icons.vpn_key,
+                            ),
+                            SizedBox(height: 24.h),
+                            _buildGlassInput(
+                              controller: _confirmPasswordController,
+                              label: 'تأكيد كلمة المرور',
+                              placeholder: '••••••••',
+                              icon: Icons.check_circle_outline,
+                            ),
+                            SizedBox(height: 48.h),
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: GestureDetector(
+                                onTap: isLoading
+                                    ? null
+                                    : () => _handleSubmit(context),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 32.w, vertical: 12.h),
+                                  decoration: BoxDecoration(
+                                    color: isLoading
+                                        ? const Color(0xFFFFD700)
+                                        .withValues(alpha: 0.6)
+                                        : const Color(0xFFFFD700),
+                                    borderRadius: BorderRadius.circular(16.r),
+                                  ),
+                                  child: isLoading
+                                      ? SizedBox(
+                                    width: 20.w,
+                                    height: 20.h,
+                                    child: const CircularProgressIndicator(
+                                      color: Color(0xFF0B1638),
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                      : Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        'تحديث كلمة المرور',
+                                        style: TextStyle(
+                                          fontSize: 16.sp,
+                                          fontWeight: FontWeight.bold,
+                                          color: const Color(0xFF0B1638),
+                                        ),
+                                      ),
+                                      SizedBox(width: 8.w),
+                                      Icon(Icons.arrow_back,
+                                          size: 16.sp,
+                                          color: const Color(0xFF0B1638)),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       SizedBox(height: 32.h),
-
-                      // Form Fields
-                      _buildGlassInput(
-                        controller: _currentPasswordController,
-                        label: 'كلمة المرور الحالية',
-                        placeholder: '••••••••',
-                        icon: Icons.lock,
-                        fieldId: 'current-password',
-                      ),
-                      SizedBox(height: 24.h),
-
-                      _buildGlassInput(
-                        controller: _newPasswordController,
-                        label: 'كلمة المرور الجديدة',
-                        placeholder: '••••••••',
-                        icon: Icons.vpn_key,
-                        fieldId: 'new-password',
-                      ),
-                      SizedBox(height: 24.h),
-
-                      _buildGlassInput(
-                        controller: _confirmPasswordController,
-                        label: 'تأكيد كلمة المرور',
-                        placeholder: '••••••••',
-                        icon: Icons.check_circle_outline,
-                        fieldId: 'confirm-password',
-                      ),
-                      SizedBox(height: 48.h),
-
-                      // Submit Button
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: GestureDetector(
-                          onTap: () {
-                            // Handle password change
-                            final currentPassword =
-                                _currentPasswordController.text;
-                            final newPassword =
-                                _newPasswordController.text;
-                            final confirmPassword =
-                                _confirmPasswordController.text;
-
-                            // Add your validation and submission logic here
-                            log('Current: $currentPassword');
-                            log('New: $newPassword');
-                            log('Confirm: $confirmPassword');
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 32.w,
-                              vertical: 12.h,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFFFD700),
-                              borderRadius: BorderRadius.circular(16.r),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(
-                                    alpha: 0.2,
-                                  ),
-                                  blurRadius: 16,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'تحديث كلمة المرور',
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF0B1638),
-                                  ),
-                                ),
-                                SizedBox(width: 8.w),
-                                Icon(
-                                  Icons.arrow_back,
-                                  size: 16.sp,
-                                  color: const Color(0xFF0B1638),
-                                ),
-                              ],
-                            ),
+                      Center(
+                        child: Container(
+                          width: 120.w,
+                          height: 6.h,
+                          decoration: BoxDecoration(
+                            color:
+                            const Color(0xFF9CA3AF).withValues(alpha: 0.4),
+                            borderRadius: BorderRadius.circular(3.r),
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
-
-                // Bottom Indicator
-                SizedBox(height: 32.h),
-                Center(
-                  child: Container(
-                    width: 120.w,
-                    height: 6.h,
-                    decoration: BoxDecoration(
-                      color: const Color(
-                        0xFF9CA3AF,
-                      ).withValues(alpha: 0.4),
-                      borderRadius: BorderRadius.circular(3.r),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }

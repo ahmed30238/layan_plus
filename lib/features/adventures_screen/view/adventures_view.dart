@@ -86,8 +86,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFFFBBF24),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius:
-                                      BorderRadius.circular(1000.r),
+                                      borderRadius: BorderRadius.circular(
+                                        1000.r,
+                                      ),
                                     ),
                                   ),
                                   onPressed: () => cubit.getAdventuresList(),
@@ -106,10 +107,11 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                         );
                       }
 
-                      final adventures = context
-                          .read<AdventuresCubit>()
-                          .adventuresListModel
-                          ?.results ??
+                      final adventures =
+                          context
+                              .read<AdventuresCubit>()
+                              .adventuresListModel
+                              ?.results ??
                           [];
 
                       if (adventures.isEmpty) {
@@ -130,7 +132,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                         padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 120.h),
                         sliver: SliverList(
                           delegate: SliverChildBuilderDelegate(
-                                (context, index) =>
+                            (context, index) =>
                                 _buildAdventureCard(adventures[index], index),
                             childCount: adventures.length,
                           ),
@@ -152,7 +154,10 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
       padding: EdgeInsets.only(bottom: 24.h),
       child: GestureDetector(
         onTap: () {
-          context.push(RoutePaths.storyDetailsScreen);
+          context.push(
+            RoutePaths.storyDetailsScreen,
+            extra: {"adventureId": adventure.id},
+          );
         },
         child: Container(
           height: 320.h,
@@ -174,11 +179,11 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                 Positioned.fill(
                   child: adventure.imageUrl != null
                       ? Image.network(
-                    adventure.imageUrl!,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) =>
-                        Container(color: const Color(0xFF1E293B)),
-                  )
+                          adventure.imageUrl!,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Container(color: const Color(0xFF1E293B)),
+                        )
                       : Container(color: const Color(0xFF1E293B)),
                 ),
 
@@ -224,8 +229,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                         color: Colors.white,
                                         shadows: [
                                           Shadow(
-                                            color: Colors.black
-                                                .withValues(alpha: 0.3),
+                                            color: Colors.black.withValues(
+                                              alpha: 0.3,
+                                            ),
                                             blurRadius: 4.r,
                                           ),
                                         ],
@@ -257,8 +263,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                     color: const Color(
                                       0xFFFBBF24,
                                     ).withValues(alpha: 0.15),
-                                    borderRadius:
-                                    BorderRadius.circular(1000.r),
+                                    borderRadius: BorderRadius.circular(1000.r),
                                     border: Border.all(
                                       color: const Color(
                                         0xFFFBBF24,
@@ -312,8 +317,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                           Container(
                             height: 8.h,
                             decoration: BoxDecoration(
-                              color: const Color(0xFF374151)
-                                  .withValues(alpha: 0.4),
+                              color: const Color(
+                                0xFF374151,
+                              ).withValues(alpha: 0.4),
                               borderRadius: BorderRadius.circular(4.r),
                               border: Border.all(
                                 color: Colors.white.withValues(alpha: 0.05),
@@ -323,19 +329,17 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(4.r),
                               child: FractionallySizedBox(
-                                widthFactor:
-                                ((adventure.progress ?? 0) / 100).clamp(
-                                  0.0,
-                                  1.0,
-                                ),
+                                widthFactor: ((adventure.progress ?? 0) / 100)
+                                    .clamp(0.0, 1.0),
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFFBBF24),
                                     borderRadius: BorderRadius.circular(4.r),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: const Color(0xFFFBBF24)
-                                            .withValues(alpha: 0.5),
+                                        color: const Color(
+                                          0xFFFBBF24,
+                                        ).withValues(alpha: 0.5),
                                         blurRadius: 10.r,
                                       ),
                                     ],
@@ -394,8 +398,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFFFBBF24)
-                                      .withValues(alpha: 0.2),
+                                  color: const Color(
+                                    0xFFFBBF24,
+                                  ).withValues(alpha: 0.2),
                                   blurRadius: 12.r,
                                   spreadRadius: 4.r,
                                 ),
