@@ -23,6 +23,12 @@ class EndPoints {
   static const getPublicProfile = "app/users/profile/";
   static const getPublicSubscriptionStatus = "app/users/subscription/status/";
   static const getPublicSubscriptionUsage = "app/users/subscription/usage/";
+  static const getPublicSubscriptionCurrent = "app/users/subscription/current/";
+  static const signInWithGoogle = "users/auth/google/";
+  static const trackPublicStoryRead =
+      "app/users/subscription/track-story-read/";
+  static const trackPublicAudioPlay =
+      "app/users/subscription/track-audio-play/";
 
   static String getPodcastEpisodes({required String podcastId}) =>
       "app/content/podcasts/$podcastId/episodes/";

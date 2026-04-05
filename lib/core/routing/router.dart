@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_password_view.dart';
-import 'package:layan_plus/features/auth/login/view/login_screen.dart';
+import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
 import 'package:layan_plus/features/on_boarding/view/onboarding_page.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
@@ -15,7 +15,7 @@ import 'package:layan_plus/features/story_reader_screen/view/story_reader_screen
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 import 'package:layan_plus/features/trivia/view/trivia_page.dart';
-
+import '../../features/auth/login/view/try_google.dart';
 import '../../features/layout/view/layout_view.dart';
 import '../../features/on_boarding/view/onboarding_cubit.dart';
 import '../../features/parent_dashboard/view/dashboard_layout.dart';
@@ -99,7 +99,8 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.loginScreen,
-      builder: (context, state) => LoginScreen(),
+      builder: (context, state) =>
+          BlocProvider(create: (context) => LoginCubit(), child: LoginScreen()),
     ),
     GoRoute(
       path: RoutePaths.forgotPasswordView,

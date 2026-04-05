@@ -28,4 +28,14 @@ class LoginRepo {
     log('Login response user: ${model.user?.firstName}');
     return model;
   }
+
+  static Future<ParentLoginModel> loginWithGoogle({
+    required String googleIdToken,
+  }) async {
+    final response = await NetworkCall().post(
+      path: EndPoints.signInWithGoogle,
+      data: {'credential': googleIdToken},
+    );
+    return ParentLoginModel.fromJson(response?.data);
+  }
 }

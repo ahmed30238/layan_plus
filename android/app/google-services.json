@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "927233810783",
+    "project_id": "layan-plus",
+    "storage_bucket": "layan-plus.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:927233810783:android:10449faf3e6182e67ad6ea",
+        "android_client_info": {
+          "package_name": "com.hodaelnas.layanplus.layan_plus"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "927233810783-60jihqdsuk906npbhu5rpn3th9hj24v8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.hodaelnas.layanplus.layan_plus",
+            "certificate_hash": "faa7951136b56ddcf14d68e42a5253aa3cacdcf0"
+          }
+        },
+        {
+          "client_id": "927233810783-iitg2rrsne0mi9j16dbiuica8f5dm3kb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwCwNDNJ11Wa6mYD1BXJb11cARRPeigAA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "927233810783-iitg2rrsne0mi9j16dbiuica8f5dm3kb.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "927233810783-ggd1o945sl11hakm7teuehtf2il7deer.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.hodaelnas.layanplus.layanPlus"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
