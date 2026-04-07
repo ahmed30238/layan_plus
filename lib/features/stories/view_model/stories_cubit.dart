@@ -210,7 +210,7 @@ class StoriesCubit extends Cubit<StoriesState> {
   GetStoriesRetrieveModel? storiesRetrieveModel;
   String? storiesRetrieveError;
 
-  Future<void> getStoriesRetrieve({required int storyId}) async {
+  Future<void> getStoriesRetrieve({required String storyId}) async {
     emit(StoriesRetrieveLoadingState());
     try {
       final data = await StoriesRetrieveRepo.getStoriesRetrieve(

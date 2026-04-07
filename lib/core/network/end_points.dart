@@ -39,7 +39,7 @@ class EndPoints {
   }) => "app/content/podcasts/$podcastId/episodes/$episodeId/player/";
 
   static String getPodcastRetrieve({required String podcastId}) =>
-      "app/content/podcasts/$podcastId";
+      "app/content/podcasts/$podcastId/";
 
   static String getPodcastResume({required String podcastId}) =>
       "app/content/podcasts/$podcastId/resume/";
@@ -49,8 +49,8 @@ class EndPoints {
   static const getPodcastLatestEpisode =
       "app/content/podcasts/latest-episodes/";
 
-  static String getStoriesRetrieve({required int storyId}) =>
-      "app/content/stories/$storyId";
+  static String getStoriesRetrieve({required String storyId}) =>
+      "app/content/stories/$storyId/";
 
   static String getStoriesDemoById({required int storyDemoId}) =>
       "app/content/stories/demo/$storyDemoId";

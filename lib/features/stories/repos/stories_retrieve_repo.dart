@@ -6,7 +6,7 @@ import '../models/get_stories_retrieve/get_stories_retrieve_model.dart';
 
 class StoriesRetrieveRepo {
   static Future<GetStoriesRetrieveModel> getStoriesRetrieve({
-    required int storyId,
+    required String storyId,
   }) async {
     final response = await NetworkCall().get(
       path: EndPoints.getStoriesRetrieve(storyId: storyId),

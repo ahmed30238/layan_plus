@@ -10,6 +10,7 @@ import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart'
 import 'package:layan_plus/features/quiz_screen/view/prophet_questions_competition_view.dart';
 import 'package:layan_plus/features/quiz_selection_screen/view/quiz_selection_view.dart';
 import 'package:layan_plus/features/splash_screen/view/splash_screen.dart';
+import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
 import 'package:layan_plus/features/story_details_screen/view/story_details_screen.dart';
 import 'package:layan_plus/features/story_reader_screen/view/story_reader_screen.dart';
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
@@ -76,7 +77,15 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.preReadingStory,
-      builder: (context, state) => PreReadingStory(),
+
+      builder: (context, state) {
+        final storyId = state.extra as String? ?? "-1";
+
+        return BlocProvider(
+          create: (context) => StoriesCubit(),
+          child: PreReadingStory(storyId: storyId),
+        );
+      },
     ),
     GoRoute(
       path: RoutePaths.onBoardingScreen,

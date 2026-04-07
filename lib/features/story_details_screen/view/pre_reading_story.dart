@@ -1,18 +1,358 @@
+import 'dart:developer';
 import 'dart:ui';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
+import 'package:layan_plus/features/stories/view_model/stories_state.dart';
 
-class PreReadingStory extends StatelessWidget {
-  const PreReadingStory({super.key});
+import '../../stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
+
+class ActionBtns extends StatefulWidget {
+  final String storyId;
+
+  const ActionBtns({super.key, required this.storyId});
+
+  @override
+  State<ActionBtns> createState() => _ActionBtnsState();
+}
+
+class _ActionBtnsState extends State<ActionBtns> {
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  PlayerState _playerState = PlayerState.stopped;
+  Duration _duration = Duration.zero;
+  Duration _position = Duration.zero;
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _audioPlayer.onPlayerStateChanged.listen((state) {
+      if (mounted) setState(() => _playerState = state);
+    });
+
+    _audioPlayer.onDurationChanged.listen((d) {
+      if (mounted) setState(() => _duration = d);
+    });
+
+    _audioPlayer.onPositionChanged.listen((p) {
+      if (mounted) setState(() => _position = p);
+    });
+
+    _audioPlayer.onPlayerComplete.listen((_) {
+      if (mounted) {
+        setState(() {
+          _playerState = PlayerState.stopped;
+          _position = Duration.zero;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _audioPlayer.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleAudioTap(String? audioUrl) async {
+    if (audioUrl == null || audioUrl.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('لا يوجد ملف صوتي لهذه القصة'),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (_playerState == PlayerState.playing) {
+      await _audioPlayer.pause();
+    } else if (_playerState == PlayerState.paused) {
+      await _audioPlayer.resume();
+    } else {
+      setState(() => _isLoading = true);
+      try {
+        await _audioPlayer.play(UrlSource(audioUrl));
+      } catch (e) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: const Text('حدث خطأ في تشغيل الصوت'),
+              backgroundColor: Colors.red,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+            ),
+          );
+        }
+      } finally {
+        if (mounted) setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  String _formatDuration(Duration d) {
+    final minutes = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final seconds = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+    return '$minutes:$seconds';
+  }
+
+  bool get _isPlaying => _playerState == PlayerState.playing;
+
+  bool get _isPaused => _playerState == PlayerState.paused;
+
+  bool get _isActive => _isPlaying || _isPaused;
+
+  @override
+  Widget build(BuildContext context) {
+    final story = context.read<StoriesCubit>().storiesRetrieveModel;
+    final audioUrl = story?.accentAudioFiles?.arEg?.url;
+
+    return Column(
+      children: [
+        // Primary - Read
+        GestureDetector(
+          onTap: () =>
+              context.push(RoutePaths.storyReaderScreen, extra: widget.storyId),
+          child: Container(
+            width: double.infinity,
+            height: 56.h,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFD700),
+              borderRadius: BorderRadius.circular(32.r),
+              border: Border.all(color: const Color(0xFFFFC107), width: 1),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFFFD700).withValues(alpha: 0.2),
+                  blurRadius: 20,
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.menu_book,
+                  color: const Color(0xFF00103A),
+                  size: 24.sp,
+                ),
+                SizedBox(width: 12.w),
+                Text(
+                  'قراءة القصة',
+                  style: TextStyle(
+                    fontFamily: 'Tajawal',
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w700,
+                    color: const Color(0xFF00103A),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+
+        SizedBox(height: 12.h),
+
+        // Secondary - Audio
+        Column(
+          children: [
+            GestureDetector(
+              onTap: () => _handleAudioTap(audioUrl),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(32.r),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                  child: Container(
+                    width: double.infinity,
+                    height: 56.h,
+                    decoration: BoxDecoration(
+                      color: _isActive
+                          ? const Color(0xFFFFD700).withValues(alpha: 0.15)
+                          : const Color(0xFFFFFFFF).withValues(alpha: 0.07),
+                      borderRadius: BorderRadius.circular(32.r),
+                      border: Border.all(
+                        color: _isActive
+                            ? const Color(0xFFFFD700).withValues(alpha: 0.4)
+                            : const Color(0xFFFFFFFF).withValues(alpha: 0.2),
+                        width: 1,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (_isLoading)
+                          SizedBox(
+                            width: 20.w,
+                            height: 20.h,
+                            child: const CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        else
+                          Icon(
+                            _isPlaying
+                                ? Icons.pause_rounded
+                                : _isPaused
+                                ? Icons.play_arrow_rounded
+                                : Icons.headphones,
+                            color: _isActive
+                                ? const Color(0xFFFFD700)
+                                : Colors.white,
+                            size: 24.sp,
+                          ),
+                        SizedBox(width: 12.w),
+                        Text(
+                          _isPlaying
+                              ? 'إيقاف مؤقت'
+                              : _isPaused
+                              ? 'استكمال الاستماع'
+                              : 'الاستماع للصوت',
+                          style: TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontSize: 18.sp,
+                            fontWeight: FontWeight.w500,
+                            color: _isActive
+                                ? const Color(0xFFFFD700)
+                                : Colors.white,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // Progress bar — بتظهر بس لما الصوت شغال أو متوقف
+            if (_isActive) ...[
+              SizedBox(height: 12.h),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20.r),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 12.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.07),
+                      borderRadius: BorderRadius.circular(20.r),
+                      border: Border.all(
+                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
+                        width: 1,
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        // Slider
+                        SliderTheme(
+                          data: SliderTheme.of(context).copyWith(
+                            activeTrackColor: const Color(0xFFFFD700),
+                            inactiveTrackColor: Colors.white.withValues(
+                              alpha: 0.2,
+                            ),
+                            thumbColor: const Color(0xFFFFD700),
+                            overlayColor: const Color(
+                              0xFFFFD700,
+                            ).withValues(alpha: 0.2),
+                            thumbShape: RoundSliderThumbShape(
+                              enabledThumbRadius: 6.r,
+                            ),
+                            trackHeight: 3.h,
+                          ),
+                          child: Slider(
+                            value: _duration.inSeconds > 0
+                                ? _position.inSeconds.toDouble().clamp(
+                                    0,
+                                    _duration.inSeconds.toDouble(),
+                                  )
+                                : 0,
+                            min: 0,
+                            max: _duration.inSeconds > 0
+                                ? _duration.inSeconds.toDouble()
+                                : 1,
+                            onChanged: (value) async {
+                              await _audioPlayer.seek(
+                                Duration(seconds: value.toInt()),
+                              );
+                            },
+                          ),
+                        ),
+
+                        // Time labels
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 8.w),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(
+                                _formatDuration(_duration),
+                                style: TextStyle(
+                                  fontSize: 11.sp,
+                                  color: Colors.white.withValues(alpha: 0.5),
+                                  fontFamily: 'Tajawal',
+                                ),
+                              ),
+                              Text(
+                                _formatDuration(_position),
+                                style: TextStyle(
+                                  fontSize: 11.sp,
+                                  color: const Color(0xFFFFD700),
+                                  fontFamily: 'Tajawal',
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class PreReadingStory extends StatefulWidget {
+  final String storyId;
+
+  const PreReadingStory({super.key, required this.storyId});
+
+  @override
+  State<PreReadingStory> createState() => _PreReadingStoryState();
+}
+
+class _PreReadingStoryState extends State<PreReadingStory> {
+  @override
+  void initState() {
+    super.initState();
+
+    log("this is story id from init ${widget.storyId}");
+    context.read<StoriesCubit>().getStoriesRetrieve(storyId: widget.storyId);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xFF00103A), // background-dark
+        backgroundColor: const Color(0xFF00103A),
         body: Stack(
           children: [
             // Background blur blobs
@@ -48,35 +388,88 @@ class PreReadingStory extends StatelessWidget {
                 ),
               ),
             ),
+
             // Main content
-            SafeArea(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.only(
-                  left: 20.w,
-                  right: 20.w,
-                  top: 24.h,
-                  bottom: 100.h,
-                ),
-                child: Column(
-                  children: [
-                    _buildHeader(context),
-                    // SizedBox(height: 8.h),
-                    // _buildStoryImage(),
-                    SizedBox(height: 8.h),
-                    _buildMetaPills(),
-                    SizedBox(height: 24.h),
-                    _buildTitleSection(),
-                    SizedBox(height: 24.h),
-                    ActionBtns(),
-                    SizedBox(height: 24.h),
-                    _buildLearningGoals(),
-                    SizedBox(height: 16.h),
-                    _buildRewardsCard(),
-                  ],
-                ),
-              ),
+            BlocBuilder<StoriesCubit, StoriesState>(
+              builder: (context, state) {
+                if (state is StoriesRetrieveLoadingState) {
+                  return const Center(
+                    child: CircularProgressIndicator(color: Color(0xFFFFD700)),
+                  );
+                }
+
+                if (state is StoriesRetrieveErrorState) {
+                  final error = context
+                      .read<StoriesCubit>()
+                      .storiesRetrieveError;
+                  return Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          error ?? 'حدث خطأ غير متوقع',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14.sp,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: 16.h),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFFFD700),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(1000.r),
+                            ),
+                          ),
+                          onPressed: () => context
+                              .read<StoriesCubit>()
+                              .getStoriesRetrieve(storyId: widget.storyId),
+                          child: Text(
+                            'إعادة المحاولة',
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14.sp,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+
+                final story = context.read<StoriesCubit>().storiesRetrieveModel;
+
+                return SafeArea(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.only(
+                      left: 20.w,
+                      right: 20.w,
+                      top: 24.h,
+                      bottom: 100.h,
+                    ),
+                    child: Column(
+                      children: [
+                        _buildHeader(context),
+                        SizedBox(height: 8.h),
+                        _buildMetaPills(story),
+                        SizedBox(height: 24.h),
+                        _buildTitleSection(story),
+                        SizedBox(height: 24.h),
+                        ActionBtns(storyId: widget.storyId),
+                        SizedBox(height: 24.h),
+                        if (story?.learningGoals != null &&
+                            story!.learningGoals!.isNotEmpty)
+                          _buildLearningGoals(story.learningGoals!),
+                        SizedBox(height: 16.h),
+                        _buildRewardsCard(story),
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
-            // Bottom Navigation
           ],
         ),
       ),
@@ -84,23 +477,18 @@ class PreReadingStory extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 0.w),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildGlassPillButton(Icons.arrow_back, () {
-            context.pop();
-          }),
-          Row(
-            children: [
-              _buildGlassPillButton(Icons.bookmark_border, () {}),
-              SizedBox(width: 8.w),
-              _buildGlassPillButton(Icons.share, () {}),
-            ],
-          ),
-        ],
-      ),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        _buildGlassPillButton(Icons.arrow_back, () => context.pop()),
+        Row(
+          children: [
+            _buildGlassPillButton(Icons.bookmark_border, () {}),
+            SizedBox(width: 8.w),
+            _buildGlassPillButton(Icons.share, () {}),
+          ],
+        ),
+      ],
     );
   }
 
@@ -131,112 +519,24 @@ class PreReadingStory extends StatelessWidget {
     );
   }
 
-  // Widget _buildStoryImage() {
-  //   return Container(
-  //     width: double.infinity,
-  //     // aspectRatio: 1,
-  //     decoration: BoxDecoration(
-  //       borderRadius: BorderRadius.circular(32.r),
-  //       border: Border.all(
-  //         color: const Color(0xFFFFD700).withValues(alpha: 0.4),
-  //         width: 1,
-  //       ),
-  //       boxShadow: [
-  //         BoxShadow(
-  //           color: const Color(0xFFFFD700).withValues(alpha: 0.3),
-  //           blurRadius: 15,
-  //           spreadRadius: 0,
-  //         ),
-  //       ],
-  //     ),
-  //     child: ClipRRect(
-  //       borderRadius: BorderRadius.circular(32.r),
-  //       child: Stack(
-  //         children: [
-  //           // Image
-  //           Positioned.fill(
-  //             child: Image.network(
-  //               'https://lh3.googleusercontent.com/aida-public/AB6AXuAkbTTaAfyoEBbaV8Vr1NHV-bV4Ss2O9G8m_K5QmfLv3Lk-YKjylaImXKqieU9cYpG0MTwcwhpoTBjK3FvuiIP8C3d65d7pGuyq_YJraGOLrgQIGQD-mk852rUVBfbpdfcD9RvMHS4BMmVeljGewG3699ADrtTqvyJfYZZhWeMUAHQikzgVRoKhljIn9EL2P-HLiAvSQRkx3H5fIAETYUvzZyWLsUrETm9368jQPD7GrePxpHi9nMSheuafmNuy9q347d3n2IOdWsE',
-  //               fit: BoxFit.cover,
-  //             ),
-  //           ),
-  //           // Gradient overlay
-  //           Positioned.fill(
-  //             child: Container(
-  //               decoration: BoxDecoration(
-  //                 gradient: LinearGradient(
-  //                   begin: Alignment.topCenter,
-  //                   end: Alignment.bottomCenter,
-  //                   colors: [
-  //                     Colors.transparent,
-  //                     Colors.transparent,
-  //                     const Color(0xFF00103A).withValues(alpha: 0.8),
-  //                   ],
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //           // Interactive badge
-  //           Positioned(
-  //             top: 16.h,
-  //             right: 16.w,
-  //             child: ClipRRect(
-  //               borderRadius: BorderRadius.circular(20.r),
-  //               child: BackdropFilter(
-  //                 filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-  //                 child: Container(
-  //                   padding: EdgeInsets.symmetric(
-  //                     horizontal: 12.w,
-  //                     vertical: 6.h,
-  //                   ),
-  //                   decoration: BoxDecoration(
-  //                     color: const Color(0xFFFFFFFF).withValues(alpha: 0.12),
-  //                     borderRadius: BorderRadius.circular(20.r),
-  //                     border: Border.all(
-  //                       color: const Color(0xFFFFD700).withValues(alpha: 0.3),
-  //                       width: 1,
-  //                     ),
-  //                   ),
-  //                   child: Row(
-  //                     mainAxisSize: MainAxisSize.min,
-  //                     children: [
-  //                       Container(
-  //                         width: 8.w,
-  //                         height: 8.h,
-  //                         decoration: const BoxDecoration(
-  //                           color: Color(0xFFFFD700),
-  //                           shape: BoxShape.circle,
-  //                         ),
-  //                       ),
-  //                       SizedBox(width: 4.w),
-  //                       Text(
-  //                         'قصة تفاعلية',
-  //                         style: TextStyle(
-  //                           fontFamily: 'Tajawal',
-  //                           fontSize: 12.sp,
-  //                           fontWeight: FontWeight.w700,
-  //                           color: const Color(0xFFFFD700),
-  //                         ),
-  //                       ),
-  //                     ],
-  //                   ),
-  //                 ),
-  //               ),
-  //             ),
-  //           ),
-  //         ],
-  //       ),
-  //     ),
-  //   );
-  // }
+  Widget _buildMetaPills(GetStoriesRetrieveModel? story) {
+    // Estimate reading time from page count (avg 1 min per page)
+    final pageCount = story?.pages?.length ?? 0;
+    final readingTime = pageCount > 0 ? '$pageCount دقائق' : '١٠ دقائق';
+    final isMultiLang = (story?.availableLanguages?.length ?? 0) > 1;
 
-  Widget _buildMetaPills() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        _buildMetaPill(Icons.schedule, '١٠ دقائق'),
-        SizedBox(width: 8.w),
-        _buildMetaPill(Icons.translate, 'ثنائي اللغة'),
+        _buildMetaPill(Icons.schedule, readingTime),
+        if (isMultiLang) ...[
+          SizedBox(width: 8.w),
+          _buildMetaPill(Icons.translate, 'ثنائي اللغة'),
+        ],
+        if (story?.isFree == true) ...[
+          SizedBox(width: 8.w),
+          _buildMetaPill(Icons.lock_open, 'مجاني'),
+        ],
       ],
     );
   }
@@ -277,20 +577,25 @@ class PreReadingStory extends StatelessWidget {
     );
   }
 
-  Widget _buildTitleSection() {
+  Widget _buildTitleSection(GetStoriesRetrieveModel? story) {
+    final title = story?.title?.ar ?? '';
+    final subtitle = story?.subtitle?.ar ?? '';
+    final description = story?.description?.ar ?? '';
+
     return Column(
       children: [
-        Text(
-          'قصة',
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: 'Tajawal',
-            fontSize: 32.sp,
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
-            height: 1.2,
+        if (subtitle.isNotEmpty)
+          Text(
+            subtitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'Tajawal',
+              fontSize: 32.sp,
+              fontWeight: FontWeight.w700,
+              color: Colors.white,
+              height: 1.2,
+            ),
           ),
-        ),
         SizedBox(height: 4.h),
         ShaderMask(
           shaderCallback: (bounds) => const LinearGradient(
@@ -299,7 +604,7 @@ class PreReadingStory extends StatelessWidget {
             end: Alignment.centerRight,
           ).createShader(bounds),
           child: Text(
-            'يونس عليه السلام',
+            title,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: 'Tajawal',
@@ -315,48 +620,49 @@ class PreReadingStory extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 16.h),
-        Container(
-          padding: EdgeInsets.only(right: 16.w),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 4.w,
-                height: 80.h,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFD700),
-                  borderRadius: BorderRadius.circular(2.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFFFFD700).withValues(alpha: 0.6),
-                      blurRadius: 8,
-                      spreadRadius: 0,
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(width: 12.w),
-              Expanded(
-                child: Text(
-                  '"النور في ظلمات البحر." انضم إلى النبي يونس في رحلة الصبر. تعلم كيف أنقذه دعاء خالص من بطن الحوت.',
-                  style: TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w300,
-                    color: const Color(0xFFE2E8F0).withValues(alpha: 0.9),
-                    height: 1.5,
+        if (description.isNotEmpty) ...[
+          SizedBox(height: 16.h),
+          Container(
+            padding: EdgeInsets.only(right: 16.w),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 4.w,
+                  height: 80.h,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFD700),
+                    borderRadius: BorderRadius.circular(2.r),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFFFFD700).withValues(alpha: 0.6),
+                        blurRadius: 8,
+                      ),
+                    ],
                   ),
                 ),
-              ),
-            ],
+                SizedBox(width: 12.w),
+                Expanded(
+                  child: Text(
+                    description,
+                    style: TextStyle(
+                      fontFamily: 'Tajawal',
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w300,
+                      color: const Color(0xFFE2E8F0).withValues(alpha: 0.9),
+                      height: 1.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ],
     );
   }
 
-  Widget _buildLearningGoals() {
+  Widget _buildLearningGoals(List<dynamic> goals) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(32.r),
       child: BackdropFilter(
@@ -374,72 +680,56 @@ class PreReadingStory extends StatelessWidget {
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.3),
                 blurRadius: 30,
-                spreadRadius: 0,
               ),
             ],
           ),
-          child: Stack(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Background blur blob
-              Positioned(
-                top: -40,
-                left: -40,
-                child: Container(
-                  width: 96.w,
-                  height: 96.h,
-                  decoration: BoxDecoration(
-                    color: Colors.blue.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
-                    child: Container(color: Colors.transparent),
+              Container(
+                padding: EdgeInsets.only(bottom: 12.h),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(
+                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.05),
+                      width: 1,
+                    ),
                   ),
                 ),
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: EdgeInsets.only(bottom: 12.h),
-                    decoration: BoxDecoration(
-                      border: Border(
-                        bottom: BorderSide(
-                          color: const Color(
-                            0xFFFFFFFF,
-                          ).withValues(alpha: 0.05),
-                          width: 1,
-                        ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.psychology,
+                      color: const Color(0xFFFFD700),
+                      size: 24.sp,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      'أهداف التعلم',
+                      style: TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
                       ),
                     ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.psychology,
-                          color: const Color(0xFFFFD700),
-                          size: 24.sp,
-                        ),
-                        SizedBox(width: 12.w),
-                        Text(
-                          'أهداف التعلم',
-                          style: TextStyle(
-                            fontFamily: 'Tajawal',
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 20.h),
-                  _buildGoalItem('قوة الدعاء'),
-                  SizedBox(height: 12.h),
-                  _buildGoalItem('الصبر'),
-                  SizedBox(height: 12.h),
-                  _buildGoalItem('قدرة الله'),
-                ],
+                  ],
+                ),
               ),
+              SizedBox(height: 20.h),
+              ...goals.asMap().entries.map((entry) {
+                final goal = entry.value;
+                // goal could be a String or Map with 'ar' key
+                final goalText = goal is String
+                    ? goal
+                    : (goal is Map
+                          ? (goal['ar'] ?? goal.toString())
+                          : goal.toString());
+                return Padding(
+                  padding: EdgeInsets.only(bottom: 12.h),
+                  child: _buildGoalItem(goalText),
+                );
+              }),
             ],
           ),
         ),
@@ -470,18 +760,15 @@ class PreReadingStory extends StatelessWidget {
               color: const Color(0xFFF1F5F9),
             ),
           ),
-          Icon(
-            Icons.check,
-            color: const Color(0xFFFFD700),
-            size: 20.sp,
-            weight: 700,
-          ),
+          Icon(Icons.check, color: const Color(0xFFFFD700), size: 20.sp),
         ],
       ),
     );
   }
 
-  Widget _buildRewardsCard() {
+  Widget _buildRewardsCard(GetStoriesRetrieveModel? story) {
+    final points = story?.points ?? 50;
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(32.r),
       child: BackdropFilter(
@@ -499,165 +786,120 @@ class PreReadingStory extends StatelessWidget {
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.3),
                 blurRadius: 30,
-                spreadRadius: 0,
               ),
             ],
           ),
-          child: Stack(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // Background glow blob
-              Positioned(
-                right: -40,
-                bottom: -40,
-                child: Container(
-                  width: 128.w,
-                  height: 128.h,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFD700).withValues(alpha: 0.05),
-                    shape: BoxShape.circle,
-                  ),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 60, sigmaY: 60),
-                    child: Container(color: Colors.transparent),
-                  ),
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  Row(
                     children: [
-                      Row(
-                        children: [
-                          Icon(
-                            Icons.emoji_events,
-                            color: const Color(0xFFFFD700),
-                            size: 24.sp,
-                          ),
-                          SizedBox(width: 8.w),
-                          Text(
-                            'المكافآت',
-                            style: TextStyle(
-                              fontFamily: 'Tajawal',
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
+                      Icon(
+                        Icons.emoji_events,
+                        color: const Color(0xFFFFD700),
+                        size: 24.sp,
                       ),
-                      SizedBox(height: 4.h),
-                      Padding(
-                        padding: EdgeInsets.only(right: 32.w),
-                        child: Text(
-                          'عند إكمال القصة',
-                          style: TextStyle(
-                            fontFamily: 'Tajawal',
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w400,
-                            color: const Color(0xFFCBD5E1),
-                          ),
+                      SizedBox(width: 8.w),
+                      Text(
+                        'المكافآت',
+                        style: TextStyle(
+                          fontFamily: 'Tajawal',
+                          fontSize: 18.sp,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
                         ),
                       ),
                     ],
                   ),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(24.r),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-                      child: Container(
-                        padding: EdgeInsets.all(12.w),
-                        decoration: BoxDecoration(
-                          color: const Color(
-                            0xFFFFFFFF,
-                          ).withValues(alpha: 0.05),
-                          borderRadius: BorderRadius.circular(24.r),
-                          border: Border.all(
-                            color: const Color(
-                              0xFFFFFFFF,
-                            ).withValues(alpha: 0.05),
-                            width: 1,
-                          ),
-                        ),
-                        child: Column(
-                          children: [
-                            Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                Container(
-                                  width: 40.w,
-                                  height: 40.h,
-                                  decoration: BoxDecoration(
-                                    gradient: const LinearGradient(
-                                      colors: [
-                                        Color(0xFFFDE68A),
-                                        Color(0xFFD97706),
-                                      ],
-                                      begin: Alignment.topLeft,
-                                      end: Alignment.bottomRight,
-                                    ),
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: const Color(0xFFFEF3C7),
-                                      width: 1,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: const Color(
-                                          0xFFFFD700,
-                                        ).withValues(alpha: 0.4),
-                                        blurRadius: 8,
-                                        spreadRadius: 0,
-                                      ),
-                                    ],
-                                  ),
-                                  child: Center(
-                                    child: Icon(
-                                      Icons.monetization_on,
-                                      color: const Color(0xFF00103A),
-                                      size: 20.sp,
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  width: 40.w,
-                                  height: 40.h,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withValues(alpha: 0.2),
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 8.h),
-                            Text(
-                              '+50',
-                              textDirection: TextDirection.ltr,
-                              style: TextStyle(
-                                fontFamily: 'sans-serif',
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w900,
-                                color: const Color(0xFFFFD700),
-                                letterSpacing: 0.5,
-                              ),
-                            ),
-                            SizedBox(height: 2.h),
-                            Text(
-                              'XP',
-                              style: TextStyle(
-                                fontFamily: 'Tajawal',
-                                fontSize: 9.sp,
-                                fontWeight: FontWeight.w700,
-                                color: const Color(0xFFCBD5E1),
-                              ),
-                            ),
-                          ],
-                        ),
+                  SizedBox(height: 4.h),
+                  Padding(
+                    padding: EdgeInsets.only(right: 32.w),
+                    child: Text(
+                      'عند إكمال القصة',
+                      style: TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 12.sp,
+                        color: const Color(0xFFCBD5E1),
                       ),
                     ),
                   ),
                 ],
+              ),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(24.r),
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+                  child: Container(
+                    padding: EdgeInsets.all(12.w),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.05),
+                      borderRadius: BorderRadius.circular(24.r),
+                      border: Border.all(
+                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.05),
+                        width: 1,
+                      ),
+                    ),
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 40.w,
+                          height: 40.h,
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFFFDE68A), Color(0xFFD97706)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: const Color(0xFFFEF3C7),
+                              width: 1,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(
+                                  0xFFFFD700,
+                                ).withValues(alpha: 0.4),
+                                blurRadius: 8,
+                              ),
+                            ],
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.monetization_on,
+                              color: const Color(0xFF00103A),
+                              size: 20.sp,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 8.h),
+                        Text(
+                          '+$points',
+                          textDirection: TextDirection.ltr,
+                          style: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w900,
+                            color: const Color(0xFFFFD700),
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        SizedBox(height: 2.h),
+                        Text(
+                          'XP',
+                          style: TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontSize: 9.sp,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFFCBD5E1),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -667,102 +909,95 @@ class PreReadingStory extends StatelessWidget {
   }
 }
 
-class ActionBtns extends StatelessWidget {
-  const ActionBtns({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Primary button
-        GestureDetector(
-          onTap: () {
-            context.push(RoutePaths.storyReaderScreen);
-          },
-          child: Container(
-            width: double.infinity,
-            height: 56.h,
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFD700),
-              borderRadius: BorderRadius.circular(32.r),
-              border: Border.all(color: const Color(0xFFFFC107), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFFFD700).withValues(alpha: 0.2),
-                  blurRadius: 20,
-                  spreadRadius: 0,
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.menu_book,
-                  color: const Color(0xFF00103A),
-                  size: 24.sp,
-                ),
-                SizedBox(width: 12.w),
-                Text(
-                  'قراءة القصة',
-                  style: TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF00103A),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        SizedBox(height: 12.h),
-        // Secondary button
-        GestureDetector(
-          onTap: () {},
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(32.r),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-              child: Container(
-                width: double.infinity,
-                height: 56.h,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFFFFF).withValues(alpha: 0.07),
-                  borderRadius: BorderRadius.circular(32.r),
-                  border: Border.all(
-                    color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
-                    width: 1,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.2),
-                      blurRadius: 20,
-                      spreadRadius: 0,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.headphones, color: Colors.white, size: 24.sp),
-                    SizedBox(width: 12.w),
-                    Text(
-                      'الاستماع للصوت',
-                      style: TextStyle(
-                        fontFamily: 'Tajawal',
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
+// class ActionBtns extends StatelessWidget {
+//   final String storyId;
+//
+//   const ActionBtns({super.key, required this.storyId});
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Column(
+//       children: [
+//         // Primary - Read
+//         GestureDetector(
+//           onTap: () =>
+//               context.push(RoutePaths.storyReaderScreen, extra: storyId),
+//           child: Container(
+//             width: double.infinity,
+//             height: 56.h,
+//             decoration: BoxDecoration(
+//               color: const Color(0xFFFFD700),
+//               borderRadius: BorderRadius.circular(32.r),
+//               border: Border.all(color: const Color(0xFFFFC107), width: 1),
+//               boxShadow: [
+//                 BoxShadow(
+//                   color: const Color(0xFFFFD700).withValues(alpha: 0.2),
+//                   blurRadius: 20,
+//                 ),
+//               ],
+//             ),
+//             child: Row(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 Icon(
+//                   Icons.menu_book,
+//                   color: const Color(0xFF00103A),
+//                   size: 24.sp,
+//                 ),
+//                 SizedBox(width: 12.w),
+//                 Text(
+//                   'قراءة القصة',
+//                   style: TextStyle(
+//                     fontFamily: 'Tajawal',
+//                     fontSize: 18.sp,
+//                     fontWeight: FontWeight.w700,
+//                     color: const Color(0xFF00103A),
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//         SizedBox(height: 12.h),
+//         // Secondary - Audio
+//         GestureDetector(
+//           onTap: () {},
+//           child: ClipRRect(
+//             borderRadius: BorderRadius.circular(32.r),
+//             child: BackdropFilter(
+//               filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+//               child: Container(
+//                 width: double.infinity,
+//                 height: 56.h,
+//                 decoration: BoxDecoration(
+//                   color: const Color(0xFFFFFFFF).withValues(alpha: 0.07),
+//                   borderRadius: BorderRadius.circular(32.r),
+//                   border: Border.all(
+//                     color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
+//                     width: 1,
+//                   ),
+//                 ),
+//                 child: Row(
+//                   mainAxisAlignment: MainAxisAlignment.center,
+//                   children: [
+//                     Icon(Icons.headphones, color: Colors.white, size: 24.sp),
+//                     SizedBox(width: 12.w),
+//                     Text(
+//                       'الاستماع للصوت',
+//                       style: TextStyle(
+//                         fontFamily: 'Tajawal',
+//                         fontSize: 18.sp,
+//                         fontWeight: FontWeight.w500,
+//                         color: Colors.white,
+//                       ),
+//                     ),
+//                   ],
+//                 ),
+//               ),
+//             ),
+//           ),
+//         ),
+//       ],
+//     );
+//   }
+// }

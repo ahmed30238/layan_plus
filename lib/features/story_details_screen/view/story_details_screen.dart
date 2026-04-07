@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -59,8 +60,7 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            cubit.adventureRetrieveError ??
-                                'حدث خطأ غير متوقع',
+                            cubit.adventureRetrieveError ?? 'حدث خطأ غير متوقع',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 14.sp,
@@ -169,10 +169,7 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
       return Center(
         child: Text(
           'لا توجد فصول متاحة حالياً',
-          style: TextStyle(
-            color: const Color(0xFF9ca3af),
-            fontSize: 14.sp,
-          ),
+          style: TextStyle(color: const Color(0xFF9ca3af), fontSize: 14.sp),
         ),
       );
     }
@@ -197,7 +194,10 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
             chapterNumber: '${index + 1}',
             status: status,
             onTap: status != ChapterStatus.locked
-                ? () => context.push(RoutePaths.preReadingStory)
+                ? () {
+                    log("this is story id ${story.id}");
+                    context.push(RoutePaths.preReadingStory, extra: story.id);
+                  }
                 : null,
           ),
         );
@@ -279,9 +279,9 @@ class ChapterItem extends StatelessWidget {
                   : Colors.transparent,
               border: status == ChapterStatus.current
                   ? Border.all(
-                color: const Color(0xFFFFC107).withValues(alpha: 0.5),
-                width: 1,
-              )
+                      color: const Color(0xFFFFC107).withValues(alpha: 0.5),
+                      width: 1,
+                    )
                   : null,
             ),
             child: Stack(
@@ -297,10 +297,7 @@ class ChapterItem extends StatelessWidget {
                         color: const Color(0xFFFFC107),
                         borderRadius: BorderRadius.circular(2.r),
                         boxShadow: const [
-                          BoxShadow(
-                            color: Color(0xFFFFC107),
-                            blurRadius: 2,
-                          ),
+                          BoxShadow(color: Color(0xFFFFC107), blurRadius: 2),
                         ],
                       ),
                     ),
@@ -319,25 +316,26 @@ class ChapterItem extends StatelessWidget {
                             : Colors.white.withValues(alpha: 0.05),
                         border: status == ChapterStatus.completed
                             ? Border.all(
-                          color: const Color(0xFFFFC107)
-                              .withValues(alpha: 0.3),
-                          width: 2,
-                        )
+                                color: const Color(
+                                  0xFFFFC107,
+                                ).withValues(alpha: 0.3),
+                                width: 2,
+                              )
                             : status == ChapterStatus.locked
                             ? Border.all(
-                          color:
-                          Colors.white.withValues(alpha: 0.1),
-                          width: 2,
-                        )
+                                color: Colors.white.withValues(alpha: 0.1),
+                                width: 2,
+                              )
                             : null,
                         boxShadow: status == ChapterStatus.current
                             ? [
-                          BoxShadow(
-                            color: const Color(0xFFFFC107)
-                                .withValues(alpha: 0.3),
-                            blurRadius: 20,
-                          ),
-                        ]
+                                BoxShadow(
+                                  color: const Color(
+                                    0xFFFFC107,
+                                  ).withValues(alpha: 0.3),
+                                  blurRadius: 20,
+                                ),
+                              ]
                             : null,
                       ),
                       child: Icon(
@@ -380,8 +378,9 @@ class ChapterItem extends StatelessWidget {
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w700,
                                   color: status == ChapterStatus.locked
-                                      ? const Color(0xFFFFC107)
-                                      .withValues(alpha: 0.7)
+                                      ? const Color(
+                                          0xFFFFC107,
+                                        ).withValues(alpha: 0.7)
                                       : const Color(0xFFFFC107),
                                 ),
                               ),
@@ -423,6 +422,7 @@ class HeroSection extends StatelessWidget {
     final progress = retrieve?.progress ?? 0;
     final storyCount = retrieve?.storyCount ?? 0;
     final currentChapter = ((progress / 100) * storyCount).round();
+    // final storyId = retrieve.st
 
     return Column(
       children: [
@@ -453,18 +453,18 @@ class HeroSection extends StatelessWidget {
                   children: [
                     retrieve?.imageUrl != null
                         ? Image.network(
-                      retrieve!.imageUrl!,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) =>
-                          Container(
-                            color: const Color(0xFF131a33),
-                            child: Icon(
-                              Icons.image,
-                              size: 64.sp,
-                              color: Colors.white30,
-                            ),
-                          ),
-                    )
+                            retrieve!.imageUrl!,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  color: const Color(0xFF131a33),
+                                  child: Icon(
+                                    Icons.image,
+                                    size: 64.sp,
+                                    color: Colors.white30,
+                                  ),
+                                ),
+                          )
                         : Container(color: const Color(0xFF131a33)),
                     Container(
                       decoration: BoxDecoration(
@@ -660,8 +660,9 @@ class HeroSection extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20.r),
                         boxShadow: [
                           BoxShadow(
-                            color:
-                            const Color(0xFFFFC107).withValues(alpha: 0.5),
+                            color: const Color(
+                              0xFFFFC107,
+                            ).withValues(alpha: 0.5),
                             blurRadius: 10,
                           ),
                         ],
@@ -681,7 +682,10 @@ class HeroSection extends StatelessWidget {
           color: const Color(0xFFFFC107),
           borderRadius: BorderRadius.circular(16.r),
           child: InkWell(
-            onTap: () => context.push(RoutePaths.preReadingStory),
+            onTap: () => context.push(
+              RoutePaths.preReadingStory,
+              // add story id as string extra
+            ),
             borderRadius: BorderRadius.circular(16.r),
             child: Container(
               width: double.infinity,
