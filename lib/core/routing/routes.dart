@@ -3,6 +3,7 @@ class RoutePaths {
   static const homePath = '/';
   static const quizResultScreen = "/quizResultScreen";
   static const subscriptionPlansPage = "/subscriptionPlansPage";
+  static const checkoutScreen = "/checkoutScreen";
   static const profileSelectionView = "/profileSelectionView";
   static const loginScreen = "/loginScreen";
   static const forgotPasswordView = "/forgotPasswordView";

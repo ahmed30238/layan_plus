@@ -15,7 +15,9 @@ import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
 import 'package:layan_plus/features/story_details_screen/view/story_details_screen.dart';
 import 'package:layan_plus/features/story_reader_screen/view/story_reader_screen.dart';
-import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
+import 'package:layan_plus/features/subscription_plan_page/view/subscription_plan_view.dart';
+import 'package:layan_plus/features/subscription_plan_page/view/checkout_screen.dart';
+import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 import 'package:layan_plus/features/trivia/view/trivia_page.dart';
 import '../../features/auth/login/view/login_screen.dart';
@@ -125,7 +127,27 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.subscriptionPlansPage,
-      builder: (context, state) => SubscriptionPlansPage(),
+      builder: (context, state) => BlocProvider(
+        create: (context) => SubscriptionCubit(),
+        child: const SubscriptionPlansPage(),
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.checkoutScreen,
+      builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>?;
+        return BlocProvider(
+          create: (context) => SubscriptionCubit(),
+          child: CheckoutScreen(
+            planId: extra?['planId'] ?? 0,
+            planName: extra?['planName'] ?? '',
+            price: extra?['price'] ?? '0',
+            currency: extra?['currency'] ?? 'ر.س',
+            isAnnual: extra?['isAnnual'] ?? true,
+            features: (extra?['features'] as List?)?.cast<String>() ?? [],
+          ),
+        );
+      },
     ),
     GoRoute(
       path: RoutePaths.profileSelectionView,

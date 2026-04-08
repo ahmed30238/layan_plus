@@ -56,9 +56,14 @@ class EndPoints {
       "app/content/stories/demo/$storyDemoId";
 
   static const getAdventureList = "app/content/adventures/";
+  static const getSubscriptionsPlansList = "app/subscriptions/plans/";
+
+  static String getSubscriptionsPlansRetrieve({required int planId}) =>
+      "app/subscriptions/plans/$planId/";
+  static const getCurrentSubscription = "app/subscriptions/current/";
 
   static String getAdventureRetrieve({required int adventureId}) =>
-      "app/content/adventures/$adventureId";
+      "app/content/adventures/$adventureId/";
 
   static String getAdventureStories({required int adventureId}) =>
       "app/content/adventures/$adventureId/stories/";

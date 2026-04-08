@@ -1,0 +1,596 @@
+import 'dart:ui';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:layan_plus/features/subscription_plan_page/model/get_subscription_plans_list_model.dart';
+import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
+import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_state.dart';
+
+class SubscriptionPlansPage extends StatefulWidget {
+  const SubscriptionPlansPage({super.key});
+
+  @override
+  State<SubscriptionPlansPage> createState() => _SubscriptionPlansPageState();
+}
+
+class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
+  bool isAnnual = true;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<SubscriptionCubit>().getSubscriptionPlansList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF050D1F),
+      body: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SafeArea(
+          child: Column(
+            children: [
+              _buildHeader(),
+              Expanded(
+                child: BlocBuilder<SubscriptionCubit, SubscriptionState>(
+                  builder: (context, state) {
+                    if (state is SubscriptionPlansListLoadingState) {
+                      return const Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFFFFC107),
+                        ),
+                      );
+                    }
+
+                    if (state is SubscriptionPlansListErrorState) {
+                      return Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.error_outline,
+                              color: Colors.red,
+                              size: 48.sp,
+                            ),
+                            SizedBox(height: 16.h),
+                            Text(
+                              'حدث خطأ في تحميل الخطط',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16.sp,
+                              ),
+                            ),
+                            SizedBox(height: 16.h),
+                            GestureDetector(
+                              onTap: () {
+                                context.read<SubscriptionCubit>().getSubscriptionPlansList();
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 24.w,
+                                  vertical: 12.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFFC107),
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                                child: Text(
+                                  'إعادة المحاولة',
+                                  style: TextStyle(
+                                    color: const Color(0xFF050D1F),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
+
+                    final plans = context.read<SubscriptionCubit>().subscriptionPlansListModel?.results ?? [];
+                    
+                    if (plans.isEmpty) {
+                      return Center(
+                        child: Text(
+                          'لا توجد خطط اشتراك حالياً',
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.7),
+                            fontSize: 16.sp,
+                          ),
+                        ),
+                      );
+                    }
+
+                    return SingleChildScrollView(
+                      physics: const BouncingScrollPhysics(),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 24.w),
+                        child: Column(
+                          children: [
+                            SizedBox(height: 24.h),
+                            _buildTitle(),
+                            SizedBox(height: 48.h),
+                            _buildToggleSwitch(),
+                            SizedBox(height: 48.h),
+                            ...plans.map((plan) => Padding(
+                              padding: EdgeInsets.only(bottom: 24.h),
+                              child: _buildPlanCard(plan),
+                            )),
+                            SizedBox(height: 48.h),
+                            _buildFooter(),
+                            SizedBox(height: 32.h),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A1B3D).withValues(alpha: 0.8),
+        border: Border(
+          bottom: BorderSide(
+            color: Colors.white.withValues(alpha: 0.05),
+            width: 1,
+          ),
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          GestureDetector(
+            onTap: () => context.pop(),
+            child: Container(
+              width: 40.w,
+              height: 40.h,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.1),
+                  width: 1,
+                ),
+              ),
+              child: Icon(Icons.arrow_forward, color: Colors.white, size: 20.sp),
+            ),
+          ),
+          Row(
+            children: [
+              Text(
+                'Layan+ | لايان+',
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white,
+                  letterSpacing: -0.5,
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Container(
+                width: 32.w,
+                height: 32.h,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFC107),
+                  borderRadius: BorderRadius.circular(8.r),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: Image.network(
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuA-qcFbvdIsvNkMLcojTzatMikNMZYdtoOfwtcJZtxbZSXFiWIZKZvCjv_zxC-wIYkYLg3aPnpDO8OCLtlwNN-C9eXC1-lTTGja0D1zV03tSTUBwqv7ndFaTZPNzgxfX6-mP0slx4K8Z5Ic97IuO_MCkiphRRVPP_bfei-_u93R1_47pRUMEPxiXrqKuiUfhd5K0-T2QjZFZbQ_0YgcaN0BQ7U8-aP4KlNcjtXWen8UZZUVBwMsGyakvHO1s5wNKBn1jpTgDuGxtwE',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTitle() {
+    return Column(
+      children: [
+        Text(
+          'خطط الاشتراك',
+          style: TextStyle(
+            fontSize: 12.sp,
+            fontWeight: FontWeight.w700,
+            color: const Color(0xFFFFC107),
+            letterSpacing: 2,
+          ),
+        ),
+        SizedBox(height: 8.h),
+        Text(
+          'استثمر في مستقبل طفلك',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 28.sp,
+            fontWeight: FontWeight.w800,
+            color: Colors.white,
+            height: 1.2,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        SizedBox(
+          width: 280.w,
+          child: Text(
+            'احصل على وصول غير محدود لجميع القصص وأدوات الرقابة الأبوية المتقدمة.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.white.withValues(alpha: 0.7),
+              height: 1.5,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildToggleSwitch() {
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          padding: EdgeInsets.all(4.w),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.05),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.1),
+              width: 1,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _buildToggleButton('شهري', !isAnnual),
+              _buildToggleButton('سنوي', isAnnual),
+            ],
+          ),
+        ),
+        Positioned(
+          top: -16.h,
+          right: -8.w,
+          child: Container(
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFC107),
+              borderRadius: BorderRadius.circular(8.r),
+              border: Border.all(color: const Color(0xFF050D1F), width: 2),
+            ),
+            child: Text(
+              'وفر ٢٠٪',
+              style: TextStyle(
+                fontSize: 10.sp,
+                fontWeight: FontWeight.w900,
+                color: const Color(0xFF050D1F),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildToggleButton(String text, bool isSelected) {
+    return GestureDetector(
+      onTap: () {
+        setState(() {
+          isAnnual = text == 'سنوي';
+        });
+      },
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 10.h),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFFFFC107) : Colors.transparent,
+          borderRadius: BorderRadius.circular(12.r),
+          boxShadow: isSelected
+              ? [
+                  BoxShadow(
+                    color: const Color(0xFFFFC107).withValues(alpha: 0.2),
+                    blurRadius: 12,
+                    offset: const Offset(0, 4),
+                  ),
+                ]
+              : null,
+        ),
+        child: Text(
+          text,
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w700,
+            color: isSelected
+                ? const Color(0xFF0A1B3D)
+                : Colors.white.withValues(alpha: 0.5),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPlanCard(Result plan) {
+    final isPopular = plan.isPopular ?? false;
+    final isFree = plan.isFree ?? false;
+    final price = isAnnual 
+        ? (plan.priceYearly ?? '0') 
+        : (plan.priceMonthly ?? (isFree ? '0' : '0'));
+    final currency = plan.currencySymbol?.ar ?? 'ر.س';
+    final period = isAnnual ? 'سنوياً' : 'شهرياً';
+    final features = plan.featuresJson ?? [];
+    final planName = plan.name?.ar ?? 'باقة';
+
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(32.r),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+            child: Container(
+              padding: EdgeInsets.all(32.w),
+              decoration: BoxDecoration(
+                color: isPopular
+                    ? Colors.white.withValues(alpha: 0.08)
+                    : Colors.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(32.r),
+                border: Border.all(
+                  color: isPopular
+                      ? const Color(0xFFFFC107).withValues(alpha: 0.3)
+                      : Colors.white.withValues(alpha: 0.1),
+                  width: 1,
+                ),
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    planName,
+                    style: TextStyle(
+                      fontSize: 22.sp,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                    ),
+                  ),
+                  if (plan.description?.ar != null) ...[
+                    SizedBox(height: 4.h),
+                    Text(
+                      plan.description!.ar!,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: Colors.white.withValues(alpha: 0.6),
+                      ),
+                    ),
+                  ],
+                  SizedBox(height: 24.h),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        isFree ? 'مجاناً' : price,
+                        style: TextStyle(
+                          fontSize: 36.sp,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.white,
+                        ),
+                      ),
+                      if (!isFree) ...[
+                        SizedBox(width: 4.w),
+                        Text(
+                          '$currency / $period',
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white.withValues(alpha: 0.6),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  SizedBox(height: 32.h),
+                  ...features.asMap().entries.map((entry) {
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 16.h),
+                      child: _buildFeature(
+                        entry.value.ar ?? '',
+                        isPopular,
+                      ),
+                    );
+                  }),
+                  SizedBox(height: 32.h),
+                  _buildSubscribeButton(
+                    plan,
+                    isFree ? 'ابدأ الآن' : 'اشترك الآن',
+                    !isFree,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (isPopular)
+          Positioned(
+            top: -12.h,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFC107),
+                  borderRadius: BorderRadius.circular(20.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFFFC107).withValues(alpha: 0.3),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Text(
+                  'الأكثر شيوعاً',
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w900,
+                    color: const Color(0xFF0A1B3D),
+                    letterSpacing: 1,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildFeature(String text, bool isPremium) {
+    return Row(
+      children: [
+        Icon(
+          Icons.check_circle,
+          color: isPremium
+              ? const Color(0xFFFFC107)
+              : const Color(0xFFFFC107).withValues(alpha: 0.7),
+          size: 20.sp,
+        ),
+        SizedBox(width: 12.w),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSubscribeButton(Result plan, String text, bool isPrimary) {
+    final isAnnual = this.isAnnual;
+    final price = isAnnual 
+        ? (plan.priceYearly ?? '0') 
+        : (plan.priceMonthly ?? (plan.isFree == true ? '0' : '0'));
+    final currency = plan.currencySymbol?.ar ?? 'ر.س';
+    final features = (plan.featuresJson ?? []).map((e) => e.ar ?? '').toList();
+    
+    return GestureDetector(
+      onTap: () {
+        context.push(RoutePaths.checkoutScreen, extra: {
+          'planId': plan.id,
+          'planName': plan.name?.ar ?? 'باقة',
+          'price': price,
+          'currency': currency,
+          'isAnnual': isAnnual,
+          'features': features,
+        });
+      },
+      child: AnimatedScale(
+        scale: 1.0,
+        duration: const Duration(milliseconds: 100),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.symmetric(vertical: 16.h),
+          decoration: BoxDecoration(
+            color: isPrimary
+                ? const Color(0xFFFFC107)
+                : Colors.white.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(16.r),
+            border: isPrimary
+                ? null
+                : Border.all(
+                    color: Colors.white.withValues(alpha: 0.1),
+                    width: 1,
+                  ),
+            boxShadow: isPrimary
+                ? [
+                    BoxShadow(
+                      color: const Color(0xFFFFC107).withValues(alpha: 0.2),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
+          ),
+          child: Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: isPrimary ? FontWeight.w800 : FontWeight.w700,
+              color: isPrimary ? const Color(0xFF0A1B3D) : Colors.white,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFooter() {
+    return Column(
+      children: [
+        Text(
+          'بالاشتراك، أنت توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا.',
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 12.sp,
+            color: Colors.white.withValues(alpha: 0.4),
+            height: 1.5,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            GestureDetector(
+              onTap: () {
+                // Handle restore purchases
+              },
+              child: Text(
+                'استعادة المشتريات',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white.withValues(alpha: 0.6),
+                ),
+              ),
+            ),
+            SizedBox(width: 24.w),
+            GestureDetector(
+              onTap: () {
+                // Handle contact us
+              },
+              child: Text(
+                'اتصل بنا',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.white.withValues(alpha: 0.6),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

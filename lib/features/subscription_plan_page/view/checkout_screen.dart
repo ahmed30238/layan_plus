@@ -1,0 +1,524 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:layan_plus/features/subscription_plan_page/model/get_subscription_plan_retrieve_model.dart';
+import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
+import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_state.dart';
+import 'package:layan_plus/core/services/user_data.dart';
+
+class CheckoutScreen extends StatefulWidget {
+  final int planId;
+  final String planName;
+  final String price;
+  final String currency;
+  final bool isAnnual;
+  final List<String> features;
+
+  const CheckoutScreen({
+    super.key,
+    required this.planId,
+    required this.planName,
+    required this.price,
+    required this.currency,
+    required this.isAnnual,
+    required this.features,
+  });
+
+  @override
+  State<CheckoutScreen> createState() => _CheckoutScreenState();
+}
+
+class _CheckoutScreenState extends State<CheckoutScreen> {
+  GetSubscriptionPlanRetrieveModel? _planData;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPlanData();
+  }
+
+  Future<void> _loadPlanData() async {
+    await context.read<SubscriptionCubit>().getSubscriptionPlanRetrieve(planId: widget.planId);
+    final cubit = context.read<SubscriptionCubit>();
+    if (cubit.subscriptionPlanRetrieveModel != null) {
+      setState(() {
+        _planData = cubit.subscriptionPlanRetrieveModel;
+      });
+    }
+  }
+
+  String get _displayName => _planData?.name?.ar ?? widget.planName;
+  String get _displayPrice => widget.isAnnual 
+      ? (_planData?.priceYearly ?? widget.price) 
+      : (_planData?.priceMonthly ?? widget.price);
+  String get _displayCurrency => _planData?.currencySymbol?.ar ?? widget.currency;
+  List<String> get _displayFeatures => (_planData?.featuresJson ?? []).map((e) => e.ar ?? '').toList();
+
+  @override
+  Widget build(BuildContext context) {
+    final userName = UserData().userName ?? 'المستخدم';
+    final userEmail = UserData().userEmail ?? '';
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF050D1F),
+      body: Directionality(
+        textDirection: TextDirection.rtl,
+        child: SafeArea(
+          child: Column(
+            children: [
+              _buildHeader(),
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.all(24.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildUserInfo(userName, userEmail),
+                      SizedBox(height: 32.h),
+                      _buildOrderSummary(),
+                      SizedBox(height: 32.h),
+                      _buildPaymentMethods(),
+                      SizedBox(height: 32.h),
+                      _buildTotalSection(),
+                      SizedBox(height: 32.h),
+                      _buildSubscribeButton(),
+                      SizedBox(height: 16.h),
+                      _buildTermsText(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A1B3D).withValues(alpha: 0.8),
+        border: Border(
+          bottom: BorderSide(
+            color: Colors.white.withValues(alpha: 0.05),
+            width: 1,
+          ),
+        ),
+      ),
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: () => context.pop(),
+            child: Container(
+              width: 40.w,
+              height: 40.h,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.05),
+                borderRadius: BorderRadius.circular(20.r),
+              ),
+              child: Icon(Icons.arrow_forward, color: Colors.white, size: 20.sp),
+            ),
+          ),
+          SizedBox(width: 16.w),
+          Text(
+            'الدفع والاشتراك',
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUserInfo(String name, String email) {
+    return Container(
+      padding: EdgeInsets.all(20.w),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.1),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 50.w,
+            height: 50.w,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFC107).withValues(alpha: 0.2),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.person,
+              color: const Color(0xFFFFC107),
+              size: 28.sp,
+            ),
+          ),
+          SizedBox(width: 16.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                if (email.isNotEmpty) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    email,
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: Colors.white.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildOrderSummary() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'ملخص الطلب',
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Container(
+          padding: EdgeInsets.all(20.w),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.05),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.1),
+            ),
+          ),
+          child: Column(
+            children: [
+              _buildSummaryRow('الباقة', _displayName),
+              SizedBox(height: 12.h),
+              _buildSummaryRow('الفترة', widget.isAnnual ? 'سنوية' : 'شهرية'),
+              SizedBox(height: 12.h),
+              _buildSummaryRow(
+                'السعر',
+                '${_displayPrice} ${_displayCurrency}/${widget.isAnnual ? 'سنة' : 'شهر'}',
+                isAccent: true,
+              ),
+            ],
+          ),
+        ),
+        if (_displayFeatures.isNotEmpty) ...[
+          SizedBox(height: 16.h),
+          Text(
+            'مميزات الباقة',
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+          SizedBox(height: 8.h),
+          ..._displayFeatures.map((feature) => Padding(
+            padding: EdgeInsets.only(bottom: 8.h),
+            child: Row(
+              children: [
+                Icon(
+                  Icons.check_circle,
+                  color: const Color(0xFFFFC107),
+                  size: 16.sp,
+                ),
+                SizedBox(width: 8.w),
+                Expanded(
+                  child: Text(
+                    feature,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: Colors.white.withValues(alpha: 0.8),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildSummaryRow(String label, String value, {bool isAccent = false}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 14.sp,
+            color: Colors.white.withValues(alpha: 0.7),
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: isAccent ? FontWeight.bold : FontWeight.w600,
+            color: isAccent ? const Color(0xFFFFC107) : Colors.white,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPaymentMethods() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'طريقة الدفع',
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        _buildPaymentOption(
+          icon: Icons.credit_card,
+          title: 'بطاقة ائتمان',
+          subtitle: 'Visa, Mastercard, Mada',
+          isSelected: true,
+        ),
+        SizedBox(height: 12.h),
+        _buildPaymentOption(
+          icon: Icons.account_balance_wallet,
+          title: 'Apple Pay',
+          subtitle: 'دفع آمن عبر Apple',
+          isSelected: false,
+        ),
+        SizedBox(height: 12.h),
+        _buildPaymentOption(
+          icon: Icons.account_balance,
+          title: 'تحويل بنكي',
+          subtitle: 'إibank, Alinma, Riyad',
+          isSelected: false,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPaymentOption({
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required bool isSelected,
+  }) {
+    return Container(
+      padding: EdgeInsets.all(16.w),
+      decoration: BoxDecoration(
+        color: isSelected
+            ? const Color(0xFFFFC107).withValues(alpha: 0.1)
+            : Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(
+          color: isSelected
+              ? const Color(0xFFFFC107)
+              : Colors.white.withValues(alpha: 0.1),
+          width: isSelected ? 2 : 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 40.w,
+            height: 40.w,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(8.r),
+            ),
+            child: Icon(icon, color: Colors.white, size: 20.sp),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontSize: 11.sp,
+                    color: Colors.white.withValues(alpha: 0.5),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            width: 24.w,
+            height: 24.w,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: isSelected ? const Color(0xFFFFC107) : Colors.transparent,
+              border: Border.all(
+                color: isSelected ? const Color(0xFFFFC107) : Colors.white.withValues(alpha: 0.3),
+                width: 2,
+              ),
+            ),
+            child: isSelected
+                ? Icon(Icons.check, size: 14.sp, color: const Color(0xFF050D1F))
+                : null,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTotalSection() {
+    return Container(
+      padding: EdgeInsets.all(20.w),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            'الإجمالي',
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+            ),
+          ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                _displayPrice,
+                style: TextStyle(
+                  fontSize: 28.sp,
+                  fontWeight: FontWeight.w900,
+                  color: const Color(0xFFFFC107),
+                ),
+              ),
+              SizedBox(width: 4.w),
+              Text(
+                _displayCurrency,
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white.withValues(alpha: 0.6),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSubscribeButton() {
+    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+      builder: (context, state) {
+        final isLoading = state is SubscriptionPlanRetrieveLoadingState;
+
+        return GestureDetector(
+          onTap: isLoading ? null : () => _handleSubscribe(context),
+          child: Container(
+            width: double.infinity,
+            height: 56.h,
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFD700),
+              borderRadius: BorderRadius.circular(16.r),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFFFD700).withValues(alpha: 0.3),
+                  blurRadius: 20,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Center(
+              child: isLoading
+                  ? SizedBox(
+                      width: 24.w,
+                      height: 24.h,
+                      child: const CircularProgressIndicator(
+                        color: Color(0xFF050D1F),
+                        strokeWidth: 2,
+                      ),
+                    )
+                  : Text(
+                      'اشترك الآن',
+                      style: TextStyle(
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w900,
+                        color: const Color(0xFF050D1F),
+                      ),
+                    ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _handleSubscribe(BuildContext context) {
+    // Here you would integrate with payment gateway
+    // For now, just show a success message
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text('جاري معالجة الدفع...'),
+        backgroundColor: const Color(0xFFFFC107),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTermsText() {
+    return Center(
+      child: Text(
+        'بالضغط على "اشترك الآن" أنت توافق على\nشروط الخدمة وسياسة الخصوصية',
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 12.sp,
+          color: Colors.white.withValues(alpha: 0.5),
+          height: 1.5,
+        ),
+      ),
+    );
+  }
+}

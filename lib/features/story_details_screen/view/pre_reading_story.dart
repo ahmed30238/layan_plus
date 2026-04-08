@@ -20,6 +20,137 @@ class ActionBtns extends StatefulWidget {
 }
 
 class _ActionBtnsState extends State<ActionBtns> {
+  void _showSubscribeModal(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (context) => Container(
+        margin: EdgeInsets.all(16.w),
+        padding: EdgeInsets.all(24.w),
+        decoration: BoxDecoration(
+          color: const Color(0xFF1E294B),
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(
+            color: Colors.white.withValues(alpha: 0.1),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40.w,
+              height: 4.h,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(2.r),
+              ),
+            ),
+            SizedBox(height: 24.h),
+            Container(
+              width: 80.w,
+              height: 80.w,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFD700).withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.workspace_premium,
+                size: 40.sp,
+                color: const Color(0xFFFFD700),
+              ),
+            ),
+            SizedBox(height: 20.h),
+            Text(
+              'قصة مدفوعة',
+              style: TextStyle(
+                fontSize: 24.sp,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            SizedBox(height: 12.h),
+            Text(
+              'هذه القصة متاحة للمشتركين فقط. اشترك الآن للوصول إلى جميع القصص والمحتوى الحصري!',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14.sp,
+                color: Colors.grey.shade300,
+                height: 1.5,
+              ),
+            ),
+            SizedBox(height: 24.h),
+            GestureDetector(
+              onTap: () {
+                Navigator.pop(context);
+                context.push(RoutePaths.subscriptionPlansPage);
+              },
+              child: Container(
+                width: double.infinity,
+                height: 56.h,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFD700),
+                  borderRadius: BorderRadius.circular(32.r),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFFFD700).withValues(alpha: 0.3),
+                      blurRadius: 20,
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.card_membership,
+                      color: const Color(0xFF00103A),
+                      size: 24.sp,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      'عرض الخطط',
+                      style: TextStyle(
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w700,
+                        color: const Color(0xFF00103A),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 12.h),
+            GestureDetector(
+              onTap: () => Navigator.pop(context),
+              child: Container(
+                width: double.infinity,
+                height: 48.h,
+                decoration: BoxDecoration(
+                  color: Colors.transparent,
+                  borderRadius: BorderRadius.circular(24.r),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: Center(
+                  child: Text(
+                    'ليس الآن',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.h),
+          ],
+        ),
+      ),
+    );
+  }
+
   void _handleAudioTap(String? audioUrl, AudioCubit audioCubit) {
     if (audioUrl == null || audioUrl.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -68,7 +199,13 @@ class _ActionBtnsState extends State<ActionBtns> {
         return Column(
           children: [
             GestureDetector(
-              onTap: isFree ? () => _navigateToReader(context, storiesCubit) : null,
+              onTap: () {
+                if (isFree) {
+                  _navigateToReader(context, storiesCubit);
+                } else {
+                  _showSubscribeModal(context);
+                }
+              },
               child: Container(
                 width: double.infinity,
                 height: 56.h,
@@ -114,7 +251,13 @@ class _ActionBtnsState extends State<ActionBtns> {
             Column(
               children: [
                 GestureDetector(
-                  onTap: isFree ? () => _handleAudioTap(audioUrl, context.read<AudioCubit>()) : null,
+                  onTap: () {
+                    if (isFree) {
+                      _handleAudioTap(audioUrl, context.read<AudioCubit>());
+                    } else {
+                      _showSubscribeModal(context);
+                    }
+                  },
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(32.r),
                     child: BackdropFilter(
