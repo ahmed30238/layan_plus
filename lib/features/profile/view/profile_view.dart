@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
+import 'package:layan_plus/core/services/user_data.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final userName = UserData().userName ?? 'المستخدم';
+    final userAvatar = UserData().userAvatar;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -75,8 +79,6 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-
-            // Main content
             Column(
               children: [
                 _buildHeader(),
@@ -86,7 +88,7 @@ class ProfileScreen extends StatelessWidget {
                     physics: const BouncingScrollPhysics(),
                     children: [
                       SizedBox(height: 80.h),
-                      _buildProfileCard(),
+                      _buildProfileCard(userName, userAvatar),
                       SizedBox(height: 24.h),
                       _buildBadgesSection(),
                       SizedBox(height: 24.h),
@@ -158,7 +160,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildProfileCard() {
+  Widget _buildProfileCard(String userName, String? userAvatar) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(24.r),
       child: BackdropFilter(
@@ -201,10 +203,19 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       child: ClipOval(
-                        child: Image.network(
-                          'https://lh3.googleusercontent.com/aida-public/AB6AXuDZdSnLntg-npFCAOft4tsJNz3kVYNg1L6Q3ygdIRvRRk4RDFeu7Eil4IPuVYAKROGwhpxmmIqmNjZLvzNwnKTXRM2a1XT8jSVtZSRekhVCo1M3Ugslhm09z_--WIuy5v71SzZF_VkBXnBiBoCqJFzKQzBTSlJEuVzKiO59HH4a6c22LyaIKzB0fSni0zaajoaDcD80Km0RIC_crKVjwrF1YvRNlKebHQaFsLC7KS71omVtoLVvdjiD18wV3m7z57gTJ9WgZlQhH3I',
-                          fit: BoxFit.cover,
-                        ),
+                        child: userAvatar != null
+                            ? Image.network(
+                                userAvatar,
+                                fit: BoxFit.cover,
+                              )
+                            : Container(
+                                color: Colors.grey[300],
+                                child: Icon(
+                                  Icons.person,
+                                  size: 50.sp,
+                                  color: Colors.grey[600],
+                                ),
+                              ),
                       ),
                     ),
                   ),
@@ -305,7 +316,7 @@ class ProfileScreen extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               Text(
-                'ليلى أحمد',
+                userName,
                 style: TextStyle(
                   fontSize: 24.sp,
                   fontWeight: FontWeight.bold,

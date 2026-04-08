@@ -23,7 +23,7 @@ import 'stories_state.dart';
 class StoriesCubit extends Cubit<StoriesState> {
   StoriesCubit() : super(StoriesInitial());
 
-  /////////// Stories List
+  // Stories List
 
   GetStoriesListModel? storiesListModel;
   String? storiesListError;

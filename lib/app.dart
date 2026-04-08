@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'core/routing/router.dart';
 import 'core/lang/app_localizations.dart';
@@ -38,13 +39,11 @@ class LayanApp extends StatelessWidget {
               supportedLocales: AppLocalizations.supportedLocales,
               debugShowCheckedModeBanner: false,
               theme: ThemeData(
-                fontFamily: 'Cairo',
+                fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
                 textTheme: _buildTextTheme(),
                 scaffoldBackgroundColor: const Color(0xFF051129),
               ),
               routerConfig: router,
-              // home: const MainLayout(),
-              // home: const ChallengeArenaScreen(),
             ),
           ),
         );

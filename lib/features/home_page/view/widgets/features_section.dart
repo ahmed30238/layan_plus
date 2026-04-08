@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/home_page/view/widgets/nav_button.dart';
 import 'package:layan_plus/features/home_page/view/widgets/trending_card.dart';
+import 'package:layan_plus/features/stories/models/get_stories_featured/get_stories_featured_model.dart';
+import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
+import 'package:layan_plus/features/stories/view_model/stories_state.dart';
 
 import '../../../../core/extensions/num.dart';
 import '../../../../core/routing/routes.dart';
@@ -69,27 +73,101 @@ class FeaturesSection extends StatelessWidget {
             ),
           ),
           SizedBox(height: 16.h),
-          SizedBox(
-            height: 220.h,
-            child: ListView.separated(
-              separatorBuilder: (context, index) => 16.pw,
-              itemBuilder: (context, index) => TrendingCard(
-                onTap: () => context.push(RoutePaths.profileSelectionView),
-                title: 'سيف الله المسلول',
-                rating: '5.0',
-                duration: '18 دقيقة',
-                imageUrl: 'https://picsum.photos/240/128?random=1',
-                tag: 'شائع',
-                tagColor: const Color(0xFFFFC600),
-              ),
-              itemCount: 4,
-              scrollDirection: Axis.horizontal,
-              reverse: true,
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
-            ),
+          BlocBuilder<StoriesCubit, StoriesState>(
+            builder: (context, state) {
+              if (state is StoriesFeaturedLoadingState) {
+                return SizedBox(
+                  height: 220.h,
+                  child: const Center(
+                    child: CircularProgressIndicator(
+                      color: Color(0xFFFFC600),
+                    ),
+                  ),
+                );
+              }
+
+              if (state is StoriesFeaturedErrorState) {
+                return SizedBox(
+                  height: 220.h,
+                  child: Center(
+                    child: Text(
+                      'حدث خطأ في تحميل القصص',
+                      style: TextStyle(
+                        color: Colors.grey.shade400,
+                        fontSize: 14.sp,
+                      ),
+                    ),
+                  ),
+                );
+              }
+
+              final stories = context.read<StoriesCubit>().storiesFeaturedList;
+
+              if (stories == null || stories.isEmpty) {
+                return SizedBox(
+                  height: 220.h,
+                  child: Center(
+                    child: Text(
+                      'لا توجد قصص حالياً',
+                      style: TextStyle(
+                        color: Colors.grey.shade400,
+                        fontSize: 14.sp,
+                      ),
+                    ),
+                  ),
+                );
+              }
+
+              return SizedBox(
+                height: 220.h,
+                child: ListView.separated(
+                  separatorBuilder: (context, index) => 16.pw,
+                  itemBuilder: (context, index) {
+                    final story = stories[index];
+                    return _buildTrendingCard(context, story);
+                  },
+                  itemCount: stories.length,
+                  scrollDirection: Axis.horizontal,
+                  reverse: true,
+                  padding: EdgeInsets.symmetric(horizontal: 24.w),
+                ),
+              );
+            },
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildTrendingCard(BuildContext context, GetStoriesFeaturedModel story) {
+    final title = story.title?.ar ?? 'قصة';
+    final imageUrl = story.imageUrl ?? '';
+    final pageCount = story.pageCount ?? 0;
+    final duration = pageCount > 0 ? '$pageCount دقيقة' : 'دقائق';
+    final isNew = story.isNew ?? false;
+    final isDemo = story.isDemo ?? false;
+
+    String? tag;
+    Color? tagColor;
+    if (isNew) {
+      tag = 'جديد';
+      tagColor = const Color(0xFF10B981);
+    } else if (isDemo) {
+      tag = 'تجريبي';
+      tagColor = const Color(0xFF3B82F6);
+    }
+
+    return TrendingCard(
+      onTap: () => context.push(
+        RoutePaths.preReadingStory,
+        extra: story.id?.toString() ?? '',
+      ),
+      title: title,
+      rating: '5.0',
+      duration: duration,
+      imageUrl: imageUrl,
+      tag: tag,
+      tagColor: tagColor,
     );
   }
 }

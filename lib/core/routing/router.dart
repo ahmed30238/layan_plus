@@ -10,13 +10,15 @@ import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart'
 import 'package:layan_plus/features/quiz_screen/view/prophet_questions_competition_view.dart';
 import 'package:layan_plus/features/quiz_selection_screen/view/quiz_selection_view.dart';
 import 'package:layan_plus/features/splash_screen/view/splash_screen.dart';
+import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
+import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
 import 'package:layan_plus/features/story_details_screen/view/story_details_screen.dart';
 import 'package:layan_plus/features/story_reader_screen/view/story_reader_screen.dart';
 import 'package:layan_plus/features/subscription_plan_page/subscription_plan_view.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 import 'package:layan_plus/features/trivia/view/trivia_page.dart';
-import '../../features/auth/login/view/try_google.dart';
+import '../../features/auth/login/view/login_screen.dart';
 import '../../features/layout/view/layout_view.dart';
 import '../../features/on_boarding/view/onboarding_cubit.dart';
 import '../../features/parent_dashboard/view/dashboard_layout.dart';
@@ -63,7 +65,28 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.storyReaderScreen,
-      builder: (context, state) => StoryReaderScreen(),
+      builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final storyId = extra?['storyId'] as String? ?? '-1';
+        final storiesCubit = extra?['storiesCubit'] as StoriesCubit?;
+        final storyModel = extra?['storyModel'] as GetStoriesRetrieveModel?;
+        final audioCubit = extra?['audioCubit'] as AudioCubit?;
+        
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider.value(
+              value: audioCubit ?? AudioCubit()..initialize(),
+            ),
+            BlocProvider.value(
+              value: storiesCubit ?? StoriesCubit(),
+            ),
+          ],
+          child: StoryReaderScreen(
+            storyId: storyId,
+            storyModel: storyModel,
+          ),
+        );
+      },
     ),
     GoRoute(
       path: RoutePaths.storyDetailsScreen,
@@ -77,12 +100,14 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.preReadingStory,
-
       builder: (context, state) {
         final storyId = state.extra as String? ?? "-1";
 
-        return BlocProvider(
-          create: (context) => StoriesCubit(),
+        return MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => AudioCubit()..initialize()),
+            BlocProvider(create: (context) => StoriesCubit()),
+          ],
           child: PreReadingStory(storyId: storyId),
         );
       },

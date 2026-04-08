@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/features/challenge_arena/model/challenge_card_model.dart';
 import 'dart:ui';
 
@@ -13,6 +14,9 @@ class ChallengeArenaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final userName = UserData().userName ?? 'مستخدم';
+    final userAvatar = UserData().userAvatar;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -50,22 +54,20 @@ class ChallengeArenaScreen extends StatelessWidget {
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
                       colors: [
-                        Colors.blue.withValues(alpha: 0.2),
+                        Colors.blue.withValues(alpha: 0.15),
                         Colors.transparent,
                       ],
                     ),
                   ),
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                    filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
                     child: Container(),
                   ),
                 ),
               ),
-          
-              // Main content
               Column(
                 children: [
-                  _buildHeader(),
+                  _buildHeader(userName, userAvatar),
                   Expanded(
                     child: SingleChildScrollView(
                       physics: const BouncingScrollPhysics(),
@@ -92,7 +94,7 @@ class ChallengeArenaScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(String userName, String? userAvatar) {
     return ClipRRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
@@ -117,7 +119,6 @@ class ChallengeArenaScreen extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  // Coins badge
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20.r),
                     child: BackdropFilter(
@@ -156,7 +157,6 @@ class ChallengeArenaScreen extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 12.w),
-                  // User profile badge
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20.r),
                     child: BackdropFilter(
@@ -182,15 +182,24 @@ class ChallengeArenaScreen extends StatelessWidget {
                                 ),
                               ),
                               child: ClipOval(
-                                child: Image.network(
-                                  'https://lh3.googleusercontent.com/aida-public/AB6AXuCp3uUPWdl75KHvxam25v0AbIBUEoLMSp4RpwiXSoeN2atmk9j-G5yfKtzeisaii_4xr5SyN9kw-21S_sM3DECC2MfR7a61P24xIk4HB4dqqnxH7KeKnlCKNNlIYpcwW03PyhKLb17TEZda-hodZe0yzzievptLsW6sKf5EK-JAzfn3DzHh6tCOst6YTtNrVY89EeAZ1JAQoNq7ik8oUbC37RBpPGg5mG3VqEbYh5u5R7eJOSnuXOA6fyq8e6IEoMZofB6OUKA7dgU',
-                                  fit: BoxFit.cover,
-                                ),
+                                child: userAvatar != null
+                                    ? Image.network(
+                                        userAvatar,
+                                        fit: BoxFit.cover,
+                                      )
+                                    : Container(
+                                        color: Colors.grey[300],
+                                        child: Icon(
+                                          Icons.person,
+                                          size: 20.sp,
+                                          color: Colors.grey[600],
+                                        ),
+                                      ),
                               ),
                             ),
                             SizedBox(width: 8.w),
                             Text(
-                              'زيد',
+                              userName,
                               style: TextStyle(
                                 fontSize: 14.sp,
                                 fontWeight: FontWeight.bold,
@@ -204,7 +213,6 @@ class ChallengeArenaScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              // Search button
               ClipRRect(
                 borderRadius: BorderRadius.circular(20.r),
                 child: BackdropFilter(
@@ -298,7 +306,6 @@ class ChallengeArenaScreen extends StatelessWidget {
         childAspectRatio: 1.0,
       ),
       itemCount: challengeCardsList.length,
-
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
     );

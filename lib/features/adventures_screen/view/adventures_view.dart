@@ -9,6 +9,8 @@ import 'package:layan_plus/features/adventures_screen/adventures_models/get_adve
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
 
+import '../../../core/services/user_data.dart';
+
 class AdventureSelectionScreen extends StatefulWidget {
   const AdventureSelectionScreen({super.key});
 
@@ -416,10 +418,8 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                 color: Colors.white.withValues(alpha: 0.1),
                                 width: 2,
                               ),
-                              image: const DecorationImage(
-                                image: NetworkImage(
-                                  'https://lh3.googleusercontent.com/aida-public/AB6AXuAbkZ_wXmRdHHQfM4UcrDMgUrUF7x7_u1w2NurbIO_1Hvpnk1WqYmCCsudxw7HwjykK5j4ukM783m5mYgCXge-6Erf6hjHbjJyjjL-uy1McNBmsQB1ga6OkL95bypeUSEQ3Oh58nSo1y45yDLFUo_UaW27AaqdXt5v4kGsKsdPWQjeKeO8Koq6gEWUazyIIx8mxp6CZHbSknQEFKfB2w2z74S73juNPp2p86-52IsXzGWimp7eSH0KrKLcZOx3IuB78cpPbmSyWPnY',
-                                ),
+                              image: DecorationImage(
+                                image: NetworkImage('${UserData().userAvatar}'),
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -457,7 +457,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                           ),
                           SizedBox(height: 2.h),
                           Text(
-                            'زيد',
+                            UserData().userName ?? "مستخدم",
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: Colors.white,

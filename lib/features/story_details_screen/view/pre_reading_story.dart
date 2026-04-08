@@ -1,15 +1,14 @@
 import 'dart:developer';
 import 'dart:ui';
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
+import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_state.dart';
-
-import '../../stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 
 class ActionBtns extends StatefulWidget {
   final String storyId;
@@ -21,45 +20,7 @@ class ActionBtns extends StatefulWidget {
 }
 
 class _ActionBtnsState extends State<ActionBtns> {
-  final AudioPlayer _audioPlayer = AudioPlayer();
-  PlayerState _playerState = PlayerState.stopped;
-  Duration _duration = Duration.zero;
-  Duration _position = Duration.zero;
-  bool _isLoading = false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _audioPlayer.onPlayerStateChanged.listen((state) {
-      if (mounted) setState(() => _playerState = state);
-    });
-
-    _audioPlayer.onDurationChanged.listen((d) {
-      if (mounted) setState(() => _duration = d);
-    });
-
-    _audioPlayer.onPositionChanged.listen((p) {
-      if (mounted) setState(() => _position = p);
-    });
-
-    _audioPlayer.onPlayerComplete.listen((_) {
-      if (mounted) {
-        setState(() {
-          _playerState = PlayerState.stopped;
-          _position = Duration.zero;
-        });
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _audioPlayer.dispose();
-    super.dispose();
-  }
-
-  Future<void> _handleAudioTap(String? audioUrl) async {
+  void _handleAudioTap(String? audioUrl, AudioCubit audioCubit) {
     if (audioUrl == null || audioUrl.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -73,258 +34,249 @@ class _ActionBtnsState extends State<ActionBtns> {
       );
       return;
     }
-
-    if (_playerState == PlayerState.playing) {
-      await _audioPlayer.pause();
-    } else if (_playerState == PlayerState.paused) {
-      await _audioPlayer.resume();
-    } else {
-      setState(() => _isLoading = true);
-      try {
-        await _audioPlayer.play(UrlSource(audioUrl));
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('حدث خطأ في تشغيل الصوت'),
-              backgroundColor: Colors.red,
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-            ),
-          );
-        }
-      } finally {
-        if (mounted) setState(() => _isLoading = false);
-      }
-    }
+    audioCubit.play(audioUrl);
   }
 
-  String _formatDuration(Duration d) {
-    final minutes = d.inMinutes.remainder(60).toString().padLeft(2, '0');
-    final seconds = d.inSeconds.remainder(60).toString().padLeft(2, '0');
-    return '$minutes:$seconds';
+  void _navigateToReader(BuildContext context, StoriesCubit storiesCubit) {
+    final story = storiesCubit.storiesRetrieveModel;
+    final audioCubit = context.read<AudioCubit>();
+    context.push(
+      RoutePaths.storyReaderScreen,
+      extra: {
+        'storyId': widget.storyId,
+        'storiesCubit': storiesCubit,
+        'storyModel': story,
+        'audioCubit': audioCubit,
+      },
+    );
   }
-
-  bool get _isPlaying => _playerState == PlayerState.playing;
-
-  bool get _isPaused => _playerState == PlayerState.paused;
-
-  bool get _isActive => _isPlaying || _isPaused;
 
   @override
   Widget build(BuildContext context) {
-    final story = context.read<StoriesCubit>().storiesRetrieveModel;
+    final storiesCubit = context.read<StoriesCubit>();
+    final story = storiesCubit.storiesRetrieveModel;
     final audioUrl = story?.accentAudioFiles?.arEg?.url;
+    final isFree = story?.isFree ?? true;
 
-    return Column(
-      children: [
-        // Primary - Read
-        GestureDetector(
-          onTap: () =>
-              context.push(RoutePaths.storyReaderScreen, extra: widget.storyId),
-          child: Container(
-            width: double.infinity,
-            height: 56.h,
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFD700),
-              borderRadius: BorderRadius.circular(32.r),
-              border: Border.all(color: const Color(0xFFFFC107), width: 1),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFFFD700).withValues(alpha: 0.2),
-                  blurRadius: 20,
-                ),
-              ],
-            ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.menu_book,
-                  color: const Color(0xFF00103A),
-                  size: 24.sp,
-                ),
-                SizedBox(width: 12.w),
-                Text(
-                  'قراءة القصة',
-                  style: TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 18.sp,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF00103A),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+    return BlocBuilder<AudioCubit, AudioState>(
+      builder: (context, audioState) {
+        final isPlaying = audioState.isPlaying;
+        final isPaused = audioState.isPaused;
+        final isActive = audioState.isActive;
+        final isLoading = audioState.isLoading;
 
-        SizedBox(height: 12.h),
-
-        // Secondary - Audio
-        Column(
+        return Column(
           children: [
             GestureDetector(
-              onTap: () => _handleAudioTap(audioUrl),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(32.r),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                  child: Container(
-                    width: double.infinity,
-                    height: 56.h,
-                    decoration: BoxDecoration(
-                      color: _isActive
-                          ? const Color(0xFFFFD700).withValues(alpha: 0.15)
-                          : const Color(0xFFFFFFFF).withValues(alpha: 0.07),
-                      borderRadius: BorderRadius.circular(32.r),
-                      border: Border.all(
-                        color: _isActive
-                            ? const Color(0xFFFFD700).withValues(alpha: 0.4)
-                            : const Color(0xFFFFFFFF).withValues(alpha: 0.2),
-                        width: 1,
+              onTap: isFree ? () => _navigateToReader(context, storiesCubit) : null,
+              child: Container(
+                width: double.infinity,
+                height: 56.h,
+                decoration: BoxDecoration(
+                  color: isFree ? const Color(0xFFFFD700) : Colors.grey.shade700,
+                  borderRadius: BorderRadius.circular(32.r),
+                  border: Border.all(
+                    color: isFree ? const Color(0xFFFFC107) : Colors.grey.shade600,
+                    width: 1,
+                  ),
+                  boxShadow: isFree
+                      ? [
+                          BoxShadow(
+                            color: const Color(0xFFFFD700).withValues(alpha: 0.2),
+                            blurRadius: 20,
+                          ),
+                        ]
+                      : null,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      isFree ? Icons.menu_book : Icons.lock,
+                      color: isFree ? const Color(0xFF00103A) : Colors.grey.shade400,
+                      size: 24.sp,
+                    ),
+                    SizedBox(width: 12.w),
+                    Text(
+                      isFree ? 'قراءة القصة' : 'قصة مدفوعة',
+                      style: TextStyle(
+                        fontFamily: 'Tajawal',
+                        fontSize: 18.sp,
+                        fontWeight: FontWeight.w700,
+                        color: isFree ? const Color(0xFF00103A) : Colors.grey.shade400,
                       ),
                     ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (_isLoading)
-                          SizedBox(
-                            width: 20.w,
-                            height: 20.h,
-                            child: const CircularProgressIndicator(
-                              color: Colors.white,
-                              strokeWidth: 2,
-                            ),
-                          )
-                        else
-                          Icon(
-                            _isPlaying
-                                ? Icons.pause_rounded
-                                : _isPaused
-                                ? Icons.play_arrow_rounded
-                                : Icons.headphones,
-                            color: _isActive
-                                ? const Color(0xFFFFD700)
-                                : Colors.white,
-                            size: 24.sp,
-                          ),
-                        SizedBox(width: 12.w),
-                        Text(
-                          _isPlaying
-                              ? 'إيقاف مؤقت'
-                              : _isPaused
-                              ? 'استكمال الاستماع'
-                              : 'الاستماع للصوت',
-                          style: TextStyle(
-                            fontFamily: 'Tajawal',
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w500,
-                            color: _isActive
-                                ? const Color(0xFFFFD700)
-                                : Colors.white,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  ],
                 ),
               ),
             ),
-
-            // Progress bar — بتظهر بس لما الصوت شغال أو متوقف
-            if (_isActive) ...[
-              SizedBox(height: 12.h),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(20.r),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 12.h,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFFFFF).withValues(alpha: 0.07),
-                      borderRadius: BorderRadius.circular(20.r),
-                      border: Border.all(
-                        color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
-                        width: 1,
+            SizedBox(height: 12.h),
+            Column(
+              children: [
+                GestureDetector(
+                  onTap: isFree ? () => _handleAudioTap(audioUrl, context.read<AudioCubit>()) : null,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(32.r),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                      child: Container(
+                        width: double.infinity,
+                        height: 56.h,
+                        decoration: BoxDecoration(
+                          color: !isFree
+                              ? Colors.grey.shade800.withValues(alpha: 0.5)
+                              : isActive
+                                  ? const Color(0xFFFFD700).withValues(alpha: 0.15)
+                                  : const Color(0xFFFFFFFF).withValues(alpha: 0.07),
+                          borderRadius: BorderRadius.circular(32.r),
+                          border: Border.all(
+                            color: !isFree
+                                ? Colors.grey.shade700
+                                : isActive
+                                    ? const Color(0xFFFFD700).withValues(alpha: 0.4)
+                                    : const Color(0xFFFFFFFF).withValues(alpha: 0.2),
+                            width: 1,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (isLoading)
+                              SizedBox(
+                                width: 20.w,
+                                height: 20.h,
+                                child: const CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            else
+                              Icon(
+                                isPlaying
+                                    ? Icons.pause_rounded
+                                    : isPaused
+                                        ? Icons.play_arrow_rounded
+                                        : Icons.headphones,
+                                color: isFree
+                                    ? (isActive
+                                        ? const Color(0xFFFFD700)
+                                        : Colors.white)
+                                    : Colors.grey.shade500,
+                                size: 24.sp,
+                              ),
+                            SizedBox(width: 12.w),
+                            Text(
+                              isPlaying
+                                  ? 'إيقاف مؤقت'
+                                  : isPaused
+                                      ? 'استكمال الاستماع'
+                                      : isFree
+                                          ? 'الاستماع للصوت'
+                                          : 'صوت مدفوع',
+                              style: TextStyle(
+                                fontFamily: 'Tajawal',
+                                fontSize: 18.sp,
+                                fontWeight: FontWeight.w500,
+                                color: isFree
+                                    ? (isActive
+                                        ? const Color(0xFFFFD700)
+                                        : Colors.white)
+                                    : Colors.grey.shade500,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    child: Column(
-                      children: [
-                        // Slider
-                        SliderTheme(
-                          data: SliderTheme.of(context).copyWith(
-                            activeTrackColor: const Color(0xFFFFD700),
-                            inactiveTrackColor: Colors.white.withValues(
-                              alpha: 0.2,
-                            ),
-                            thumbColor: const Color(0xFFFFD700),
-                            overlayColor: const Color(
-                              0xFFFFD700,
-                            ).withValues(alpha: 0.2),
-                            thumbShape: RoundSliderThumbShape(
-                              enabledThumbRadius: 6.r,
-                            ),
-                            trackHeight: 3.h,
-                          ),
-                          child: Slider(
-                            value: _duration.inSeconds > 0
-                                ? _position.inSeconds.toDouble().clamp(
-                                    0,
-                                    _duration.inSeconds.toDouble(),
-                                  )
-                                : 0,
-                            min: 0,
-                            max: _duration.inSeconds > 0
-                                ? _duration.inSeconds.toDouble()
-                                : 1,
-                            onChanged: (value) async {
-                              await _audioPlayer.seek(
-                                Duration(seconds: value.toInt()),
-                              );
-                            },
-                          ),
-                        ),
-
-                        // Time labels
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 8.w),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                _formatDuration(_duration),
-                                style: TextStyle(
-                                  fontSize: 11.sp,
-                                  color: Colors.white.withValues(alpha: 0.5),
-                                  fontFamily: 'Tajawal',
-                                ),
-                              ),
-                              Text(
-                                _formatDuration(_position),
-                                style: TextStyle(
-                                  fontSize: 11.sp,
-                                  color: const Color(0xFFFFD700),
-                                  fontFamily: 'Tajawal',
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
                     ),
                   ),
                 ),
-              ),
-            ],
+                if (isActive) ...[
+                  SizedBox(height: 12.h),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20.r),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 12.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFFFFF).withValues(alpha: 0.07),
+                          borderRadius: BorderRadius.circular(20.r),
+                          border: Border.all(
+                            color: const Color(0xFFFFFFFF).withValues(alpha: 0.1),
+                            width: 1,
+                          ),
+                        ),
+                        child: Column(
+                          children: [
+                            SliderTheme(
+                              data: SliderTheme.of(context).copyWith(
+                                activeTrackColor: const Color(0xFFFFD700),
+                                inactiveTrackColor: Colors.white.withValues(
+                                  alpha: 0.2,
+                                ),
+                                thumbColor: const Color(0xFFFFD700),
+                                overlayColor: const Color(
+                                  0xFFFFD700,
+                                ).withValues(alpha: 0.2),
+                                thumbShape: RoundSliderThumbShape(
+                                  enabledThumbRadius: 6.r,
+                                ),
+                                trackHeight: 3.h,
+                              ),
+                              child: Slider(
+                                value: audioState.duration.inSeconds > 0
+                                    ? audioState.position.inSeconds.toDouble().clamp(
+                                          0,
+                                          audioState.duration.inSeconds.toDouble(),
+                                        )
+                                    : 0,
+                                min: 0,
+                                max: audioState.duration.inSeconds > 0
+                                    ? audioState.duration.inSeconds.toDouble()
+                                    : 1,
+                                onChanged: (value) {
+                                  context.read<AudioCubit>().seekToPercent(value / audioState.duration.inSeconds);
+                                },
+                              ),
+                            ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 8.w),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    context.read<AudioCubit>().formatDuration(audioState.duration),
+                                    style: TextStyle(
+                                      fontSize: 11.sp,
+                                      color: Colors.white.withValues(alpha: 0.5),
+                                      fontFamily: 'Tajawal',
+                                    ),
+                                  ),
+                                  Text(
+                                    context.read<AudioCubit>().formatDuration(audioState.position),
+                                    style: TextStyle(
+                                      fontSize: 11.sp,
+                                      color: const Color(0xFFFFD700),
+                                      fontFamily: 'Tajawal',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -908,96 +860,3 @@ class _PreReadingStoryState extends State<PreReadingStory> {
     );
   }
 }
-
-// class ActionBtns extends StatelessWidget {
-//   final String storyId;
-//
-//   const ActionBtns({super.key, required this.storyId});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Column(
-//       children: [
-//         // Primary - Read
-//         GestureDetector(
-//           onTap: () =>
-//               context.push(RoutePaths.storyReaderScreen, extra: storyId),
-//           child: Container(
-//             width: double.infinity,
-//             height: 56.h,
-//             decoration: BoxDecoration(
-//               color: const Color(0xFFFFD700),
-//               borderRadius: BorderRadius.circular(32.r),
-//               border: Border.all(color: const Color(0xFFFFC107), width: 1),
-//               boxShadow: [
-//                 BoxShadow(
-//                   color: const Color(0xFFFFD700).withValues(alpha: 0.2),
-//                   blurRadius: 20,
-//                 ),
-//               ],
-//             ),
-//             child: Row(
-//               mainAxisAlignment: MainAxisAlignment.center,
-//               children: [
-//                 Icon(
-//                   Icons.menu_book,
-//                   color: const Color(0xFF00103A),
-//                   size: 24.sp,
-//                 ),
-//                 SizedBox(width: 12.w),
-//                 Text(
-//                   'قراءة القصة',
-//                   style: TextStyle(
-//                     fontFamily: 'Tajawal',
-//                     fontSize: 18.sp,
-//                     fontWeight: FontWeight.w700,
-//                     color: const Color(0xFF00103A),
-//                   ),
-//                 ),
-//               ],
-//             ),
-//           ),
-//         ),
-//         SizedBox(height: 12.h),
-//         // Secondary - Audio
-//         GestureDetector(
-//           onTap: () {},
-//           child: ClipRRect(
-//             borderRadius: BorderRadius.circular(32.r),
-//             child: BackdropFilter(
-//               filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-//               child: Container(
-//                 width: double.infinity,
-//                 height: 56.h,
-//                 decoration: BoxDecoration(
-//                   color: const Color(0xFFFFFFFF).withValues(alpha: 0.07),
-//                   borderRadius: BorderRadius.circular(32.r),
-//                   border: Border.all(
-//                     color: const Color(0xFFFFFFFF).withValues(alpha: 0.2),
-//                     width: 1,
-//                   ),
-//                 ),
-//                 child: Row(
-//                   mainAxisAlignment: MainAxisAlignment.center,
-//                   children: [
-//                     Icon(Icons.headphones, color: Colors.white, size: 24.sp),
-//                     SizedBox(width: 12.w),
-//                     Text(
-//                       'الاستماع للصوت',
-//                       style: TextStyle(
-//                         fontFamily: 'Tajawal',
-//                         fontSize: 18.sp,
-//                         fontWeight: FontWeight.w500,
-//                         color: Colors.white,
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           ),
-//         ),
-//       ],
-//     );
-//   }
-// }

@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/images/images.dart';
+import 'package:layan_plus/core/services/user_data.dart';
+import 'package:layan_plus/core/widgets/buttons.dart';
 
 import '../../../../core/routing/routes.dart';
-import '../home_page_view.dart';
 
 class Header extends StatelessWidget {
   const Header({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isAuthenticated = UserData().isLoggedIn;
+
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -40,12 +43,46 @@ class Header extends StatelessWidget {
                     Image.asset(MyImages.logo(), width: 60.w, height: 40.h),
                   ],
                 ),
-                GlassButton(
-                  text: 'دخول',
-                  onTap: () {
-                    context.push(RoutePaths.profileSelectionView);
-                  },
-                ),
+                if (isAuthenticated)
+                  GestureDetector(
+                    onTap: () => UserData().logout(),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.05),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        'خروج',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  )
+                else
+                  GestureDetector(
+                    onTap: () => context.push(RoutePaths.profileSelectionView),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.05),
+                        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Text(
+                        'دخول',
+                        style: TextStyle(
+                          fontSize: 13.sp,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -121,19 +158,25 @@ class Header extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 24.h),
-                PrimaryButton(
-                  text: 'ابدأ الرحلة العائلية',
-                  icon: Icons.rocket_launch,
-                  onTap: () {
-                    context.push("/profile_selection_screen");
-                  },
-                ),
-                SizedBox(height: 12.h),
-                SecondaryButton(
-                  text: 'جولة للزوار',
-                  icon: Icons.explore,
-                  onTap: () {},
-                ),
+                if (!isAuthenticated) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: PrimaryButton(
+                      text: 'ابدأ الرحلة العائلية',
+                      icon: Icons.rocket_launch,
+                      onTap: () => context.push("/profile_selection_screen"),
+                    ),
+                  ),
+                  SizedBox(height: 12.h),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SecondaryButton(
+                      text: 'جولة للزوار',
+                      icon: Icons.explore,
+                      onTap: () {},
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
