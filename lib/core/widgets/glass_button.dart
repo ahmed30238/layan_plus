@@ -1,6 +1,8 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
 
 class GlassButton extends StatelessWidget {
   final String text;
@@ -28,6 +30,7 @@ class GlassButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveHeight = ResponsiveHelper.getResponsiveValue(context, mobile: height, tablet: height * 1.15);
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(

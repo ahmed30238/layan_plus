@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -25,13 +27,16 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveHeight = ResponsiveHelper.getResponsiveValue(context, mobile: height, tablet: height * 1.15);
+    final effectiveRadius = ResponsiveHelper.getResponsiveValue(context, mobile: borderRadius, tablet: borderRadius * 1.2);
+    
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: height,
+        height: effectiveHeight,
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.accent,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(effectiveRadius.r ?? effectiveRadius),
           boxShadow: [
             BoxShadow(
               color: (backgroundColor ?? AppColors.accent).withValues(alpha: 0.3),

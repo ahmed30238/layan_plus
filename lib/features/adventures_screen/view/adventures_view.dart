@@ -10,6 +10,8 @@ import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubi
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
 
 import '../../../core/services/user_data.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/spacing.dart';
 
 class AdventureSelectionScreen extends StatefulWidget {
   const AdventureSelectionScreen({super.key});
@@ -131,7 +133,12 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                       }
 
                       return SliverPadding(
-                        padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 120.h),
+                        padding: EdgeInsets.fromLTRB(
+                          ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                          0,
+                          ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                          ResponsiveHelper.getResponsiveValue(context, mobile: 120, tablet: 160).h,
+                        ),
                         sliver: SliverList(
                           delegate: SliverChildBuilderDelegate(
                             (context, index) =>
@@ -207,12 +214,12 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
 
                 // Content card at bottom
                 Positioned(
-                  bottom: 12.h,
-                  left: 12.w,
-                  right: 12.w,
+                  bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).h,
+                  left: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).w,
+                  right: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).w,
                   child: _buildGlassCardOverlay(
                     child: Padding(
-                      padding: EdgeInsets.all(16.w),
+                      padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24).w),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -385,7 +392,10 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
               ),
             ),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+              padding: EdgeInsets.symmetric(
+                horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                vertical: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24).h,
+              ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

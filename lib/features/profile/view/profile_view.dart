@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
 import 'package:layan_plus/core/services/user_data.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/utils/spacing.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -14,98 +16,156 @@ class ProfileScreen extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        body: Stack(
-          children: [
-            Positioned(
-              top: -50.h,
-              left: -50.w,
-              child: Container(
-                width: 500.w,
-                height: 500.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Colors.blue.withValues(alpha: 0.2),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
-                  child: Container(),
-                ),
+        body: ResponsiveHelper.isTablet(context)
+            ? _buildTabletLayout(context, userName, userAvatar)
+            : _buildMobileLayout(context, userName, userAvatar),
+      ),
+    );
+  }
+
+  Widget _buildTabletLayout(BuildContext context, String userName, String? userAvatar) {
+    return Stack(
+      children: [
+        _buildBackgroundElements(context),
+        Center(
+          child: Container(
+            constraints: BoxConstraints(
+              maxWidth: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: double.infinity,
+                tablet: 700,
               ),
             ),
-            Positioned(
-              top: 150.h,
-              right: -50.w,
-              child: Container(
-                width: 400.w,
-                height: 400.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      Colors.purple.withValues(alpha: 0.2),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
-                  child: Container(),
-                ),
-              ),
-            ),
-            Positioned(
-              bottom: -50.h,
-              left: 80.w,
-              child: Container(
-                width: 600.w,
-                height: 600.h,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      const Color(0xFF10213E).withValues(alpha: 0.5),
-                      Colors.transparent,
-                    ],
-                  ),
-                ),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
-                  child: Container(),
-                ),
-              ),
-            ),
-            Column(
+            child: Column(
               children: [
-                _buildHeader(),
+                _buildHeader(context),
                 Expanded(
                   child: ListView(
-                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    padding: Spacing.paddingSymmetric(
+                      horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32),
+                    ),
                     physics: const BouncingScrollPhysics(),
                     children: [
-                      SizedBox(height: 80.h),
-                      _buildProfileCard(userName, userAvatar),
-                      SizedBox(height: 24.h),
-                      _buildBadgesSection(),
-                      SizedBox(height: 24.h),
-                      _buildLeaderboard(),
-                      SizedBox(height: 100.h),
+                      Spacing.verticalL(),
+                      _buildProfileCard(context, userName, userAvatar),
+                      Spacing.verticalL(),
+                      _buildBadgesSection(context),
+                      Spacing.verticalL(),
+                      _buildLeaderboard(context),
+                      Spacing.verticalXL(),
                     ],
                   ),
                 ),
               ],
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildMobileLayout(BuildContext context, String userName, String? userAvatar) {
+    return Stack(
+      children: [
+        _buildBackgroundElements(context),
+        Column(
+          children: [
+            _buildHeader(context),
+            Expanded(
+              child: ListView(
+                padding: Spacing.paddingSymmetric(horizontal: 16),
+                physics: const BouncingScrollPhysics(),
+                children: [
+                  SizedBox(height: 80.h),
+                  _buildProfileCard(context, userName, userAvatar),
+                  Spacing.verticalL(),
+                  _buildBadgesSection(context),
+                  Spacing.verticalL(),
+                  _buildLeaderboard(context),
+                  SizedBox(height: 100.h),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildBackgroundElements(BuildContext context) {
+    final isTablet = ResponsiveHelper.isTablet(context);
+    final scaleFactor = isTablet ? 1.3 : 1.0;
+
+    return Stack(
+      children: [
+        Positioned(
+          top: -50.h * scaleFactor,
+          left: -50.w * scaleFactor,
+          child: Container(
+            width: 500.w * scaleFactor,
+            height: 500.h * scaleFactor,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  Colors.blue.withValues(alpha: 0.2),
+                  Colors.transparent,
+                ],
+              ),
+            ),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+              child: Container(),
+            ),
+          ),
+        ),
+        Positioned(
+          top: 150.h * scaleFactor,
+          right: -50.w * scaleFactor,
+          child: Container(
+            width: 400.w * scaleFactor,
+            height: 400.h * scaleFactor,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  Colors.purple.withValues(alpha: 0.2),
+                  Colors.transparent,
+                ],
+              ),
+            ),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+              child: Container(),
+            ),
+          ),
+        ),
+        Positioned(
+          bottom: -50.h * scaleFactor,
+          left: 80.w * scaleFactor,
+          child: Container(
+            width: 600.w * scaleFactor,
+            height: 600.h * scaleFactor,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  const Color(0xFF10213E).withValues(alpha: 0.5),
+                  Colors.transparent,
+                ],
+              ),
+            ),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
+              child: Container(),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildHeader(BuildContext context) {
     return ClipRRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
@@ -115,29 +175,29 @@ class ProfileScreen extends StatelessWidget {
             border: Border(
               bottom: BorderSide(
                 color: Colors.white.withValues(alpha: 0.05),
-                width: 1,
+                width: ResponsiveHelper.getResponsiveValue(context, mobile: 1, tablet: 1.5),
               ),
             ),
           ),
           padding: EdgeInsets.only(
-            top: 40.h,
-            bottom: 12.h,
-            left: 16.w,
-            right: 16.w,
+            top: ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 52),
+            bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16),
+            left: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24),
+            right: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildHeaderButton(Icons.arrow_back_rounded),
+              _buildHeaderButton(context, Icons.arrow_back_rounded),
               Text(
                 'ملفي الشخصي',
                 style: TextStyle(
-                  fontSize: 18.sp,
+                  fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 18, tablet: 22),
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
               ),
-              _buildHeaderButton(Icons.settings_rounded),
+              _buildHeaderButton(context, Icons.settings_rounded),
             ],
           ),
         ),
@@ -145,9 +205,9 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeaderButton(IconData icon) {
+  Widget _buildHeaderButton(BuildContext context, IconData icon) {
     return Container(
-      padding: EdgeInsets.all(8.r),
+      padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 10).r),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: Colors.white.withValues(alpha: 0.0),
@@ -155,26 +215,26 @@ class ProfileScreen extends StatelessWidget {
       child: Icon(
         icon,
         color: Colors.white.withValues(alpha: 0.8),
-        size: 24.sp,
+        size: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).sp,
       ),
     );
   }
 
-  Widget _buildProfileCard(String userName, String? userAvatar) {
+  Widget _buildProfileCard(BuildContext context, String userName, String? userAvatar) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24.r),
+      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(24.r),
+            borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r),
             border: Border.all(
               color: Colors.white.withValues(alpha: 0.1),
-              width: 1,
+              width: ResponsiveHelper.getResponsiveValue(context, mobile: 1, tablet: 1.5),
             ),
           ),
-          padding: EdgeInsets.all(24.r),
+          padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r),
           child: Column(
             children: [
               Stack(
@@ -391,21 +451,21 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBadgesSection() {
+  Widget _buildBadgesSection(BuildContext context) {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 4.w),
+          padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 4, tablet: 8).w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
                   Container(
-                    padding: EdgeInsets.all(6.r),
+                    padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 6, tablet: 8).r),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFC107).withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 10).r),
                       boxShadow: [
                         BoxShadow(
                           color: const Color(0xFFFFC107).withValues(alpha: 0.2),
@@ -416,10 +476,10 @@ class ProfileScreen extends StatelessWidget {
                     child: Icon(
                       Icons.emoji_events_rounded,
                       color: const Color(0xFFFFC107),
-                      size: 18.sp,
+                      size: ResponsiveHelper.getResponsiveValue(context, mobile: 18, tablet: 22).sp,
                     ),
                   ),
-                  SizedBox(width: 8.w),
+                  SizedBox(width: ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 12).w),
                   Text(
                     'خزانة الجوائز',
                     style: TextStyle(
@@ -527,18 +587,18 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLeaderboard() {
+  Widget _buildLeaderboard(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24.r),
+      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(24.r),
+            borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r),
             border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
-          padding: EdgeInsets.all(20.r),
+          padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 28).r),
           child: Column(
             children: [
               Row(
@@ -547,7 +607,7 @@ class ProfileScreen extends StatelessWidget {
                   Text(
                     'لوحة الصدارة',
                     style: TextStyle(
-                      fontSize: 18.sp,
+                      fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 18, tablet: 22).sp,
                       fontWeight: FontWeight.bold,
                       color: Colors.white,
                     ),
@@ -555,15 +615,15 @@ class ProfileScreen extends StatelessWidget {
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.black.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8.r),
+                      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 10).r),
                     ),
-                    padding: EdgeInsets.all(4.r),
+                    padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 4, tablet: 6).r),
                     child: Row(
                       children: [
                         Container(
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(6.r),
+                            borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 6, tablet: 8).r),
                           ),
                           padding: EdgeInsets.symmetric(
                             horizontal: 12.w,

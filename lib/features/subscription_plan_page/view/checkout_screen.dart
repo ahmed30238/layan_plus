@@ -6,6 +6,8 @@ import 'package:layan_plus/features/subscription_plan_page/model/get_subscriptio
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_state.dart';
 import 'package:layan_plus/core/services/user_data.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/utils/spacing.dart';
 
 class CheckoutScreen extends StatefulWidget {
   final int planId;
@@ -71,20 +73,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.all(24.w),
+                  padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).w),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       _buildUserInfo(userName, userEmail),
-                      SizedBox(height: 32.h),
+                      Spacing.verticalL(),
                       _buildOrderSummary(),
-                      SizedBox(height: 32.h),
+                      Spacing.verticalL(),
                       _buildPaymentMethods(),
-                      SizedBox(height: 32.h),
+                      Spacing.verticalL(),
                       _buildTotalSection(),
-                      SizedBox(height: 32.h),
+                      Spacing.verticalL(),
                       _buildSubscribeButton(),
-                      SizedBox(height: 16.h),
+                      Spacing.verticalM(),
                       _buildTermsText(),
                     ],
                   ),

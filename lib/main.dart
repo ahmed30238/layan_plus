@@ -11,7 +11,6 @@ import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await GoogleSignIn.instance.initialize(
     serverClientId: '927233810783-iitg2rrsne0mi9j16dbiuica8f5dm3kb.apps.googleusercontent.com',

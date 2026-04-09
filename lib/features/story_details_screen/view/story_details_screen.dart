@@ -9,6 +9,7 @@ import 'package:layan_plus/features/adventures_screen/adventures_models/get_adve
 import 'package:layan_plus/features/adventures_screen/adventures_models/get_adventures_stories_model.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:go_router/go_router.dart';
 
 class StoryDetailsScreen extends StatefulWidget {
@@ -100,13 +101,15 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                   return SingleChildScrollView(
                     child: Column(
                       children: [
-                        SizedBox(height: 70.h),
+                        SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 70, tablet: 90).h),
                         Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 16.w),
+                          padding: EdgeInsets.symmetric(
+                            horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32).w,
+                          ),
                           child: Column(
                             children: [
                               HeroSection(retrieve: retrieve),
-                              SizedBox(height: 32.h),
+                              SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 32, tablet: 48).h),
                               _buildChaptersList(stories ?? []),
                             ],
                           ),

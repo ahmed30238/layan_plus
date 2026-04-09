@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/utils/spacing.dart';
 
 class ForgotPasswordScreen extends StatelessWidget {
   const ForgotPasswordScreen({super.key});
@@ -45,11 +47,13 @@ class ForgotPasswordScreen extends StatelessWidget {
             // Main content
             SafeArea(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(
+                  horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 48).w,
+                ),
                 child: Column(
                   children: [
                     // Back button
-                    SizedBox(height: 20.h),
+                    SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 32).h),
                     Align(
                       alignment: Alignment.centerRight,
                       child: GestureDetector(

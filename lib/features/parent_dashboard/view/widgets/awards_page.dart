@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
 
 class ManageChildrenScreen extends StatelessWidget {
   const ManageChildrenScreen({super.key});
@@ -18,12 +19,14 @@ class ManageChildrenScreen extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   physics: BouncingScrollPhysics(),
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 32).w,
+                  ),
                   child: Column(
                     children: [
-                      20.verticalSpace,
+                      SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 24).h),
                       _TitleSection(),
-                      24.verticalSpace,
+                      SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).h),
                       _ChildCard(
                         name: 'زيد',
                         age: '8 سنوات',

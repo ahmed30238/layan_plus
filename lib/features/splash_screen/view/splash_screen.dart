@@ -5,6 +5,7 @@ import 'dart:ui';
 
 import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
 
 import '../../../core/utils/cach_helper.dart';
 
@@ -161,7 +162,7 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                   ),
 
-                  SizedBox(height: 48.h),
+                  SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 64).h),
 
                   // Welcome Message
                   Text(

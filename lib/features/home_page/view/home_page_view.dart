@@ -5,12 +5,16 @@ import 'package:layan_plus/features/home_page/view/widgets/header.dart';
 import 'package:layan_plus/features/home_page/view/widgets/hero_section.dart';
 
 import '../../../core/extensions/num.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/spacing.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = ResponsiveHelper.isTablet(context);
+    
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -24,9 +28,9 @@ class HomePage extends StatelessWidget {
                       children: [
                         Header(),
                         HeroSection(),
-                        SizedBox(height: 32.h),
+                        Spacing.verticalL(),
                         FeaturesSection(),
-                        132.ph,
+                        SizedBox(height: isTablet ? 180.h : 132.h),
                       ],
                     ),
                   ),
@@ -45,17 +49,20 @@ class StoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cardHeight = ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320);
+    final borderRadius = ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20);
+    
     return Container(
-      height: 256.h,
+      height: cardHeight.h,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(borderRadius.r),
         border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 20),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(borderRadius.r),
         child: Stack(
           children: [
             Positioned.fill(

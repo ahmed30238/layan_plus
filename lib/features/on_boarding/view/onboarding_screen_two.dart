@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/on_boarding/view/widgets/skip_btn.dart';
 
 import '../../../core/images/images.dart';
+import '../../../core/utils/responsive_helper.dart';
 
 class OnboardingScreenTwo extends StatelessWidget {
   final VoidCallback onNext;
@@ -18,16 +19,18 @@ class OnboardingScreenTwo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = ResponsiveHelper.isTablet(context);
+    
     return Container(
       color: const Color(0xFF0A0C1A),
       child: Stack(
         children: [
           // Decorative background elements
           Positioned(
-            top: -50.h,
-            left: -100.w,
+            top: -ResponsiveHelper.getResponsiveValue(context, mobile: 50, tablet: 70).h,
+            left: -ResponsiveHelper.getResponsiveValue(context, mobile: 100, tablet: 150).w,
             child: Container(
-              width: 288.w,
+              width: ResponsiveHelper.getResponsiveValue(context, mobile: 288, tablet: 360).w,
               height: 288.h,
               decoration: BoxDecoration(
                 color: const Color(0xFFF4D125).withValues(alpha: 0.1),

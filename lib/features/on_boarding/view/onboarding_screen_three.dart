@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/images/images.dart';
+import '../../../core/utils/responsive_helper.dart';
 
 class OnboardingScreenThree extends StatelessWidget {
   final VoidCallback onStart;
@@ -16,17 +17,19 @@ class OnboardingScreenThree extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = ResponsiveHelper.isTablet(context);
+    
     return Container(
       color: const Color(0xFF0A0A1A),
       child: Stack(
         children: [
           // Decorative glow backgrounds
           Positioned(
-            top: -80.h,
-            right: -80.w,
+            top: -ResponsiveHelper.getResponsiveValue(context, mobile: 80, tablet: 100).h,
+            right: -ResponsiveHelper.getResponsiveValue(context, mobile: 80, tablet: 120).w,
             child: Container(
-              width: 256.w,
-              height: 256.h,
+              width: ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320).w,
+              height: ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320).h,
               decoration: BoxDecoration(
                 color: const Color(0xFFF4D125).withValues(alpha: 0.2),
                 shape: BoxShape.circle,

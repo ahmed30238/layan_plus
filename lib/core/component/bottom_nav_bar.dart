@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../features/layout/view_model/bottom_nav_bar_cubit.dart';
+import '../utils/responsive_helper.dart';
 
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -19,18 +20,18 @@ class BottomNavBar extends StatelessWidget {
     final cubit = context.read<BottomNavCubit>();
 
     return Positioned(
-      bottom: 24.h,
-      left: 16.w,
-      right: 16.w,
+      bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32),
+      left: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32),
+      right: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(24.r),
+        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).r),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
-            height: 72.h,
+            height: ResponsiveHelper.getResponsiveValue(context, mobile: 72, tablet: 80),
             decoration: BoxDecoration(
               color: const Color(0xFF0B1D45).withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(24.r),
+              borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).r),
               border: Border.all(
                 color: Colors.white.withValues(alpha: 0.1),
               ),
@@ -92,16 +93,16 @@ class _NavItem extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
-        padding: EdgeInsets.all(10.w),
+        padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 14).w),
         decoration: BoxDecoration(
           color: isActive
               ? const Color(0xFFFFC107).withValues(alpha: 0.2)
               : Colors.transparent,
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 14, tablet: 18).r),
         ),
         child: Icon(
           icon,
-          size: 24.sp,
+          size: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).sp,
           color: isActive
               ? const Color(0xFFFFC107)
               : Colors.grey.shade400,

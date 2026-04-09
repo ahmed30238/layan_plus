@@ -5,12 +5,15 @@ import 'package:layan_plus/features/profile_selection_screen/view/widgets/profil
 import 'package:layan_plus/features/profile_selection_screen/view/widgets/student_card.dart';
 
 import '../../../core/extensions/num.dart';
+import '../../../core/utils/responsive_helper.dart';
 
 class ProfileSelectionScreen extends StatelessWidget {
   const ProfileSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = ResponsiveHelper.isTablet(context);
+    
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(

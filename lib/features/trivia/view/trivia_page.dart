@@ -8,6 +8,8 @@ import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_state.dart';
 
 import '../../../core/component/back_button.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/spacing.dart';
 import '../../parent_dashboard/view/parent_dashboard_view.dart';
 import 'widgets/animated_background.dart';
 import 'widgets/glass_container.dart';
@@ -52,14 +54,16 @@ class TriviaPage extends StatelessWidget {
                         builder: (context, state) {
                           final cubit = context.read<TriviaCubit>();
                           return Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 24.w),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                            ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 // Points display
                                 _buildPointsDisplay(cubit.totalPoints),
 
-                                SizedBox(height: 48.h),
+                                SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 64).h),
 
                                 // Question card
                                 _buildQuestionCard(context, cubit),

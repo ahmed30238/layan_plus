@@ -8,6 +8,7 @@ import 'dart:ui';
 import 'package:layan_plus/features/challenge_arena/view/widgets/challenge_card.dart';
 
 import '../../../core/routing/routes.dart';
+import '../../../core/utils/responsive_helper.dart';
 
 class ChallengeArenaScreen extends StatelessWidget {
   const ChallengeArenaScreen({super.key});
@@ -16,6 +17,7 @@ class ChallengeArenaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final userName = UserData().userName ?? 'مستخدم';
     final userAvatar = UserData().userAvatar;
+    final isTablet = ResponsiveHelper.isTablet(context);
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -24,11 +26,11 @@ class ChallengeArenaScreen extends StatelessWidget {
           child: Stack(
             children: [
               Positioned(
-                top: 80.h,
-                right: -40.w,
+                top: ResponsiveHelper.getResponsiveValue(context, mobile: 80, tablet: 100).h,
+                right: -ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 60).w,
                 child: Container(
-                  width: 300.w,
-                  height: 300.h,
+                  width: ResponsiveHelper.getResponsiveValue(context, mobile: 300, tablet: 400).w,
+                  height: ResponsiveHelper.getResponsiveValue(context, mobile: 300, tablet: 400).h,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
@@ -45,8 +47,8 @@ class ChallengeArenaScreen extends StatelessWidget {
                 ),
               ),
               Positioned(
-                bottom: 160.h,
-                left: -40.w,
+                bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 160, tablet: 200).h,
+                left: -ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 60).w,
                 child: Container(
                   width: 250.w,
                   height: 250.h,

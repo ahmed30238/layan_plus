@@ -7,6 +7,8 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
 
 import '../../../../../core/routing/routes.dart';
+import '../../../../../core/utils/responsive_helper.dart';
+import '../../../../../core/utils/spacing.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -25,6 +27,8 @@ class _LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isTablet = ResponsiveHelper.isTablet(context);
+    
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (_, current) =>
       current is LoginSuccessState ||
@@ -38,29 +42,31 @@ class _LoginView extends StatelessWidget {
             _buildGlowCircle(
               top: -96.h,
               left: -96.w,
-              size: 256,
+              size: ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320),
               color: const Color(0xFFFFC107),
             ),
             _buildGlowCircle(
               top: MediaQuery.sizeOf(context).height * 0.5,
               right: -96.w,
-              size: 320,
+              size: ResponsiveHelper.getResponsiveValue(context, mobile: 320, tablet: 400),
               color: Colors.blue,
             ),
             _buildBackButton(context),
             Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                padding: EdgeInsets.symmetric(
+                  horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     const _LoginCard(),
-                    SizedBox(height: 48.h),
+                    Spacing.verticalXL(),
                     Text(
                       '© 2026 LAYAN+ | جميع الحقوق محفوظة',
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: 10.sp,
+                        fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 12).sp,
                         letterSpacing: 2,
                       ),
                     ),

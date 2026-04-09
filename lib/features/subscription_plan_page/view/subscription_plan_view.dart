@@ -7,6 +7,8 @@ import 'package:layan_plus/features/subscription_plan_page/model/get_subscriptio
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_state.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/utils/spacing.dart';
 
 class SubscriptionPlansPage extends StatefulWidget {
   const SubscriptionPlansPage({super.key});
@@ -31,109 +33,165 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
       body: Directionality(
         textDirection: TextDirection.rtl,
         child: SafeArea(
-          child: Column(
-            children: [
-              _buildHeader(),
-              Expanded(
-                child: BlocBuilder<SubscriptionCubit, SubscriptionState>(
-                  builder: (context, state) {
-                    if (state is SubscriptionPlansListLoadingState) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFFFFC107),
-                        ),
-                      );
-                    }
-
-                    if (state is SubscriptionPlansListErrorState) {
-                      return Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.error_outline,
-                              color: Colors.red,
-                              size: 48.sp,
-                            ),
-                            SizedBox(height: 16.h),
-                            Text(
-                              'حدث خطأ في تحميل الخطط',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16.sp,
-                              ),
-                            ),
-                            SizedBox(height: 16.h),
-                            GestureDetector(
-                              onTap: () {
-                                context.read<SubscriptionCubit>().getSubscriptionPlansList();
-                              },
-                              child: Container(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 24.w,
-                                  vertical: 12.h,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFFFC107),
-                                  borderRadius: BorderRadius.circular(12.r),
-                                ),
-                                child: Text(
-                                  'إعادة المحاولة',
-                                  style: TextStyle(
-                                    color: const Color(0xFF050D1F),
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-
-                    final plans = context.read<SubscriptionCubit>().subscriptionPlansListModel?.results ?? [];
-                    
-                    if (plans.isEmpty) {
-                      return Center(
-                        child: Text(
-                          'لا توجد خطط اشتراك حالياً',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
-                            fontSize: 16.sp,
-                          ),
-                        ),
-                      );
-                    }
-
-                    return SingleChildScrollView(
-                      physics: const BouncingScrollPhysics(),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 24.w),
-                        child: Column(
-                          children: [
-                            SizedBox(height: 24.h),
-                            _buildTitle(),
-                            SizedBox(height: 48.h),
-                            _buildToggleSwitch(),
-                            SizedBox(height: 48.h),
-                            ...plans.map((plan) => Padding(
-                              padding: EdgeInsets.only(bottom: 24.h),
-                              child: _buildPlanCard(plan),
-                            )),
-                            SizedBox(height: 48.h),
-                            _buildFooter(),
-                            SizedBox(height: 32.h),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
+          child: ResponsiveHelper.isTablet(context)
+              ? _buildTabletLayout()
+              : _buildMobileLayout(),
         ),
       ),
+    );
+  }
+
+  Widget _buildTabletLayout() {
+    return Column(
+      children: [
+        _buildHeader(),
+        Expanded(
+          child: _buildPlansContent(isTablet: true),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMobileLayout() {
+    return Column(
+      children: [
+        _buildHeader(),
+        Expanded(
+          child: _buildPlansContent(isTablet: false),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildPlansContent({required bool isTablet}) {
+    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+      builder: (context, state) {
+        if (state is SubscriptionPlansListLoadingState) {
+          return const Center(
+            child: CircularProgressIndicator(
+              color: Color(0xFFFFC107),
+            ),
+          );
+        }
+
+        if (state is SubscriptionPlansListErrorState) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  color: Colors.red,
+                  size: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 56).sp,
+                ),
+                Spacing.verticalM(),
+                Text(
+                  'حدث خطأ في تحميل الخطط',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20).sp,
+                  ),
+                ),
+                Spacing.verticalM(),
+                GestureDetector(
+                  onTap: () {
+                    context.read<SubscriptionCubit>().getSubscriptionPlansList();
+                  },
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).w,
+                      vertical: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFC107),
+                      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).r),
+                    ),
+                    child: Text(
+                      'إعادة المحاولة',
+                      style: TextStyle(
+                        color: const Color(0xFF050D1F),
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        final plans = context.read<SubscriptionCubit>().subscriptionPlansListModel?.results ?? [];
+        
+        if (plans.isEmpty) {
+          return Center(
+            child: Text(
+              'لا توجد خطط اشتراك حالياً',
+              style: TextStyle(
+                color: Colors.white.withValues(alpha: 0.7),
+                fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20).sp,
+              ),
+            ),
+          );
+        }
+
+        return _buildPlansList(plans, isTablet);
+      },
+    );
+  }
+
+  Widget _buildPlansList(List<Result> plans, bool isTablet) {
+    final horizontalPadding = ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48);
+    final isGrid = isTablet && plans.length > 2;
+    
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: horizontalPadding.w),
+        child: isGrid ? _buildGridLayout(plans) : _buildListLayout(plans),
+      ),
+    );
+  }
+
+  Widget _buildListLayout(List<Result> plans) {
+    return Column(
+      children: [
+        Spacing.verticalL(),
+        _buildTitle(),
+        Spacing.verticalXL(),
+        _buildToggleSwitch(),
+        Spacing.verticalXL(),
+        ...plans.map((plan) => Padding(
+          padding: EdgeInsets.only(bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).h),
+          child: _buildPlanCard(plan),
+        )),
+        Spacing.verticalXL(),
+        _buildFooter(),
+        Spacing.verticalL(),
+      ],
+    );
+  }
+
+  Widget _buildGridLayout(List<Result> plans) {
+    return Column(
+      children: [
+        Spacing.verticalL(),
+        _buildTitle(),
+        Spacing.verticalXL(),
+        _buildToggleSwitch(),
+        Spacing.verticalXL(),
+        Wrap(
+          spacing: ResponsiveHelper.getResponsiveValue(context, mobile: 0, tablet: 24).w,
+          runSpacing: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).h,
+          alignment: WrapAlignment.center,
+          children: plans.map((plan) => SizedBox(
+            width: ResponsiveHelper.getResponsiveValue(context, mobile: double.infinity, tablet: 300),
+            child: _buildPlanCard(plan),
+          )).toList(),
+        ),
+        Spacing.verticalXL(),
+        _buildFooter(),
+        Spacing.verticalL(),
+      ],
     );
   }
 

@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/on_boarding/view/widgets/skip_btn.dart';
 
 import '../../../core/images/images.dart';
+import '../../../core/utils/responsive_helper.dart';
+import '../../../core/utils/spacing.dart';
 
 class OnboardingScreenOne extends StatelessWidget {
   final VoidCallback onNext;
@@ -33,11 +35,15 @@ class OnboardingScreenOne extends StatelessWidget {
             children: [
               // Top bar
               Padding(
-                padding: EdgeInsets.only(top: 48.h, left: 24.w, right: 24.w),
+                padding: EdgeInsets.only(
+                  top: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 64).h,
+                  left: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                  right: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Image.asset(MyImages.logo(), width: 30.w, height: 30.h),
+                    Image.asset(MyImages.logo(), width: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).w, height: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).h),
 
                     SkipBtn(onSkip: onSkip),
                   ],

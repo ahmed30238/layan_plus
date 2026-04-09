@@ -8,6 +8,8 @@ import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/prophet_competition_footer.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/prophet_competition_header.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/prophet_competition_question_card.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/utils/spacing.dart';
 
 import '../view_model/quiz_cubit.dart';
 import '../view_model/quiz_state.dart';
@@ -88,11 +90,13 @@ class _QuizQuestionView extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                    ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SizedBox(height: 40.h),
+                        SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 56).h),
                         // Question card
                         BlocBuilder<QuizCubit, QuizState>(
                           builder: (context, state) {

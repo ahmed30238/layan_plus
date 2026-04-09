@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
+import 'package:layan_plus/core/utils/responsive_helper.dart';
 import '../quiz_overlay/view/quiz_overlay.dart';
 
 // ---------------------------------------------------------------------------
@@ -394,11 +395,13 @@ class _SinglePageWidget extends StatelessWidget {
           ),
           if (text.isNotEmpty)
             Container(
-              padding: EdgeInsets.only(top: 16.h),
+              padding: EdgeInsets.only(
+                top: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24).h,
+              ),
               child: Text(
                 text,
                 style: TextStyle(
-                  fontSize: 16.sp,
+                  fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20).sp,
                   height: 1.6,
                   color: Colors.white.withValues(alpha: 0.9),
                 ),
