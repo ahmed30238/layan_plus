@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import '../quiz_overlay/view/quiz_overlay.dart';
 
@@ -400,8 +401,8 @@ class _SinglePageWidget extends StatelessWidget {
               ),
               child: Text(
                 text,
-                style: TextStyle(
-                  fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20).sp,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20),
                   height: 1.6,
                   color: Colors.white.withValues(alpha: 0.9),
                 ),
@@ -573,10 +574,9 @@ class _PageNumberBadge extends StatelessWidget {
           ),
           child: Text(
             '$pageNumber',
-            style: TextStyle(
-              fontSize: 11.sp,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 11,
               color: Colors.white.withValues(alpha: 0.7),
-              fontWeight: FontWeight.w500,
             ),
           ),
         ),
@@ -715,18 +715,17 @@ class _StoryIndicator extends StatelessWidget {
               SizedBox(width: 8.w),
               Text(
                 title,
-                style: TextStyle(
-                  fontSize: 13.sp,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 13,
                   color: Colors.white,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
               if (totalSpreads > 0) ...[
                 SizedBox(width: 8.w),
                 Text(
                   '${currentPage + 1}/$totalSpreads',
-                  style: TextStyle(
-                    fontSize: 11.sp,
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 11,
                     color: Colors.white.withValues(alpha: 0.5),
                   ),
                 ),
@@ -763,10 +762,9 @@ class _LogoutButton extends StatelessWidget {
               children: [
                 Text(
                   'خروج',
-                  style: TextStyle(
-                    fontSize: 13.sp,
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 13,
                     color: Colors.white,
-                    fontWeight: FontWeight.w400,
                   ),
                 ),
                 SizedBox(width: 6.w),
@@ -853,8 +851,8 @@ class GlassFooter extends StatelessWidget {
                         SizedBox(width: 6.w),
                         Text(
                           '1×',
-                          style: TextStyle(
-                            fontSize: 12.sp,
+                          style: MainTextStyle.regularTextStyle(
+                            fontSize: 12,
                             color: Colors.white.withValues(alpha: 0.5),
                           ),
                         ),
@@ -864,9 +862,8 @@ class GlassFooter extends StatelessWidget {
                       children: [
                         Text(
                           'اقرأ لي',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w500,
+                          style: MainTextStyle.mediumTextStyle(
+                            fontSize: 12,
                             color: Colors.white,
                           ),
                         ),
@@ -890,10 +887,9 @@ class GlassFooter extends StatelessWidget {
                       width: 42.w,
                       child: Text(
                         currentTime,
-                        style: TextStyle(
-                          fontSize: 11.sp,
+                        style: MainTextStyle.regularTextStyle(
+                          fontSize: 11,
                           color: Colors.white.withValues(alpha: 0.55),
-                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ),
@@ -915,10 +911,9 @@ class GlassFooter extends StatelessWidget {
                       child: Text(
                         totalTime,
                         textAlign: TextAlign.end,
-                        style: TextStyle(
-                          fontSize: 11.sp,
+                        style: MainTextStyle.regularTextStyle(
+                          fontSize: 11,
                           color: Colors.white.withValues(alpha: 0.55),
-                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ),

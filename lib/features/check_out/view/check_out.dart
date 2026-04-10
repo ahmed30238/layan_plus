@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class CheckoutPage extends StatelessWidget {
   const CheckoutPage({super.key});
@@ -52,12 +53,10 @@ class CheckoutPage extends StatelessWidget {
                   ),
                   title: Text(
                     loc.checkout,
-                    style: TextStyle(
-                      fontFamily: 'Manrope',
+                    style: MainTextStyle.boldTextStyle(
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      color: const Color(0xFFe9c400),
                       letterSpacing: -0.5,
-                      color: Color(0xFFe9c400),
                     ),
                   ),
                   actions: [
@@ -138,19 +137,18 @@ class CheckoutPage extends StatelessWidget {
                             borderRadius: BorderRadius.circular(9999),
                           ),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
                               'لقد قمت بالتحويل',
-                              style: TextStyle(
-                                fontFamily: 'Manrope',
+                              style: MainTextStyle.boldTextStyle(
                                 fontSize: 18,
-                                fontWeight: FontWeight.w800,
+                                color: const Color(0xFF3a3000),
                               ),
                             ),
-                            SizedBox(width: 12),
-                            Icon(Icons.check_circle, size: 24),
+                            const SizedBox(width: 12),
+                            const Icon(Icons.check_circle, size: 24),
                           ],
                         ),
                       ),
@@ -173,38 +171,32 @@ class TotalAmountDisplay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Text(
+        Text(
           'إجمالي المبلغ',
-          style: TextStyle(
-            fontFamily: 'Manrope',
+          style: MainTextStyle.mediumTextStyle(
             fontSize: 12,
-            fontWeight: FontWeight.w600,
+            color: const Color(0xFF999077),
             letterSpacing: 2,
-            color: Color(0xFF999077),
           ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         RichText(
-          text: const TextSpan(
+          text: TextSpan(
             children: [
               TextSpan(
                 text: '688.85 ',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
+                style: MainTextStyle.boldTextStyle(
                   fontSize: 48,
-                  fontWeight: FontWeight.w800,
+                  color: const Color(0xFFffd700),
                   letterSpacing: -1.5,
-                  color: Color(0xFFffd700),
                 ),
               ),
               TextSpan(
                 text: 'SAR',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
+                style: MainTextStyle.boldTextStyle(
                   fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFffd700),
+                  color: const Color(0xFFffd700),
                 ),
               ),
             ],
@@ -267,13 +259,11 @@ class OrderSummarySection extends StatelessWidget {
                           size: 24,
                         ),
                         const SizedBox(width: 8),
-                        const Text(
+                        Text(
                           'ملخص الطلب',
-                          style: TextStyle(
-                            fontFamily: 'Manrope',
+                          style: MainTextStyle.boldTextStyle(
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFFffe16d),
+                            color: const Color(0xFFffe16d),
                           ),
                         ),
                       ],
@@ -327,20 +317,17 @@ class OrderItemRow extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontFamily: 'BeVietnamPro',
+                style: MainTextStyle.boldTextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFdbe1ff),
+                  color: const Color(0xFFdbe1ff),
                 ),
               ),
               const SizedBox(height: 4),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  fontFamily: 'BeVietnamPro',
+                style: MainTextStyle.regularTextStyle(
                   fontSize: 12,
-                  color: Color(0xFFd0c6ab),
+                  color: const Color(0xFFd0c6ab),
                 ),
               ),
             ],
@@ -349,11 +336,9 @@ class OrderItemRow extends StatelessWidget {
         const SizedBox(width: 16),
         Text(
           price,
-          style: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+          style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFFffe16d),
+            color: const Color(0xFFffe16d),
           ),
         ),
       ],
@@ -374,18 +359,16 @@ class DiscountRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+          style: MainTextStyle.regularTextStyle(
             fontSize: 14,
-            color: Color(0xFFd0c6ab),
+            color: const Color(0xFFd0c6ab),
           ),
         ),
         Text(
           amount,
-          style: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+          style: MainTextStyle.regularTextStyle(
             fontSize: 14,
-            color: Color(0xFFffb4ab),
+            color: const Color(0xFFffb4ab),
           ),
         ),
       ],
@@ -406,18 +389,16 @@ class TaxRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+          style: MainTextStyle.regularTextStyle(
             fontSize: 14,
-            color: Color(0xFFd0c6ab),
+            color: const Color(0xFFd0c6ab),
           ),
         ),
         Text(
           amount,
-          style: const TextStyle(
-            fontFamily: 'BeVietnamPro',
+          style: MainTextStyle.regularTextStyle(
             fontSize: 14,
-            color: Color(0xFFd0c6ab),
+            color: const Color(0xFFd0c6ab),
           ),
         ),
       ],
@@ -458,10 +439,8 @@ class DiscountCodeInput extends StatelessWidget {
               ),
               child: Text(
                 loc.activate,
-                style: const TextStyle(
-                  fontFamily: 'Manrope',
+                style: MainTextStyle.boldTextStyle(
                   fontSize: 12,
-                  fontWeight: FontWeight.bold,
                 ),
               ),
             ),
@@ -469,17 +448,15 @@ class DiscountCodeInput extends StatelessWidget {
           Expanded(
             child: TextField(
               textAlign: TextAlign.right,
-              style: const TextStyle(
-                fontFamily: 'BeVietnamPro',
+              style: MainTextStyle.regularTextStyle(
                 fontSize: 14,
-                color: Color(0xFFdbe1ff),
+                color: const Color(0xFFdbe1ff),
               ),
               decoration: InputDecoration(
                 hintText: loc.discountCode,
-                hintStyle: TextStyle(
-                  fontFamily: 'BeVietnamPro',
+                hintStyle: MainTextStyle.regularTextStyle(
                   fontSize: 14,
-                  color: Color(0xFFd0c6ab),
+                  color: const Color(0xFFd0c6ab),
                 ),
                 border: InputBorder.none,
                 contentPadding: EdgeInsets.symmetric(horizontal: 24),
@@ -530,13 +507,11 @@ class PaymentDetailsSection extends StatelessWidget {
                       size: 24,
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                    Text(
                       'تفاصيل التحويل البنكي',
-                      style: TextStyle(
-                        fontFamily: 'Manrope',
+                      style: MainTextStyle.boldTextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFFffe16d),
+                        color: const Color(0xFFffe16d),
                       ),
                     ),
                   ],
@@ -592,12 +567,10 @@ class PaymentDetailRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontFamily: 'Manrope',
+          style: MainTextStyle.mediumTextStyle(
             fontSize: 10,
-            fontWeight: FontWeight.w600,
+            color: const Color(0xFFd0c6ab),
             letterSpacing: 1,
-            color: Color(0xFFd0c6ab),
           ),
         ),
         const SizedBox(height: 8),
@@ -607,11 +580,9 @@ class PaymentDetailRow extends StatelessWidget {
             Expanded(
               child: Text(
                 value,
-                style: const TextStyle(
-                  fontFamily: 'BeVietnamPro',
+                style: MainTextStyle.boldTextStyle(
                   fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFFdbe1ff),
+                  color: const Color(0xFFdbe1ff),
                 ),
               ),
             ),
@@ -644,16 +615,15 @@ class QRCodeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        QRCodeContainer(),
+        const QRCodeContainer(),
         SizedBox(height: 16),
         Text(
           'امسح الكود عبر تطبيق البنك الخاص بك لإتمام عملية التحويل بسرعة',
-          style: TextStyle(
-            fontFamily: 'BeVietnamPro',
+          style: MainTextStyle.regularTextStyle(
             fontSize: 12,
-            color: Color(0xFFd0c6ab),
+            color: const Color(0xFFd0c6ab),
             height: 1.5,
           ),
           textAlign: TextAlign.center,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/home_page/view/widgets/features_section.dart';
 import 'package:layan_plus/features/home_page/view/widgets/header.dart';
 import 'package:layan_plus/features/home_page/view/widgets/hero_section.dart';
@@ -112,9 +113,8 @@ class StoryCard extends StatelessWidget {
                           ),
                           child: Text(
                             'قصة تفاعلية',
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              fontWeight: FontWeight.bold,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 10,
                               color: Colors.white,
                             ),
                           ),
@@ -122,9 +122,8 @@ class StoryCard extends StatelessWidget {
                         SizedBox(height: 8.h),
                         Text(
                           'غابة الأسرار',
-                          style: TextStyle(
-                            fontSize: 22.sp,
-                            fontWeight: FontWeight.bold,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 22,
                             color: Colors.white,
                           ),
                         ),
@@ -139,24 +138,25 @@ class StoryCard extends StatelessWidget {
                             SizedBox(width: 4.w),
                             Text(
                               '15 دقيقة',
-                              style: TextStyle(
-                                fontSize: 11.sp,
+                              style: MainTextStyle.mediumTextStyle(
+                                fontSize: 11,
                                 color: Colors.green.shade100,
-                                fontWeight: FontWeight.w500,
                               ),
                             ),
                             SizedBox(width: 8.w),
                             Text(
                               '•',
-                              style: TextStyle(color: Colors.green.shade100),
+                              style: MainTextStyle.regularTextStyle(
+                                fontSize: 11,
+                                color: Colors.green.shade100,
+                              ),
                             ),
                             SizedBox(width: 8.w),
                             Text(
                               'استكشاف الطبيعة',
-                              style: TextStyle(
-                                fontSize: 11.sp,
+                              style: MainTextStyle.mediumTextStyle(
+                                fontSize: 11,
                                 color: Colors.green.shade100,
-                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
@@ -232,16 +232,18 @@ class FeatureCard extends StatelessWidget {
           SizedBox(height: 12.h),
           Text(
             title,
-            style: TextStyle(
-              fontSize: 13.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 13,
               color: Colors.white,
             ),
           ),
           SizedBox(height: 4.h),
           Text(
             subtitle,
-            style: TextStyle(fontSize: 10.sp, color: Colors.grey.shade400),
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 10,
+              color: Colors.grey.shade400,
+            ),
           ),
         ],
       ),
@@ -295,11 +297,15 @@ class NavItem extends StatelessWidget {
         SizedBox(height: 6.h),
         Text(
           label,
-          style: TextStyle(
-            fontSize: 10.sp,
-            fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
-            color: isActive ? const Color(0xFFFFC600) : Colors.grey.shade400,
-          ),
+          style: isActive
+              ? MainTextStyle.boldTextStyle(
+                  fontSize: 10,
+                  color: const Color(0xFFFFC600),
+                )
+              : MainTextStyle.mediumTextStyle(
+                  fontSize: 10,
+                  color: Colors.grey.shade400,
+                ),
         ),
       ],
     );

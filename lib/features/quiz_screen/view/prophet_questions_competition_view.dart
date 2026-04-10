@@ -11,6 +11,7 @@ import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../view_model/quiz_cubit.dart';
 import '../view_model/quiz_state.dart';
@@ -42,7 +43,10 @@ class ProphetsQuestionCompetitionView extends StatelessWidget {
                     SizedBox(height: 16.h),
                     Text(
                       loc.errorLoadingQuestions,
-                      style: TextStyle(fontSize: 18.sp, color: Colors.white),
+                      style: MainTextStyle.regularTextStyle(
+                        fontSize: 18,
+                        color: Colors.white,
+                      ),
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 24.h),
@@ -188,9 +192,8 @@ class _QuizResultView extends StatelessWidget {
                         children: [
                           Text(
                             loc.finalScore,
-                            style: TextStyle(
-                              fontSize: 28.sp,
-                              fontWeight: FontWeight.w900,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 28,
                               color: Colors.white,
                             ),
                           ),
@@ -199,10 +202,10 @@ class _QuizResultView extends StatelessWidget {
                           // Total score
                           Text(
                             '${cubit.score}',
-                            style: TextStyle(
-                              fontSize: 64.sp,
-                              fontWeight: FontWeight.w900,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 64,
                               color: const Color(0xFFFACC15),
+                            ).copyWith(
                               shadows: [
                                 Shadow(
                                   color: const Color(
@@ -216,9 +219,8 @@ class _QuizResultView extends StatelessWidget {
 
                           Text(
                             loc.pointsPlural,
-                            style: TextStyle(
-                              fontSize: 18.sp,
-                              fontWeight: FontWeight.w500,
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 18,
                               color: const Color(0xFF9CA3AF),
                             ),
                           ),
@@ -270,9 +272,8 @@ class _QuizResultView extends StatelessWidget {
                               SizedBox(width: 8.w),
                               Text(
                                 loc.restartQuiz,
-                                style: TextStyle(
-                                  fontSize: 16.sp,
-                                  fontWeight: FontWeight.w700,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 16,
                                 ),
                               ),
                             ],
@@ -306,9 +307,8 @@ class _QuizResultView extends StatelessWidget {
                               SizedBox(width: 8.w),
                               Text(
                                 loc.exit,
-                                style: TextStyle(
-                                  fontSize: 16.sp,
-                                  fontWeight: FontWeight.w700,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 16,
                                 ),
                               ),
                             ],
@@ -377,17 +377,15 @@ class _QuizResultView extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.w500,
+          style: MainTextStyle.mediumTextStyle(
+            fontSize: 16,
             color: const Color(0xFF9CA3AF),
           ),
         ),
         Text(
           value,
-          style: TextStyle(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.w900,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 20,
             color: color,
           ),
         ),

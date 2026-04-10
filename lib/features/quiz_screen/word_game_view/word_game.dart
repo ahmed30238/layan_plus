@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/quiz_screen/word_game_view/widgets/glass_button.dart';
 import 'package:layan_plus/features/quiz_screen/word_game_view/widgets/glass_card.dart';
 
@@ -91,19 +92,17 @@ class WordGameView extends StatelessWidget {
                               children: [
                                 Text(
                                   '${cubit.totalQuestions} /',
-                                  style: TextStyle(
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 14,
                                     color: Colors.white.withValues(alpha: 0.6),
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
                                   '${cubit.correctAnswers}',
-                                  style: TextStyle(
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 14,
                                     color: Colors.white,
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ],
@@ -134,18 +133,17 @@ class WordGameView extends StatelessWidget {
                               children: [
                                 Text(
                                   'النقاط',
-                                  style: TextStyle(
+                                  style: MainTextStyle.regularTextStyle(
+                                    fontSize: 14,
                                     color: Colors.white.withValues(alpha: 0.6),
-                                    fontSize: 14.sp,
                                   ),
                                 ),
                                 SizedBox(height: 4.h),
                                 Text(
                                   '${cubit.totalScore}',
-                                  style: TextStyle(
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 48,
                                     color: const Color(0xFFFFB800),
-                                    fontSize: 48.sp,
-                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ],
@@ -196,19 +194,18 @@ class WordGameView extends StatelessWidget {
                                       RichText(
                                         textDirection: TextDirection.rtl,
                                         text: TextSpan(
-                                          style: TextStyle(
-                                            fontSize: 24.sp,
-                                            fontWeight: FontWeight.bold,
+                                          style: MainTextStyle.boldTextStyle(
+                                            fontSize: 24,
                                             color: Colors.white,
-                                            fontFamily: 'Tajawal',
                                             letterSpacing: 0.5,
                                           ),
                                           children: [
                                             const TextSpan(text: 'صل بين: '),
                                             TextSpan(
                                               text: cubit.getCurrentWord(),
-                                              style: const TextStyle(
-                                                color: Color(0xFFFFB800),
+                                              style: MainTextStyle.boldTextStyle(
+                                                fontSize: 24,
+                                                color: const Color(0xFFFFB800),
                                               ),
                                             ),
                                           ],
@@ -233,23 +230,19 @@ class WordGameView extends StatelessWidget {
                                               child: cubit.isAnswerRevealed
                                                   ? Text(
                                                       cubit.getCurrentAnswer(),
-                                                      style: TextStyle(
+                                                      style: MainTextStyle.boldTextStyle(
+                                                        fontSize: 20,
                                                         color: Colors.white,
-                                                        fontSize: 20.sp,
-                                                        fontWeight:
-                                                            FontWeight.bold,
                                                       ),
                                                     )
                                                   : Text(
                                                       '؟؟؟',
-                                                      style: TextStyle(
+                                                      style: MainTextStyle.boldTextStyle(
+                                                        fontSize: 20,
                                                         color: Colors.white
                                                             .withValues(
                                                               alpha: 0.4,
                                                             ),
-                                                        fontSize: 20.sp,
-                                                        fontWeight:
-                                                            FontWeight.bold,
                                                         letterSpacing: 4,
                                                       ),
                                                     ),
@@ -264,10 +257,9 @@ class WordGameView extends StatelessWidget {
                                               isActive: true,
                                               child: Text(
                                                 cubit.getCurrentWord(),
-                                                style: TextStyle(
+                                                style: MainTextStyle.boldTextStyle(
+                                                  fontSize: 20,
                                                   color: Colors.white,
-                                                  fontSize: 20.sp,
-                                                  fontWeight: FontWeight.bold,
                                                 ),
                                               ),
                                             ),
@@ -318,10 +310,9 @@ class WordGameView extends StatelessWidget {
                             children: [
                               Text(
                                 'التالي',
-                                style: TextStyle(
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 20,
                                   color: const Color(0xFF020C1F),
-                                  fontSize: 20.sp,
-                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                               SizedBox(width: 8.w),

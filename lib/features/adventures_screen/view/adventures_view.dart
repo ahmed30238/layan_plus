@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/adventures_screen/adventures_models/get_adventures_list_model.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
@@ -80,9 +81,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                 Text(
                                   cubit.adventuresListError ??
                                       'حدث خطأ غير متوقع',
-                                  style: TextStyle(
+                                  style: MainTextStyle.regularTextStyle(
+                                    fontSize: 14,
                                     color: Colors.white,
-                                    fontSize: 14.sp,
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
@@ -99,10 +100,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                   onPressed: () => cubit.getAdventuresList(),
                                   child: Text(
                                     'إعادة المحاولة',
-                                    style: TextStyle(
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 14,
                                       color: Colors.black,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 14.sp,
                                     ),
                                   ),
                                 ),
@@ -124,9 +124,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                           child: Center(
                             child: Text(
                               'لا توجد مغامرات متاحة حالياً',
-                              style: TextStyle(
+                              style: MainTextStyle.regularTextStyle(
+                                fontSize: 14,
                                 color: const Color(0xFF9CA3AF),
-                                fontSize: 14.sp,
                               ),
                             ),
                           ),
@@ -234,27 +234,17 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                   children: [
                                     Text(
                                       adventure.title?.ar ?? '',
-                                      style: TextStyle(
-                                        fontSize: 20.sp,
-                                        fontWeight: FontWeight.w800,
+                                      style: MainTextStyle.boldTextStyle(
+                                        fontSize: 20,
                                         color: Colors.white,
-                                        shadows: [
-                                          Shadow(
-                                            color: Colors.black.withValues(
-                                              alpha: 0.3,
-                                            ),
-                                            blurRadius: 4.r,
-                                          ),
-                                        ],
                                       ),
                                     ),
                                     if (adventure.subtitle?.ar != null) ...[
                                       SizedBox(height: 4.h),
                                       Text(
                                         adventure.subtitle!.ar!,
-                                        style: TextStyle(
-                                          fontSize: 10.sp,
-                                          fontWeight: FontWeight.w700,
+                                        style: MainTextStyle.boldTextStyle(
+                                          fontSize: 10,
                                           color: const Color(0xFFD1D5DB),
                                           letterSpacing: 2,
                                         ),
@@ -284,9 +274,8 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                   ),
                                   child: Text(
                                     '${adventure.storyCount} قصة',
-                                    style: TextStyle(
-                                      fontSize: 11.sp,
-                                      fontWeight: FontWeight.w700,
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 11,
                                       color: const Color(0xFFFBBF24),
                                     ),
                                   ),
@@ -301,20 +290,17 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                             children: [
                               Text(
                                 '%${adventure.progress ?? 0}',
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w700,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
                                   color: const Color(0xFFFBBF24),
-                                  fontFamily: 'Nunito',
                                 ),
                               ),
                               Text(
                                 adventure.completed == true
                                     ? '${loc.completed} ✓'
                                     : loc.completed,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w700,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
                                   color: adventure.completed == true
                                       ? const Color(0xFF10B981)
                                       : Colors.white.withValues(alpha: 0.8),
@@ -461,19 +447,17 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                         children: [
                           Text(
                             'مرحباً يا بطل',
-                            style: TextStyle(
-                              fontSize: 12.sp,
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 12,
                               color: const Color(0xFF9CA3AF),
-                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           SizedBox(height: 2.h),
                           Text(
                             UserData().userName ?? "مستخدم",
-                            style: TextStyle(
-                              fontSize: 14.sp,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 14,
                               color: Colors.white,
-                              fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -497,9 +481,8 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                           SizedBox(width: 8.w),
                           Text(
                             '1,250',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w700,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 14,
                               color: Colors.white,
                             ),
                           ),
@@ -523,12 +506,15 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
       child: _buildGlassInput(
         child: TextField(
           textDirection: TextDirection.rtl,
-          style: TextStyle(color: Colors.white, fontSize: 14.sp),
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 14,
+            color: Colors.white,
+          ),
           decoration: InputDecoration(
             hintText: loc.searchHint,
-            hintStyle: TextStyle(
+            hintStyle: MainTextStyle.regularTextStyle(
+              fontSize: 14,
               color: const Color(0xFF9CA3AF),
-              fontSize: 14.sp,
             ),
             prefixIcon: Padding(
               padding: EdgeInsets.only(left: 16.w),
@@ -561,20 +547,16 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
               children: [
                 TextSpan(
                   text: 'اختر ',
-                  style: TextStyle(
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w800,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 30,
                     color: Colors.white,
-                    fontFamily: 'Almarai',
                   ),
                 ),
                 TextSpan(
                   text: loc.yourAdventure,
-                  style: TextStyle(
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w800,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 30,
                     color: const Color(0xFFFBBF24),
-                    fontFamily: 'Almarai',
                   ),
                 ),
               ],
@@ -583,11 +565,9 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
           SizedBox(height: 8.h),
           Text(
             'Choose Your Adventure',
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.w700,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 18,
               color: const Color(0xFFFBBF24).withValues(alpha: 0.9),
-              fontFamily: 'Nunito',
               letterSpacing: 1,
             ),
           ),
@@ -597,11 +577,10 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
             child: Text(
               'انطلق في رحلة عبر المعرفة. اختر بوابة للبدء في استكشاف التاريخ العريق والتعاليم السامية.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14.sp,
+              style: MainTextStyle.lightTextStyle(
+                fontSize: 14,
                 color: const Color(0xFF9CA3AF),
                 height: 1.5,
-                fontWeight: FontWeight.w300,
               ),
             ),
           ),

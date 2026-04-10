@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/on_boarding/view/widgets/skip_btn.dart';
 
 import '../../../core/images/images.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
 
 class OnboardingScreenTwo extends StatelessWidget {
@@ -198,10 +199,8 @@ class OnboardingScreenTwo extends StatelessWidget {
                       Text(
                         'بناء القيم والأخلاق',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28.sp,
-                          fontWeight: FontWeight.bold,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 28,
                           height: 1.2,
                           letterSpacing: -0.5,
                         ),
@@ -212,10 +211,10 @@ class OnboardingScreenTwo extends StatelessWidget {
                         child: Text(
                           'نركز على تعزيز القيم العائلية وبناء الشخصية للأطفال في بيئة آمنة وملهمة.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
-                            fontSize: 18.sp,
+                          style: MainTextStyle.mediumTextStyle(
+                            fontSize: 18,
                             height: 1.5,
+                            color: Colors.white.withValues(alpha: 0.7),
                           ),
                         ),
                       ),
@@ -291,10 +290,9 @@ class OnboardingScreenTwo extends StatelessWidget {
                           children: [
                             Text(
                               'التالي',
-                              style: TextStyle(
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 18,
                                 color: const Color(0xFF0A0C1A),
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.bold,
                               ),
                             ),
                             SizedBox(width: 8.w),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 enum BadgeType { trending, newBadge, demo, paid }
 
@@ -50,9 +51,8 @@ class StoryBadge extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: TextStyle(
-          fontSize: 10.sp,
-          fontWeight: FontWeight.bold,
+        style: MainTextStyle.boldTextStyle(
+          fontSize: 10,
           color: _isDarkText ? AppColors.primary : Colors.white,
         ),
       ),

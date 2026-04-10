@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/trivia/view/widgets/result_background.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 
@@ -178,17 +179,16 @@ class ResultsPage extends StatelessWidget {
         SizedBox(height: 16.h),
         Text(
           'انتهى التحدي!',
-          style: TextStyle(
-            fontSize: 32.sp,
-            fontWeight: FontWeight.w800,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 32,
             color: Colors.white,
           ),
         ),
         SizedBox(height: 8.h),
         Text(
           'أداء رائع يا أبطال',
-          style: TextStyle(
-            fontSize: 16.sp,
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 16,
             color: const Color(0xFFBFDBFE),
           ),
         ),
@@ -210,14 +210,13 @@ class ResultsPage extends StatelessWidget {
         children: [
           Text(
             'مجموع النقاط',
-            style: TextStyle(fontSize: 14.sp, color: Colors.grey[300]),
+            style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.grey[300] ?? Colors.grey),
           ),
           SizedBox(height: 12.h),
           Text(
             '$totalPoints',
-            style: TextStyle(
-              fontSize: 72.sp,
-              fontWeight: FontWeight.w900,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 72,
               color: const Color(0xFFFFC107),
             ),
           ),
@@ -230,10 +229,9 @@ class ResultsPage extends StatelessWidget {
             ),
             child: Text(
               'ممتاز!',
-              style: TextStyle(
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 14,
                 color: const Color(0xFFFFC107),
-                fontWeight: FontWeight.bold,
-                fontSize: 14.sp,
               ),
             ),
           ),
@@ -273,9 +271,8 @@ class ResultsPage extends StatelessWidget {
         SizedBox(width: 8.w),
         Text(
           text,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
             color: dark ? const Color(0xFF0F172A) : Colors.white,
           ),
         ),

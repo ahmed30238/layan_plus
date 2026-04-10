@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/images/images.dart';
 import '../../../core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class OnboardingScreenThree extends StatelessWidget {
   final VoidCallback onStart;
@@ -87,10 +88,9 @@ class OnboardingScreenThree extends StatelessWidget {
                             SizedBox(width: 4.w),
                             Text(
                               'الرجوع',
-                              style: TextStyle(
+                              style: MainTextStyle.mediumTextStyle(
+                                fontSize: 14,
                                 color: Colors.white.withValues(alpha: 0.5),
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ],
@@ -207,15 +207,13 @@ class OnboardingScreenThree extends StatelessWidget {
                         ),
                       ),
 
-                      // Text content
+// Text content
                       SizedBox(height: 40.h),
                       Text(
                         'تحديات وجوائز ممتعة',
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 32.sp,
-                          fontWeight: FontWeight.bold,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 32,
                           height: 1.2,
                         ),
                       ),
@@ -225,10 +223,10 @@ class OnboardingScreenThree extends StatelessWidget {
                         child: Text(
                           'استمتع بتحديات يومية واربح جوائز قيمة وحصرية مع ليان بلس. صممنا لك تجربة مليئة بالمكافآت.',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.7),
-                            fontSize: 16.sp,
+                          style: MainTextStyle.mediumTextStyle(
+                            fontSize: 16,
                             height: 1.5,
+                            color: Colors.white.withValues(alpha: 0.7),
                           ),
                         ),
                       ),
@@ -303,10 +301,9 @@ class OnboardingScreenThree extends StatelessWidget {
                         child: Text(
                           'ابدأ الآن',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 18,
                             color: const Color(0xFF0A0C1A),
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
@@ -314,9 +311,9 @@ class OnboardingScreenThree extends StatelessWidget {
                     SizedBox(height: 16.h),
                     Text(
                       'خطوتك الأخيرة لبدء التجربة',
-                      style: TextStyle(
+                      style: MainTextStyle.lightTextStyle(
+                        fontSize: 12,
                         color: Colors.white.withValues(alpha: 0.4),
-                        fontSize: 12.sp,
                       ),
                     ),
                   ],

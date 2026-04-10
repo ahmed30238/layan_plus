@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../view_model/quiz_cubit.dart';
 import 'glass_panel.dart';
@@ -47,17 +48,10 @@ class ProphetCompetitionQuestionCard extends StatelessWidget {
             Text(
               cubit.currentQuestion.text,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 24.sp,
-                fontWeight: FontWeight.w900,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 24,
                 color: Colors.white,
                 height: 1.5,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 4.r,
-                  ),
-                ],
               ),
             ),
 
@@ -67,9 +61,8 @@ class ProphetCompetitionQuestionCard extends StatelessWidget {
             Text(
               'اختر الإجابة الصحيحة من الخيارات أدناه',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
+              style: MainTextStyle.mediumTextStyle(
+                fontSize: 14,
                 color: const Color(0xFF9CA3AF),
               ),
             ),

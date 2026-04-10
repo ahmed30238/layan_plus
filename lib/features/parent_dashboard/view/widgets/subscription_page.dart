@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
 
@@ -111,9 +112,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                       children: [
                         Text(
                           'الباقة الحالية',
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 24,
                             color: Colors.white,
                           ),
                         ),
@@ -122,8 +122,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                           isSubscribed
                               ? 'أنت مشترك في باقة العائلة.'
                               : (upgradeMsg ?? 'لا يوجد اشتراك نشط حالياً.'),
-                          style: TextStyle(
-                            fontSize: 14.sp,
+                          style: MainTextStyle.regularTextStyle(
+                            fontSize: 14,
                             color: const Color(0xFFCBD5E1),
                           ),
                         ),
@@ -147,9 +147,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     ),
                     child: Text(
                       isSubscribed ? 'نشط' : 'غير نشط',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.bold,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 12,
                         color: isSubscribed
                             ? const Color(0xFFFFD60A)
                             : Colors.grey,
@@ -208,15 +207,14 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         SizedBox(height: 4.h),
         Text(
           value,
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 18,
             color: Colors.white,
           ),
         ),
         Text(
           label,
-          style: TextStyle(fontSize: 10.sp, color: const Color(0xFF94A3B8)),
+          style: MainTextStyle.regularTextStyle(fontSize: 10, color: const Color(0xFF94A3B8)),
         ),
       ],
     );
@@ -252,9 +250,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         children: [
           Text(
             'الاستخدام الحالي',
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 20,
               color: Colors.white,
             ),
           ),
@@ -301,9 +298,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           children: [
             Text(
               '$current / $max',
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.bold,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 14,
                 color: isNearLimit ? const Color(0xFFF87171) : Colors.white,
               ),
             ),
@@ -311,8 +307,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               children: [
                 Text(
                   label,
-                  style: TextStyle(
-                      fontSize: 12.sp, color: const Color(0xFF94A3B8)),
+                  style: MainTextStyle.regularTextStyle(
+                      fontSize: 12, color: const Color(0xFF94A3B8)),
                 ),
                 SizedBox(width: 6.w),
                 Icon(icon, color: const Color(0xFFFFD60A), size: 14.sp),
@@ -357,9 +353,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         children: [
           Text(
             'طريقة الدفع',
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 20,
               color: Colors.white,
             ),
           ),
@@ -389,27 +384,25 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Visa تنتهي بـ 4242',
-                        style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white),
-                      ),
-                      SizedBox(height: 2.h),
-                      Text(
-                        'تنتهي في 12/28',
-                        style: TextStyle(
-                            fontSize: 12.sp, color: const Color(0xFF94A3B8)),
-                      ),
+                        Text(
+                          'Visa تنتهي بـ 4242',
+                          style: MainTextStyle.boldTextStyle(
+                              fontSize: 16,
+                              color: Colors.white),
+                        ),
+                        SizedBox(height: 2.h),
+                        Text(
+                          'تنتهي في 12/28',
+                          style: MainTextStyle.regularTextStyle(
+                              fontSize: 12, color: const Color(0xFF94A3B8)),
+                        ),
                     ],
                   ),
                 ),
                 Text(
                   'تحديث',
-                  style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
+                  style: MainTextStyle.boldTextStyle(
+                      fontSize: 14,
                       color: const Color(0xFFFFD60A)),
                 ),
               ],
@@ -445,9 +438,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               SizedBox(width: 8.w),
               Text(
                 'منطقة الخطر',
-                style: TextStyle(
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                    fontSize: 20,
                     color: const Color(0xFFF87171)),
               ),
             ],
@@ -455,8 +447,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           SizedBox(height: 8.h),
           Text(
             'إلغاء الاشتراك سيؤدي إلى فقدان الوصول لجميع الميزات المدفوعة بنهاية الفترة الحالية.',
-            style: TextStyle(
-                fontSize: 14.sp,
+            style: MainTextStyle.regularTextStyle(
+                fontSize: 14,
                 color: const Color(0xFFCBD5E1),
                 height: 1.5),
           ),
@@ -481,7 +473,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               ),
               child: Text(
                 'إلغاء الاشتراك',
-                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
+                style: MainTextStyle.boldTextStyle(fontSize: 16),
               ),
             ),
           ),

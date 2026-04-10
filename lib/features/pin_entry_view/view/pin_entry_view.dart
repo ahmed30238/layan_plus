@@ -3,8 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class ChildPinEntryScreen extends StatefulWidget {
   const ChildPinEntryScreen({super.key});
@@ -146,17 +145,16 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                         ),
                       ),
 
-                      Padding(
-                        padding: EdgeInsets.only(bottom: 24.h),
-                        child: Text(
-                          'Layan+ | قصص تفاعلية',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: Colors.blue[200]!.withValues(alpha: 0.8),
-                            fontWeight: FontWeight.w500,
+                        Padding(
+                          padding: EdgeInsets.only(bottom: 24.h),
+                          child: Text(
+                            'Layan+ | قصص تفاعلية',
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 12,
+                              color: Colors.blue[200]!.withValues(alpha: 0.8),
+                            ),
                           ),
                         ),
-                      ),
                     ],
                   ),
                 ),
@@ -243,17 +241,9 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
 
                 Text(
                   'أهلاً زيد!',
-                  style: GoogleFonts.tajawal(
-                    fontSize: 26.sp,
-                    fontWeight: FontWeight.bold,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 26,
                     color: Colors.white,
-                    shadows: const [
-                      Shadow(
-                        color: Colors.black45,
-                        blurRadius: 6,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
                   ),
                 ),
 
@@ -261,9 +251,9 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
 
                 Text(
                   'أدخل رمز الحيوانات السري الخاص بك',
-                  style: GoogleFonts.tajawal(
-                    fontSize: 14.sp,
-                    color: Colors.grey[300],
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[300]!,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -370,13 +360,10 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                   onPressed: () {},
                   child: Text(
                     'نسيت الرمز؟',
-                    style: GoogleFonts.tajawal(
-                      fontSize: 14.sp,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 14,
                       color: const Color(0xFFFFC107),
                       decoration: TextDecoration.underline,
-                      decorationColor: const Color(
-                        0xFFFFC107,
-                      ).withValues(alpha: 0.5),
                     ),
                   ),
                 ),

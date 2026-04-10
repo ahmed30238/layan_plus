@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../view_model/quiz_cubit.dart';
 
@@ -45,7 +46,7 @@ class ProphetCompetitionFooter extends StatelessWidget {
             children: [
               Text(
                 canProceed ? 'السؤال التالي' : 'تأكيد الإجابة',
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w900),
+                style: MainTextStyle.boldTextStyle(fontSize: 18),
               ),
               SizedBox(width: 12.w),
               Icon(canProceed ? Icons.arrow_back : Icons.check, size: 24.sp),

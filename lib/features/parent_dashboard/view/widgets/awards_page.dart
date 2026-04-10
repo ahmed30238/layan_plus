@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class ManageChildrenScreen extends StatelessWidget {
   const ManageChildrenScreen({super.key});
@@ -121,9 +122,8 @@ class _Header extends StatelessWidget {
           _IconGlass(Icons.menu),
           Text(
             'إدارة العائلة',
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 18,
               color: Colors.white,
             ),
           ),
@@ -182,16 +182,18 @@ class _TitleSection extends StatelessWidget {
       children: [
         Text(
           'إدارة الملفات والجوائز',
-          style: TextStyle(
-            fontSize: 22.sp,
-            fontWeight: FontWeight.bold,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 22,
             color: Colors.white,
           ),
         ),
         8.verticalSpace,
         Text(
           'حدد أهدافاً تحفيزية لكل طفل لتشجيعهم.',
-          style: TextStyle(fontSize: 12.sp, color: Colors.grey),
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 12,
+            color: Colors.grey,
+          ),
         ),
       ],
     );
@@ -246,16 +248,15 @@ class _ChildCard extends StatelessWidget {
                         children: [
                           Text(
                             name,
-                            style: TextStyle(
-                              fontSize: 20.sp,
-                              fontWeight: FontWeight.bold,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 20,
                               color: Colors.white,
                             ),
                           ),
                           Text(
                             age,
-                            style: TextStyle(
-                              fontSize: 11.sp,
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 11,
                               color: Colors.grey,
                             ),
                           ),
@@ -286,9 +287,8 @@ class _ChildCard extends StatelessWidget {
                               ),
                               child: Text(
                                 level,
-                                style: TextStyle(
-                                  fontSize: 11.sp,
-                                  fontWeight: FontWeight.bold,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 11,
                                 ),
                               ),
                             ),
@@ -335,9 +335,8 @@ class _ActionBtn extends StatelessWidget {
           4.horizontalSpace,
           Text(
             icon == Icons.delete ? 'حذف' : 'تعديل',
-            style: TextStyle(
-              fontSize: 11.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 11,
               color: color,
             ),
           ),
@@ -378,13 +377,15 @@ class _ProgressSection extends StatelessWidget {
                 children: [
                   Text(
                     'التقدم الحالي',
-                    style: TextStyle(fontSize: 10.sp, color: Colors.grey),
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 10,
+                      color: Colors.grey,
+                    ),
                   ),
                   Text(
                     '$current / $total',
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.bold,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 18,
                       color: Colors.white,
                     ),
                   ),
@@ -396,9 +397,8 @@ class _ProgressSection extends StatelessWidget {
                   4.horizontalSpace,
                   Text(
                     reward,
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.bold,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
                       color: const Color(0xFFFFC107),
                     ),
                   ),
@@ -452,9 +452,8 @@ class _AddChildButton extends StatelessWidget {
               12.horizontalSpace,
               Text(
                 'إضافة طفل آخر',
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 18,
                   color: Colors.white,
                 ),
               ),

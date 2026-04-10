@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class AddChildPopup extends StatefulWidget {
   const AddChildPopup({super.key});
@@ -65,12 +66,15 @@ class _AddChildPopupState extends State<AddChildPopup> {
         controller: controller,
         textAlign: textAlign,
         keyboardType: keyboardType,
-        style: TextStyle(color: Colors.white, fontSize: fontSize ?? 16.sp),
+        style: MainTextStyle.regularTextStyle(
+          fontSize: fontSize ?? 16,
+          color: Colors.white,
+        ),
         decoration: InputDecoration(
           hintText: hintText,
-          hintStyle: TextStyle(
+          hintStyle: MainTextStyle.regularTextStyle(
+            fontSize: fontSize ?? 16,
             color: const Color(0xFF475569),
-            fontSize: fontSize ?? 16.sp,
           ),
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
@@ -165,9 +169,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                       children: [
                         Text(
                           'إضافة طفل جديد',
-                          style: TextStyle(
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.bold,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 20,
                             color: Colors.white,
                             letterSpacing: 0.5,
                           ),
@@ -195,9 +198,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                                 padding: EdgeInsets.only(right: 4.w),
                                 child: Text(
                                   'العمر',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
+                                  style: MainTextStyle.mediumTextStyle(
+                                    fontSize: 14,
                                     color: const Color(0xFF94A3B8),
                                   ),
                                 ),
@@ -222,9 +224,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                                 padding: EdgeInsets.only(right: 4.w),
                                 child: Text(
                                   'الاسم',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w500,
+                                  style: MainTextStyle.mediumTextStyle(
+                                    fontSize: 14,
                                     color: const Color(0xFF94A3B8),
                                   ),
                                 ),
@@ -260,9 +261,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                             children: [
                               Text(
                                 'تحديد هدف الجائزة',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.bold,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 14,
                                   color: const Color(0xFFFFC629),
                                 ),
                               ),
@@ -288,8 +288,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                                       padding: EdgeInsets.only(right: 4.w),
                                       child: Text(
                                         'نقاط الهدف',
-                                        style: TextStyle(
-                                          fontSize: 12.sp,
+                                        style: MainTextStyle.regularTextStyle(
+                                          fontSize: 12,
                                           color: const Color(0xFF94A3B8),
                                         ),
                                       ),
@@ -314,8 +314,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                                       padding: EdgeInsets.only(right: 4.w),
                                       child: Text(
                                         'اسم الجائزة (مثلاً: دراجة)',
-                                        style: TextStyle(
-                                          fontSize: 12.sp,
+                                        style: MainTextStyle.regularTextStyle(
+                                          fontSize: 12,
                                           color: const Color(0xFF94A3B8),
                                         ),
                                       ),
@@ -345,9 +345,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                           padding: EdgeInsets.only(right: 4.w),
                           child: Text(
                             'رمز دخول الطفل (اختر 3 حيوانات)',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 14,
                               color: const Color(0xFFCBD5E1),
                             ),
                           ),
@@ -358,8 +357,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                             _selectedAnimals.isEmpty
                                 ? 'لم يتم اختيار رمز بعد'
                                 : _selectedAnimals.join(' '),
-                            style: TextStyle(
-                              fontSize: 12.sp,
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 12,
                               color: _selectedAnimals.isEmpty
                                   ? const Color(0xFF475569)
                                   : Colors.white,
@@ -404,7 +403,9 @@ class _AddChildPopupState extends State<AddChildPopup> {
                                 child: Center(
                                   child: Text(
                                     animal,
-                                    style: TextStyle(fontSize: 24.sp),
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 24,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -434,9 +435,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                               child: Center(
                                 child: Text(
                                   'إلغاء',
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.w500,
+                                  style: MainTextStyle.mediumTextStyle(
+                                    fontSize: 16,
                                     color: Colors.white,
                                   ),
                                 ),
@@ -469,9 +469,8 @@ class _AddChildPopupState extends State<AddChildPopup> {
                               child: Center(
                                 child: Text(
                                   'إضافة',
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.bold,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 16,
                                     color: const Color(0xFF0F172A),
                                   ),
                                 ),

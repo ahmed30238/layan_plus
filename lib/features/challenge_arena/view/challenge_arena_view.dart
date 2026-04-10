@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/services/user_data.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/challenge_arena/model/challenge_card_model.dart';
 import 'dart:ui';
 
@@ -141,9 +142,8 @@ class ChallengeArenaScreen extends StatelessWidget {
                           children: [
                             Text(
                               '1,250',
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.bold,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 14,
                                 color: Colors.white,
                               ),
                             ),
@@ -202,9 +202,8 @@ class ChallengeArenaScreen extends StatelessWidget {
                             SizedBox(width: 8.w),
                             Text(
                               userName,
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.bold,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 14,
                                 color: Colors.white,
                               ),
                             ),
@@ -249,16 +248,9 @@ class ChallengeArenaScreen extends StatelessWidget {
           children: [
             Text(
               'ساحة التحدي',
-              style: TextStyle(
-                fontSize: 28.sp,
-                fontWeight: FontWeight.w900,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 28,
                 color: Colors.white,
-                shadows: [
-                  Shadow(
-                    color: Colors.black.withValues(alpha: 0.3),
-                    blurRadius: 4,
-                  ),
-                ],
               ),
             ),
             SizedBox(width: 12.w),
@@ -276,18 +268,17 @@ class ChallengeArenaScreen extends StatelessWidget {
           ],
         ),
         SizedBox(height: 8.h),
-        SizedBox(
-          width: 280.w,
-          child: Text(
-            'اختر لعبتك المفضلة، العب لوحدك أو تحدى العائلة!',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14.sp,
-              color: Colors.grey[400],
-              fontWeight: FontWeight.w500,
+          SizedBox(
+            width: 280.w,
+            child: Text(
+              'اختر لعبتك المفضلة، العب لوحدك أو تحدى العائلة!',
+              textAlign: TextAlign.center,
+              style: MainTextStyle.mediumTextStyle(
+                fontSize: 14,
+                color: Colors.grey[400]!,
+              ),
             ),
           ),
-        ),
       ],
     );
   }

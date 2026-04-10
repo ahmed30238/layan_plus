@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/home_page/view/widgets/nav_button.dart';
 import 'package:layan_plus/features/home_page/view/widgets/trending_card.dart';
 import 'package:layan_plus/features/stories/models/get_stories_featured/get_stories_featured_model.dart';
@@ -46,17 +47,16 @@ class FeaturesSection extends StatelessWidget {
                   children: [
                     Text(
                       'الأكثر تداولاً',
-                      style: TextStyle(
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.bold,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 20,
                         color: Colors.white,
                       ),
                     ),
                     SizedBox(height: 4.h),
                     Text(
                       'قصص ألهمت آلاف الأطفال',
-                      style: TextStyle(
-                        fontSize: 11.sp,
+                      style: MainTextStyle.regularTextStyle(
+                        fontSize: 11,
                         color: Colors.grey.shade400,
                       ),
                     ),
@@ -92,9 +92,9 @@ class FeaturesSection extends StatelessWidget {
                   child: Center(
                     child: Text(
                       'حدث خطأ في تحميل القصص',
-                      style: TextStyle(
+                      style: MainTextStyle.regularTextStyle(
                         color: Colors.grey.shade400,
-                        fontSize: 14.sp,
+                        fontSize: 14,
                       ),
                     ),
                   ),
@@ -109,9 +109,9 @@ class FeaturesSection extends StatelessWidget {
                   child: Center(
                     child: Text(
                       'لا توجد قصص حالياً',
-                      style: TextStyle(
+                      style: MainTextStyle.regularTextStyle(
                         color: Colors.grey.shade400,
-                        fontSize: 14.sp,
+                        fontSize: 14,
                       ),
                     ),
                   ),

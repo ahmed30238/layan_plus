@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 
@@ -69,11 +70,9 @@ class ForgotPasswordScreen extends StatelessWidget {
                             SizedBox(width: 8.w),
                             Text(
                               'العودة',
-                              style: TextStyle(
+                              style: MainTextStyle.mediumTextStyle(
+                                fontSize: 18,
                                 color: Colors.white.withValues(alpha: 0.9),
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w500,
-                                fontFamily: 'Cairo',
                               ),
                             ),
                           ],
@@ -106,11 +105,9 @@ class ForgotPasswordScreen extends StatelessWidget {
                                     // Title and description
                                     Text(
                                       'نسيت كلمة المرور؟',
-                                      style: TextStyle(
-                                        fontSize: 30.sp,
-                                        fontWeight: FontWeight.bold,
+                                      style: MainTextStyle.boldTextStyle(
+                                        fontSize: 30,
                                         color: Colors.white,
-                                        fontFamily: 'Cairo',
                                         letterSpacing: 0.5,
                                       ),
                                       textAlign: TextAlign.center,
@@ -120,11 +117,9 @@ class ForgotPasswordScreen extends StatelessWidget {
 
                                     Text(
                                       'أدخل بريدك الإلكتروني لاستعادة حسابك.',
-                                      style: TextStyle(
-                                        fontSize: 16.sp,
+                                      style: MainTextStyle.lightTextStyle(
+                                        fontSize: 16,
                                         color: const Color(0xFFE5E7EB),
-                                        fontFamily: 'Cairo',
-                                        fontWeight: FontWeight.w300,
                                         height: 1.5,
                                       ),
                                       textAlign: TextAlign.center,
@@ -141,11 +136,9 @@ class ForgotPasswordScreen extends StatelessWidget {
                                           padding: EdgeInsets.only(right: 4.w),
                                           child: Text(
                                             'البريد الإلكتروني',
-                                            style: TextStyle(
-                                              fontSize: 14.sp,
-                                              fontWeight: FontWeight.w500,
+                                            style: MainTextStyle.mediumTextStyle(
+                                              fontSize: 14,
                                               color: const Color(0xFFF3F4F6),
-                                              fontFamily: 'Cairo',
                                             ),
                                           ),
                                         ),
@@ -175,11 +168,9 @@ class ForgotPasswordScreen extends StatelessWidget {
                                       onTap: () => Navigator.pop(context),
                                       child: Text(
                                         'العودة لتسجيل الدخول',
-                                        style: TextStyle(
-                                          fontSize: 14.sp,
-                                          fontWeight: FontWeight.w500,
+                                        style: MainTextStyle.mediumTextStyle(
+                                          fontSize: 14,
                                           color: const Color(0xFFD1D5DB),
-                                          fontFamily: 'Cairo',
                                         ),
                                         textAlign: TextAlign.center,
                                       ),
@@ -318,17 +309,15 @@ class _GlassInput extends StatelessWidget {
             keyboardType: keyboardType,
             textAlign: TextAlign.right,
             textDirection: TextDirection.ltr,
-            style: TextStyle(
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 16,
               color: Colors.white,
-              fontSize: 16.sp,
-              fontFamily: 'Cairo',
             ),
             decoration: InputDecoration(
               hintText: hintText,
-              hintStyle: TextStyle(
+              hintStyle: MainTextStyle.regularTextStyle(
+                fontSize: 16,
                 color: const Color(0xFF9CA3AF),
-                fontSize: 16.sp,
-                fontFamily: 'Cairo',
               ),
               border: InputBorder.none,
               contentPadding: EdgeInsets.symmetric(
@@ -409,11 +398,9 @@ class _PrimaryButtonState extends State<_PrimaryButton>
               child: Text(
                 widget.text,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 18,
                   color: const Color(0xFF1E3A8A),
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                  fontFamily: 'Cairo',
                 ),
               ),
             ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/images/images.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/settings_tabbar.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
@@ -257,16 +258,15 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       children: [
                         Text(
                           fullName.isNotEmpty ? fullName : '---',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.bold,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 14,
                             color: const Color(0xFFF3F4F6),
                           ),
                         ),
                         Text(
                           planLabel,
-                          style: TextStyle(
-                            fontSize: 12.sp,
+                          style: MainTextStyle.regularTextStyle(
+                            fontSize: 12,
                             color: Colors.grey.shade400,
                           ),
                         ),
@@ -288,8 +288,8 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                   ),
                   child: Text(
                     'لوحة التحكم',
-                    style: TextStyle(
-                      fontSize: 12.sp,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 12,
                       color: const Color(0xFFFFC107).withValues(alpha: 0.8),
                     ),
                   ),
@@ -310,18 +310,16 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
         children: [
           Text(
             'الإعدادات',
-            style: TextStyle(
-              fontSize: 30.sp,
-              fontWeight: FontWeight.w800,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 30,
               color: Colors.white,
             ),
           ),
           SizedBox(height: 4.h),
           Text(
             'إدارة حساب العائلة وتفضيلات التطبيق',
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w300,
+            style: MainTextStyle.lightTextStyle(
+              fontSize: 14,
               color: Colors.blue.shade200.withValues(alpha: 0.6),
             ),
           ),

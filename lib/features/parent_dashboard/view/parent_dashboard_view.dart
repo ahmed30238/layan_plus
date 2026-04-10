@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../../core/images/images.dart';
 import '../../../core/utils/responsive_helper.dart';
@@ -48,17 +49,16 @@ class ParentDashboard extends StatelessWidget {
                         children: [
                           Text(
                             'نظرة عامة',
-                            style: TextStyle(
-                              fontSize: 30.sp,
-                              fontWeight: FontWeight.w800,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 30,
                               color: Colors.white,
                             ),
                           ),
                           SizedBox(height: 4.h),
                           Text(
                             'إليك ما يحدث مع تعلم أطفالك.',
-                            style: TextStyle(
-                              fontSize: 14.sp,
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 14,
                               color: const Color(0xFF9CA3AF),
                             ),
                           ),
@@ -81,9 +81,8 @@ class ParentDashboard extends StatelessWidget {
                             SizedBox(width: 8.w),
                             Text(
                               'إضافة ملف طفل',
-                              style: TextStyle(
-                                fontSize: 16.sp,
-                                fontWeight: FontWeight.w700,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 16,
                                 color: const Color(0xFF111827),
                               ),
                             ),
@@ -141,9 +140,8 @@ class ParentDashboard extends StatelessWidget {
                                       SizedBox(width: 4.w),
                                       Text(
                                         '+12%',
-                                        style: TextStyle(
-                                          fontSize: 10.sp,
-                                          fontWeight: FontWeight.w700,
+                                        style: MainTextStyle.boldTextStyle(
+                                          fontSize: 10,
                                           color: const Color(0xFF10B981),
                                         ),
                                       ),
@@ -155,9 +153,8 @@ class ParentDashboard extends StatelessWidget {
                             SizedBox(height: 16.h),
                             Text(
                               'إجمالي وقت القراءة',
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w500,
+                              style: MainTextStyle.mediumTextStyle(
+                                fontSize: 12,
                                 color: const Color(0xFFD1D5DB),
                               ),
                             ),
@@ -169,34 +166,32 @@ class ParentDashboard extends StatelessWidget {
                               children: [
                                 Text(
                                   'دقيقة',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
+                                  style: MainTextStyle.regularTextStyle(
+                                    fontSize: 14,
                                     color: const Color(0xFF9CA3AF),
                                   ),
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
                                   '٢٠',
-                                  style: TextStyle(
-                                    fontSize: 30.sp,
-                                    fontWeight: FontWeight.w700,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 30,
                                     color: Colors.white,
                                   ),
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
                                   'ساعة',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
+                                  style: MainTextStyle.regularTextStyle(
+                                    fontSize: 14,
                                     color: const Color(0xFF9CA3AF),
                                   ),
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
                                   '١٤',
-                                  style: TextStyle(
-                                    fontSize: 30.sp,
-                                    fontWeight: FontWeight.w700,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 30,
                                     color: Colors.white,
                                   ),
                                 ),
@@ -205,8 +200,8 @@ class ParentDashboard extends StatelessWidget {
                             SizedBox(height: 4.h),
                             Text(
                               'من الأسبوع الماضي',
-                              style: TextStyle(
-                                fontSize: 10.sp,
+                              style: MainTextStyle.regularTextStyle(
+                                fontSize: 10,
                                 color: const Color(0xFF6B7280),
                               ),
                             ),
@@ -245,9 +240,8 @@ class ParentDashboard extends StatelessWidget {
                                     children: [
                                       Text(
                                         'سلسلة التتابع',
-                                        style: TextStyle(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w500,
+                                        style: MainTextStyle.mediumTextStyle(
+                                          fontSize: 12,
                                           color: const Color(0xFFD1D5DB),
                                         ),
                                       ),
@@ -261,17 +255,16 @@ class ParentDashboard extends StatelessWidget {
                                         children: [
                                           Text(
                                             'يوم',
-                                            style: TextStyle(
-                                              fontSize: 14.sp,
+                                            style: MainTextStyle.regularTextStyle(
+                                              fontSize: 14,
                                               color: const Color(0xFF9CA3AF),
                                             ),
                                           ),
                                           SizedBox(width: 4.w),
                                           Text(
                                             '١٢',
-                                            style: TextStyle(
-                                              fontSize: 30.sp,
-                                              fontWeight: FontWeight.w700,
+                                            style: MainTextStyle.boldTextStyle(
+                                              fontSize: 30,
                                               color: Colors.white,
                                             ),
                                           ),
@@ -298,8 +291,8 @@ class ParentDashboard extends StatelessWidget {
                                         ),
                                         child: Text(
                                           'الأفضل: 15 يوم',
-                                          style: TextStyle(
-                                            fontSize: 10.sp,
+                                          style: MainTextStyle.regularTextStyle(
+                                            fontSize: 10,
                                             color: const Color(0xFF10B981),
                                           ),
                                         ),
@@ -338,18 +331,16 @@ class ParentDashboard extends StatelessWidget {
                                     children: [
                                       Text(
                                         'القصص المكتملة',
-                                        style: TextStyle(
-                                          fontSize: 12.sp,
-                                          fontWeight: FontWeight.w500,
+                                        style: MainTextStyle.mediumTextStyle(
+                                          fontSize: 12,
                                           color: const Color(0xFFD1D5DB),
                                         ),
                                       ),
                                       SizedBox(height: 4.h),
                                       Text(
                                         '٢٤',
-                                        style: TextStyle(
-                                          fontSize: 30.sp,
-                                          fontWeight: FontWeight.w700,
+                                        style: MainTextStyle.boldTextStyle(
+                                          fontSize: 30,
                                           color: Colors.white,
                                         ),
                                       ),
@@ -374,8 +365,8 @@ class ParentDashboard extends StatelessWidget {
                                         ),
                                         child: Text(
                                           '٣ جديدة هذا الأسبوع',
-                                          style: TextStyle(
-                                            fontSize: 10.sp,
+                                          style: MainTextStyle.regularTextStyle(
+                                            fontSize: 10,
                                             color: const Color(0xFFD8B4FE),
                                           ),
                                         ),
@@ -397,9 +388,8 @@ class ParentDashboard extends StatelessWidget {
                           children: [
                             Text(
                               'الأطفال',
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                fontWeight: FontWeight.w700,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 14,
                                 color: Colors.white,
                               ),
                             ),
@@ -498,16 +488,15 @@ class ParentDashboard extends StatelessWidget {
                               children: [
                                 Text(
                                   'أحمد ح.',
-                                  style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w700,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 14,
                                     color: Colors.white,
                                   ),
                                 ),
                                 Text(
                                   'خطة العائلة',
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
+                                  style: MainTextStyle.regularTextStyle(
+                                    fontSize: 12,
                                     color: const Color(0xFF9CA3AF),
                                   ),
                                 ),
@@ -700,8 +689,8 @@ class ChildAvatar extends StatelessWidget {
         SizedBox(height: 8.h),
         Text(
           name,
-          style: TextStyle(
-            fontSize: 12.sp,
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 12,
             color: isActive ? const Color(0xFFD1D5DB) : const Color(0xFF6B7280),
           ),
         ),
@@ -754,11 +743,9 @@ class DashBoardNavItem extends StatelessWidget {
             SizedBox(height: 4.h),
             Text(
               label,
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-                color: isActive ? Colors.white : const Color(0xFF9CA3AF),
-              ),
+              style: isActive
+                  ? MainTextStyle.boldTextStyle(fontSize: 10, color: Colors.white)
+                  : MainTextStyle.mediumTextStyle(fontSize: 10, color: const Color(0xFF9CA3AF)),
             ),
           ],
         ),

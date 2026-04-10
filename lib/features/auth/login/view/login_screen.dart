@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 
@@ -66,9 +67,9 @@ class _LoginView extends StatelessWidget {
                     Spacing.verticalXL(),
                     Text(
                       loc.copyright,
-                      style: TextStyle(
+                      style: MainTextStyle.regularTextStyle(
+                        fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 12),
                         color: Colors.white.withValues(alpha: 0.3),
-                        fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 12).sp,
                         letterSpacing: 2,
                       ),
                     ),
@@ -168,10 +169,9 @@ class _LoginView extends StatelessWidget {
           children: [
             Text(
               loc.back,
-              style: TextStyle(
+              style: MainTextStyle.mediumTextStyle(
+                fontSize: 14,
                 color: Colors.white.withValues(alpha: 0.8),
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
               ),
             ),
             SizedBox(width: 8.w),
@@ -265,10 +265,9 @@ class _LoginCard extends StatelessWidget {
   Widget _buildTitle(AppLocalizations loc) {
     return Text(
       loc.loginButton,
-      style: TextStyle(
+      style: MainTextStyle.boldTextStyle(
+        fontSize: 30,
         color: Colors.white,
-        fontSize: 30.sp,
-        fontWeight: FontWeight.bold,
       ),
     );
   }
@@ -277,9 +276,9 @@ class _LoginCard extends StatelessWidget {
     return Text(
       loc.welcomeBack,
       textAlign: TextAlign.center,
-      style: TextStyle(
+      style: MainTextStyle.regularTextStyle(
+        fontSize: 14,
         color: Colors.white.withValues(alpha: 0.6),
-        fontSize: 14.sp,
         height: 1.5,
       ),
     );
@@ -293,10 +292,9 @@ class _LoginCard extends StatelessWidget {
           padding: EdgeInsets.only(right: 4.w),
           child: Text(
             loc.emailOrPhone,
-            style: TextStyle(
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.8),
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w500,
             ),
           ),
         ),
@@ -323,10 +321,9 @@ class _LoginCard extends StatelessWidget {
           onTap: () => context.push(RoutePaths.forgotPasswordView),
           child: Text(
             loc.forgotPassword,
-            style: TextStyle(
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 14,
               color: const Color(0xFFFFC107),
-              fontSize: 14.sp,
-              fontWeight: FontWeight.bold,
             ),
           ),
         ),
@@ -334,10 +331,9 @@ class _LoginCard extends StatelessWidget {
           padding: EdgeInsets.only(right: 4.w),
           child: Text(
             loc.password,
-            style: TextStyle(
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.8),
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w500,
             ),
           ),
         ),
@@ -404,9 +400,8 @@ class _LoginCard extends StatelessWidget {
             )
                 : Text(
               loc.loginButton,
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 18,
               ),
             ),
           ),
@@ -482,12 +477,15 @@ class _GlassTextFieldState extends State<GlassTextField> {
               keyboardType: widget.keyboardType,
               textAlign: widget.textAlign,
               validator: widget.validator,
-              style: TextStyle(color: Colors.white, fontSize: 16.sp),
+              style: MainTextStyle.regularTextStyle(
+                fontSize: 16,
+                color: Colors.white,
+              ),
               decoration: InputDecoration(
                 hintText: widget.hintText,
-                hintStyle: TextStyle(
+                hintStyle: MainTextStyle.regularTextStyle(
+                  fontSize: 16,
                   color: Colors.white.withValues(alpha: 0.3),
-                  fontSize: 16.sp,
                 ),
                 suffixIcon: widget.suffixIcon,
                 border: InputBorder.none,

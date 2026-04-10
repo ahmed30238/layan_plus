@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../view_model/alerts_schedule_cubit.dart';
 import '../../view_model/alerts_schedule_state.dart';
@@ -61,9 +62,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
             children: [
               Text(
                 'قصة ما قبل النوم',
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 18,
                   color: const Color(0xFFE9D5FF),
                 ),
               ),
@@ -103,9 +103,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
             children: [
               Text(
                 'الوقت النوعي للعائلة',
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 18,
                   color: const Color(0xFFBBF7D0),
                 ),
               ),
@@ -142,9 +141,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
       children: [
         Text(
           'التنبيهات العامة',
-          style: TextStyle(
-            fontSize: 18.sp,
-            fontWeight: FontWeight.bold,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 18,
             color: Colors.white,
           ),
         ),
@@ -230,9 +228,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
               children: [
                 Text(
                   time,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
+                  style: MainTextStyle.mediumTextStyle(
+                    fontSize: 14,
                     color: isEnabled
                         ? const Color(0xFFE5E7EB)
                         : const Color(0xFF9CA3AF),
@@ -253,9 +250,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
             children: [
               Text(
                 day,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 14,
                   color: isEnabled ? Colors.white : const Color(0xFFD1D5DB),
                 ),
               ),
@@ -286,17 +282,16 @@ class _AlertsSchedulePageContent extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 16,
                   color: Colors.white,
                 ),
               ),
               SizedBox(height: 4.h),
               Text(
                 subtitle,
-                style: TextStyle(
-                  fontSize: 12.sp,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
                   color: const Color(0xFF9CA3AF),
                 ),
                 textAlign: TextAlign.right,

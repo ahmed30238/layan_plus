@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';

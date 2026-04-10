@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/glass_panel.dart';
 import '../../view_model/quiz_cubit.dart';
 
@@ -19,25 +20,21 @@ class ProphetCompetitionHeader extends StatelessWidget {
           ),
           title: Text(
             'تأكيد الخروج',
-            style: TextStyle(
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 20,
               color: Colors.white,
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
             ),
           ),
           content: Text(
             'هل أنت متأكد من الخروج؟ سيتم فقدان تقدمك الحالي.',
-            style: TextStyle(color: const Color(0xFF9CA3AF), fontSize: 16.sp),
+            style: MainTextStyle.regularTextStyle(fontSize: 16, color: const Color(0xFF9CA3AF)),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
                 'إلغاء',
-                style: TextStyle(
-                  color: const Color(0xFF9CA3AF),
-                  fontSize: 16.sp,
-                ),
+                style: MainTextStyle.regularTextStyle(fontSize: 16, color: const Color(0xFF9CA3AF)),
               ),
             ),
             ElevatedButton(
@@ -53,7 +50,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
               ),
               child: Text(
                 'خروج',
-                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
+                style: MainTextStyle.boldTextStyle(fontSize: 16),
               ),
             ),
           ],
@@ -88,9 +85,8 @@ class ProphetCompetitionHeader extends StatelessWidget {
                 SizedBox(width: 8.w),
                 Text(
                   'خروج',
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w700,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
                     color: const Color(0xFF9CA3AF),
                   ),
                 ),
@@ -103,9 +99,8 @@ class ProphetCompetitionHeader extends StatelessWidget {
             children: [
               Text(
                 'النقاط',
-                style: TextStyle(
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w700,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 10,
                   color: const Color(0xFF9CA3AF),
                   letterSpacing: 2,
                 ),
@@ -123,9 +118,8 @@ class ProphetCompetitionHeader extends StatelessWidget {
                 ),
                 child: Text(
                   cubit.score.toString(),
-                  style: TextStyle(
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w900,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 30,
                     color: const Color(0xFFFACC15),
                   ),
                 ),
@@ -141,9 +135,8 @@ class ProphetCompetitionHeader extends StatelessWidget {
                 children: [
                   Text(
                     'سؤال',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w700,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 12,
                       color: const Color(0xFF9CA3AF),
                     ),
                   ),
@@ -153,28 +146,23 @@ class ProphetCompetitionHeader extends StatelessWidget {
                       children: [
                         TextSpan(
                           text: (cubit.currentQuestionIndex + 1).toString(),
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w900,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 14,
                             color: const Color(0xFF3B82F6),
-                            fontFamily: 'Cairo',
                           ),
                         ),
                         TextSpan(
                           text: ' / ',
-                          style: TextStyle(
-                            fontSize: 14.sp,
+                          style: MainTextStyle.regularTextStyle(
+                            fontSize: 14,
                             color: const Color(0xFF6B7280),
-                            fontFamily: 'Cairo',
                           ),
                         ),
                         TextSpan(
                           text: cubit.totalQuestions.toString(),
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w900,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 14,
                             color: const Color(0xFF3B82F6),
-                            fontFamily: 'Cairo',
                           ),
                         ),
                       ],

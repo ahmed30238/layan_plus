@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../../core/component/back_button.dart';
 import '../../../core/utils/responsive_helper.dart';
@@ -129,11 +130,9 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
                                 SizedBox(height: 16.h),
                                 Text(
                                   widget.title,
-                                  style: TextStyle(
-                                    fontSize: 28.sp,
-                                    fontWeight: FontWeight.w700,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 28,
                                     color: Colors.white,
-                                    fontFamily: 'Cairo',
                                     height: 1.2,
                                   ),
                                   textAlign: TextAlign.center,
@@ -141,11 +140,9 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
                                 SizedBox(height: 8.h),
                                 Text(
                                   'اختبر معلوماتك في قصص الأنبياء بخيارات متعددة.',
-                                  style: TextStyle(
-                                    fontSize: 13.sp,
-                                    fontWeight: FontWeight.w500,
+                                  style: MainTextStyle.mediumTextStyle(
+                                    fontSize: 13,
                                     color: const Color(0xFF94A3B8),
-                                    fontFamily: 'Cairo',
                                     height: 1.5,
                                   ),
                                   textAlign: TextAlign.center,
@@ -320,22 +317,18 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
                 SizedBox(height: 16.h),
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 20.sp,
-                    fontWeight: FontWeight.w700,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 20,
                     color: Colors.white,
-                    fontFamily: 'Cairo',
                   ),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 4.h),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w300,
+                  style: MainTextStyle.lightTextStyle(
+                    fontSize: 11,
                     color: const Color(0xFF94A3B8),
-                    fontFamily: 'Cairo',
                   ),
                   textAlign: TextAlign.center,
                 ),

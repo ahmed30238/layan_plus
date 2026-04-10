@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
 
@@ -141,9 +142,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               'تحديث الملف الشخصي',
-                              style: TextStyle(
-                                fontSize: 20.sp,
-                                fontWeight: FontWeight.bold,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 20,
                                 color: Colors.white,
                               ),
                             ),
@@ -202,17 +202,16 @@ class _ProfilePageState extends State<ProfilePage> {
                           SizedBox(height: 12.h),
                           Text(
                             'صورة الحساب',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 14,
                               color: Colors.white,
                             ),
                           ),
                           SizedBox(height: 4.h),
                           Text(
-                            'يدعم JPG, PNG بحد أقصى 5 ميجا',
-                            style: TextStyle(
-                              fontSize: 12.sp,
+                            'يدعم JPG, PNG بحد أقصى 5 ميج',
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 12,
                               color: Colors.grey.shade400,
                             ),
                           ),
@@ -228,9 +227,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                   children: [
                                     Text(
                                       'الاسم الأول',
-                                      style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
+                                      style: MainTextStyle.mediumTextStyle(
+                                        fontSize: 14,
                                         color: Colors.blue.shade100,
                                       ),
                                     ),
@@ -247,9 +245,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                   children: [
                                     Text(
                                       'اسم العائلة',
-                                      style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w500,
+                                      style: MainTextStyle.mediumTextStyle(
+                                        fontSize: 14,
                                         color: Colors.blue.shade100,
                                       ),
                                     ),
@@ -268,9 +265,8 @@ class _ProfilePageState extends State<ProfilePage> {
                             children: [
                               Text(
                                 'البريد الإلكتروني',
-                                style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.w500,
+                                style: MainTextStyle.mediumTextStyle(
+                                  fontSize: 14,
                                   color: Colors.blue.shade100,
                                 ),
                               ),
@@ -317,9 +313,8 @@ class _ProfilePageState extends State<ProfilePage> {
                                   )
                                       : Text(
                                     'حفظ التغييرات',
-                                    style: TextStyle(
-                                      fontSize: 16.sp,
-                                      fontWeight: FontWeight.bold,
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 16,
                                       color:
                                       const Color(0xFF0f172a),
                                     ),
@@ -354,12 +349,12 @@ class _ProfilePageState extends State<ProfilePage> {
       child: TextField(
         controller: controller,
         textAlign: TextAlign.right,
-        style: TextStyle(fontSize: 14.sp, color: Colors.white),
+        style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.white),
         decoration: InputDecoration(
           contentPadding:
           EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           border: InputBorder.none,
-          hintStyle: TextStyle(color: Colors.grey.shade500),
+          hintStyle: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.grey.shade500),
         ),
       ),
     );
@@ -379,14 +374,14 @@ class _ProfilePageState extends State<ProfilePage> {
         controller: controller,
         textDirection: TextDirection.ltr,
         textAlign: TextAlign.left,
-        style: TextStyle(fontSize: 14.sp, color: Colors.white),
+        style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.white),
         decoration: InputDecoration(
           contentPadding:
           EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
           border: InputBorder.none,
           suffixIcon:
           Icon(Icons.mail, color: Colors.grey.shade500, size: 18.sp),
-          hintStyle: TextStyle(color: Colors.grey.shade500),
+          hintStyle: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.grey.shade500),
         ),
       ),
     );

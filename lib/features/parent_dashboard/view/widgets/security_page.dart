@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
 
@@ -97,9 +98,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
           padding: EdgeInsets.only(right: 4.w, bottom: 8.h),
           child: Text(
             label,
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w500,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
               color: const Color(0xFFE5E7EB),
             ),
           ),
@@ -114,12 +114,15 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
             controller: controller,
             obscureText: true,
             textAlign: TextAlign.left,
-            style: TextStyle(color: Colors.white, fontSize: 16.sp),
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 16,
+              color: Colors.white,
+            ),
             decoration: InputDecoration(
               hintText: placeholder,
-              hintStyle: TextStyle(
+              hintStyle: MainTextStyle.regularTextStyle(
+                fontSize: 16,
                 color: const Color(0xFF6B7280),
-                fontSize: 16.sp,
               ),
               border: InputBorder.none,
               contentPadding:
@@ -210,17 +213,16 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                           children: [
                             Text(
                               'تغيير كلمة المرور',
-                              style: TextStyle(
-                                fontSize: 24.sp,
-                                fontWeight: FontWeight.w800,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 24,
                                 color: Colors.white,
                               ),
                             ),
                             SizedBox(height: 8.h),
                             Text(
                               'قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.',
-                              style: TextStyle(
-                                fontSize: 14.sp,
+                              style: MainTextStyle.regularTextStyle(
+                                fontSize: 14,
                                 color: const Color(0xFFD1D5DB),
                                 height: 1.5,
                               ),
@@ -278,9 +280,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                                     children: [
                                       Text(
                                         'تحديث كلمة المرور',
-                                        style: TextStyle(
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.bold,
+                                        style: MainTextStyle.boldTextStyle(
+                                          fontSize: 16,
                                           color: const Color(0xFF0B1638),
                                         ),
                                       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
 import 'package:layan_plus/core/services/user_data.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 
@@ -191,9 +192,8 @@ class ProfileScreen extends StatelessWidget {
               _buildHeaderButton(context, Icons.arrow_back_rounded),
               Text(
                 'ملفي الشخصي',
-                style: TextStyle(
+                style: MainTextStyle.boldTextStyle(
                   fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 18, tablet: 22),
-                  fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
               ),
@@ -318,9 +318,8 @@ class ProfileScreen extends StatelessWidget {
                             SizedBox(width: 4.w),
                             Text(
                               'مستكشف ٥٠',
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.bold,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 12,
                                 color: const Color(0xFF051628),
                               ),
                             ),
@@ -360,9 +359,8 @@ class ProfileScreen extends StatelessWidget {
                               SizedBox(width: 4.w),
                               Text(
                                 'تعديل',
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w500,
+                                style: MainTextStyle.mediumTextStyle(
+                                  fontSize: 12,
                                   color: Colors.white.withValues(alpha: 0.7),
                                 ),
                               ),
@@ -377,9 +375,8 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 16.h),
               Text(
                 userName,
-                style: TextStyle(
-                  fontSize: 24.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 24,
                   color: Colors.white,
                 ),
               ),
@@ -389,9 +386,9 @@ class ProfileScreen extends StatelessWidget {
                 child: Text(
                   '"أحب قراءة قصص الأنبياء وتعلّم كلمات عربية جديدة!"',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    color: Colors.grey[300],
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[300] ?? Colors.white70,
                     height: 1.5,
                   ),
                 ),
@@ -429,19 +426,17 @@ class ProfileScreen extends StatelessWidget {
             children: [
               Text(
                 value,
-                style: TextStyle(
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 20,
                   color: Colors.white,
                 ),
               ),
               SizedBox(height: 4.h),
               Text(
                 label,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: Colors.grey[400],
-                  fontWeight: FontWeight.w500,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
+                  color: Colors.grey[400] ?? Colors.white70,
                 ),
               ),
             ],
@@ -482,9 +477,8 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(width: ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 12).w),
                   Text(
                     'خزانة الجوائز',
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.bold,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 18,
                       color: Colors.white,
                     ),
                   ),
@@ -492,10 +486,9 @@ class ProfileScreen extends StatelessWidget {
               ),
               Text(
                 'عرض الكل',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: Colors.grey[400],
-                  fontWeight: FontWeight.w500,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
+                  color: Colors.grey[400] ?? Colors.white70,
                 ),
               ),
             ],
@@ -573,10 +566,9 @@ class ProfileScreen extends StatelessWidget {
                 Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.grey[200],
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 11,
+                    color: Colors.grey[200] ?? Colors.white70,
                   ),
                 ),
               ],
@@ -606,9 +598,8 @@ class ProfileScreen extends StatelessWidget {
                 children: [
                   Text(
                     'لوحة الصدارة',
-                    style: TextStyle(
-                      fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 18, tablet: 22).sp,
-                      fontWeight: FontWeight.bold,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 18, tablet: 22),
                       color: Colors.white,
                     ),
                   ),
@@ -631,9 +622,8 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           child: Text(
                             'الأصدقاء',
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.bold,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
                               color: const Color(0xFFFFC107),
                             ),
                           ),
@@ -646,10 +636,9 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           child: Text(
                             'الكل',
-                            style: TextStyle(
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.grey[400],
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 12,
+                              color: Colors.grey[400] ?? Colors.white70,
                             ),
                           ),
                         ),
@@ -707,9 +696,8 @@ class ProfileScreen extends StatelessWidget {
                         SizedBox(width: 8.w),
                         Text(
                           'البحث عن أصدقاء',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.bold,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 14,
                             color: const Color(0xFFFFC107),
                           ),
                         ),
@@ -755,22 +743,13 @@ class ProfileScreen extends StatelessWidget {
             child: Text(
               rank,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 18,
                 color: rank == '#١'
                     ? const Color(0xFFFFC107)
                     : isYou
-                    ? Colors.grey[300]
-                    : Colors.grey[400],
-                shadows: rank == '#١'
-                    ? [
-                        Shadow(
-                          color: const Color(0xFFFFC107).withValues(alpha: 0.5),
-                          blurRadius: 8,
-                        ),
-                      ]
-                    : null,
+                    ? Colors.grey[300] ?? Colors.white70
+                    : Colors.grey[400] ?? Colors.white70,
               ),
             ),
           ),
@@ -792,9 +771,8 @@ class ProfileScreen extends StatelessWidget {
               children: [
                 Text(
                   name,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
                     color: Colors.white,
                   ),
                 ),
@@ -811,9 +789,8 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     child: Text(
                       'أنا',
-                      style: TextStyle(
-                        fontSize: 10.sp,
-                        fontWeight: FontWeight.bold,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 10,
                         color: const Color(0xFF051628),
                       ),
                     ),
@@ -824,10 +801,9 @@ class ProfileScreen extends StatelessWidget {
           ),
           Text(
             score,
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.bold,
-              color: isYou ? const Color(0xFFFFC107) : Colors.grey[400],
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 14,
+              color: isYou ? const Color(0xFFFFC107) : Colors.grey[400] ?? Colors.white70,
             ),
           ),
         ],

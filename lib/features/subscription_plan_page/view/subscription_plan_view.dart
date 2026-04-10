@@ -7,6 +7,7 @@ import 'package:layan_plus/features/subscription_plan_page/model/get_subscriptio
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_state.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 
@@ -87,9 +88,9 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                 Spacing.verticalM(),
                 Text(
                   'حدث خطأ في تحميل الخطط',
-                  style: TextStyle(
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20),
                     color: Colors.white,
-                    fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20).sp,
                   ),
                 ),
                 Spacing.verticalM(),
@@ -108,9 +109,9 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                     ),
                     child: Text(
                       'إعادة المحاولة',
-                      style: TextStyle(
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
                         color: const Color(0xFF050D1F),
-                        fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
@@ -126,9 +127,9 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
           return Center(
             child: Text(
               'لا توجد خطط اشتراك حالياً',
-              style: TextStyle(
+              style: MainTextStyle.regularTextStyle(
+                fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20),
                 color: Colors.white.withValues(alpha: 0.7),
-                fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20).sp,
               ),
             ),
           );
@@ -230,9 +231,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
             children: [
               Text(
                 'Layan+ | لايان+',
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w700,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 14,
                   color: Colors.white,
                   letterSpacing: -0.5,
                 ),
@@ -265,20 +265,18 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
       children: [
         Text(
           'خطط الاشتراك',
-          style: TextStyle(
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 12,
             color: const Color(0xFFFFC107),
             letterSpacing: 2,
           ),
         ),
         SizedBox(height: 8.h),
         Text(
-          'استثمر في مستقبل طفلك',
+          'استثمر في مستقبل طفلتك',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 28.sp,
-            fontWeight: FontWeight.w800,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 28,
             color: Colors.white,
             height: 1.2,
           ),
@@ -289,13 +287,37 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
           child: Text(
             'احصل على وصول غير محدود لجميع القصص وأدوات الرقابة الأبوية المتقدمة.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14.sp,
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 14,
               color: Colors.white.withValues(alpha: 0.7),
               height: 1.5,
             ),
           ),
         ),
+        SizedBox(height: 8.h),
+        Text(
+          'استثمر في مستقبل طفلتك',
+          textAlign: TextAlign.center,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 28,
+            color: Colors.white,
+            height: 1.2,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        SizedBox(
+          width: 280.w,
+          child: Text(
+            'احصل على وصول غير محدود لجميع القصص وأدوات الرقابة الأبوية المتقدمة.',
+            textAlign: TextAlign.center,
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 14,
+              color: Colors.white.withValues(alpha: 0.7),
+              height: 1.5,
+            ),
+          ),
+        ),
+        SizedBox(height: 16.h),
       ],
     );
   }
@@ -334,9 +356,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
             ),
             child: Text(
               'وفر ٢٠٪',
-              style: TextStyle(
-                fontSize: 10.sp,
-                fontWeight: FontWeight.w900,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 10,
                 color: const Color(0xFF050D1F),
               ),
             ),
@@ -372,9 +393,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
         ),
         child: Text(
           text,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w700,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 14,
             color: isSelected
                 ? const Color(0xFF0A1B3D)
                 : Colors.white.withValues(alpha: 0.5),
@@ -420,9 +440,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                 children: [
                   Text(
                     planName,
-                    style: TextStyle(
-                      fontSize: 22.sp,
-                      fontWeight: FontWeight.w800,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 22,
                       color: Colors.white,
                     ),
                   ),
@@ -430,8 +449,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                     SizedBox(height: 4.h),
                     Text(
                       plan.description!.ar!,
-                      style: TextStyle(
-                        fontSize: 12.sp,
+                      style: MainTextStyle.regularTextStyle(
+                        fontSize: 12,
                         color: Colors.white.withValues(alpha: 0.6),
                       ),
                     ),
@@ -444,9 +463,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                     children: [
                       Text(
                         isFree ? 'مجاناً' : price,
-                        style: TextStyle(
-                          fontSize: 36.sp,
-                          fontWeight: FontWeight.w900,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 36,
                           color: Colors.white,
                         ),
                       ),
@@ -454,9 +472,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                         SizedBox(width: 4.w),
                         Text(
                           '$currency / $period',
-                          style: TextStyle(
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w600,
+                          style: MainTextStyle.mediumTextStyle(
+                            fontSize: 14,
                             color: Colors.white.withValues(alpha: 0.6),
                           ),
                         ),
@@ -505,9 +522,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                 ),
                 child: Text(
                   'الأكثر شيوعاً',
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w900,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 11,
                     color: const Color(0xFF0A1B3D),
                     letterSpacing: 1,
                   ),
@@ -533,8 +549,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
         Expanded(
           child: Text(
             text,
-            style: TextStyle(
-              fontSize: 14.sp,
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 14,
               color: Colors.white,
             ),
           ),
@@ -592,9 +608,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
           child: Text(
             text,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: isPrimary ? FontWeight.w800 : FontWeight.w700,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 18,
               color: isPrimary ? const Color(0xFF0A1B3D) : Colors.white,
             ),
           ),
@@ -609,8 +624,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
         Text(
           'بالاشتراك، أنت توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا.',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 12.sp,
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 12,
             color: Colors.white.withValues(alpha: 0.4),
             height: 1.5,
           ),
@@ -625,9 +640,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
               },
               child: Text(
                 'استعادة المشتريات',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 12,
                   color: Colors.white.withValues(alpha: 0.6),
                 ),
               ),
@@ -639,9 +653,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
               },
               child: Text(
                 'اتصل بنا',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w700,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 12,
                   color: Colors.white.withValues(alpha: 0.6),
                 ),
               ),

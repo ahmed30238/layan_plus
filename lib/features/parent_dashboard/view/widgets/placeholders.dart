@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/awards_page.dart';
 
 import '../parent_dashboard_view.dart';
@@ -26,10 +27,10 @@ class ReportsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Text(
         'صفحة التقارير (قيد التصميم)',
-        style: TextStyle(color: Colors.white),
+        style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.white),
       ),
     );
   }

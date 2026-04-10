@@ -11,6 +11,7 @@ import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubi
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:go_router/go_router.dart';
 
 class StoryDetailsScreen extends StatefulWidget {
@@ -64,9 +65,9 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                         children: [
                           Text(
                             cubit.adventureRetrieveError ?? loc.unexpectedError,
-                            style: TextStyle(
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 14,
                               color: Colors.white,
-                              fontSize: 14.sp,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -88,10 +89,9 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                             },
                             child: Text(
                               loc.retry,
-                              style: TextStyle(
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 14,
                                 color: Colors.black,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14.sp,
                               ),
                             ),
                           ),
@@ -174,7 +174,10 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
       return Center(
         child: Text(
           loc.noStoriesAvailable,
-          style: TextStyle(color: const Color(0xFF9ca3af), fontSize: 14.sp),
+          style: MainTextStyle.regularTextStyle(
+              fontSize: 14,
+              color: const Color(0xFF9ca3af),
+            ),
         ),
       );
     }
@@ -371,18 +374,16 @@ class ChapterItem extends StatelessWidget {
                               Expanded(
                                 child: Text(
                                   title,
-                                  style: TextStyle(
-                                    fontSize: 18.sp,
-                                    fontWeight: FontWeight.w700,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 18,
                                     color: Colors.white,
                                   ),
                                 ),
                               ),
                               Text(
                                 '${loc.chapter} $chapterNumber',
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  fontWeight: FontWeight.w700,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
                                   color: status == ChapterStatus.locked
                                       ? const Color(
                                           0xFFFFC107,
@@ -397,8 +398,8 @@ class ChapterItem extends StatelessWidget {
                             description,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontSize: 12.sp,
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 12,
                               color: status == ChapterStatus.current
                                   ? const Color(0xFFd1d5db)
                                   : const Color(0xFF9ca3af),
@@ -513,9 +514,8 @@ class HeroSection extends StatelessWidget {
                       ),
                       child: Text(
                         'جديد',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w700,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 12,
                           color: const Color(0xFFFFC107),
                         ),
                       ),
@@ -547,10 +547,9 @@ class HeroSection extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'رائج',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          fontWeight: FontWeight.w500,
+                        'رائح',
+                        style: MainTextStyle.mediumTextStyle(
+                          fontSize: 12,
                           color: const Color(0xFFFFC107),
                         ),
                       ),
@@ -567,17 +566,10 @@ class HeroSection extends StatelessWidget {
         Text(
           retrieve?.title?.ar ?? '',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 40.sp,
-            fontWeight: FontWeight.w800,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 40,
             color: Colors.white,
             height: 1.2,
-            shadows: [
-              Shadow(
-                color: Colors.black.withValues(alpha: 0.3),
-                blurRadius: 10,
-              ),
-            ],
           ),
         ),
 
@@ -585,9 +577,8 @@ class HeroSection extends StatelessWidget {
           SizedBox(height: 4.h),
           Text(
             retrieve!.subtitle!.ar!,
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontWeight: FontWeight.w700,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 20,
               color: const Color(0xFFFFC107),
             ),
           ),
@@ -599,8 +590,8 @@ class HeroSection extends StatelessWidget {
         Text(
           retrieve?.description?.ar ?? '',
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontSize: 14.sp,
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 14,
             color: const Color(0xFFd1d5db),
             height: 1.6,
           ),
@@ -620,9 +611,8 @@ class HeroSection extends StatelessWidget {
                   children: [
                     Text(
                       '$progress٪',
-                      style: TextStyle(
-                        fontSize: 36.sp,
-                        fontWeight: FontWeight.w900,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 36,
                         color: const Color(0xFFFFC107),
                       ),
                     ),
@@ -631,17 +621,16 @@ class HeroSection extends StatelessWidget {
                       children: [
                         Text(
                           'التقدم الحالي',
-                          style: TextStyle(
-                            fontSize: 12.sp,
+                          style: MainTextStyle.regularTextStyle(
+                            fontSize: 12,
                             color: const Color(0xFF9ca3af),
                           ),
                         ),
                         SizedBox(height: 4.h),
                         Text(
                           'الفصل $currentChapter من $storyCount',
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w700,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 16,
                             color: Colors.white,
                           ),
                         ),
@@ -701,9 +690,8 @@ class HeroSection extends StatelessWidget {
                 children: [
                   Text(
                     'متابعة: الفصل $currentChapter',
-                    style: TextStyle(
-                      fontSize: 18.sp,
-                      fontWeight: FontWeight.w900,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 18,
                       color: const Color(0xFF050B20),
                     ),
                   ),

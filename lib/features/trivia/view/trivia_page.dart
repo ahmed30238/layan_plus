@@ -8,6 +8,7 @@ import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_state.dart';
 
 import '../../../core/component/back_button.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/spacing.dart';
 import '../../parent_dashboard/view/parent_dashboard_view.dart';
@@ -100,10 +101,8 @@ class TriviaPage extends StatelessWidget {
                 borderRadius: 100.r,
                 child: Text(
                   '${cubit.currentQuestion} / ${cubit.totalQuestions}',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.sp,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
                     letterSpacing: 2,
                   ),
                   textDirection: TextDirection.ltr,
@@ -123,26 +122,17 @@ class TriviaPage extends StatelessWidget {
       children: [
         Text(
           'النقاط',
-          style: TextStyle(
-            color: Colors.grey[400],
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w500,
+          style: MainTextStyle.mediumTextStyle(
+            fontSize: 14,
+            color: Colors.grey.shade400,
           ),
         ),
         SizedBox(height: 4.h),
         Text(
           '$points',
-          style: TextStyle(
-            fontSize: 48.sp,
-            fontWeight: FontWeight.w800,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 48,
             color: const Color(0xFFFBBF24),
-            shadows: [
-              Shadow(
-                color: Colors.black.withValues(alpha: 0.3),
-                offset: const Offset(0, 4),
-                blurRadius: 8,
-              ),
-            ],
           ),
         ),
       ],
@@ -213,10 +203,8 @@ class TriviaPage extends StatelessWidget {
           // Question text
           Text(
             cubit.questionText,
-            style: TextStyle(
-              fontSize: 26.sp,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 26,
               height: 1.5,
             ),
             textAlign: TextAlign.center,
@@ -227,10 +215,9 @@ class TriviaPage extends StatelessWidget {
           // Instruction
           Text(
             'اضغط للقلب',
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w500,
-              color: Colors.grey[400],
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
+              color: Colors.grey.shade400,
             ),
           ),
         ],
@@ -246,9 +233,8 @@ class TriviaPage extends StatelessWidget {
           // Answer text
           Text(
             cubit.answerText,
-            style: TextStyle(
-              fontSize: 28.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 28,
               color: const Color(0xFF10B981),
               height: 1.5,
             ),
@@ -305,10 +291,8 @@ class TriviaPage extends StatelessWidget {
         child: Center(
           child: Text(
             text,
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 16,
             ),
           ),
         ),

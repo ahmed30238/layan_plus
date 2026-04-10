@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class GlassButton extends StatelessWidget {
   final String text;
@@ -31,6 +32,7 @@ class GlassButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveHeight = ResponsiveHelper.getResponsiveValue(context, mobile: height, tablet: height * 1.15);
+    final effectiveTextColor = textColor ?? (isActive ? AppColors.accent : Colors.white);
     return GestureDetector(
       onTap: onTap,
       child: ClipRRect(
@@ -57,17 +59,16 @@ class GlassButton extends StatelessWidget {
                 if (icon != null) ...[
                   Icon(
                     icon,
-                    color: textColor ?? (isActive ? AppColors.accent : Colors.white),
+                    color: effectiveTextColor,
                     size: 24,
                   ),
                   const SizedBox(width: 12),
                 ],
                 Text(
                   text,
-                  style: TextStyle(
+                  style: MainTextStyle.mediumTextStyle(
                     fontSize: 18,
-                    fontWeight: FontWeight.w500,
-                    color: textColor ?? (isActive ? AppColors.accent : Colors.white),
+                    color: effectiveTextColor,
                   ),
                 ),
               ],

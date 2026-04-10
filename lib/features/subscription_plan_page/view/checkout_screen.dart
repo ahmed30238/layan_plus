@@ -9,6 +9,7 @@ import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class CheckoutScreen extends StatefulWidget {
   final int planId;
@@ -130,9 +131,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           SizedBox(width: 16.w),
           Text(
             loc.checkout,
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 18,
               color: Colors.white,
             ),
           ),
@@ -173,9 +173,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               children: [
                 Text(
                   name,
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 16,
                     color: Colors.white,
                   ),
                 ),
@@ -183,8 +182,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   SizedBox(height: 4.h),
                   Text(
                     email,
-                    style: TextStyle(
-                      fontSize: 12.sp,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 12,
                       color: Colors.white.withValues(alpha: 0.6),
                     ),
                   ),
@@ -203,9 +202,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.orderSummary,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
             color: Colors.white,
           ),
         ),
@@ -237,9 +235,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           SizedBox(height: 16.h),
           Text(
             loc.features,
-            style: TextStyle(
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w600,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
               color: Colors.white,
             ),
           ),
@@ -257,8 +254,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 Expanded(
                   child: Text(
                     feature,
-                    style: TextStyle(
-                      fontSize: 13.sp,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 13,
                       color: Colors.white.withValues(alpha: 0.8),
                     ),
                   ),
@@ -277,16 +274,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontSize: 14.sp,
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 14,
             color: Colors.white.withValues(alpha: 0.7),
           ),
         ),
         Text(
           value,
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: isAccent ? FontWeight.bold : FontWeight.w600,
+          style: MainTextStyle.mediumTextStyle(
+            fontSize: 14,
             color: isAccent ? const Color(0xFFFFC107) : Colors.white,
           ),
         ),
@@ -300,9 +296,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.paymentMethod,
-          style: TextStyle(
-            fontSize: 16.sp,
-            fontWeight: FontWeight.bold,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
             color: Colors.white,
           ),
         ),
@@ -369,16 +364,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               children: [
                 Text(
                   title,
-                  style: TextStyle(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.bold,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 14,
                     color: Colors.white,
                   ),
                 ),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    fontSize: 11.sp,
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 11,
                     color: Colors.white.withValues(alpha: 0.5),
                   ),
                 ),
@@ -417,9 +411,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         children: [
           Text(
             loc.total,
-            style: TextStyle(
-              fontSize: 18.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 18,
               color: Colors.white,
             ),
           ),
@@ -429,18 +422,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             children: [
               Text(
                 _displayPrice,
-                style: TextStyle(
-                  fontSize: 28.sp,
-                  fontWeight: FontWeight.w900,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 28,
                   color: const Color(0xFFFFC107),
                 ),
               ),
               SizedBox(width: 4.w),
               Text(
                 _displayCurrency,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 14,
                   color: Colors.white.withValues(alpha: 0.6),
                 ),
               ),
@@ -484,9 +475,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     )
                   : Text(
                       loc.subscribeNow,
-                      style: TextStyle(
-                        fontSize: 18.sp,
-                        fontWeight: FontWeight.w900,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 18,
                         color: const Color(0xFF050D1F),
                       ),
                     ),
@@ -517,8 +507,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       child: Text(
         loc.termsAgreement,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontSize: 12.sp,
+        style: MainTextStyle.regularTextStyle(
+          fontSize: 12,
           color: Colors.white.withValues(alpha: 0.5),
           height: 1.5,
         ),

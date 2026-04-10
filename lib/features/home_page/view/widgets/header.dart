@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/core/services/user_data.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/widgets/buttons.dart';
 
 import '../../../../core/routing/routes.dart';
@@ -55,9 +56,8 @@ class Header extends StatelessWidget {
                       ),
                       child: Text(
                         'خروج',
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.bold,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 13,
                           color: Colors.white,
                         ),
                       ),
@@ -75,9 +75,8 @@ class Header extends StatelessWidget {
                       ),
                       child: Text(
                         'دخول',
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.bold,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 13,
                           color: Colors.white,
                         ),
                       ),
@@ -114,10 +113,9 @@ class Header extends StatelessWidget {
                       SizedBox(width: 6.w),
                       Text(
                         'سفير الوقت النوعي للعائلة',
-                        style: TextStyle(
-                          fontSize: 11.sp,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 11,
                           color: Colors.blue.shade200,
-                          fontWeight: FontWeight.bold,
                         ),
                       ),
                     ],
@@ -126,33 +124,25 @@ class Header extends StatelessWidget {
                 SizedBox(height: 24.h),
                 Text(
                   'اجعل اجتماعكم',
-                  style: TextStyle(
-                    fontSize: 36.sp,
-                    fontWeight: FontWeight.w900,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 36,
                     color: Colors.white,
                     height: 1.2,
                   ),
                 ),
                 Text(
                   'أجمل حول الهاتف',
-                  style: TextStyle(
-                    fontSize: 36.sp,
-                    fontWeight: FontWeight.w900,
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 36,
                     color: const Color(0xFFFFC600),
                     height: 1.2,
-                    shadows: [
-                      Shadow(
-                        color: const Color(0xFFFFC600).withValues(alpha: 0.4),
-                        blurRadius: 20,
-                      ),
-                    ],
                   ),
                 ),
                 SizedBox(height: 16.h),
                 Text(
                   'نحول وقت الشاشة إلى وقت نوعي. قصص تفاعلية، تحديات عائلية، وقيم إسلامية تجمعكم معاً.',
-                  style: TextStyle(
-                    fontSize: 14.sp,
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 14,
                     color: Colors.blue.shade100.withValues(alpha: 0.7),
                     height: 1.5,
                   ),

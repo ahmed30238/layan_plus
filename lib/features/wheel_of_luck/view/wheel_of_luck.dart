@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 import '../view_model/wheel_of_luck_cubit.dart';
@@ -107,18 +108,16 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
             children: [
               Text(
                 AppLocalizations.of(context)!.yourQuestion,
-                style: TextStyle(
-                  fontSize: 14.sp,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 14,
                   color: Colors.grey.shade400,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: 16.h),
               Text(
                 state.currentQuestion.text,
-                style: TextStyle(
-                  fontSize: 20.sp,
-                  fontWeight: FontWeight.bold,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 20,
                   color: Colors.white,
                 ),
                 textAlign: TextAlign.center,
@@ -126,10 +125,9 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               SizedBox(height: 32.h),
               Text(
                 AppLocalizations.of(context)!.whoAnswered,
-                style: TextStyle(
-                  fontSize: 14.sp,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 14,
                   color: Colors.grey.shade400,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: 16.h),
@@ -163,16 +161,15 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                             color: Colors.white.withValues(alpha: 0.1),
                           ),
                         ),
-                        child: Center(
-                          child: Text(
-                            AppLocalizations.of(context)!.nextQuestion,
-                            style: TextStyle(
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                          child: Center(
+                            child: Text(
+                              AppLocalizations.of(context)!.nextQuestion,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 16,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
-                        ),
                       ),
                     );
                   }
@@ -242,12 +239,11 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               SizedBox(height: 8.h),
               Text(
                 player.name,
-                style: TextStyle(
-                  fontSize: 12.sp,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
                   color: isSelected
                       ? Colors.green
                       : Colors.white.withValues(alpha: 0.8),
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                 ),
               ),
               if (isSelected)
@@ -255,10 +251,9 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                   padding: EdgeInsets.only(top: 4.h),
                   child: Text(
                     '+${(state).answeredQuestion.points}',
-                    style: TextStyle(
-                      fontSize: 10.sp,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 10,
                       color: Colors.green,
-                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
@@ -353,19 +348,17 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                     SizedBox(height: 16.h),
                     Text(
                       AppLocalizations.of(context)!.gameOver,
-                      style: TextStyle(
-                        fontSize: 24.sp,
-                        fontWeight: FontWeight.bold,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 24,
                         color: Colors.white,
                       ),
                     ),
                     SizedBox(height: 8.h),
                     Text(
                       AppLocalizations.of(context)!.winner(state.winner.name),
-                      style: TextStyle(
-                        fontSize: 20.sp,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 20,
                         color: const Color(0xFFFFC107),
-                        fontWeight: FontWeight.bold,
                       ),
                     ),
                     SizedBox(height: 24.h),
@@ -377,17 +370,16 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                           children: [
                             Text(
                               player.name,
-                              style: TextStyle(
-                                fontSize: 16.sp,
+                              style: MainTextStyle.regularTextStyle(
+                                fontSize: 16,
                                 color: Colors.white,
                               ),
                             ),
                             Text(
                               AppLocalizations.of(context)!.pointsKey(player.score),
-                              style: TextStyle(
-                                fontSize: 16.sp,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 16,
                                 color: const Color(0xFFFFC107),
-                                fontWeight: FontWeight.bold,
                               ),
                             ),
                           ],
@@ -412,9 +404,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                               child: Center(
                                   child: Text(
                                     AppLocalizations.of(context)!.playAgain,
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.bold,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 16,
                                     color: Colors.black,
                                   ),
                                 ),
@@ -441,9 +432,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                               child: Center(
                                 child: Text(
                                   AppLocalizations.of(context)!.exit,
-                                  style: TextStyle(
-                                    fontSize: 16.sp,
-                                    fontWeight: FontWeight.bold,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 16,
                                     color: Colors.white,
                                   ),
                                 ),
@@ -472,9 +462,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
         children: [
           Text(
             '9:41',
-            style: TextStyle(
-              fontSize: 12.sp,
-              fontWeight: FontWeight.bold,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 12,
               color: Colors.white.withValues(alpha: 0.8),
             ),
           ),
@@ -532,9 +521,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                   _buildGlassButton(Icons.menu),
                   Text(
                     'Layan+',
-                    style: TextStyle(
-                      fontSize: 24.sp,
-                      fontWeight: FontWeight.w800,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 24,
                       color: Colors.white,
                     ),
                   ),
@@ -611,17 +599,16 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                 children: [
                   Text(
                     AppLocalizations.of(context)!.user,
-                    style: TextStyle(
-                      fontSize: 12.sp,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 12,
                       color: Colors.grey.shade300,
                     ),
                   ),
                   SizedBox(height: 4.h),
                   Text(
                     '$playerName (${AppLocalizations.of(context)!.explorer})',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 14,
                       color: Colors.white,
                     ),
                   ),
@@ -646,9 +633,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                     SizedBox(width: 8.w),
                     Text(
                       '$score',
-                      style: TextStyle(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.bold,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
                         color: const Color(0xFFFFC107),
                       ),
                     ),
@@ -760,27 +746,25 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
             children: [
               Text(
                 AppLocalizations.of(context)!.round,
-                style: TextStyle(
-                  fontSize: 12.sp,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
                   color: Colors.white,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(width: 8.w),
               Text(
                 '|',
-                style: TextStyle(
-                  fontSize: 12.sp,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
                   color: Colors.white.withValues(alpha: 0.5),
                 ),
               ),
               SizedBox(width: 8.w),
               Text(
                 '$currentRound / $totalRounds',
-                style: TextStyle(
-                  fontSize: 12.sp,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
                   color: Colors.white,
-                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
@@ -803,7 +787,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               SizedBox(width: 4.w),
               Text(
                 AppLocalizations.of(context)!.exit,
-                style: TextStyle(fontSize: 14.sp, color: Colors.grey.shade400),
+                style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.grey.shade400),
               ),
             ],
           ),
@@ -890,9 +874,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                 child: Center(
                   child: Text(
                     '${player.score}',
-                    style: TextStyle(
-                      fontSize: 10.sp,
-                      fontWeight: FontWeight.bold,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 10,
                       color: Colors.black,
                     ),
                   ),
@@ -904,13 +887,15 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
         SizedBox(height: 4.h),
         Text(
           player.name,
-          style: TextStyle(
-            fontSize: 12.sp,
-            fontWeight: player.isActive ? FontWeight.bold : FontWeight.w500,
-            color: player.isActive
-                ? Colors.purple.shade400
-                : Colors.white.withValues(alpha: 0.8),
-          ),
+          style: player.isActive
+              ? MainTextStyle.boldTextStyle(
+                  fontSize: 12,
+                  color: Colors.purple.shade400,
+                )
+              : MainTextStyle.mediumTextStyle(
+                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: 0.8),
+                ),
         ),
       ],
     );
@@ -1037,9 +1022,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                 isSpinning
                     ? AppLocalizations.of(context)!.spinning
                     : AppLocalizations.of(context)!.spinWheel,
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w800,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 18,
                   color: Colors.black,
                 ),
               ),

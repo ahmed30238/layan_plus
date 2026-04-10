@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String text;
@@ -58,9 +59,8 @@ class PrimaryButton extends StatelessWidget {
             ],
             Text(
               text,
-              style: TextStyle(
+              style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.w900,
                 color: textColor ?? AppColors.primary,
               ),
             ),
@@ -120,9 +120,8 @@ class SecondaryButton extends StatelessWidget {
             ],
             Text(
               text,
-              style: TextStyle(
+              style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                fontWeight: FontWeight.bold,
                 color: textColor ?? Colors.white,
               ),
             ),

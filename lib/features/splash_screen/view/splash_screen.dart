@@ -5,6 +5,7 @@ import 'dart:ui';
 
 import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 
 import '../../../core/utils/cach_helper.dart';
@@ -167,20 +168,18 @@ class _SplashScreenState extends State<SplashScreen> {
                   // Welcome Message
                   Text(
                     'Welcome to Layan+',
-                    style: TextStyle(
+                    style: MainTextStyle.mediumTextStyle(
+                      fontSize: 20,
                       color: Colors.white.withValues(alpha: 0.9),
-                      fontSize: 20.sp,
-                      fontWeight: FontWeight.w500,
                       letterSpacing: 0.5,
                     ),
                   ),
                   SizedBox(height: 8.h),
                   Text(
                     'Premium Lifestyle Reimagined',
-                    style: TextStyle(
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 14,
                       color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w400,
                     ),
                   ),
 
