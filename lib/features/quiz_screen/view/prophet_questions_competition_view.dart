@@ -10,6 +10,7 @@ import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/prophet_competition_question_card.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 import '../view_model/quiz_cubit.dart';
 import '../view_model/quiz_state.dart';
@@ -32,6 +33,7 @@ class ProphetsQuestionCompetitionView extends StatelessWidget {
             }
 
             if (state is QuizError) {
+              final loc = AppLocalizations.of(context)!;
               return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -39,14 +41,14 @@ class ProphetsQuestionCompetitionView extends StatelessWidget {
                     Icon(Icons.error_outline, size: 64.sp, color: Colors.red),
                     SizedBox(height: 16.h),
                     Text(
-                      'حدث خطأ أثناء تحميل الأسئلة',
+                      loc.errorLoadingQuestions,
                       style: TextStyle(fontSize: 18.sp, color: Colors.white),
                       textAlign: TextAlign.center,
                     ),
                     SizedBox(height: 24.h),
                     ElevatedButton(
                       onPressed: () => context.read<QuizCubit>().startQuiz(),
-                      child: const Text('إعادة المحاولة'),
+                      child: Text(loc.retry),
                     ),
                   ],
                 ),
@@ -138,6 +140,7 @@ class _QuizResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<QuizCubit>();
+    final loc = AppLocalizations.of(context)!;
 
     return Stack(
       children: [
@@ -184,7 +187,7 @@ class _QuizResultView extends StatelessWidget {
                       child: Column(
                         children: [
                           Text(
-                            'نتيجتك النهائية',
+                            loc.finalScore,
                             style: TextStyle(
                               fontSize: 28.sp,
                               fontWeight: FontWeight.w900,
@@ -212,7 +215,7 @@ class _QuizResultView extends StatelessWidget {
                           ),
 
                           Text(
-                            'نقطة',
+                            loc.pointsPlural,
                             style: TextStyle(
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w500,
@@ -224,19 +227,19 @@ class _QuizResultView extends StatelessWidget {
 
                           // Statistics
                           _buildStatRow(
-                            'الإجابات الصحيحة',
+                            loc.correctAnswers,
                             '${cubit.correctAnswersCount}',
                             const Color(0xFF10B981),
                           ),
                           SizedBox(height: 16.h),
                           _buildStatRow(
-                            'الإجابات الخاطئة',
+                            loc.wrongAnswers,
                             '${cubit.wrongAnswersCount}',
                             const Color(0xFFEF4444),
                           ),
                           SizedBox(height: 16.h),
                           _buildStatRow(
-                            'النسبة المئوية',
+                            loc.percentage,
                             '${cubit.percentage.toStringAsFixed(0)}%',
                             const Color(0xFF3B82F6),
                           ),
@@ -266,7 +269,7 @@ class _QuizResultView extends StatelessWidget {
                               Icon(Icons.replay, size: 24.sp),
                               SizedBox(width: 8.w),
                               Text(
-                                'إعادة الكويز',
+                                loc.restartQuiz,
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w700,
@@ -302,7 +305,7 @@ class _QuizResultView extends StatelessWidget {
                               ),
                               SizedBox(width: 8.w),
                               Text(
-                                'خروج',
+                                loc.exit,
                                 style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.w700,

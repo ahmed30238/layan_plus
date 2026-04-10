@@ -8,6 +8,7 @@ import 'package:layan_plus/features/subscription_plan_page/view_model/subscripti
 import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class CheckoutScreen extends StatefulWidget {
   final int planId;
@@ -59,7 +60,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final userName = UserData().userName ?? 'المستخدم';
+    final loc = AppLocalizations.of(context)!;
+    final userName = UserData().userName ?? loc.user;
     final userEmail = UserData().userEmail ?? '';
 
     return Scaffold(
@@ -69,7 +71,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         child: SafeArea(
           child: Column(
             children: [
-              _buildHeader(),
+              _buildHeader(loc),
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
@@ -79,15 +81,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     children: [
                       _buildUserInfo(userName, userEmail),
                       Spacing.verticalL(),
-                      _buildOrderSummary(),
+                      _buildOrderSummary(loc),
                       Spacing.verticalL(),
-                      _buildPaymentMethods(),
+                      _buildPaymentMethods(loc),
                       Spacing.verticalL(),
-                      _buildTotalSection(),
+                      _buildTotalSection(loc),
                       Spacing.verticalL(),
-                      _buildSubscribeButton(),
+                      _buildSubscribeButton(loc),
                       Spacing.verticalM(),
-                      _buildTermsText(),
+                      _buildTermsText(loc),
                     ],
                   ),
                 ),
@@ -99,7 +101,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(AppLocalizations loc) {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       decoration: BoxDecoration(
@@ -127,7 +129,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ),
           SizedBox(width: 16.w),
           Text(
-            'الدفع والاشتراك',
+            loc.checkout,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
@@ -195,12 +197,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildOrderSummary() {
+  Widget _buildOrderSummary(AppLocalizations loc) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'ملخص الطلب',
+          loc.orderSummary,
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.bold,
@@ -219,13 +221,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ),
           child: Column(
             children: [
-              _buildSummaryRow('الباقة', _displayName),
+              _buildSummaryRow(loc.planName, _displayName),
               SizedBox(height: 12.h),
-              _buildSummaryRow('الفترة', widget.isAnnual ? 'سنوية' : 'شهرية'),
+              _buildSummaryRow(loc.period, widget.isAnnual ? loc.annual : loc.monthly),
               SizedBox(height: 12.h),
               _buildSummaryRow(
-                'السعر',
-                '${_displayPrice} ${_displayCurrency}/${widget.isAnnual ? 'سنة' : 'شهر'}',
+                loc.price,
+                '${_displayPrice} ${_displayCurrency}/${widget.isAnnual ? loc.perYear : loc.perMonth}',
                 isAccent: true,
               ),
             ],
@@ -234,7 +236,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         if (_displayFeatures.isNotEmpty) ...[
           SizedBox(height: 16.h),
           Text(
-            'مميزات الباقة',
+            loc.features,
             style: TextStyle(
               fontSize: 14.sp,
               fontWeight: FontWeight.w600,
@@ -292,12 +294,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildPaymentMethods() {
+  Widget _buildPaymentMethods(AppLocalizations loc) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'طريقة الدفع',
+          loc.paymentMethod,
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.bold,
@@ -307,22 +309,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         SizedBox(height: 16.h),
         _buildPaymentOption(
           icon: Icons.credit_card,
-          title: 'بطاقة ائتمان',
-          subtitle: 'Visa, Mastercard, Mada',
+          title: loc.creditCard,
+          subtitle: loc.cardSubtitle,
           isSelected: true,
         ),
         SizedBox(height: 12.h),
         _buildPaymentOption(
           icon: Icons.account_balance_wallet,
-          title: 'Apple Pay',
-          subtitle: 'دفع آمن عبر Apple',
+          title: loc.applePay,
+          subtitle: loc.applePaySubtitle,
           isSelected: false,
         ),
         SizedBox(height: 12.h),
         _buildPaymentOption(
           icon: Icons.account_balance,
-          title: 'تحويل بنكي',
-          subtitle: 'إibank, Alinma, Riyad',
+          title: loc.bankTransfer,
+          subtitle: loc.bankTransferSubtitle,
           isSelected: false,
         ),
       ],
@@ -403,7 +405,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildTotalSection() {
+  Widget _buildTotalSection(AppLocalizations loc) {
     return Container(
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
@@ -414,7 +416,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'الإجمالي',
+            loc.total,
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.bold,
@@ -449,13 +451,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildSubscribeButton() {
+  Widget _buildSubscribeButton(AppLocalizations loc) {
     return BlocBuilder<SubscriptionCubit, SubscriptionState>(
       builder: (context, state) {
         final isLoading = state is SubscriptionPlanRetrieveLoadingState;
 
         return GestureDetector(
-          onTap: isLoading ? null : () => _handleSubscribe(context),
+          onTap: isLoading ? null : () => _handleSubscribe(context, loc),
           child: Container(
             width: double.infinity,
             height: 56.h,
@@ -481,7 +483,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       ),
                     )
                   : Text(
-                      'اشترك الآن',
+                      loc.subscribeNow,
                       style: TextStyle(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w900,
@@ -495,12 +497,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  void _handleSubscribe(BuildContext context) {
+  void _handleSubscribe(BuildContext context, AppLocalizations loc) {
     // Here you would integrate with payment gateway
     // For now, just show a success message
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text('جاري معالجة الدفع...'),
+        content: Text(loc.processingPayment),
         backgroundColor: const Color(0xFFFFC107),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
@@ -510,10 +512,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildTermsText() {
+  Widget _buildTermsText(AppLocalizations loc) {
     return Center(
       child: Text(
-        'بالضغط على "اشترك الآن" أنت توافق على\nشروط الخدمة وسياسة الخصوصية',
+        loc.termsAgreement,
         textAlign: TextAlign.center,
         style: TextStyle(
           fontSize: 12.sp,

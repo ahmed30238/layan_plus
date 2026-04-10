@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
 
@@ -56,9 +57,10 @@ class _ProfilePageState extends State<ProfilePage> {
         }
         // Show success snackbar on update
         if (state is UpdateProfileSettingsSuccessState) {
+          final loc = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: const Text('تم حفظ التغييرات بنجاح'),
+              content: Text(loc.changesSaved),
               backgroundColor: const Color(0xFF10B981),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(

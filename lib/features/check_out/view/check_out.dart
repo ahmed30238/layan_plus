@@ -2,12 +2,14 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class CheckoutPage extends StatelessWidget {
   const CheckoutPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -48,8 +50,8 @@ class CheckoutPage extends StatelessWidget {
                     ),
                     onPressed: () {},
                   ),
-                  title: const Text(
-                    'Checkout',
+                  title: Text(
+                    loc.checkout,
                     style: TextStyle(
                       fontFamily: 'Manrope',
                       fontSize: 18,
@@ -77,7 +79,7 @@ class CheckoutPage extends StatelessWidget {
                       const SizedBox(height: 32),
                       const OrderSummarySection(),
                       const SizedBox(height: 32),
-                      const PaymentDetailsSection(),
+                      PaymentDetailsSection(loc: loc),
                       const SizedBox(height: 32),
                       const QRCodeSection(),
                       const SizedBox(height: 120),
@@ -428,6 +430,7 @@ class DiscountCodeInput extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Container(
       height: 56,
       decoration: BoxDecoration(
@@ -453,9 +456,9 @@ class DiscountCodeInput extends StatelessWidget {
                   vertical: 12,
                 ),
               ),
-              child: const Text(
-                'تفعيل',
-                style: TextStyle(
+              child: Text(
+                loc.activate,
+                style: const TextStyle(
                   fontFamily: 'Manrope',
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -471,8 +474,8 @@ class DiscountCodeInput extends StatelessWidget {
                 fontSize: 14,
                 color: Color(0xFFdbe1ff),
               ),
-              decoration: const InputDecoration(
-                hintText: 'كود الخصم',
+              decoration: InputDecoration(
+                hintText: loc.discountCode,
                 hintStyle: TextStyle(
                   fontFamily: 'BeVietnamPro',
                   fontSize: 14,
@@ -490,7 +493,8 @@ class DiscountCodeInput extends StatelessWidget {
 }
 
 class PaymentDetailsSection extends StatelessWidget {
-  const PaymentDetailsSection({super.key});
+  final AppLocalizations loc;
+  const PaymentDetailsSection({super.key, required this.loc});
 
   @override
   Widget build(BuildContext context) {
@@ -538,22 +542,25 @@ class PaymentDetailsSection extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
-                const PaymentDetailRow(
+                PaymentDetailRow(
                   label: 'اسم الحساب',
                   value: 'Celestial Academy',
                   showCopy: true,
+                  loc: loc,
                 ),
                 const SizedBox(height: 24),
-                const PaymentDetailRow(
+                PaymentDetailRow(
                   label: 'الآيبان IBAN',
                   value: 'SA 43 0000 1234 5678 9012',
                   showCopy: true,
+                  loc: loc,
                 ),
                 const SizedBox(height: 24),
-                const PaymentDetailRow(
+                PaymentDetailRow(
                   label: 'البنك',
                   value: 'National Arab Bank (البنك العربي الوطني)',
                   showCopy: false,
+                  loc: loc,
                 ),
               ],
             ),
@@ -568,12 +575,14 @@ class PaymentDetailRow extends StatelessWidget {
   final String label;
   final String value;
   final bool showCopy;
+  final AppLocalizations loc;
 
   const PaymentDetailRow({
     super.key,
     required this.label,
     required this.value,
     required this.showCopy,
+    required this.loc,
   });
 
   @override
@@ -611,9 +620,9 @@ class PaymentDetailRow extends StatelessWidget {
                 onTap: () {
                   Clipboard.setData(ClipboardData(text: value));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('تم النسخ'),
-                      duration: Duration(seconds: 1),
+                    SnackBar(
+                      content: Text(loc.copiedToClipboard),
+                      duration: const Duration(seconds: 1),
                     ),
                   );
                 },

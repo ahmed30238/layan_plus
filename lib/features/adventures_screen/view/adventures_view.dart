@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/adventures_screen/adventures_models/get_adventures_list_model.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
@@ -159,6 +160,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
   }
 
   Widget _buildAdventureCard(Result adventure, int index) {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.only(bottom: 24.h),
       child: GestureDetector(
@@ -308,8 +310,8 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                               ),
                               Text(
                                 adventure.completed == true
-                                    ? 'مكتمل ✓'
-                                    : 'مكتمل',
+                                    ? '${loc.completed} ✓'
+                                    : loc.completed,
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w700,
@@ -515,6 +517,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
   }
 
   Widget _buildSearchBar() {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, 24.h),
       child: _buildGlassInput(
@@ -522,7 +525,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
           textDirection: TextDirection.rtl,
           style: TextStyle(color: Colors.white, fontSize: 14.sp),
           decoration: InputDecoration(
-            hintText: 'ابحث عن قصص، عوالم، أو شارات...',
+            hintText: loc.searchHint,
             hintStyle: TextStyle(
               color: const Color(0xFF9CA3AF),
               fontSize: 14.sp,
@@ -547,6 +550,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
   }
 
   Widget _buildTitleSection() {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 32.h),
       child: Column(
@@ -565,7 +569,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                   ),
                 ),
                 TextSpan(
-                  text: 'مغامرتك',
+                  text: loc.yourAdventure,
                   style: TextStyle(
                     fontSize: 30.sp,
                     fontWeight: FontWeight.w800,

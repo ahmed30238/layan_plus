@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class AddChildPopup extends StatefulWidget {
   const AddChildPopup({super.key});
@@ -83,6 +84,7 @@ class _AddChildPopupState extends State<AddChildPopup> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -230,7 +232,7 @@ class _AddChildPopupState extends State<AddChildPopup> {
                               SizedBox(height: 8.h),
                               _buildGlassInput(
                                 controller: _nameController,
-                                hintText: 'اكتب الاسم',
+                                hintText: loc.writeName,
                                 textAlign: TextAlign.right,
                               ),
                             ],
@@ -321,7 +323,7 @@ class _AddChildPopupState extends State<AddChildPopup> {
                                     SizedBox(height: 8.h),
                                     _buildGlassInput(
                                       controller: _rewardNameController,
-                                      hintText: 'اختياري',
+                                      hintText: loc.optional,
                                       textAlign: TextAlign.right,
                                       fontSize: 14.sp,
                                     ),

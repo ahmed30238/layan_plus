@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 import '../../../../../core/routing/routes.dart';
 import '../../../../../core/utils/responsive_helper.dart';
@@ -28,6 +29,7 @@ class _LoginView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTablet = ResponsiveHelper.isTablet(context);
+    final loc = AppLocalizations.of(context)!;
     
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (_, current) =>
@@ -63,7 +65,7 @@ class _LoginView extends StatelessWidget {
                     const _LoginCard(),
                     Spacing.verticalXL(),
                     Text(
-                      '© 2026 LAYAN+ | جميع الحقوق محفوظة',
+                      loc.copyright,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.3),
                         fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 12).sp,
@@ -156,6 +158,7 @@ class _LoginView extends StatelessWidget {
   }
 
   Widget _buildBackButton(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Positioned(
       top: 48.h,
       right: 24.w,
@@ -164,7 +167,7 @@ class _LoginView extends StatelessWidget {
         child: Row(
           children: [
             Text(
-              'العودة',
+              loc.back,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
                 fontSize: 14.sp,
@@ -194,6 +197,7 @@ class _LoginCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = LoginCubit.get(context);
+    final loc = AppLocalizations.of(context)!;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(40.r),
@@ -217,21 +221,21 @@ class _LoginCard extends StatelessWidget {
           padding: EdgeInsets.all(32.w),
           child: Form(
             key: cubit.formKey,
-            child: Column(
+              child: Column(
               children: [
                 _buildLockIcon(),
                 SizedBox(height: 24.h),
-                _buildTitle(),
+                _buildTitle(loc),
                 SizedBox(height: 8.h),
-                _buildSubtitle(),
+                _buildSubtitle(loc),
                 SizedBox(height: 40.h),
-                _buildIdentifierField(cubit),
+                _buildIdentifierField(cubit, loc),
                 SizedBox(height: 24.h),
-                _buildPasswordHeader(context),
+                _buildPasswordHeader(context, loc),
                 SizedBox(height: 8.h),
-                _buildPasswordField(cubit),
+                _buildPasswordField(cubit, loc),
                 SizedBox(height: 40.h),
-                _buildSubmitButton(cubit, context),
+                _buildSubmitButton(cubit, context, loc),
               ],
             ),
           ),
@@ -258,9 +262,9 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(AppLocalizations loc) {
     return Text(
-      'تسجيل الدخول',
+      loc.loginButton,
       style: TextStyle(
         color: Colors.white,
         fontSize: 30.sp,
@@ -269,9 +273,9 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildSubtitle() {
+  Widget _buildSubtitle(AppLocalizations loc) {
     return Text(
-      'مرحباً بعودتك! أدخل بياناتك للمتابعة\nوالوصول إلى لوحة التحكم.',
+      loc.welcomeBack,
       textAlign: TextAlign.center,
       style: TextStyle(
         color: Colors.white.withValues(alpha: 0.6),
@@ -281,14 +285,14 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildIdentifierField(LoginCubit cubit) {
+  Widget _buildIdentifierField(LoginCubit cubit, AppLocalizations loc) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Padding(
           padding: EdgeInsets.only(right: 4.w),
           child: Text(
-            'البريد الإلكتروني أو رقم الهاتف',
+            loc.emailOrPhone,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.8),
               fontSize: 14.sp,
@@ -303,7 +307,7 @@ class _LoginCard extends StatelessWidget {
           keyboardType: TextInputType.emailAddress,
           textAlign: TextAlign.right,
           validator: (v) {
-            if (v == null || v.trim().isEmpty) return 'هذا الحقل مطلوب';
+            if (v == null || v.trim().isEmpty) return loc.thisFieldRequired;
             return null;
           },
         ),
@@ -311,14 +315,14 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildPasswordHeader(BuildContext context) {
+  Widget _buildPasswordHeader(BuildContext context, AppLocalizations loc) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GestureDetector(
           onTap: () => context.push(RoutePaths.forgotPasswordView),
           child: Text(
-            'نسيت؟',
+            loc.forgotPassword,
             style: TextStyle(
               color: const Color(0xFFFFC107),
               fontSize: 14.sp,
@@ -329,7 +333,7 @@ class _LoginCard extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(right: 4.w),
           child: Text(
-            'كلمة المرور',
+            loc.password,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.8),
               fontSize: 14.sp,
@@ -341,7 +345,7 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildPasswordField(LoginCubit cubit) {
+  Widget _buildPasswordField(LoginCubit cubit, AppLocalizations loc) {
     return BlocBuilder<LoginCubit, LoginState>(
       buildWhen: (_, s) => s is ChangePasswordVisibilityState,
       builder: (_, _) => GlassTextField(
@@ -350,8 +354,8 @@ class _LoginCard extends StatelessWidget {
         obscureText: !cubit.isPasswordVisible,
         textAlign: TextAlign.left,
         validator: (v) {
-          if (v == null || v.isEmpty) return 'هذا الحقل مطلوب';
-          if (v.length < 6) return 'كلمة المرور قصيرة جداً';
+          if (v == null || v.isEmpty) return loc.thisFieldRequired;
+          if (v.length < 6) return loc.passwordTooShort;
           return null;
         },
         suffixIcon: IconButton(
@@ -368,7 +372,7 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildSubmitButton(LoginCubit cubit, BuildContext context) {
+  Widget _buildSubmitButton(LoginCubit cubit, BuildContext context, AppLocalizations loc) {
     return BlocBuilder<LoginCubit, LoginState>(
       buildWhen: (_, s) => s is LoginLoadingState || s is LoginErrorState || s is LoginInitialState,
       builder: (_, state) {
@@ -399,7 +403,7 @@ class _LoginCard extends StatelessWidget {
               ),
             )
                 : Text(
-              'دخول',
+              loc.loginButton,
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.bold,

@@ -9,5 +9,727 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get helloWorld => 'مرحبا';
+  String get appTitle => 'Layan+';
+
+  @override
+  String get helloWorld => 'Hello World!';
+
+  @override
+  String get welcomeToLayan => 'Welcome to Layan+';
+
+  @override
+  String get premiumLifestyle => 'Premium Lifestyle Reimagined';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get loginButton => 'Login';
+
+  @override
+  String get signIn => 'Sign In';
+
+  @override
+  String get signUp => 'Sign Up';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot Password';
+
+  @override
+  String get enterEmailInstruction =>
+      'Enter your email to reset your password.';
+
+  @override
+  String get sendResetLink => 'Send Reset Link';
+
+  @override
+  String get backToLogin => 'Back to Login';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get stories => 'Stories';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get myProfile => 'My Profile';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get continueText => 'Continue';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get playAgain => 'Play Again';
+
+  @override
+  String get play => 'Play';
+
+  @override
+  String get exit => 'Exit';
+
+  @override
+  String get logout => 'Logout';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get tryAgain => 'Try Again';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchHint => 'Search for stories, worlds, or badges...';
+
+  @override
+  String get noResults => 'No results found';
+
+  @override
+  String get loading => 'Loading...';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get errorOccurred => 'An error occurred';
+
+  @override
+  String get unexpectedError => 'An unexpected error occurred';
+
+  @override
+  String get networkError => 'Network error. Please check your connection.';
+
+  @override
+  String get serverError => 'Server error. Please try again later.';
+
+  @override
+  String get noInternet => 'No internet connection';
+
+  @override
+  String get success => 'Success';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get inProgress => 'In Progress';
+
+  @override
+  String get points => 'Points';
+
+  @override
+  String get experiencePoints => 'Experience Points';
+
+  @override
+  String get storiesRead => 'Stories Read';
+
+  @override
+  String get badges => 'Badges';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String pointsKey(int count) {
+    return '$count pts';
+  }
+
+  @override
+  String welcomeUser(String name) {
+    return 'Welcome $name!';
+  }
+
+  @override
+  String helloUser(String name) {
+    return 'Hello $name!';
+  }
+
+  @override
+  String get chooseYourAdventure => 'Choose Your Adventure';
+
+  @override
+  String get adventures => 'Adventures';
+
+  @override
+  String get trivia => 'Trivia';
+
+  @override
+  String get quiz => 'Quiz';
+
+  @override
+  String get playFamily => 'Family Play';
+
+  @override
+  String get playSolo => 'Solo Play';
+
+  @override
+  String get challenge => 'Challenge';
+
+  @override
+  String get challengeArena => 'Challenge Arena';
+
+  @override
+  String get leaderboard => 'Leaderboard';
+
+  @override
+  String get friends => 'Friends';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get subscriptions => 'Subscriptions';
+
+  @override
+  String get subscriptionPlans => 'Subscription Plans';
+
+  @override
+  String get checkout => 'Checkout';
+
+  @override
+  String get subscribeNow => 'Subscribe Now';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get perMonth => 'month';
+
+  @override
+  String get perYear => 'year';
+
+  @override
+  String savePercent(int percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get mostPopular => 'Most Popular';
+
+  @override
+  String get free => 'Free';
+
+  @override
+  String get orderSummary => 'Order Summary';
+
+  @override
+  String get planName => 'Plan';
+
+  @override
+  String get period => 'Period';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get features => 'Features';
+
+  @override
+  String get paymentMethod => 'Payment Method';
+
+  @override
+  String get creditCard => 'Credit Card';
+
+  @override
+  String get applePay => 'Apple Pay';
+
+  @override
+  String get bankTransfer => 'Bank Transfer';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get processingPayment => 'Processing payment...';
+
+  @override
+  String get termsAgreement =>
+      'By subscribing you agree to our Terms of Service and Privacy Policy';
+
+  @override
+  String get restorePurchases => 'Restore Purchases';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get parentDashboard => 'Parent Dashboard';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get whatsHappening =>
+      'Here\'s what\'s happening with your kids\' learning.';
+
+  @override
+  String get addChildProfile => 'Add Child Profile';
+
+  @override
+  String get totalReadingTime => 'Total Reading Time';
+
+  @override
+  String get minutes => 'minutes';
+
+  @override
+  String get hours => 'hours';
+
+  @override
+  String get fromLastWeek => 'From last week';
+
+  @override
+  String get readingStreak => 'Reading Streak';
+
+  @override
+  String get days => 'days';
+
+  @override
+  String get best => 'Best';
+
+  @override
+  String get storiesCompleted => 'Stories Completed';
+
+  @override
+  String get children => 'Children';
+
+  @override
+  String get familyManagement => 'Family Management';
+
+  @override
+  String get manageRewards => 'Manage Rewards & Badges';
+
+  @override
+  String get setGoals => 'Set激励 goals for each child to encourage them.';
+
+  @override
+  String get currentProgress => 'Current Progress';
+
+  @override
+  String get addAnotherChild => 'Add Another Child';
+
+  @override
+  String get awards => 'Awards';
+
+  @override
+  String get manageChildren => 'Manage Children';
+
+  @override
+  String get pinEntry => 'Enter your animal PIN';
+
+  @override
+  String get forgotPin => 'Forgot PIN?';
+
+  @override
+  String get chapter => 'Chapter';
+
+  @override
+  String get chapters => 'Chapters';
+
+  @override
+  String get readToMe => 'Read to Me';
+
+  @override
+  String get startReading => 'Start Reading';
+
+  @override
+  String get continueReading => 'Continue Reading';
+
+  @override
+  String get storyDetails => 'Story Details';
+
+  @override
+  String get aboutStory => 'About the Story';
+
+  @override
+  String get audioBook => 'Audio Book';
+
+  @override
+  String get readingLevel => 'Reading Level';
+
+  @override
+  String get duration => 'Duration';
+
+  @override
+  String get ageRange => 'Age Range';
+
+  @override
+  String get wheelOfLuck => 'Wheel of Luck';
+
+  @override
+  String get yourQuestion => 'Your question is:';
+
+  @override
+  String get whoAnswered => 'Who answered?';
+
+  @override
+  String get nextQuestion => 'Next Question';
+
+  @override
+  String get gameOver => 'Game Over!';
+
+  @override
+  String winner(String name) {
+    return 'Winner: $name';
+  }
+
+  @override
+  String get round => 'Round';
+
+  @override
+  String get currentPlayer => 'Current Player';
+
+  @override
+  String get spinning => 'Spinning...';
+
+  @override
+  String get spinWheel => 'Spin the Wheel!';
+
+  @override
+  String get questionCard => 'Question Card';
+
+  @override
+  String get correctAnswer => 'Correct Answer';
+
+  @override
+  String get wrongAnswer => 'Wrong Answer';
+
+  @override
+  String get score => 'Score';
+
+  @override
+  String get finalScore => 'Final Score';
+
+  @override
+  String get yourScore => 'Your Score';
+
+  @override
+  String get correctAnswers => 'Correct Answers';
+
+  @override
+  String get wrongAnswers => 'Wrong Answers';
+
+  @override
+  String get percentage => 'Percentage';
+
+  @override
+  String get restartQuiz => 'Restart Quiz';
+
+  @override
+  String get badgesCollection => 'Badges Collection';
+
+  @override
+  String get explorer => 'Explorer';
+
+  @override
+  String get storyworm => 'Storyworm';
+
+  @override
+  String get onBoardingTitle1 => 'Discover magical stories';
+
+  @override
+  String get onBoardingDesc1 =>
+      'Explore hundreds of interactive stories about prophets, Islamic history, and Arabic language.';
+
+  @override
+  String get onBoardingTitle2 => 'Learn with fun';
+
+  @override
+  String get onBoardingDesc2 =>
+      'Interactive quizzes, word games, and challenges to make learning enjoyable.';
+
+  @override
+  String get onBoardingTitle3 => 'Parental controls';
+
+  @override
+  String get onBoardingDesc3 =>
+      'Advanced parental controls to monitor progress and ensure safe content.';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get noStoriesAvailable => 'No stories available currently';
+
+  @override
+  String get errorLoadingStories => 'Error loading stories';
+
+  @override
+  String get adventureCompleted => 'Adventure Completed';
+
+  @override
+  String get selectAdventure => 'Select Your Adventure';
+
+  @override
+  String get errorLoadingQuestions => 'Error loading questions';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get noAudioFile => 'No audio file for this story';
+
+  @override
+  String get fillAllFields => 'Please fill in all fields';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get changesSaved => 'Changes saved successfully';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String get tax => 'Tax (15%)';
+
+  @override
+  String get accountName => 'Account Name';
+
+  @override
+  String get iban => 'IBAN';
+
+  @override
+  String get bank => 'Bank';
+
+  @override
+  String get discountCode => 'Discount Code';
+
+  @override
+  String get enterDiscountCode => 'Enter discount code';
+
+  @override
+  String get premiumPack => 'Premium Pack';
+
+  @override
+  String get annualSubscription => 'Annual subscription';
+
+  @override
+  String get annual => 'Annual';
+
+  @override
+  String get storiesReadThisMonth => 'Stories read this month';
+
+  @override
+  String get dailyAudioPlays => 'Daily audio plays';
+
+  @override
+  String get childrenAdded => 'Children added';
+
+  @override
+  String get storiesPerMonth => 'story / month';
+
+  @override
+  String get audioPlaysPerDay => 'audio play / day';
+
+  @override
+  String get childrenCount => 'children';
+
+  @override
+  String get currentPassword => 'Current Password';
+
+  @override
+  String get newPassword => 'New Password';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get homeTab => 'Home';
+
+  @override
+  String get awardsTab => 'Awards';
+
+  @override
+  String get reportsTab => 'Reports';
+
+  @override
+  String get settingsTab => 'Settings';
+
+  @override
+  String get newStories => 'New Stories';
+
+  @override
+  String get newStoriesSubtitle =>
+      'Alert when new stories are added to the library.';
+
+  @override
+  String get childAchievements => 'Child Achievements';
+
+  @override
+  String get childAchievementsSubtitle =>
+      'Immediate alert when your child completes a story.';
+
+  @override
+  String get appUpdates => 'App Updates';
+
+  @override
+  String get appUpdatesSubtitle => 'News about new features and improvements.';
+
+  @override
+  String get correctQuestions => 'Correct Questions';
+
+  @override
+  String get result => 'Result';
+
+  @override
+  String get bedtimeAlerts => 'Bedtime Alerts';
+
+  @override
+  String get bedtimeAlertsSubtitle => 'For a bedtime story';
+
+  @override
+  String get qualityTime => 'Quality Time';
+
+  @override
+  String get qualityTimeSubtitle => 'Shared family challenges';
+
+  @override
+  String get pointsPlural => 'pts';
+
+  @override
+  String get whoWillWin => 'Who will win more points?';
+
+  @override
+  String get challengeYourself => 'Challenge yourself and earn points';
+
+  @override
+  String get cardNumber => 'Card Number';
+
+  @override
+  String get expiryDate => 'Expiry Date';
+
+  @override
+  String get cvv => 'CVV';
+
+  @override
+  String get nameOnCard => 'Name on Card';
+
+  @override
+  String get cardSubtitle => 'Visa, Mastercard, Mada';
+
+  @override
+  String get applePaySubtitle => 'Secure payment via Apple';
+
+  @override
+  String get bankTransferSubtitle => 'Alinma, Al Rajhi, Riyad';
+
+  @override
+  String get user => 'User';
+
+  @override
+  String get writeName => 'Write the name';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get yourAdventure => 'Your adventure';
+
+  @override
+  String get prophetCompetition => 'Prophet Competition';
+
+  @override
+  String get wordMatch => 'Word Match';
+
+  @override
+  String get historyMemory => 'History Memory';
+
+  @override
+  String get gotIt => 'Got it!';
+
+  @override
+  String get bullet => '•';
+
+  @override
+  String get copyright => '© 2026 LAYAN+ | All rights reserved';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get welcomeBack =>
+      'Welcome back! Enter your credentials to continue\nand access the dashboard.';
+
+  @override
+  String get emailOrPhone => 'Email or phone number';
+
+  @override
+  String get thisFieldRequired => 'This field is required';
+
+  @override
+  String get passwordTooShort => 'Password is too short';
+
+  @override
+  String get totalAmount => 'Total Amount';
+
+  @override
+  String get bankTransferDetails => 'Bank Transfer Details';
+
+  @override
+  String get scanQrCode =>
+      'Scan the QR code through your bank\'s app to complete the transfer quickly';
+
+  @override
+  String get newStory => 'New';
+
+  @override
+  String get trending => 'Trending';
+
+  @override
+  String get currentUser => 'Current User';
+
+  @override
+  String get point => 'point';
+
+  @override
+  String get activate => 'Activate';
 }

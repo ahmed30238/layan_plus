@@ -10,6 +10,7 @@ import 'package:layan_plus/features/adventures_screen/adventures_models/get_adve
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 class StoryDetailsScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -61,7 +63,7 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            cubit.adventureRetrieveError ?? 'حدث خطأ غير متوقع',
+                            cubit.adventureRetrieveError ?? loc.unexpectedError,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 14.sp,
@@ -85,7 +87,7 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                               );
                             },
                             child: Text(
-                              'إعادة المحاولة',
+                              loc.retry,
                               style: TextStyle(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold,
@@ -110,7 +112,7 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                             children: [
                               HeroSection(retrieve: retrieve),
                               SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 32, tablet: 48).h),
-                              _buildChaptersList(stories ?? []),
+                              _buildChaptersList(stories ?? [], loc),
                             ],
                           ),
                         ),
@@ -167,11 +169,11 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
     );
   }
 
-  Widget _buildChaptersList(List<GetAdventuresStoriesModel> stories) {
+  Widget _buildChaptersList(List<GetAdventuresStoriesModel> stories, AppLocalizations loc) {
     if (stories.isEmpty) {
       return Center(
         child: Text(
-          'لا توجد فصول متاحة حالياً',
+          loc.noStoriesAvailable,
           style: TextStyle(color: const Color(0xFF9ca3af), fontSize: 14.sp),
         ),
       );
@@ -267,6 +269,7 @@ class ChapterItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return GlassCard(
       child: Material(
         color: Colors.transparent,
@@ -376,7 +379,7 @@ class ChapterItem extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                'الفصل $chapterNumber',
+                                '${loc.chapter} $chapterNumber',
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   fontWeight: FontWeight.w700,

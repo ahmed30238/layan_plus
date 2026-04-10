@@ -1,6 +1,990 @@
 {
-  "helloWorld": "مرحبا",
+  "@@locale": "en",
+  "appTitle": "Layan+",
+  "@appTitle": {
+    "description": "App name"
+  },
+  "helloWorld": "Hello World!",
   "@helloWorld": {
     "description": "The conventional newborn programmer greeting"
+  },
+  "welcomeToLayan": "Welcome to Layan+",
+  "@welcomeToLayan": {
+    "description": "Welcome message on splash"
+  },
+  "premiumLifestyle": "Premium Lifestyle Reimagined",
+  "@premiumLifestyle": {
+    "description": "Subtitle on splash"
+  },
+  "login": "Login",
+  "@login": {
+    "description": "Login button"
+  },
+  "loginButton": "Login",
+  "@loginButton": {
+    "description": "Login button text"
+  },
+  "signIn": "Sign In",
+  "@signIn": {
+    "description": "Sign in button"
+  },
+  "signUp": "Sign Up",
+  "@signUp": {
+    "description": "Sign up button"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email field label"
+  },
+  "password": "Password",
+  "@password": {
+    "description": "Password field label"
+  },
+  "forgotPassword": "Forgot Password?",
+  "@forgotPassword": {
+    "description": "Forgot password link"
+  },
+  "forgotPasswordTitle": "Forgot Password",
+  "@forgotPasswordTitle": {
+    "description": "Forgot password screen title"
+  },
+  "enterEmailInstruction": "Enter your email to reset your password.",
+  "@enterEmailInstruction": {
+    "description": "Instruction text"
+  },
+  "sendResetLink": "Send Reset Link",
+  "@sendResetLink": {
+    "description": "Send button"
+  },
+  "backToLogin": "Back to Login",
+  "@backToLogin": {
+    "description": "Back to login link"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Home tab"
+  },
+  "stories": "Stories",
+  "@stories": {
+    "description": "Stories tab"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile tab"
+  },
+  "myProfile": "My Profile",
+  "@myProfile": {
+    "description": "Profile screen title"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Settings"
+  },
+  "edit": "Edit",
+  "@edit": {
+    "description": "Edit button"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Save button"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Cancel button"
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Delete button"
+  },
+  "confirm": "Confirm",
+  "@confirm": {
+    "description": "Confirm button"
+  },
+  "continueText": "Continue",
+  "@continueText": {
+    "description": "Continue button"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "Done button"
+  },
+  "next": "Next",
+  "@next": {
+    "description": "Next button"
+  },
+  "previous": "Previous",
+  "@previous": {
+    "description": "Previous button"
+  },
+  "skip": "Skip",
+  "@skip": {
+    "description": "Skip button"
+  },
+  "start": "Start",
+  "@start": {
+    "description": "Start button"
+  },
+  "playAgain": "Play Again",
+  "@playAgain": {
+    "description": "Play again button"
+  },
+  "play": "Play",
+  "@play": {
+    "description": "Play button"
+  },
+  "exit": "Exit",
+  "@exit": {
+    "description": "Exit button"
+  },
+  "logout": "Logout",
+  "@logout": {
+    "description": "Logout button"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Retry button"
+  },
+  "tryAgain": "Try Again",
+  "@tryAgain": {
+    "description": "Try again button"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "Search"
+  },
+  "searchHint": "Search for stories, worlds, or badges...",
+  "@searchHint": {
+    "description": "Search hint text"
+  },
+  "noResults": "No results found",
+  "@noResults": {
+    "description": "No results message"
+  },
+  "loading": "Loading...",
+  "@loading": {
+    "description": "Loading text"
+  },
+  "error": "Error",
+  "@error": {
+    "description": "Error"
+  },
+  "errorOccurred": "An error occurred",
+  "@errorOccurred": {
+    "description": "Generic error message"
+  },
+  "unexpectedError": "An unexpected error occurred",
+  "@unexpectedError": {
+    "description": "Unexpected error message"
+  },
+  "networkError": "Network error. Please check your connection.",
+  "@networkError": {
+    "description": "Network error"
+  },
+  "serverError": "Server error. Please try again later.",
+  "@serverError": {
+    "description": "Server error"
+  },
+  "noInternet": "No internet connection",
+  "@noInternet": {
+    "description": "No internet message"
+  },
+  "success": "Success",
+  "@success": {
+    "description": "Success message"
+  },
+  "completed": "Completed",
+  "@completed": {
+    "description": "Completed status"
+  },
+  "inProgress": "In Progress",
+  "@inProgress": {
+    "description": "In progress status"
+  },
+  "points": "Points",
+  "@points": {
+    "description": "Points label"
+  },
+  "experiencePoints": "Experience Points",
+  "@experiencePoints": {
+    "description": "Experience points label"
+  },
+  "storiesRead": "Stories Read",
+  "@storiesRead": {
+    "description": "Stories count label"
+  },
+  "badges": "Badges",
+  "@badges": {
+    "description": "Badges label"
+  },
+  "viewAll": "View All",
+  "@viewAll": {
+    "description": "View all button"
+  },
+  "pointsKey": "{count} pts",
+  "@pointsKey": {
+    "description": "Points with count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeUser": "Welcome {name}!",
+  "@welcomeUser": {
+    "description": "Welcome message with user name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helloUser": "Hello {name}!",
+  "@helloUser": {
+    "description": "Hello message with user name",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chooseYourAdventure": "Choose Your Adventure",
+  "@chooseYourAdventure": {
+    "description": "Adventure selection title"
+  },
+  "adventures": "Adventures",
+  "@adventures": {
+    "description": "Adventures title"
+  },
+  "trivia": "Trivia",
+  "@trivia": {
+    "description": "Trivia title"
+  },
+  "quiz": "Quiz",
+  "@quiz": {
+    "description": "Quiz title"
+  },
+  "playFamily": "Family Play",
+  "@playFamily": {
+    "description": "Family play mode"
+  },
+  "playSolo": "Solo Play",
+  "@playSolo": {
+    "description": "Solo play mode"
+  },
+  "challenge": "Challenge",
+  "@challenge": {
+    "description": "Challenge title"
+  },
+  "challengeArena": "Challenge Arena",
+  "@challengeArena": {
+    "description": "Challenge arena title"
+  },
+  "leaderboard": "Leaderboard",
+  "@leaderboard": {
+    "description": "Leaderboard title"
+  },
+  "friends": "Friends",
+  "@friends": {
+    "description": "Friends label"
+  },
+  "all": "All",
+  "@all": {
+    "description": "All filter"
+  },
+  "subscriptions": "Subscriptions",
+  "@subscriptions": {
+    "description": "Subscriptions title"
+  },
+  "subscriptionPlans": "Subscription Plans",
+  "@subscriptionPlans": {
+    "description": "Subscription plans title"
+  },
+  "checkout": "Checkout",
+  "@checkout": {
+    "description": "Checkout title"
+  },
+  "subscribeNow": "Subscribe Now",
+  "@subscribeNow": {
+    "description": "Subscribe now button"
+  },
+  "monthly": "Monthly",
+  "@monthly": {
+    "description": "Monthly period"
+  },
+  "yearly": "Yearly",
+  "@yearly": {
+    "description": "Yearly period"
+  },
+  "perMonth": "{price}/month",
+  "@perMonth": {
+    "description": "Price per month",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "perYear": "{price}/year",
+  "@perYear": {
+    "description": "Price per year",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "savePercent": "Save {percent}%",
+  "@savePercent": {
+    "description": "Save percentage",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "mostPopular": "Most Popular",
+  "@mostPopular": {
+    "description": "Popular badge"
+  },
+  "free": "Free",
+  "@free": {
+    "description": "Free label"
+  },
+  "orderSummary": "Order Summary",
+  "@orderSummary": {
+    "description": "Order summary title"
+  },
+  "planName": "Plan",
+  "@planName": {
+    "description": "Plan name label"
+  },
+  "period": "Period",
+  "@period": {
+    "description": "Period label"
+  },
+  "price": "Price",
+  "@price": {
+    "description": "Price label"
+  },
+  "features": "Features",
+  "@features": {
+    "description": "Features title"
+  },
+  "paymentMethod": "Payment Method",
+  "@paymentMethod": {
+    "description": "Payment method title"
+  },
+  "creditCard": "Credit Card",
+  "@creditCard": {
+    "description": "Credit card option"
+  },
+  "applePay": "Apple Pay",
+  "@applePay": {
+    "description": "Apple Pay option"
+  },
+  "bankTransfer": "Bank Transfer",
+  "@bankTransfer": {
+    "description": "Bank transfer option"
+  },
+  "total": "Total",
+  "@total": {
+    "description": "Total label"
+  },
+  "processingPayment": "Processing payment...",
+  "@processingPayment": {
+    "description": "Processing payment message"
+  },
+  "termsAgreement": "By subscribing you agree to our Terms of Service and Privacy Policy",
+  "@termsAgreement": {
+    "description": "Terms agreement text"
+  },
+  "restorePurchases": "Restore Purchases",
+  "@restorePurchases": {
+    "description": "Restore purchases link"
+  },
+  "contactUs": "Contact Us",
+  "@contactUs": {
+    "description": "Contact us link"
+  },
+  "parentDashboard": "Parent Dashboard",
+  "@parentDashboard": {
+    "description": "Parent dashboard title"
+  },
+  "overview": "Overview",
+  "@overview": {
+    "description": "Overview title"
+  },
+  "whatsHappening": "Here's what's happening with your kids' learning.",
+  "@whatsHappening": {
+    "description": "Overview subtitle"
+  },
+  "addChildProfile": "Add Child Profile",
+  "@addChildProfile": {
+    "description": "Add child profile button"
+  },
+  "totalReadingTime": "Total Reading Time",
+  "@totalReadingTime": {
+    "description": "Total reading time label"
+  },
+  "minutes": "minutes",
+  "@minutes": {
+    "description": "Minutes label"
+  },
+  "hours": "hours",
+  "@hours": {
+    "description": "Hours label"
+  },
+  "fromLastWeek": "From last week",
+  "@fromLastWeek": {
+    "description": "From last week label"
+  },
+  "readingStreak": "Reading Streak",
+  "@readingStreak": {
+    "description": "Reading streak title"
+  },
+  "days": "days",
+  "@days": {
+    "description": "Days label"
+  },
+  "best": "Best",
+  "@best": {
+    "description": "Best label"
+  },
+  "storiesCompleted": "Stories Completed",
+  "@storiesCompleted": {
+    "description": "Stories completed label"
+  },
+  "children": "Children",
+  "@children": {
+    "description": "Children label"
+  },
+  "familyManagement": "Family Management",
+  "@familyManagement": {
+    "description": "Family management title"
+  },
+  "manageRewards": "Manage Rewards & Badges",
+  "@manageRewards": {
+    "description": "Manage rewards title"
+  },
+  "setGoals": "Set激励 goals for each child to encourage them.",
+  "@setGoals": {
+    "description": "Set goals instruction"
+  },
+  "currentProgress": "Current Progress",
+  "@currentProgress": {
+    "description": "Current progress title"
+  },
+  "addAnotherChild": "Add Another Child",
+  "@addAnotherChild": {
+    "description": "Add child button"
+  },
+  "awards": "Awards",
+  "@awards": {
+    "description": "Awards title"
+  },
+  "manageChildren": "Manage Children",
+  "@manageChildren": {
+    "description": "Manage children title"
+  },
+  "pinEntry": "Enter your animal PIN",
+  "@pinEntry": {
+    "description": "PIN entry instruction"
+  },
+  "forgotPin": "Forgot PIN?",
+  "@forgotPin": {
+    "description": "Forgot PIN link"
+  },
+  "chapter": "Chapter",
+  "@chapter": {
+    "description": "Chapter label"
+  },
+  "chapters": "Chapters",
+  "@chapters": {
+    "description": "Chapters title"
+  },
+  "readToMe": "Read to Me",
+  "@readToMe": {
+    "description": "Read to me button"
+  },
+  "startReading": "Start Reading",
+  "@startReading": {
+    "description": "Start reading button"
+  },
+  "continueReading": "Continue Reading",
+  "@continueReading": {
+    "description": "Continue reading button"
+  },
+  "storyDetails": "Story Details",
+  "@storyDetails": {
+    "description": "Story details title"
+  },
+  "aboutStory": "About the Story",
+  "@aboutStory": {
+    "description": "About story title"
+  },
+  "audioBook": "Audio Book",
+  "@audioBook": {
+    "description": "Audio book label"
+  },
+  "readingLevel": "Reading Level",
+  "@readingLevel": {
+    "description": "Reading level label"
+  },
+  "duration": "Duration",
+  "@duration": {
+    "description": "Duration label"
+  },
+  "ageRange": "Age Range",
+  "@ageRange": {
+    "description": "Age range label"
+  },
+  "wheelOfLuck": "Wheel of Luck",
+  "@wheelOfLuck": {
+    "description": "Wheel of luck title"
+  },
+  "yourQuestion": "Your question is:",
+  "@yourQuestion": {
+    "description": "Your question label"
+  },
+  "whoAnswered": "Who answered?",
+  "@whoAnswered": {
+    "description": "Who answered question"
+  },
+  "nextQuestion": "Next Question",
+  "@nextQuestion": {
+    "description": "Next question button"
+  },
+  "gameOver": "Game Over!",
+  "@gameOver": {
+    "description": "Game over message"
+  },
+  "winner": "Winner: {name}",
+  "@winner": {
+    "description": "Winner announcement",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "round": "Round",
+  "@round": {
+    "description": "Round label"
+  },
+  "currentPlayer": "Current Player",
+  "@currentPlayer": {
+    "description": "Current player label"
+  },
+  "spinning": "Spinning...",
+  "@spinning": {
+    "description": "Spinning message"
+  },
+  "spinWheel": "Spin the Wheel!",
+  "@spinWheel": {
+    "description": "Spin wheel button"
+  },
+  "questionCard": "Question Card",
+  "@questionCard": {
+    "description": "Question card title"
+  },
+  "correctAnswer": "Correct Answer",
+  "@correctAnswer": {
+    "description": "Correct answer label"
+  },
+  "wrongAnswer": "Wrong Answer",
+  "@wrongAnswer": {
+    "description": "Wrong answer label"
+  },
+  "score": "Score",
+  "@score": {
+    "description": "Score label"
+  },
+  "finalScore": "Final Score",
+  "@finalScore": {
+    "description": "Final score title"
+  },
+  "yourScore": "Your Score",
+  "@yourScore": {
+    "description": "Your score label"
+  },
+  "correctAnswers": "Correct Answers",
+  "@correctAnswers": {
+    "description": "Correct answers label"
+  },
+  "wrongAnswers": "Wrong Answers",
+  "@wrongAnswers": {
+    "description": "Wrong answers label"
+  },
+  "percentage": "Percentage",
+  "@percentage": {
+    "description": "Percentage label"
+  },
+  "restartQuiz": "Restart Quiz",
+  "@restartQuiz": {
+    "description": "Restart quiz button"
+  },
+  "badgesCollection": "Badges Collection",
+  "@badgesCollection": {
+    "description": "Badges collection title"
+  },
+  "explorer": "Explorer",
+  "@explorer": {
+    "description": "Explorer badge"
+  },
+  "storyworm": "Storyworm",
+  "@storyworm": {
+    "description": "Storyworm badge"
+  },
+  "onBoardingTitle1": "Discover magical stories",
+  "@onBoardingTitle1": {
+    "description": "Onboarding title 1"
+  },
+  "onBoardingDesc1": "Explore hundreds of interactive stories about prophets, Islamic history, and Arabic language.",
+  "@onBoardingDesc1": {
+    "description": "Onboarding description 1"
+  },
+  "onBoardingTitle2": "Learn with fun",
+  "@onBoardingTitle2": {
+    "description": "Onboarding title 2"
+  },
+  "onBoardingDesc2": "Interactive quizzes, word games, and challenges to make learning enjoyable.",
+  "@onBoardingDesc2": {
+    "description": "Onboarding description 2"
+  },
+  "onBoardingTitle3": "Parental controls",
+  "@onBoardingTitle3": {
+    "description": "Onboarding title 3"
+  },
+  "onBoardingDesc3": "Advanced parental controls to monitor progress and ensure safe content.",
+  "@onBoardingDesc3": {
+    "description": "Onboarding description 3"
+  },
+  "getStarted": "Get Started",
+  "@getStarted": {
+    "description": "Get started button"
+  },
+  "noStoriesAvailable": "No stories available currently",
+  "@noStoriesAvailable": {
+    "description": "No stories message"
+  },
+  "errorLoadingStories": "Error loading stories",
+  "@errorLoadingStories": {
+    "description": "Error loading stories"
+  },
+  "adventureCompleted": "Adventure Completed",
+  "@adventureCompleted": {
+    "description": "Adventure completed badge"
+  },
+  "selectAdventure": "Select Your Adventure",
+  "@selectAdventure": {
+    "description": "Select adventure title"
+  },
+  "errorLoadingQuestions": "Error loading questions",
+  "@errorLoadingQuestions": {
+    "description": "Error loading questions message"
+  },
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {
+    "description": "Copied message"
+  },
+  "noAudioFile": "No audio file for this story",
+  "@noAudioFile": {
+    "description": "No audio file message"
+  },
+  "fillAllFields": "Please fill in all fields",
+  "@fillAllFields": {
+    "description": "Fill all fields message"
+  },
+  "passwordsDoNotMatch": "Passwords do not match",
+  "@passwordsDoNotMatch": {
+    "description": "Password mismatch message"
+  },
+  "changesSaved": "Changes saved successfully",
+  "@changesSaved": {
+    "description": "Changes saved message"
+  },
+  "discount": "Discount",
+  "@discount": {
+    "description": "Discount label"
+  },
+  "tax": "Tax (15%)",
+  "@tax": {
+    "description": "Tax label"
+  },
+  "accountName": "Account Name",
+  "@accountName": {
+    "description": "Account name label"
+  },
+  "iban": "IBAN",
+  "@iban": {
+    "description": "IBAN label"
+  },
+  "bank": "Bank",
+  "@bank": {
+    "description": "Bank label"
+  },
+  "discountCode": "Discount Code",
+  "@discountCode": {
+    "description": "Discount code label"
+  },
+  "enterDiscountCode": "Enter discount code",
+  "@enterDiscountCode": {
+    "description": "Discount code hint"
+  },
+  "premiumPack": "Premium Pack",
+  "@premiumPack": {
+    "description": "Premium pack name"
+  },
+  "annualSubscription": "Annual subscription",
+  "@annualSubscription": {
+    "description": "Annual subscription text"
+  },
+  "annual": "Annual",
+  "@annual": {
+    "description": "Annual period"
+  },
+  "monthly": "Monthly",
+  "@monthly": {
+    "description": "Monthly period"
+  },
+  "perYear": "year",
+  "@perYear": {
+    "description": "Per year suffix"
+  },
+  "perMonth": "month",
+  "@perMonth": {
+    "description": "Per month suffix"
+  },
+  "storiesReadThisMonth": "Stories read this month",
+  "@storiesReadThisMonth": {
+    "description": "Stories read this month label"
+  },
+  "dailyAudioPlays": "Daily audio plays",
+  "@dailyAudioPlays": {
+    "description": "Daily audio plays label"
+  },
+  "childrenAdded": "Children added",
+  "@childrenAdded": {
+    "description": "Children added label"
+  },
+  "storiesPerMonth": "story / month",
+  "@storiesPerMonth": {
+    "description": "Stories per month limit"
+  },
+  "audioPlaysPerDay": "audio play / day",
+  "@audioPlaysPerDay": {
+    "description": "Audio plays per day limit"
+  },
+  "childrenCount": "children",
+  "@childrenCount": {
+    "description": "Children count limit"
+  },
+  "currentPassword": "Current Password",
+  "@currentPassword": {
+    "description": "Current password label"
+  },
+  "newPassword": "New Password",
+  "@newPassword": {
+    "description": "New password label"
+  },
+  "confirmPassword": "Confirm Password",
+  "@confirmPassword": {
+    "description": "Confirm password label"
+  },
+  "homeTab": "Home",
+  "@homeTab": {
+    "description": "Home tab label"
+  },
+  "awardsTab": "Awards",
+  "@awardsTab": {
+    "description": "Awards tab label"
+  },
+  "reportsTab": "Reports",
+  "@reportsTab": {
+    "description": "Reports tab label"
+  },
+  "settingsTab": "Settings",
+  "@settingsTab": {
+    "description": "Settings tab label"
+  },
+  "newStories": "New Stories",
+  "@newStories": {
+    "description": "New stories notification title"
+  },
+  "newStoriesSubtitle": "Alert when new stories are added to the library.",
+  "@newStoriesSubtitle": {
+    "description": "New stories notification subtitle"
+  },
+  "childAchievements": "Child Achievements",
+  "@childAchievements": {
+    "description": "Child achievements notification title"
+  },
+  "childAchievementsSubtitle": "Immediate alert when your child completes a story.",
+  "@childAchievementsSubtitle": {
+    "description": "Child achievements notification subtitle"
+  },
+  "appUpdates": "App Updates",
+  "@appUpdates": {
+    "description": "App updates notification title"
+  },
+  "appUpdatesSubtitle": "News about new features and improvements.",
+  "@appUpdatesSubtitle": {
+    "description": "App updates notification subtitle"
+  },
+  "correctQuestions": "Correct Questions",
+  "@correctQuestions": {
+    "description": "Correct questions label"
+  },
+  "result": "Result",
+  "@result": {
+    "description": "Result label"
+  },
+  "bedtimeAlerts": "Bedtime Alerts",
+  "@bedtimeAlerts": {
+    "description": "Bedtime alerts title"
+  },
+  "bedtimeAlertsSubtitle": "For a bedtime story",
+  "@bedtimeAlertsSubtitle": {
+    "description": "Bedtime alerts subtitle"
+  },
+  "qualityTime": "Quality Time",
+  "@qualityTime": {
+    "description": "Quality time title"
+  },
+  "qualityTimeSubtitle": "Shared family challenges",
+  "@qualityTimeSubtitle": {
+    "description": "Quality time subtitle"
+  },
+  "pointsPlural": "pts",
+  "@pointsPlural": {
+    "description": "Points plural abbreviation"
+  },
+  "whoWillWin": "Who will win more points?",
+  "@whoWillWin": {
+    "description": "Family play subtitle"
+  },
+  "challengeYourself": "Challenge yourself and earn points",
+  "@challengeYourself": {
+    "description": "Solo play subtitle"
+  },
+  "cardNumber": "Card Number",
+  "@cardNumber": {
+    "description": "Card number label"
+  },
+  "expiryDate": "Expiry Date",
+  "@expiryDate": {
+    "description": "Expiry date label"
+  },
+  "cvv": "CVV",
+  "@cvv": {
+    "description": "CVV label"
+  },
+  "nameOnCard": "Name on Card",
+  "@nameOnCard": {
+    "description": "Name on card label"
+  },
+  "cardSubtitle": "Visa, Mastercard, Mada",
+  "@cardSubtitle": {
+    "description": "Card subtitle"
+  },
+  "applePaySubtitle": "Secure payment via Apple",
+  "@applePaySubtitle": {
+    "description": "Apple pay subtitle"
+  },
+  "bankTransferSubtitle": "Alinma, Al Rajhi, Riyad",
+  "@bankTransferSubtitle": {
+    "description": "Bank transfer subtitle"
+  },
+  "user": "User",
+  "@user": {
+    "description": "Default user name"
+  },
+  "writeName": "Write the name",
+  "@writeName": {
+    "description": "Write name hint"
+  },
+  "optional": "Optional",
+  "@optional": {
+    "description": "Optional label"
+  },
+  "yourAdventure": "Your adventure",
+  "@yourAdventure": {
+    "description": "Your adventure label"
+  },
+  "prophetCompetition": "Prophet Competition",
+  "@prophetCompetition": {
+    "description": "Prophet competition title"
+  },
+  "wordMatch": "Word Match",
+  "@wordMatch": {
+    "description": "Word match title"
+  },
+  "historyMemory": "History Memory",
+  "@historyMemory": {
+    "description": "History memory title"
+  },
+  "gotIt": "Got it!",
+  "@gotIt": {
+    "description": "Got it button"
+  },
+  "bullet": "•",
+  "@bullet": {
+    "description": "Bullet character"
+  },
+  "copyright": "© 2026 LAYAN+ | All rights reserved",
+  "@copyright": {
+    "description": "Copyright text"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "Back button"
+  },
+  "welcomeBack": "Welcome back! Enter your credentials to continue\nand access the dashboard.",
+  "@welcomeBack": {
+    "description": "Welcome back message"
+  },
+  "emailOrPhone": "Email or phone number",
+  "@emailOrPhone": {
+    "description": "Email or phone field hint"
+  },
+  "thisFieldRequired": "This field is required",
+  "@thisFieldRequired": {
+    "description": "Required field validation"
+  },
+  "passwordTooShort": "Password is too short",
+  "@passwordTooShort": {
+    "description": "Password too short validation"
+  },
+  "totalAmount": "Total Amount",
+  "@totalAmount": {
+    "description": "Total amount label"
+  },
+  "bankTransferDetails": "Bank Transfer Details",
+  "@bankTransferDetails": {
+    "description": "Bank transfer details title"
+  },
+  "scanQrCode": "Scan the QR code through your bank's app to complete the transfer quickly",
+  "@scanQrCode": {
+    "description": "Scan QR code instruction"
+  },
+  "newStory": "New",
+  "@newStory": {
+    "description": "New badge"
+  },
+  "trending": "Trending",
+  "@trending": {
+    "description": "Trending badge"
+  },
+  "currentUser": "Current User",
+  "@currentUser": {
+    "description": "Current user label"
+  },
+  "point": "point",
+  "@point": {
+    "description": "Point singular"
+  },
+  "activate": "Activate",
+  "@activate": {
+    "description": "Activate button"
   }
 }

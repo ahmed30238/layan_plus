@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 import '../../../core/images/images.dart';
 import '../../../core/utils/responsive_helper.dart';

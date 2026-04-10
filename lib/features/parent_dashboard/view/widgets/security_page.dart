@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
 
@@ -45,6 +46,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
   }
 
   void _handleSubmit(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final oldPassword = _currentPasswordController.text.trim();
     final newPassword = _newPasswordController.text.trim();
     final confirmPassword = _confirmPasswordController.text.trim();
@@ -52,7 +54,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     if (oldPassword.isEmpty || newPassword.isEmpty || confirmPassword.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('يرجى تعبئة جميع الحقول'),
+          content: Text(loc.fillAllFields),
           backgroundColor: Colors.orange,
           behavior: SnackBarBehavior.floating,
           shape:
@@ -65,7 +67,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     if (newPassword != confirmPassword) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('كلمة المرور الجديدة غير متطابقة'),
+          content: Text(loc.passwordsDoNotMatch),
           backgroundColor: Colors.red,
           behavior: SnackBarBehavior.floating,
           shape:

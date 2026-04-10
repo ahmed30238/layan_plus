@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 import '../view_model/wheel_of_luck_cubit.dart';
@@ -34,8 +35,12 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
     );
 
     // تهيئة اللعبة
-    context.read<WheelOfLuckCubit>().initializeGame(
-      playerNames: ['بابا', 'ليلى', 'زيد'],
+            context.read<WheelOfLuckCubit>().initializeGame(
+              playerNames: [
+                AppLocalizations.of(context)!.user,
+                AppLocalizations.of(context)!.user,
+                AppLocalizations.of(context)!.user,
+              ],
       playerImages: [
         'https://picsum.photos/80/80?random=1',
         'https://picsum.photos/80/80?random=2',
@@ -101,7 +106,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'سؤالك هو:',
+                AppLocalizations.of(context)!.yourQuestion,
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: Colors.grey.shade400,
@@ -120,7 +125,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               ),
               SizedBox(height: 32.h),
               Text(
-                'من أجابة؟',
+                AppLocalizations.of(context)!.whoAnswered,
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: Colors.grey.shade400,
@@ -160,7 +165,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                         ),
                         child: Center(
                           child: Text(
-                            'السؤال التالي',
+                            AppLocalizations.of(context)!.nextQuestion,
                             style: TextStyle(
                               fontSize: 16.sp,
                               fontWeight: FontWeight.bold,
@@ -347,7 +352,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                     ),
                     SizedBox(height: 16.h),
                     Text(
-                      'انتهت اللعبة!',
+                      AppLocalizations.of(context)!.gameOver,
                       style: TextStyle(
                         fontSize: 24.sp,
                         fontWeight: FontWeight.bold,
@@ -356,7 +361,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                     ),
                     SizedBox(height: 8.h),
                     Text(
-                      'الفائز: ${state.winner.name}',
+                      AppLocalizations.of(context)!.winner(state.winner.name),
                       style: TextStyle(
                         fontSize: 20.sp,
                         color: const Color(0xFFFFC107),
@@ -378,7 +383,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                               ),
                             ),
                             Text(
-                              '${player.score} نقطة',
+                              AppLocalizations.of(context)!.pointsKey(player.score),
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 color: const Color(0xFFFFC107),
@@ -405,8 +410,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                                 borderRadius: BorderRadius.circular(12.r),
                               ),
                               child: Center(
-                                child: Text(
-                                  'لعب مرة أخرى',
+                                  child: Text(
+                                    AppLocalizations.of(context)!.playAgain,
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.bold,
@@ -435,7 +440,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                               ),
                               child: Center(
                                 child: Text(
-                                  'خروج',
+                                  AppLocalizations.of(context)!.exit,
                                   style: TextStyle(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.bold,
@@ -501,7 +506,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
   Widget _buildHeader() {
     return BlocBuilder<WheelOfLuckCubit, WheelOfLuckState>(
       builder: (context, state) {
-        String currentPlayerName = 'زيد';
+        String currentPlayerName = AppLocalizations.of(context)!.user;
         int currentPlayerScore = 1250;
 
         if (state is WheelOfLuckLoaded ||
@@ -605,7 +610,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'المستخدم الحالي',
+                    AppLocalizations.of(context)!.user,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: Colors.grey.shade300,
@@ -613,7 +618,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                   ),
                   SizedBox(height: 4.h),
                   Text(
-                    '$playerName (مستكشف)',
+                    '$playerName (${AppLocalizations.of(context)!.explorer})',
                     style: TextStyle(
                       fontSize: 14.sp,
                       fontWeight: FontWeight.bold,
@@ -754,7 +759,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
           child: Row(
             children: [
               Text(
-                'الجولة',
+                AppLocalizations.of(context)!.round,
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: Colors.white,
@@ -797,7 +802,7 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               ),
               SizedBox(width: 4.w),
               Text(
-                'خروج',
+                AppLocalizations.of(context)!.exit,
                 style: TextStyle(fontSize: 14.sp, color: Colors.grey.shade400),
               ),
             ],
@@ -1029,7 +1034,9 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               ),
               SizedBox(width: 8.w),
               Text(
-                isSpinning ? 'جاري الدوران...' : 'أدر العجلة!',
+                isSpinning
+                    ? AppLocalizations.of(context)!.spinning
+                    : AppLocalizations.of(context)!.spinWheel,
                 style: TextStyle(
                   fontSize: 18.sp,
                   fontWeight: FontWeight.w800,

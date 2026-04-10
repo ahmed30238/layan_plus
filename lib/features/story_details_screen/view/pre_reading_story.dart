@@ -8,6 +8,7 @@ import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/features/stories/view_model/stories_state.dart';
 
 class ActionBtns extends StatefulWidget {
@@ -153,9 +154,10 @@ class _ActionBtnsState extends State<ActionBtns> {
 
   void _handleAudioTap(String? audioUrl, AudioCubit audioCubit) {
     if (audioUrl == null || audioUrl.isEmpty) {
+      final loc = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('لا يوجد ملف صوتي لهذه القصة'),
+          content: Text(loc.noAudioFile),
           backgroundColor: Colors.red,
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
