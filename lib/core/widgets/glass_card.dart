@@ -24,7 +24,7 @@ class GlassCard extends StatelessWidget {
     this.borderRadius = 16,
     this.backgroundColor,
     this.borderColor,
-    this.blur = 16,
+    this.blur = 8,
     this.onTap,
     this.adjustForTablet = true,
   });
@@ -41,33 +41,31 @@ class GlassCard extends StatelessWidget {
         ? borderRadius * 1.3
         : borderRadius;
 
-    final effectiveBlur = adjustForTablet && ResponsiveHelper.isTablet(context)
-        ? blur * 1.3
-        : blur;
-
-    return Container(
-      margin: margin,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(effectiveBorderRadius.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: effectiveBlur, sigmaY: effectiveBlur),
-          child: GestureDetector(
-            onTap: onTap,
-            child: Container(
-              padding: effectivePadding,
-              decoration: BoxDecoration(
-                color: backgroundColor ?? AppColors.glassBackground,
-                borderRadius: BorderRadius.circular(effectiveBorderRadius.r),
-                border: Border.all(
-                  color: borderColor ?? AppColors.glassBorder,
-                  width: ResponsiveHelper.getResponsiveValue(
-                    context,
-                    mobile: 1,
-                    tablet: 1.5,
+    return RepaintBoundary(
+      child: Container(
+        margin: margin,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(effectiveBorderRadius.r),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+            child: GestureDetector(
+              onTap: onTap,
+              child: Container(
+                padding: effectivePadding,
+                decoration: BoxDecoration(
+                  color: backgroundColor ?? AppColors.glassBackground,
+                  borderRadius: BorderRadius.circular(effectiveBorderRadius.r),
+                  border: Border.all(
+                    color: borderColor ?? AppColors.glassBorder,
+                    width: ResponsiveHelper.getResponsiveValue(
+                      context,
+                      mobile: 1,
+                      tablet: 1.5,
+                    ),
                   ),
                 ),
+                child: child,
               ),
-              child: child,
             ),
           ),
         ),

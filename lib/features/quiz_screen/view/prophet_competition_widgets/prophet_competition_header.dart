@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/glass_panel.dart';
 import '../../view_model/quiz_cubit.dart';
 
@@ -14,7 +15,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
       builder: (dialogContext) => Directionality(
         textDirection: TextDirection.rtl,
         child: AlertDialog(
-          backgroundColor: const Color(0xFF1F2937),
+          backgroundColor: AppColors.darkBlueGrey,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20.r),
           ),
@@ -22,19 +23,19 @@ class ProphetCompetitionHeader extends StatelessWidget {
             'تأكيد الخروج',
             style: MainTextStyle.boldTextStyle(
               fontSize: 20,
-              color: Colors.white,
+              color: AppColors.white,
             ),
           ),
           content: Text(
             'هل أنت متأكد من الخروج؟ سيتم فقدان تقدمك الحالي.',
-            style: MainTextStyle.regularTextStyle(fontSize: 16, color: const Color(0xFF9CA3AF)),
+            style: MainTextStyle.regularTextStyle(fontSize: 16, color: AppColors.textGrey),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
                 'إلغاء',
-                style: MainTextStyle.regularTextStyle(fontSize: 16, color: const Color(0xFF9CA3AF)),
+                style: MainTextStyle.regularTextStyle(fontSize: 16, color: AppColors.textGrey),
               ),
             ),
             ElevatedButton(
@@ -79,7 +80,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
                   child: Icon(
                     Icons.logout,
                     size: 24.sp,
-                    color: const Color(0xFF9CA3AF),
+                    color: AppColors.textGrey,
                   ),
                 ),
                 SizedBox(width: 8.w),
@@ -87,7 +88,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
                   'خروج',
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 14,
-                    color: const Color(0xFF9CA3AF),
+                    color: AppColors.textGrey,
                   ),
                 ),
               ],
@@ -101,7 +102,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
                 'النقاط',
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 10,
-                  color: const Color(0xFF9CA3AF),
+                  color: AppColors.textGrey,
                   letterSpacing: 2,
                 ),
               ),
@@ -110,7 +111,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFFACC15).withValues(alpha: 0.3),
+                      color: AppColors.storyGold.withValues(alpha: 0.3),
                       blurRadius: 10.r,
                       offset: Offset(0, 2.h),
                     ),
@@ -120,7 +121,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
                   cubit.score.toString(),
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 30,
-                    color: const Color(0xFFFACC15),
+                    color: AppColors.storyGold,
                   ),
                 ),
               ),
@@ -137,7 +138,7 @@ class ProphetCompetitionHeader extends StatelessWidget {
                     'سؤال',
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 12,
-                      color: const Color(0xFF9CA3AF),
+                      color: AppColors.textGrey,
                     ),
                   ),
                   SizedBox(width: 8.w),

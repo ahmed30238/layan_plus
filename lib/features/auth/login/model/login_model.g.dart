@@ -10,7 +10,9 @@ ParentLoginModel _$ParentLoginModelFromJson(Map<String, dynamic> json) =>
     ParentLoginModel(
       user: json['user'] == null
           ? null
-          : User.fromJson(json['user'] as Map<String, dynamic>),
+          : json['user'] is User
+              ? json['user'] as User
+              : User.fromJson(json['user'] as Map<String, dynamic>),
       access: json['access'] as String?,
       refresh: json['refresh'] as String?,
       message: json['message'] as String?,

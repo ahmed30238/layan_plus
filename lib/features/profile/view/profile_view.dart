@@ -157,7 +157,7 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
             child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
+              filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
               child: Container(),
             ),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/features/trivia/view/widgets/result_background.dart';
 import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 
@@ -66,27 +67,27 @@ class ResultsPage extends StatelessWidget {
             Positioned(
               top: 0.25.sh,
               left: 40.w,
-              child: _buildStar(size: 4.w, color: const Color(0xFFFFC107)),
+              child: _buildStar(size: 4.w, color: AppColors.accent),
             ),
             Positioned(
               top: 40.h,
               right: 0.25.sw,
-              child: _buildStar(size: 2.w, color: const Color(0xFFFFC107)),
+              child: _buildStar(size: 2.w, color: AppColors.accent),
             ),
             Positioned(
               bottom: 0.33.sh,
               left: 0.33.sw,
-              child: _buildFloatingStar(size: 3.w, color: const Color(0xFFFEF08A)),
+              child: _buildFloatingStar(size: 3.w, color: AppColors.warningBg),
             ),
             Positioned(
               top: 0.33.sh,
               right: 40.w,
-              child: _buildStar(size: 3.w, color: const Color(0xFF06B6D4)),
+              child: _buildStar(size: 3.w, color: AppColors.infoLight),
             ),
             Positioned(
               bottom: 0.25.sh,
               left: 0.25.sw,
-              child: _buildStar(size: 2.w, color: const Color(0xFF3B82F6)),
+              child: _buildStar(size: 2.w, color: AppColors.info),
             ),
           ],
         ),
@@ -162,10 +163,10 @@ class ResultsPage extends StatelessWidget {
           height: 130.w,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: const Color(0xFFEAB308).withValues(alpha: 0.2),
+            color: AppColors.warning.withValues(alpha: 0.2),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFEAB308).withValues(alpha: 0.3),
+                color: AppColors.warning.withValues(alpha: 0.3),
                 blurRadius: 60,
               ),
             ],
@@ -173,7 +174,7 @@ class ResultsPage extends StatelessWidget {
           child: Icon(
             Icons.emoji_events_rounded,
             size: 64.sp,
-            color: const Color(0xFFFFC107),
+            color: AppColors.accent,
           ),
         ),
         SizedBox(height: 16.h),
@@ -181,7 +182,7 @@ class ResultsPage extends StatelessWidget {
           'انتهى التحدي!',
           style: MainTextStyle.boldTextStyle(
             fontSize: 32,
-            color: Colors.white,
+            color: AppColors.white,
           ),
         ),
         SizedBox(height: 8.h),
@@ -203,8 +204,8 @@ class ResultsPage extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 40.h, horizontal: 24.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(32.r),
-        color: Colors.black.withValues(alpha: 0.25),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        color: AppColors.black.withValues(alpha: 0.25),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
       ),
       child: Column(
         children: [
@@ -217,21 +218,21 @@ class ResultsPage extends StatelessWidget {
             '$totalPoints',
             style: MainTextStyle.boldTextStyle(
               fontSize: 72,
-              color: const Color(0xFFFFC107),
+              color: AppColors.accent,
             ),
           ),
           SizedBox(height: 16.h),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFC107).withValues(alpha: 0.2),
+              color: AppColors.accent.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(100),
             ),
             child: Text(
               'ممتاز!',
               style: MainTextStyle.boldTextStyle(
                 fontSize: 14,
-                color: const Color(0xFFFFC107),
+                color: AppColors.accent,
               ),
             ),
           ),
@@ -267,13 +268,13 @@ class ResultsPage extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, size: 22.sp, color: dark ? const Color(0xFF0F172A) : Colors.white),
+        Icon(icon, size: 22.sp, color: dark ? AppColors.textDark : AppColors.white),
         SizedBox(width: 8.w),
         Text(
           text,
           style: MainTextStyle.boldTextStyle(
             fontSize: 16,
-            color: dark ? const Color(0xFF0F172A) : Colors.white,
+            color: dark ? AppColors.textDark : AppColors.white,
           ),
         ),
       ],
@@ -319,7 +320,7 @@ class _TriviaGlassButtonState extends State<TriviaGlassButton> {
             boxShadow: widget.isPrimary
                 ? [
               BoxShadow(
-                color: const Color(0xFFFFC107).withValues(alpha: 0.45),
+                color: AppColors.accent.withValues(alpha: 0.45),
                 blurRadius: 24,
                 offset: const Offset(0, 6),
               ),
@@ -360,10 +361,10 @@ class _TriviaGlassButtonState extends State<TriviaGlassButton> {
         child: Container(
           padding: EdgeInsets.symmetric(vertical: 16.h),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.12),
+            color: AppColors.white.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(16.r),
             border: Border.all(
-              color: Colors.white.withValues(alpha: 0.08),
+              color: AppColors.white.withValues(alpha: 0.08),
               width: 1,
             ),
           ),

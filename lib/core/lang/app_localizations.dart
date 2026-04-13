@@ -1507,6 +1507,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Activate'**
   String get activate;
+
+  /// More than just app title
+  ///
+  /// In en, this message translates to:
+  /// **'More Than Just An App'**
+  String get moreThanJustApp;
+
+  /// Educational companion
+  ///
+  /// In en, this message translates to:
+  /// **'Your Child\'s Educational Companion'**
+  String get educationalCompanion;
+
+  /// Hero section subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic stories, Arabic learning, and fun quizzes for the whole family'**
+  String get heroSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -18,7 +18,7 @@ class ChallengeArenaScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final userName = UserData().userName ?? 'مستخدم';
     final userAvatar = UserData().userAvatar;
-    final isTablet = ResponsiveHelper.isTablet(context);
+    // final isTablet = ResponsiveHelper.isTablet(context);
 
     return Directionality(
       textDirection: TextDirection.rtl,
@@ -63,7 +63,7 @@ class ChallengeArenaScreen extends StatelessWidget {
                     ),
                   ),
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
+                    filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
                     child: Container(),
                   ),
                 ),

@@ -9,7 +9,7 @@ String loginModelToJson(ParentLoginModel data) => json.encode(data.toJson());
 
 @JsonSerializable()
 class ParentLoginModel {
-  @JsonKey(name: "user")
+  @JsonKey(name: "user", fromJson: _userFromJson)
   User? user;
   @JsonKey(name: "access")
   String? access;
@@ -27,6 +27,12 @@ class ParentLoginModel {
     this.message,
     this.defaultChildId,
   });
+
+  static User? _userFromJson(dynamic json) {
+    if (json == null) return null;
+    if (json is User) return json;
+    return User.fromJson(json as Map<String, dynamic>);
+  }
 
   factory ParentLoginModel.fromJson(Map<String, dynamic> json) => _$ParentLoginModelFromJson(json);
 

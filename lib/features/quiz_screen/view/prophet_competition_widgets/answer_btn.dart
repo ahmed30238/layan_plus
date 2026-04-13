@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 
 class AnswerBtn extends StatelessWidget {
   final String name;
@@ -30,38 +31,38 @@ class AnswerBtn extends StatelessWidget {
 
     if (showCorrectAnswer && isCorrect) {
       // الإجابة الصحيحة - تظهر باللون الأخضر
-      backgroundColor = const Color(0xFF10B981).withValues(alpha: 0.15);
-      borderColor = const Color(0xFF10B981).withValues(alpha: 0.4);
+      backgroundColor = AppColors.success.withValues(alpha: 0.15);
+      borderColor = AppColors.success.withValues(alpha: 0.4);
       boxShadow = [
         BoxShadow(
-          color: const Color(0xFF10B981).withValues(alpha: 0.2),
+          color: AppColors.success.withValues(alpha: 0.2),
           blurRadius: 20.r,
         ),
       ];
     } else if (showCorrectAnswer && isSelected && !isCorrect) {
       // الإجابة الخاطئة المختارة - تظهر باللون الأحمر
-      backgroundColor = const Color(0xFFEF4444).withValues(alpha: 0.15);
-      borderColor = const Color(0xFFEF4444).withValues(alpha: 0.4);
+      backgroundColor = AppColors.error.withValues(alpha: 0.15);
+      borderColor = AppColors.error.withValues(alpha: 0.4);
       boxShadow = [
         BoxShadow(
-          color: const Color(0xFFEF4444).withValues(alpha: 0.2),
+          color: AppColors.error.withValues(alpha: 0.2),
           blurRadius: 20.r,
         ),
       ];
     } else if (isSelected && !showCorrectAnswer) {
       // المختار قبل التأكيد - يظهر باللون الأزرق
-      backgroundColor = const Color(0xFF3B82F6).withValues(alpha: 0.15);
-      borderColor = const Color(0xFF3B82F6).withValues(alpha: 0.4);
+      backgroundColor = AppColors.info.withValues(alpha: 0.15);
+      borderColor = AppColors.info.withValues(alpha: 0.4);
       boxShadow = [
         BoxShadow(
-          color: const Color(0xFF3B82F6).withValues(alpha: 0.2),
+          color: AppColors.info.withValues(alpha: 0.2),
           blurRadius: 20.r,
         ),
       ];
     } else {
       // الحالة الافتراضية
-      backgroundColor = Colors.white.withValues(alpha: 0.05);
-      borderColor = Colors.white.withValues(alpha: 0.1);
+      backgroundColor = AppColors.white.withValues(alpha: 0.05);
+      borderColor = AppColors.white.withValues(alpha: 0.1);
     }
 
     return GestureDetector(
@@ -89,13 +90,13 @@ class AnswerBtn extends StatelessWidget {
                     child: Container(
                       padding: EdgeInsets.all(4.w),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF10B981),
+                        color: AppColors.success,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.check,
                         size: 14.sp,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                     ),
                   ),
@@ -108,13 +109,13 @@ class AnswerBtn extends StatelessWidget {
                     child: Container(
                       padding: EdgeInsets.all(4.w),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEF4444),
+                        color: AppColors.error,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.close,
                         size: 14.sp,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                     ),
                   ),
@@ -128,7 +129,7 @@ class AnswerBtn extends StatelessWidget {
                         name,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 18,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       ),
                       SizedBox(height: 4.h),
@@ -137,8 +138,8 @@ class AnswerBtn extends StatelessWidget {
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 12,
                           color: showCorrectAnswer && isCorrect
-                              ? const Color(0xFFA7F3D0)
-                              : const Color(0xFF6B7280),
+                              ? AppColors.successPale
+                              : AppColors.mutedGrey,
                         ),
                       ),
                     ],

@@ -20,7 +20,7 @@ class OnboardingScreenTwo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isTablet = ResponsiveHelper.isTablet(context);
+    // final isTablet = ResponsiveHelper.isTablet(context);
     
     return Container(
       color: const Color(0xFF0A0C1A),

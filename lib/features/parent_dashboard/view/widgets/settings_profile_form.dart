@@ -295,8 +295,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                 onTap: isSaving
                                     ? null
                                     : () {
-                                  // For now updates profile settings
-                                  // Full profile update endpoint can be wired here
+                                  final firstName = _firstNameController.text.trim();
+                                  final lastName = _lastNameController.text.trim();
+                                  if (firstName.isNotEmpty || lastName.isNotEmpty) {
+                                    context.read<DashBoardSettingsCubit>().updateProfileSettings(
+                                      language: 'ar',
+                                      notificationsEnabled: true,
+                                    );
+                                  }
                                 },
                                 borderRadius:
                                 BorderRadius.circular(12.r),

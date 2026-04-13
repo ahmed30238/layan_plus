@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
-import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
@@ -465,7 +464,7 @@ class _PreReadingStoryState extends State<PreReadingStory> {
                   shape: BoxShape.circle,
                 ),
                 child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(color: Colors.transparent),
                 ),
               ),
@@ -481,7 +480,7 @@ class _PreReadingStoryState extends State<PreReadingStory> {
                   shape: BoxShape.circle,
                 ),
                 child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
+                  filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                   child: Container(color: Colors.transparent),
                 ),
               ),
@@ -764,7 +763,7 @@ class _PreReadingStoryState extends State<PreReadingStory> {
     return ClipRRect(
       borderRadius: BorderRadius.circular(32.r),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
         child: Container(
           padding: EdgeInsets.all(24.w),
           decoration: BoxDecoration(
@@ -870,7 +869,7 @@ class _PreReadingStoryState extends State<PreReadingStory> {
     return ClipRRect(
       borderRadius: BorderRadius.circular(32.r),
       child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
         child: Container(
           padding: EdgeInsets.all(24.w),
           decoration: BoxDecoration(

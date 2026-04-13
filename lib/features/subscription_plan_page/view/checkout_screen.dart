@@ -225,7 +225,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               SizedBox(height: 12.h),
               _buildSummaryRow(
                 loc.price,
-                '${_displayPrice} ${_displayCurrency}/${widget.isAnnual ? loc.perYear : loc.perMonth}',
+                '$_displayPrice $_displayCurrency/${widget.isAnnual ? loc.perYear : loc.perMonth}',
                 isAccent: true,
               ),
             ],

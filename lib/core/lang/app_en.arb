@@ -986,5 +986,17 @@
   "activate": "Activate",
   "@activate": {
     "description": "Activate button"
+  },
+  "moreThanJustApp": "More Than Just An App",
+  "@moreThanJustApp": {
+    "description": "More than just app title"
+  },
+  "educationalCompanion": "Your Child's Educational Companion",
+  "@educationalCompanion": {
+    "description": "Educational companion"
+  },
+  "heroSubtitle": "Islamic stories, Arabic learning, and fun quizzes for the whole family",
+  "@heroSubtitle": {
+    "description": "Hero section subtitle"
   }
 }

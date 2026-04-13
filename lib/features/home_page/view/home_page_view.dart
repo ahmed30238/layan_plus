@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/features/home_page/view/widgets/features_section.dart';
 import 'package:layan_plus/features/home_page/view/widgets/header.dart';
 import 'package:layan_plus/features/home_page/view/widgets/hero_section.dart';
 
-import '../../../core/extensions/num.dart';
 import '../../../core/utils/responsive_helper.dart';
 import '../../../core/utils/spacing.dart';
 
@@ -21,22 +22,19 @@ class HomePage extends StatelessWidget {
       child: Scaffold(
         body: Stack(
           children: [
-            Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Header(),
-                        HeroSection(),
-                        Spacing.verticalL(),
-                        FeaturesSection(),
-                        SizedBox(height: isTablet ? 180.h : 132.h),
-                      ],
-                    ),
-                  ),
+            RepaintBoundary(
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  children: [
+                    const Header(),
+                    const HeroSection(),
+                    Spacing.verticalL(),
+                    const FeaturesSection(),
+                    SizedBox(height: isTablet ? 180.h : 132.h),
+                  ],
                 ),
-              ],
+              ),
             ),
           ],
         ),
@@ -53,140 +51,147 @@ class StoryCard extends StatelessWidget {
     final cardHeight = ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320);
     final borderRadius = ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20);
     
-    return Container(
-      height: cardHeight.h,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(borderRadius.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-        boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 20),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius.r),
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: Image.network(
-                'https://picsum.photos/400/300?random=forest',
-                fit: BoxFit.cover,
-              ),
-            ),
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      const Color(0xFF051129).withValues(alpha: 0),
-                      const Color(0xFF051129).withValues(alpha: 0.4),
-                      const Color(0xFF051129),
-                    ],
+    return RepaintBoundary(
+      child: Container(
+        height: cardHeight.h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(borderRadius.r),
+          border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
+          boxShadow: [
+            BoxShadow(color: AppColors.black.withValues(alpha: 0.3), blurRadius: 20),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(borderRadius.r),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: CachedNetworkImage(
+                  imageUrl: 'https://picsum.photos/400/300?random=forest',
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => Container(color: AppColors.shimmer),
+                  errorWidget: (context, url, error) => Container(
+                    color: AppColors.shimmer,
+                    child: Icon(Icons.image_not_supported, color: AppColors.white),
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              bottom: 20.h,
-              left: 20.w,
-              right: 20.w,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 8.w,
-                            vertical: 4.h,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.1),
+              Positioned.fill(
+                child: Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        AppColors.primary.withValues(alpha: 0),
+                        AppColors.primary.withValues(alpha: 0.4),
+                        AppColors.primary,
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: 20.h,
+                left: 20.w,
+                right: 20.w,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 8.w,
+                              vertical: 4.h,
                             ),
-                            borderRadius: BorderRadius.circular(8.r),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withValues(alpha: 0.2),
+                              border: Border.all(
+                                color: Colors.white.withValues(alpha: 0.1),
+                              ),
+                              borderRadius: BorderRadius.circular(8.r),
+                            ),
+                            child: Text(
+                              'قصة تفاعلية',
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 10,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
-                          child: Text(
-                            'قصة تفاعلية',
+                          SizedBox(height: 8.h),
+                          Text(
+                            'غابة الأسرار',
                             style: MainTextStyle.boldTextStyle(
-                              fontSize: 10,
+                              fontSize: 22,
                               color: Colors.white,
                             ),
                           ),
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          'غابة الأسرار',
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 22,
-                            color: Colors.white,
+                          SizedBox(height: 4.h),
+                          Row(
+                            children: [
+                              Icon(
+                                Icons.timer,
+                                size: 14.sp,
+                                color: Colors.green.shade100,
+                              ),
+                              SizedBox(width: 4.w),
+                              Text(
+                                '15 دقيقة',
+                                style: MainTextStyle.mediumTextStyle(
+                                  fontSize: 11,
+                                  color: Colors.green.shade100,
+                                ),
+                              ),
+                              SizedBox(width: 8.w),
+                              Text(
+                                '•',
+                                style: MainTextStyle.regularTextStyle(
+                                  fontSize: 11,
+                                  color: Colors.green.shade100,
+                                ),
+                              ),
+                              SizedBox(width: 8.w),
+                              Text(
+                                'استكشاف الطبيعة',
+                                style: MainTextStyle.mediumTextStyle(
+                                  fontSize: 11,
+                                  color: Colors.green.shade100,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.timer,
-                              size: 14.sp,
-                              color: Colors.green.shade100,
-                            ),
-                            SizedBox(width: 4.w),
-                            Text(
-                              '15 دقيقة',
-                              style: MainTextStyle.mediumTextStyle(
-                                fontSize: 11,
-                                color: Colors.green.shade100,
-                              ),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text(
-                              '•',
-                              style: MainTextStyle.regularTextStyle(
-                                fontSize: 11,
-                                color: Colors.green.shade100,
-                              ),
-                            ),
-                            SizedBox(width: 8.w),
-                            Text(
-                              'استكشاف الطبيعة',
-                              style: MainTextStyle.mediumTextStyle(
-                                fontSize: 11,
-                                color: Colors.green.shade100,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    width: 48.w,
-                    height: 48.w,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFFC600),
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFFFFC600).withValues(alpha: 0.4),
-                          blurRadius: 15,
-                        ),
-                      ],
+                    Container(
+                      width: 48.w,
+                      height: 48.w,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFC600),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: const Color(0xFFFFC600).withValues(alpha: 0.4),
+                            blurRadius: 15,
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.play_arrow,
+                        size: 28.sp,
+                        color: const Color(0xFF051129),
+                      ),
                     ),
-                    child: Icon(
-                      Icons.play_arrow,
-                      size: 28.sp,
-                      color: const Color(0xFF051129),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -251,8 +256,6 @@ class FeatureCard extends StatelessWidget {
   }
 }
 
-
-
 class NavItem extends StatelessWidget {
   final IconData icon;
   final String label;
@@ -310,19 +313,4 @@ class NavItem extends StatelessWidget {
       ],
     );
   }
-}
-
-class AppColors {
-  static const MaterialColor emerald = MaterialColor(0xFF10B981, <int, Color>{
-    50: Color(0xFFECFDF5),
-    100: Color(0xFFD1FAE5),
-    200: Color(0xFFA7F3D0),
-    300: Color(0xFF6EE7B7),
-    400: Color(0xFF34D399),
-    500: Color(0xFF10B981),
-    600: Color(0xFF059669),
-    700: Color(0xFF047857),
-    800: Color(0xFF065F46),
-    900: Color(0xFF064E3B),
-  });
 }

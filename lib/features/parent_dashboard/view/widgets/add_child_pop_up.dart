@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/states/children_state.dart';
 
 class AddChildPopup extends StatefulWidget {
   const AddChildPopup({super.key});
@@ -449,6 +451,14 @@ class _AddChildPopupState extends State<AddChildPopup> {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
+                              final name = _nameController.text.trim();
+                              final age = _ageController.text.trim();
+                              if (name.isNotEmpty) {
+                                context.read<ChildrenCubit>().addChild(
+                                  name: name,
+                                  age: age.isNotEmpty ? '$age سنوات' : null,
+                                );
+                              }
                               context.pop();
                             },
                             child: Container(

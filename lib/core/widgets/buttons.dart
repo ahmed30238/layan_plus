@@ -37,7 +37,7 @@ class PrimaryButton extends StatelessWidget {
         height: effectiveHeight,
         decoration: BoxDecoration(
           color: backgroundColor ?? AppColors.accent,
-          borderRadius: BorderRadius.circular(effectiveRadius.r ?? effectiveRadius),
+          borderRadius: BorderRadius.circular(effectiveRadius.r),
           boxShadow: [
             BoxShadow(
               color: (backgroundColor ?? AppColors.accent).withValues(alpha: 0.3),

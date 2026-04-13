@@ -10,7 +10,6 @@ import 'package:layan_plus/features/trivia/view_model/trivia_state.dart';
 import '../../../core/component/back_button.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/spacing.dart';
 import '../../parent_dashboard/view/parent_dashboard_view.dart';
 import 'widgets/animated_background.dart';
 import 'widgets/glass_container.dart';

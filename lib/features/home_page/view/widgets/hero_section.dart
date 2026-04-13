@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/lang/app_localizations.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../home_page_view.dart';
 
 class HeroSection extends StatelessWidget {
@@ -8,40 +10,42 @@ class HeroSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'أكثر من مجرد تطبيق..',
+            loc.moreThanJustApp,
             style: TextStyle(
               fontSize: 22.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AppColors.textPrimary,
             ),
           ),
           SizedBox(height: 4.h),
           Text(
-            'رفيق تربوي',
+            loc.educationalCompanion,
             style: TextStyle(
               fontSize: 22.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.cyan.shade400,
+              color: AppColors.cyan,
               shadows: [
                 Shadow(
                   blurRadius: 10,
-                  color: Colors.cyan.shade400.withValues(alpha: 0.5),
+                  color: AppColors.cyan.withValues(alpha: 0.5),
                 ),
               ],
             ),
           ),
           SizedBox(height: 8.h),
           Text(
-            'ندرك تحديات العصر الرقمي، لذا صممنا Layan+ ليكون أداة تربط الوالدين بالأبناء.',
+            loc.heroSubtitle,
             style: TextStyle(
               fontSize: 13.sp,
-              color: Colors.grey.shade400,
+              color: AppColors.textMuted,
               height: 1.5,
             ),
           ),
@@ -53,8 +57,8 @@ class HeroSection extends StatelessWidget {
               Expanded(
                 child: FeatureCard(
                   icon: Icons.bedtime,
-                  title: 'تنبيهات النوم',
-                  subtitle: 'لقراءة قصة ما قبل النوم',
+                  title: loc.bedtimeAlerts,
+                  subtitle: loc.bedtimeAlertsSubtitle,
                   color: Colors.indigo,
                 ),
               ),
@@ -62,9 +66,9 @@ class HeroSection extends StatelessWidget {
               Expanded(
                 child: FeatureCard(
                   icon: Icons.volunteer_activism,
-                  title: 'وقت نوعي',
-                  subtitle: 'تحديات عائلية مشتركة',
-                  color: AppColors.emerald,
+                  title: loc.qualityTime,
+                  subtitle: loc.qualityTimeSubtitle,
+                  color: Colors.green,
                 ),
               ),
             ],

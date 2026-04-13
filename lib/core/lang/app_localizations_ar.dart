@@ -728,4 +728,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activate => 'تفعيل';
+
+  @override
+  String get moreThanJustApp => 'أكثر من مجرد تطبيق';
+
+  @override
+  String get educationalCompanion => 'رفيق تعليمي لطفلك';
+
+  @override
+  String get heroSubtitle =>
+      'قصص إسلامية، تعلم العربية، ومسابقات ممتعة للعائلة';
 }

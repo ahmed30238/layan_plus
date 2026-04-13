@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/routing/routes.dart';
@@ -10,10 +10,8 @@ import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/adventures_screen/adventures_models/get_adventures_list_model.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
-
 import '../../../core/services/user_data.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/spacing.dart';
 
 class AdventureSelectionScreen extends StatefulWidget {
   const AdventureSelectionScreen({super.key});
@@ -368,7 +366,7 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
       toolbarHeight: 75.h,
       flexibleSpace: ClipRect(
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
             decoration: BoxDecoration(
               color: const Color(0xFF0B1120).withValues(alpha: 0.8),

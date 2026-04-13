@@ -732,4 +732,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activate => 'Activate';
+
+  @override
+  String get moreThanJustApp => 'More Than Just An App';
+
+  @override
+  String get educationalCompanion => 'Your Child\'s Educational Companion';
+
+  @override
+  String get heroSubtitle =>
+      'Islamic stories, Arabic learning, and fun quizzes for the whole family';
 }

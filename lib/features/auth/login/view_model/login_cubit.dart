@@ -9,6 +9,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../../../../core/enums/storage_enum.dart';
 import '../../../../core/utils/token_util.dart';
+import '../../model/auth_result.dart';
 import '../model/login_model.dart';
 import '../repo/login_repo.dart';
 
@@ -32,23 +33,14 @@ class LoginCubit extends Cubit<LoginState> {
   ParentLoginModel? loginData;
   String errorMessage = '';
 
-  // ── Listen to Google auth stream ───────────────────────────────────
   Future<void> _processGoogleUser(GoogleSignInAccount user) async {
     try {
-      // ✅ Step 1: جيب accessToken من Google
       final GoogleSignInClientAuthorization auth = await user
           .authorizationClient
           .authorizeScopes(const []);
 
-      final String? accessToken = auth.accessToken;
+      final String accessToken = auth.accessToken;
 
-      if (accessToken == null) {
-        errorMessage = 'فشل الحصول على بيانات Google';
-        emit(LoginErrorState());
-        return;
-      }
-
-      // ✅ Step 2: Firebase sign-in بالـ accessToken بس
       final OAuthCredential credential = GoogleAuthProvider.credential(
         accessToken: accessToken,
       );
@@ -58,36 +50,37 @@ class LoginCubit extends Cubit<LoginState> {
 
       log('Firebase UID: ${userCredential.user?.uid}');
 
-      // ✅ Step 3: جيب Firebase ID Token وابعته للـ backend
-      // ده اللي بيتجدد كل ساعة وبيتحقق منه Firebase Admin SDK
       final String? firebaseIdToken = await userCredential.user?.getIdToken();
 
       if (firebaseIdToken == null) {
         errorMessage = 'فشل الحصول على Firebase token';
-        emit(LoginErrorState());
+        emit(LoginErrorState(message: errorMessage));
         return;
       }
 
       log('Firebase ID Token: $firebaseIdToken');
 
-      // ✅ Step 4: ابعت Firebase ID Token للـ backend
       final data = await LoginRepo.loginWithGoogle(
         googleIdToken: firebaseIdToken,
       );
       loginData = data;
-      await _handleLoginSuccess();
+      await _handleAuthResult(AuthResult.fromApiResponse(data.toJson()));
     } on FirebaseAuthException catch (e, stack) {
       log('FirebaseAuthException', error: e, stackTrace: stack);
       errorMessage = _parseFirebaseError(e);
-      emit(LoginErrorState());
+      emit(LoginErrorState(message: errorMessage));
     } on DioException catch (e, stack) {
       log('DioException', error: e, stackTrace: stack);
-      errorMessage = _parseDioError(e);
-      emit(LoginErrorState());
+      final result = AuthResult.fromApiResponse(e.response?.data);
+      errorMessage = result.message ?? _parseDioError(e);
+      emit(LoginErrorState(
+        message: errorMessage,
+        authStatus: result.status,
+      ));
     } catch (e, stack) {
       log('Error in _processGoogleUser', error: e, stackTrace: stack);
       errorMessage = 'حدث خطأ أثناء تسجيل الدخول';
-      emit(LoginErrorState());
+      emit(LoginErrorState(message: errorMessage));
     }
   }
 
@@ -112,16 +105,14 @@ class LoginCubit extends Cubit<LoginState> {
     )..onError(_onGoogleAuthError);
   }
 
-  /// بييجي هنا بعد ما authenticate() تنجح أو يعمل silent sign-in
   Future<void> _onGoogleAuthEvent(GoogleSignInAuthenticationEvent event) async {
     final GoogleSignInAccount? user = switch (event) {
       GoogleSignInAuthenticationEventSignIn() => event.user,
       GoogleSignInAuthenticationEventSignOut() => null,
     };
 
-    if (user == null) return; // sign-out event
+    if (user == null) return;
 
-    // لو الـ state مش loading معناه إنه silent sign-in → ignore
     if (state is! LoginLoadingState) return;
 
     await _processGoogleUser(user);
@@ -135,7 +126,7 @@ class LoginCubit extends Cubit<LoginState> {
       return;
     }
     errorMessage = 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
-    emit(LoginErrorState());
+    emit(LoginErrorState(message: errorMessage));
   }
 
   @override
@@ -146,7 +137,6 @@ class LoginCubit extends Cubit<LoginState> {
     return super.close();
   }
 
-  // ── Password login ─────────────────────────────────────────────────
   void togglePasswordVisibility() {
     isPasswordVisible = !isPasswordVisible;
     emit(ChangePasswordVisibilityState());
@@ -159,143 +149,72 @@ class LoginCubit extends Cubit<LoginState> {
     emit(LoginLoadingState());
 
     try {
-      final data = await LoginRepo.loginUser(
+      final responseData = await LoginRepo.loginUser(
         identifier: identifierController.text.trim(),
         password: passwordController.text,
       );
-      loginData = data;
-      await _handleLoginSuccess();
+      
+      if (responseData.toJson().isEmpty) {
+        errorMessage = 'حدث خطأ غير متوقع';
+        emit(LoginErrorState(message: errorMessage));
+        return;
+      }
+
+      final result = AuthResult.fromApiResponse(responseData.toJson());
+      await _handleAuthResult(result);
     } on DioException catch (e, stack) {
       log('DioException during login', error: e, stackTrace: stack);
-      errorMessage = _parseDioError(e);
-      emit(LoginErrorState());
+      final result = AuthResult.fromApiResponse(e.response?.data);
+      if (result.status == AuthStatus.invalidCredentials) {
+        errorMessage = result.message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+      } else {
+        errorMessage = result.message ?? _parseDioError(e);
+      }
+      emit(LoginErrorState(
+        message: errorMessage,
+        authStatus: result.status,
+      ));
     } catch (e, stack) {
       log('Unexpected error during login', error: e, stackTrace: stack);
       errorMessage = 'حدث خطأ غير متوقع، حاول مجدداً';
-      emit(LoginErrorState());
+      emit(LoginErrorState(message: errorMessage));
     }
   }
 
-  // ── Google Sign-In (v7) ────────────────────────────────────────────
-  Future<void> loginWithGoogle() async {
-    emit(LoginLoadingState());
+  Future<void> _handleAuthResult(AuthResult result) async {
+    switch (result.status) {
+      case AuthStatus.success:
+        if (result.loginData != null) {
+          loginData = result.loginData;
+          await _persistSession();
+          emit(LoginSuccessState(loginData: loginData));
+        } else {
+          emit(LoginErrorState(message: 'بيانات تسجيل الدخول غير صالحة'));
+        }
+        break;
 
-    try {
-      // ✅ v7: authenticate() بدل signIn()
-      // النتيجة هتيجي عن طريق _onGoogleAuthEvent في الـ stream فوق
-      await GoogleSignIn.instance.authenticate();
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        emit(LoginInitialState());
-      } else {
-        log('GoogleSignInException', error: e);
-        errorMessage = 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
-        emit(LoginErrorState());
-      }
-    } catch (e, stack) {
-      log('Unexpected Google error', error: e, stackTrace: stack);
-      errorMessage = 'حدث خطأ غير متوقع، حاول مجدداً';
-      emit(LoginErrorState());
-    }
-  }
+      case AuthStatus.requiresAdditionalStep:
+        emit(LoginRequiresStepState(
+          stepType: result.nextStep,
+          stepData: result.nextStepData,
+          verificationType: result.verificationType,
+          childId: result.childId,
+        ));
+        break;
 
-  /// بيشتغل بعد ما نجيب الـ user من الـ stream
-  // Future<void> _processGoogleUser(GoogleSignInAccount user) async {
-  //   try {
-  //     // ✅ v7: بنجيب الـ tokens من authorizationClient
-  //     final GoogleSignInClientAuthorization? authorization = await user
-  //         .authorizationClient
-  //         .authorizationForScopes(
-  //       // scopes فاضية كفيل بإنك تاخد idToken + accessToken
-  //       // لو محتاج Google APIs زود هنا
-  //       const [],
-  //     );
-  //
-  //     final String? idToken = authorization?.accessToken;
-  //     final String? accessToken = authorization?.accessToken;
-  //
-  //     log('idToken: $idToken');
-  //     log('accessToken: $accessToken');
-  //
-  //     if (idToken == null) {
-  //       final GoogleSignInClientAuthorization forced = await user
-  //           .authorizationClient
-  //           .authorizeScopes(const []);
-  //
-  //       if (forced.accessToken.isEmpty) {
-  //         errorMessage = 'فشل الحصول على بيانات Google';
-  //         emit(LoginErrorState());
-  //         return;
-  //       }
-  //
-  //       await _signInWithFirebaseAndBackend(
-  //         idToken: forced.accessToken,
-  //         accessToken: forced.accessToken,
-  //       );
-  //       return;
-  //     }
-  //
-  //     await _signInWithFirebaseAndBackend(
-  //       idToken: idToken,
-  //       accessToken: accessToken,
-  //     );
-  //   } on GoogleSignInException catch (e) {
-  //     log('GoogleSignInException in _processGoogleUser', error: e);
-  //     errorMessage = 'فشل الحصول على صلاحيات Google';
-  //     emit(LoginErrorState());
-  //   } on DioException catch (e, stack) {
-  //     log('DioException in _processGoogleUser', error: e, stackTrace: stack);
-  //     errorMessage = _parseDioError(e);
-  //     emit(LoginErrorState());
-  //   } catch (e, stack) {
-  //     log('Error in _processGoogleUser', error: e, stackTrace: stack);
-  //     errorMessage = 'حدث خطأ أثناء تسجيل الدخول';
-  //     emit(LoginErrorState());
-  //   }
-  // }
+      case AuthStatus.invalidCredentials:
+        emit(LoginErrorState(
+          message: result.message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+          authStatus: AuthStatus.invalidCredentials,
+        ));
+        break;
 
-  Future<void> _signInWithFirebaseAndBackend({
-    required String idToken,
-    String? accessToken,
-  }) async {
-    // ── Firebase ──────────────────────────────────────────────────────
-    final OAuthCredential credential = GoogleAuthProvider.credential(
-      idToken: idToken,
-      accessToken: accessToken,
-    );
-
-    final UserCredential userCredential = await _firebaseAuth
-        .signInWithCredential(credential);
-
-    log('Firebase UID: ${userCredential.user?.uid}');
-    log('Firebase Email: ${userCredential.user?.email}');
-
-    // ── Backend ───────────────────────────────────────────────────────
-    final data = await LoginRepo.loginWithGoogle(
-      googleIdToken: accessToken ?? "",
-    );
-    loginData = data;
-    await _handleLoginSuccess();
-  }
-
-  // ── Sign out ───────────────────────────────────────────────────────
-  Future<void> signOut() async {
-    await Future.wait([
-      _firebaseAuth.signOut(),
-      GoogleSignIn.instance.disconnect(), // ✅ v7: disconnect بدل signOut
-    ]);
-    GetStorage().remove(StorageEnum.loginModel.name);
-    await TokenUtil.clearToken();
-    emit(LoginInitialState());
-  }
-
-  // ── Shared helpers ─────────────────────────────────────────────────
-  Future<void> _handleLoginSuccess() async {
-    if (loginData?.access != null && loginData!.access!.isNotEmpty) {
-      await _persistSession();
-      emit(LoginSuccessState());
-    } else {
-      emit(LoginRequiresVerificationState());
+      case AuthStatus.error:
+        emit(LoginErrorState(
+          message: result.message ?? 'حدث خطأ غير متوقع',
+          authStatus: AuthStatus.error,
+        ));
+        break;
     }
   }
 
@@ -308,6 +227,36 @@ class LoginCubit extends Cubit<LoginState> {
     log('Session persisted — user id: ${loginData?.user?.id}');
   }
 
+  Future<void> loginWithGoogle() async {
+    emit(LoginLoadingState());
+
+    try {
+      await GoogleSignIn.instance.authenticate();
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        emit(LoginInitialState());
+      } else {
+        log('GoogleSignInException', error: e);
+        errorMessage = 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
+        emit(LoginErrorState(message: errorMessage));
+      }
+    } catch (e, stack) {
+      log('Unexpected Google error', error: e, stackTrace: stack);
+      errorMessage = 'حدث خطأ غير متوقع، حاول مجدداً';
+      emit(LoginErrorState(message: errorMessage));
+    }
+  }
+
+  Future<void> signOut() async {
+    await Future.wait([
+      _firebaseAuth.signOut(),
+      GoogleSignIn.instance.disconnect(),
+    ]);
+    GetStorage().remove(StorageEnum.loginModel.name);
+    await TokenUtil.clearToken();
+    emit(LoginInitialState());
+  }
+
   String _parseDioError(DioException e) {
     final statusCode = e.response?.statusCode;
     final responseData = e.response?.data;
@@ -316,8 +265,7 @@ class LoginCubit extends Cubit<LoginState> {
 
     if (statusCode == 400 || statusCode == 401) {
       if (responseData is Map) {
-        final msg =
-            responseData['message'] ??
+        final msg = responseData['message'] ??
             responseData['detail'] ??
             responseData['non_field_errors'];
         if (msg != null) {

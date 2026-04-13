@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/features/quiz_screen/word_game_view/widgets/glass_button.dart';
 import 'package:layan_plus/features/quiz_screen/word_game_view/widgets/glass_card.dart';
 
@@ -17,17 +18,15 @@ class WordGameView extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Gradient Background
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: RadialGradient(
                 center: Alignment.topRight,
                 radius: 1.5,
-                colors: [Color(0xFF0A1A3A), Color(0xFF020C1F)],
+                colors: [AppColors.primaryBlue.withValues(alpha: 0.8), AppColors.primaryDark],
               ),
             ),
           ),
-          // Blur circles
           Positioned(
             top: MediaQuery.of(context).size.height * 0.25,
             right: -80.w,
@@ -35,11 +34,11 @@ class WordGameView extends StatelessWidget {
               width: 320.w,
               height: 320.h,
               decoration: BoxDecoration(
-                color: Colors.blue.withValues(alpha: 0.1),
+                color: AppColors.info.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.blue.withValues(alpha: 0.1),
+                    color: AppColors.info.withValues(alpha: 0.1),
                     blurRadius: 100,
                     spreadRadius: 50,
                   ),
@@ -54,11 +53,11 @@ class WordGameView extends StatelessWidget {
               width: 256.w,
               height: 256.h,
               decoration: BoxDecoration(
-                color: const Color(0xFFFFB800).withValues(alpha: 0.05),
+                color: AppColors.accent.withValues(alpha: 0.05),
                 shape: BoxShape.circle,
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFFFFB800).withValues(alpha: 0.05),
+                    color: AppColors.accent.withValues(alpha: 0.05),
                     blurRadius: 80,
                     spreadRadius: 40,
                   ),
@@ -143,7 +142,7 @@ class WordGameView extends StatelessWidget {
                                   '${cubit.totalScore}',
                                   style: MainTextStyle.boldTextStyle(
                                     fontSize: 48,
-                                    color: const Color(0xFFFFB800),
+                                    color: AppColors.accent,
                                   ),
                                 ),
                               ],
@@ -205,7 +204,7 @@ class WordGameView extends StatelessWidget {
                                               text: cubit.getCurrentWord(),
                                               style: MainTextStyle.boldTextStyle(
                                                 fontSize: 24,
-                                                color: const Color(0xFFFFB800),
+                                                color: AppColors.accent,
                                               ),
                                             ),
                                           ],
@@ -293,7 +292,7 @@ class WordGameView extends StatelessWidget {
                           width: double.infinity,
                           height: 64.h,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFFB800),
+                            color: AppColors.accent,
                             borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
@@ -312,13 +311,13 @@ class WordGameView extends StatelessWidget {
                                 'التالي',
                                 style: MainTextStyle.boldTextStyle(
                                   fontSize: 20,
-                                  color: const Color(0xFF020C1F),
+                                  color: AppColors.primaryDark,
                                 ),
                               ),
                               SizedBox(width: 8.w),
                               Icon(
                                 Icons.arrow_back,
-                                color: const Color(0xFF020C1F),
+                                color: AppColors.primaryDark,
                                 size: 24.sp,
                               ),
                             ],

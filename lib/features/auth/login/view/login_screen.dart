@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
+import 'package:layan_plus/features/auth/model/auth_result.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 
 import '../../../../../core/routing/routes.dart';
@@ -29,13 +30,13 @@ class _LoginView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isTablet = ResponsiveHelper.isTablet(context);
+    // final isTablet = ResponsiveHelper.isTablet(context);
     final loc = AppLocalizations.of(context)!;
     
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (_, current) =>
-      current is LoginSuccessState ||
-          current is LoginRequiresVerificationState ||
+          current is LoginSuccessState ||
+          current is LoginRequiresStepState ||
           current is LoginErrorState,
       listener: _handleStateChange,
       child: Scaffold(
@@ -84,28 +85,22 @@ class _LoginView extends StatelessWidget {
   }
 
   void _handleStateChange(BuildContext context, LoginState state) {
-    final cubit = LoginCubit.get(context);
+    // final cubit = LoginCubit.get(context);
 
     if (state is LoginSuccessState) {
       context.go(RoutePaths.dashBoardLayout);
       return;
     }
 
-    if (state is LoginRequiresVerificationState) {
-      context.push(
-        RoutePaths.pinEntryScreen,
-        // extra: {
-        //   Constants.phoneArgKey: cubit.identifierController.text.trim(),
-        //   Constants.verificationTypeArg: "VerificationType.login",
-        // },
-      );
+    if (state is LoginRequiresStepState) {
+      _navigateToNextStep(context, state);
       return;
     }
 
     if (state is LoginErrorState) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(cubit.errorMessage),
+          content: Text(state.message),
           backgroundColor: Colors.red.shade700,
           behavior: SnackBarBehavior.floating,
           margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
@@ -114,6 +109,47 @@ class _LoginView extends StatelessWidget {
           ),
         ),
       );
+    }
+  }
+
+  void _navigateToNextStep(BuildContext context, LoginRequiresStepState state) {
+    switch (state.stepType) {
+      case AuthStepType.otpVerification:
+        context.push(
+          RoutePaths.pinEntryScreen,
+          extra: {
+            'phone': state.stepData,
+            'verificationType': state.verificationType,
+          },
+        );
+        break;
+
+      case AuthStepType.emailVerification:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: const Text('يرجى التحقق من بريدك الإلكتروني'),
+            backgroundColor: Colors.orange.shade700,
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+        break;
+
+      case AuthStepType.profileSelection:
+        context.push(
+          RoutePaths.profileSelectionView,
+          extra: {
+            'childId': state.childId,
+          },
+        );
+        break;
+
+      case AuthStepType.subscriptionRequired:
+        context.push(RoutePaths.subscriptionPlansPage);
+        break;
+
+      case AuthStepType.none:
+        context.go(RoutePaths.dashBoardLayout);
+        break;
     }
   }
 
@@ -187,10 +223,6 @@ class _LoginView extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Login Card
-// ─────────────────────────────────────────────────────────────────────────────
-
 class _LoginCard extends StatelessWidget {
   const _LoginCard();
 
@@ -236,6 +268,7 @@ class _LoginCard extends StatelessWidget {
                 _buildPasswordField(cubit, loc),
                 SizedBox(height: 40.h),
                 _buildSubmitButton(cubit, context, loc),
+                _buildGoogleSignInButton(cubit, context),
               ],
             ),
           ),
@@ -346,7 +379,7 @@ class _LoginCard extends StatelessWidget {
       buildWhen: (_, s) => s is ChangePasswordVisibilityState,
       builder: (_, _) => GlassTextField(
         controller: cubit.passwordController,
-        hintText: '••••••••',
+        hintText: '********',
         obscureText: !cubit.isPasswordVisible,
         textAlign: TextAlign.left,
         validator: (v) {
@@ -381,7 +414,7 @@ class _LoginCard extends StatelessWidget {
               backgroundColor: const Color(0xFFFFC107),
               foregroundColor: const Color(0xFF051636),
               disabledBackgroundColor:
-              const Color(0xFFFFC107).withValues(alpha: 0.5),
+                  const Color(0xFFFFC107).withValues(alpha: 0.5),
               padding: EdgeInsets.symmetric(vertical: 16.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16.r),
@@ -391,17 +424,70 @@ class _LoginCard extends StatelessWidget {
             ),
             child: isLoading
                 ? SizedBox(
-              height: 22.h,
-              width: 22.h,
-              child: const CircularProgressIndicator(
-                strokeWidth: 2.5,
-                color: Color(0xFF051636),
-              ),
-            )
+                    height: 22.h,
+                    width: 22.h,
+                    child: const CircularProgressIndicator(
+                      strokeWidth: 2.5,
+                      color: Color(0xFF051636),
+                    ),
+                  )
                 : Text(
-              loc.loginButton,
-              style: MainTextStyle.boldTextStyle(
-                fontSize: 18,
+                    loc.loginButton,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 18,
+                    ),
+                  ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildGoogleSignInButton(LoginCubit cubit, BuildContext context) {
+    return BlocBuilder<LoginCubit, LoginState>(
+      buildWhen: (_, s) => s is LoginLoadingState,
+      builder: (_, state) {
+        final isLoading = state is LoginLoadingState;
+        return Container(
+          width: double.infinity,
+          margin: EdgeInsets.only(top: 16.h),
+          child: OutlinedButton.icon(
+            onPressed: isLoading ? null : () => cubit.loginWithGoogle(),
+            icon: isLoading
+                ? SizedBox(
+                    height: 20.h,
+                    width: 20.h,
+                    child: const CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Color(0xFF4285F4),
+                    ),
+                  )
+                : Image.asset(
+                    'assets/icons/google_icon.png',
+                    width: 20.w,
+                    height: 20.h,
+                    errorBuilder: (_, __, ___) => const Icon(
+                      Icons.g_mobiledata,
+                      color: Color(0xFF4285F4),
+                      size: 24,
+                    ),
+                  ),
+            label: Text(
+              'تسجيل الدخول بـ Google',
+              style: MainTextStyle.mediumTextStyle(
+                fontSize: 16,
+                color: Colors.white.withValues(alpha: 0.9),
+              ),
+            ),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              padding: EdgeInsets.symmetric(vertical: 14.h),
+              side: BorderSide(
+                color: Colors.white.withValues(alpha: 0.3),
+                width: 1.5,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16.r),
               ),
             ),
           ),
@@ -410,10 +496,6 @@ class _LoginCard extends StatelessWidget {
     );
   }
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Glass TextField — unchanged from original, added validator
-// ─────────────────────────────────────────────────────────────────────────────
 
 class GlassTextField extends StatefulWidget {
   final TextEditingController controller;
@@ -462,11 +544,11 @@ class _GlassTextFieldState extends State<GlassTextField> {
             ),
             boxShadow: _isFocused
                 ? [
-              BoxShadow(
-                color: const Color(0xFFFFC107).withValues(alpha: 0.2),
-                blurRadius: 8.r,
-              ),
-            ]
+                    BoxShadow(
+                      color: const Color(0xFFFFC107).withValues(alpha: 0.2),
+                      blurRadius: 8.r,
+                    ),
+                ]
                 : null,
           ),
           child: Focus(
@@ -501,10 +583,6 @@ class _GlassTextFieldState extends State<GlassTextField> {
     );
   }
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Dot Pattern Painter — unchanged
-// ─────────────────────────────────────────────────────────────────────────────
 
 class DotPatternPainter extends CustomPainter {
   @override

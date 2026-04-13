@@ -3,32 +3,176 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/dashboard_bottom_nav.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/placeholders.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/settings_body.dart';
-
-import '../view_model/dash_board_settings_cubit.dart';
-import '../view_model/navigation_cubit.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/dash_board_settings_cubit.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/states/children_state.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/states/reports_state.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/states/subscription_state.dart';
 
 class DashBoardLayout extends StatelessWidget {
   const DashBoardLayout({super.key});
 
-  static final List<Widget> _pages = [
-    const DashboardPage(),
-    const RewardsPage(),
-    const ReportsPage(),
-    BlocProvider(
-      create: (context) => DashBoardSettingsCubit(),
-      child: const ProfileSettingsScreen(),
-    ),
-  ];
+  @override
+  Widget build(BuildContext context) {
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => DashBoardBottomNavCubit()),
+        BlocProvider(create: (_) => DashBoardSettingsCubit()),
+        BlocProvider(create: (_) => ChildrenCubit()),
+        BlocProvider(create: (_) => ReportsCubit()),
+        BlocProvider(create: (_) => SubscriptionCubit()),
+      ],
+      child: BlocBuilder<DashBoardBottomNavCubit, int>(
+        builder: (context, index) {
+          return Scaffold(
+            backgroundColor: const Color(0xFF0F172A),
+            body: Stack(
+              children: [
+                _buildPage(index),
+                const DashBoardBottomNavBar(),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildPage(int index) {
+    switch (index) {
+      case 0:
+        return const DashboardPage();
+      case 1:
+        return const RewardsPage();
+      case 2:
+        return const ReportsPagePlaceholder();
+      case 3:
+        return const ProfileSettingsScreenWrapper();
+      default:
+        return const DashboardPage();
+    }
+  }
+}
+
+class ProfileSettingsScreenWrapper extends StatelessWidget {
+  const ProfileSettingsScreenWrapper({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<DashBoardBottomNavCubit, int>(
-      builder: (context, index) {
-        return Scaffold(
-          backgroundColor: const Color(0xFF0F172A),
-          body: Stack(children: [_pages[index], const DashBoardBottomNavBar()]),
-        );
+    final settingsCubit = context.read<DashBoardSettingsCubit>();
+    settingsCubit.getProfile();
+    settingsCubit.getSubscriptionStatus();
+    
+    return const ProfileSettingsScreen();
+  }
+}
+
+class ReportsPagePlaceholder extends StatefulWidget {
+  const ReportsPagePlaceholder({super.key});
+
+  @override
+  State<ReportsPagePlaceholder> createState() => _ReportsPagePlaceholderState();
+}
+
+class _ReportsPagePlaceholderState extends State<ReportsPagePlaceholder> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ReportsCubit>().loadReports();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ReportsCubit, ReportsState>(
+      builder: (context, state) {
+        if (state is ReportsLoading) {
+          return const Center(
+            child: CircularProgressIndicator(color: Color(0xFFFFD60A)),
+          );
+        }
+        
+        if (state is ReportsError) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  state.message,
+                  style: const TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: () => context.read<ReportsCubit>().loadReports(),
+                  child: const Text('إعادة المحاولة'),
+                ),
+              ],
+            ),
+          );
+        }
+
+        return const _ReportsPageContent();
       },
+    );
+  }
+}
+
+class _ReportsPageContent extends StatelessWidget {
+  const _ReportsPageContent();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ReportsCubit>();
+    final reports = cubit.reports;
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            const Text(
+              'التقارير',
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'تتبع تقدم أطفالك',
+              style: TextStyle(
+                fontSize: 14,
+                color: Color(0xFF9CA3AF),
+              ),
+            ),
+            const SizedBox(height: 24),
+            if (reports.isEmpty)
+              const Center(
+                child: Text(
+                  'لا توجد تقارير حالياً',
+                  style: TextStyle(color: Colors.white70),
+                ),
+              )
+            else
+              ...reports.map((report) => Card(
+                margin: const EdgeInsets.only(bottom: 12),
+                color: Colors.white.withValues(alpha: 0.05),
+                child: ListTile(
+                  title: Text(
+                    report.title,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                  subtitle: Text(
+                    report.date,
+                    style: const TextStyle(color: Colors.white54),
+                  ),
+                  trailing: const Icon(Icons.arrow_back_ios, color: Colors.white54),
+                ),
+              )),
+          ],
+        ),
+      ),
     );
   }
 }

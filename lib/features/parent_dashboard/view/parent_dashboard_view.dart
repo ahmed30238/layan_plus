@@ -3,12 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit.dart';
-import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 
 import '../../../core/images/images.dart';
-import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/spacing.dart';
 
 class ParentDashboard extends StatelessWidget {
   const ParentDashboard({super.key});
@@ -18,14 +16,14 @@ class ParentDashboard extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: const Color(0xFF0F172A),
+        backgroundColor: AppColors.overlay,
         body: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment.topRight,
               radius: 1.5,
-              colors: [Color(0xFF1E3A8A), Color(0xFF0F172A), Color(0xFF0B1120)],
-              stops: [0.0, 0.4, 1.0],
+              colors: [AppColors.deepBlue, AppColors.overlay, AppColors.darkNavy],
+              stops: const [0.0, 0.4, 1.0],
             ),
           ),
           child: Stack(

@@ -9,7 +9,6 @@ import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/prophet_competition_header.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_competition_widgets/prophet_competition_question_card.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
-import 'package:layan_plus/core/utils/spacing.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 

@@ -6,8 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
-import 'package:layan_plus/core/utils/responsive_helper.dart';
-import 'package:layan_plus/core/utils/spacing.dart';
 import '../view_model/wheel_of_luck_cubit.dart';
 import '../view_model/wheel_of_luck_state.dart';
 

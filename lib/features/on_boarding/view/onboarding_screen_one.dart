@@ -5,7 +5,6 @@ import 'package:layan_plus/features/on_boarding/view/widgets/skip_btn.dart';
 import '../../../core/images/images.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import '../../../core/utils/responsive_helper.dart';
-import '../../../core/utils/spacing.dart';
 
 class OnboardingScreenOne extends StatelessWidget {
   final VoidCallback onNext;

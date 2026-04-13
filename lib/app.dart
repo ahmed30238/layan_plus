@@ -3,51 +3,108 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'core/routing/router.dart';
 import 'core/lang/app_localizations.dart';
 import 'core/utils/app_constants.dart';
+import 'core/network/connectivity_cubit.dart';
+import 'core/network/connectivity_state.dart';
 
 class LayanApp extends StatelessWidget {
   const LayanApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: _getDesignSize(context),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      useInheritedMediaQuery: true,
-      rebuildFactor: (old, data) => true,
-      builder: (context, child) {
-        return GestureDetector(
-          onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
-          child: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: Platform.isIOS
-                ? SystemUiOverlayStyle.light
-                : SystemUiOverlayStyle(
-                    systemNavigationBarColor: Theme.of(
-                      context,
-                    ).colorScheme.onSurface,
-                    systemNavigationBarIconBrightness: Brightness.light,
-                    statusBarIconBrightness: Brightness.light,
-                    statusBarColor: Colors.transparent,
+    return BlocProvider(
+      create: (_) => ConnectivityCubit(),
+      child: ScreenUtilInit(
+        designSize: _getDesignSize(context),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        useInheritedMediaQuery: true,
+        rebuildFactor: (old, data) => true,
+        builder: (context, child) {
+          return BlocListener<ConnectivityCubit, ConnectivityState>(
+            listener: (context, state) {
+              if (state is ConnectivityDisconnected) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Row(
+                      children: [
+                        const Icon(Icons.wifi_off, color: Colors.white),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'No internet connection',
+                            style: const TextStyle(color: Colors.white),
+                          ),
+                        ),
+                      ],
+                    ),
+                    backgroundColor: Colors.red.shade700,
+                    duration: const Duration(days: 1),
+                    behavior: SnackBarBehavior.floating,
+                    action: SnackBarAction(
+                      label: 'DISMISS',
+                      textColor: Colors.white,
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                      },
+                    ),
                   ),
-            child: MaterialApp.router(
-              localizationsDelegates: AppLocalizations.localizationsDelegates,
-              supportedLocales: AppLocalizations.supportedLocales,
-              debugShowCheckedModeBanner: false,
-              theme: ThemeData(
-                fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
-                textTheme: _buildTextTheme(),
-                scaffoldBackgroundColor: const Color(0xFF051129),
+                );
+              } else if (state is ConnectivityConnected) {
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Row(
+                      children: [
+                        const Icon(Icons.wifi, color: Colors.white),
+                        const SizedBox(width: 12),
+                        const Text(
+                          'Connection restored',
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                    backgroundColor: Colors.green.shade700,
+                    duration: const Duration(seconds: 2),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+              }
+            },
+            child: GestureDetector(
+              onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
+              child: AnnotatedRegion<SystemUiOverlayStyle>(
+                value: Platform.isIOS
+                    ? SystemUiOverlayStyle.light
+                    : SystemUiOverlayStyle(
+                        systemNavigationBarColor: Theme.of(
+                          context,
+                        ).colorScheme.onSurface,
+                        systemNavigationBarIconBrightness: Brightness.light,
+                        statusBarIconBrightness: Brightness.light,
+                        statusBarColor: Colors.transparent,
+                      ),
+                child: MaterialApp.router(
+                  localizationsDelegates: AppLocalizations.localizationsDelegates,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  debugShowCheckedModeBanner: false,
+                  theme: ThemeData(
+                    fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
+                    textTheme: _buildTextTheme(),
+                    scaffoldBackgroundColor: const Color(0xFF051129),
+                  ),
+                  routerConfig: router,
+                ),
               ),
-              routerConfig: router,
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 

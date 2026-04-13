@@ -1,6 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:layan_plus/core/services/user_data.dart';
-import 'package:layan_plus/core/utils/token_util.dart';
 
 enum AuthStatus { initial, authenticated, unauthenticated }
 
