@@ -1,0 +1,50 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:layan_plus/features/children/model/get_children_available_animals_model.dart';
+import 'package:layan_plus/features/children/repo/get_children_available_animals_repo.dart';
+
+enum ChildrenStatus { initial, loading, loaded, error }
+
+class ChildrenState {
+  final ChildrenStatus status;
+  final List<GetChildrenAvailableAnimalsModel>? availableAnimals;
+  final String? errorMessage;
+
+  const ChildrenState({
+    this.status = ChildrenStatus.initial,
+    this.availableAnimals,
+    this.errorMessage,
+  });
+
+  ChildrenState copyWith({
+    ChildrenStatus? status,
+    List<GetChildrenAvailableAnimalsModel>? availableAnimals,
+    String? errorMessage,
+  }) {
+    return ChildrenState(
+      status: status ?? this.status,
+      availableAnimals: availableAnimals ?? this.availableAnimals,
+      errorMessage: errorMessage ?? this.errorMessage,
+    );
+  }
+}
+
+class ChildrenCubit extends Cubit<ChildrenState> {
+  ChildrenCubit() : super(const ChildrenState());
+
+  Future<void> getAvailableAnimals() async {
+    emit(state.copyWith(status: ChildrenStatus.loading));
+
+    try {
+      final animals = await GetChildrenAvailableAnimalsRepo.getAvailableAnimals();
+      emit(state.copyWith(
+        status: ChildrenStatus.loaded,
+        availableAnimals: animals,
+      ));
+    } catch (e) {
+      emit(state.copyWith(
+        status: ChildrenStatus.error,
+        errorMessage: e.toString(),
+      ));
+    }
+  }
+}

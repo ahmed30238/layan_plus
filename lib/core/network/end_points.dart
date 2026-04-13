@@ -24,6 +24,8 @@ class EndPoints {
   static const getPublicSubscriptionStatus = "app/users/subscription/status/";
   static const getPublicSubscriptionUsage = "app/users/subscription/usage/";
   static const getPublicSubscriptionCurrent = "app/users/subscription/current/";
+  static const getChildrenAvailableAnimals = "app/users/children/available_animal_codes/";
+  static const getChildrenList = "app/users/children/";
   static const signInWithGoogle = "users/auth/google/";
   static const trackPublicStoryRead =
       "app/users/subscription/track-story-read/";

@@ -7,6 +7,7 @@ import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
 import 'package:layan_plus/features/auth/sign_up/view/parent_sign_up_screen.dart';
 import 'package:layan_plus/features/auth/sign_up/view_model/parent_sign_up_cubit.dart';
 import 'package:layan_plus/features/on_boarding/view/onboarding_page.dart';
+import 'package:layan_plus/features/children/view_model/children_cubit.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
 import 'package:layan_plus/features/quiz_screen/view/prophet_questions_competition_view.dart';
@@ -61,7 +62,21 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutePaths.pinEntryScreen,
-      builder: (context, state) => ChildPinEntryScreen(),
+      builder: (context, state) {
+        final extra = state.extra as Map<String, dynamic>?;
+        final childName = extra?['childName'] as String?;
+        final childAvatar = extra?['childAvatar'] as String?;
+        final animalCodes = extra?['animalCodes'] as List<String>?;
+
+        return BlocProvider(
+          create: (context) => ChildrenCubit()..getAvailableAnimals(),
+          child: ChildPinEntryScreen(
+            childName: childName,
+            childAvatar: childAvatar,
+            animalCodes: animalCodes,
+          ),
+        );
+      },
     ),
     GoRoute(
       path: RoutePaths.splashScreen,

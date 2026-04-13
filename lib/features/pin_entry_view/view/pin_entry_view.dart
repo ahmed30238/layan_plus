@@ -1,12 +1,23 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/features/children/view_model/children_cubit.dart';
 
 class ChildPinEntryScreen extends StatefulWidget {
-  const ChildPinEntryScreen({super.key});
+  final String? childName;
+  final String? childAvatar;
+  final List<String>? animalCodes;
+
+  const ChildPinEntryScreen({
+    super.key,
+    this.childName,
+    this.childAvatar,
+    this.animalCodes,
+  });
 
   @override
   State<ChildPinEntryScreen> createState() => _ChildPinEntryScreenState();
@@ -15,7 +26,93 @@ class ChildPinEntryScreen extends StatefulWidget {
 class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
   int currentPinLength = 0;
 
-  final List<String> animals = ['🐶', '🐱', '🦁', '🦊', '🐼', '🐰'];
+  static const Map<String, String> animalEmojis = {
+    'dog': '🐶',
+    'cat': '🐱',
+    'lion': '🦁',
+    'fox': '🦊',
+    'panda': '🐼',
+    'rabbit': '🐰',
+    'bear': '🐻',
+    'tiger': '🐯',
+    'wolf': '🐺',
+    'zebra': '🦓',
+    'horse': '🐴',
+    'cow': '🐮',
+    'pig': '🐷',
+    'chicken': '🐔',
+    'duck': '🦆',
+    'frog': '🐸',
+    'monkey': '🐵',
+    'elephant': '🐘',
+    'giraffe': '🦒',
+    'penguin': '🐧',
+    'koala': '🐨',
+    'sloth': '🦥',
+    'owl': '🦉',
+    'parrot': '🦜',
+    'unicorn': '🦄',
+    'butterfly': '🦋',
+    'ladybug': '🐞',
+    'bee': '🐝',
+  };
+
+  late List<String> displayAnimals;
+
+  @override
+  void initState() {
+    super.initState();
+    displayAnimals = _getDisplayAnimals(null);
+  }
+
+  List<String> _getDisplayAnimals(ChildrenState? cubitState) {
+    final codes = widget.animalCodes;
+
+    if (codes != null && codes.isNotEmpty) {
+      final emojis = <String>[];
+      for (final code in codes) {
+        final emoji = animalEmojis[code.toLowerCase()];
+        if (emoji != null) {
+          emojis.add(emoji);
+        }
+      }
+      if (emojis.isNotEmpty) {
+        while (emojis.length < 9) {
+          final randomAnimal = animalEmojis.entries.toList()..shuffle();
+          for (final entry in randomAnimal) {
+            if (!emojis.contains(entry.value)) {
+              emojis.add(entry.value);
+              if (emojis.length >= 9) break;
+            }
+          }
+        }
+        return emojis.take(9).toList();
+      }
+    }
+
+    if (cubitState?.availableAnimals != null && cubitState!.availableAnimals!.isNotEmpty) {
+      final animalMap = <String, String>{};
+      for (final animal in cubitState.availableAnimals!) {
+        if (animal.code != null && animal.icon != null) {
+          animalMap[animal.code!.toLowerCase()] = animal.icon!;
+        }
+      }
+      final availableEmojis = <String>[];
+      for (final code in animalMap.keys) {
+        final emoji = animalMap[code];
+        if (emoji != null) {
+          availableEmojis.add(emoji);
+        }
+      }
+      if (availableEmojis.length >= 9) {
+        availableEmojis.shuffle();
+        return availableEmojis.take(9).toList();
+      }
+    }
+
+    final allEmojis = animalEmojis.values.toList()..shuffle();
+    return allEmojis.take(9).toList();
+  }
 
   void _onAnimalTap() {
     if (currentPinLength >= 3) return;
@@ -24,7 +121,6 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
       currentPinLength++;
     });
 
-    // محاكاة إعادة التعيين بعد 3 اختيارات (زي الـ JS)
     if (currentPinLength == 3) {
       Future.delayed(const Duration(milliseconds: 600), () {
         setState(() {
@@ -36,133 +132,132 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // مهم جدًا → تهيئة ScreenUtil
-    return Scaffold(
-      body: ScreenUtilInit(
-        designSize: const Size(375, 812), // تصميم iPhone 11 / X كمرجع
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (context, child) {
-          return Container(
-            decoration: const BoxDecoration(
-              gradient: RadialGradient(
-                center: Alignment.topRight,
-                radius: 1.2,
-                colors: [
-                  Color(0xFF1A2C55),
-                  Color(0xFF051635),
-                  Color(0xFF020A1C),
-                ],
-                stops: [0.0, 0.6, 1.0],
-              ),
-            ),
-            child: Stack(
-              children: [
-                // Background glow blobs
-                Positioned(
-                  top: -80.h,
-                  left: -80.h,
-                  child: Container(
-                    width: 400.w,
-                    height: 400.h,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.purple.withValues(alpha: 0.12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.purple.withValues(alpha: 0.4),
-                          blurRadius: 120.r,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  bottom: -80.h,
-                  right: -80.h,
-                  child: Container(
-                    width: 400.w,
-                    height: 400.h,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.blue.withValues(alpha: 0.12),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.blue.withValues(alpha: 0.4),
-                          blurRadius: 120.r,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 0.4.sh,
-                  right: 0.1.sw,
-                  child: Container(
-                    width: 200.w,
-                    height: 200.h,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0xFFFFC107).withValues(alpha: 0.07),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFFFFC107).withValues(alpha: 0.3),
-                          blurRadius: 100.r,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+    return BlocBuilder<ChildrenCubit, ChildrenState>(
+      builder: (context, cubitState) {
+        displayAnimals = _getDisplayAnimals(cubitState);
 
-                // Main content
-                SafeArea(
-                  child: Column(
-                    children: [
-                      // Back button (في الأعلى يمين)
-                      Align(
-                        alignment: Alignment.topRight,
-                        child: Padding(
-                          padding: EdgeInsets.all(16.w),
-                          child: IconButton(
-                            icon: Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 32.sp,
-                              color: Colors.white70,
-                            ),
-                            onPressed: () {
-                              context.pop();
-                            },
-                          ),
-                        ),
-                      ),
-
-                      Expanded(
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(maxWidth: 360.w),
-                            child: _buildGlassPanel(),
-                          ),
-                        ),
-                      ),
-
-                        Padding(
-                          padding: EdgeInsets.only(bottom: 24.h),
-                          child: Text(
-                            'Layan+ | قصص تفاعلية',
-                            style: MainTextStyle.mediumTextStyle(
-                              fontSize: 12,
-                              color: Colors.blue[200]!.withValues(alpha: 0.8),
-                            ),
-                          ),
-                        ),
+        return Scaffold(
+          body: ScreenUtilInit(
+            designSize: const Size(375, 812),
+            minTextAdapt: true,
+            splitScreenMode: true,
+            builder: (context, child) {
+              return Container(
+                decoration: const BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment.topRight,
+                    radius: 1.2,
+                    colors: [
+                      Color(0xFF1A2C55),
+                      Color(0xFF051635),
+                      Color(0xFF020A1C),
                     ],
+                    stops: [0.0, 0.6, 1.0],
                   ),
                 ),
-              ],
-            ),
-          );
-        },
-      ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      top: -80.h,
+                      left: -80.h,
+                      child: Container(
+                        width: 400.w,
+                        height: 400.h,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.purple.withValues(alpha: 0.12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.purple.withValues(alpha: 0.4),
+                              blurRadius: 120.r,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      bottom: -80.h,
+                      right: -80.h,
+                      child: Container(
+                        width: 400.w,
+                        height: 400.h,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.blue.withValues(alpha: 0.12),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.blue.withValues(alpha: 0.4),
+                              blurRadius: 120.r,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      top: 0.4.sh,
+                      right: 0.1.sw,
+                      child: Container(
+                        width: 200.w,
+                        height: 200.h,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: const Color(0xFFFFC107).withValues(alpha: 0.07),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(0xFFFFC107).withValues(alpha: 0.3),
+                              blurRadius: 100.r,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    SafeArea(
+                      child: Column(
+                        children: [
+                          Align(
+                            alignment: Alignment.topRight,
+                            child: Padding(
+                              padding: EdgeInsets.all(16.w),
+                              child: IconButton(
+                                icon: Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 32.sp,
+                                  color: Colors.white70,
+                                ),
+                                onPressed: () {
+                                  context.pop();
+                                },
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(maxWidth: 360.w),
+                                child: _buildGlassPanel(),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(bottom: 24.h),
+                            child: Text(
+                              'Layan+ | قصص تفاعلية',
+                              style: MainTextStyle.mediumTextStyle(
+                                fontSize: 12,
+                                color: Colors.blue[200]!.withValues(alpha: 0.8),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -193,7 +288,6 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                // Avatar with glow
                 Stack(
                   alignment: Alignment.center,
                   children: [
@@ -205,9 +299,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                         color: const Color(0xFFFFC107).withValues(alpha: 0.3),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(
-                              0xFFFFC107,
-                            ).withValues(alpha: 0.4),
+                            color: const Color(0xFFFFC107).withValues(alpha: 0.4),
                             blurRadius: 40.r,
                             spreadRadius: 10.r,
                           ),
@@ -225,30 +317,36 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                         ),
                       ),
                       child: ClipOval(
-                        child: Image.network(
-                          'https://lh3.googleusercontent.com/...',
-                          // ← ضع رابط الصورة الحقيقي
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) =>
-                              Container(color: Colors.blue[900]),
-                        ),
+                        child: widget.childAvatar != null
+                            ? Image.network(
+                                widget.childAvatar!,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, _, __) =>
+                                    Container(color: Colors.blue[900]),
+                              )
+                            : Container(
+                                color: Colors.blue[900],
+                                child: const Icon(
+                                  Icons.person,
+                                  color: Colors.white,
+                                  size: 48,
+                                ),
+                              ),
                       ),
                     ),
                   ],
                 ),
-
                 SizedBox(height: 24.h),
-
                 Text(
-                  'أهلاً زيد!',
+                  widget.childName != null
+                      ? 'أهلاً ${widget.childName}!'
+                      : 'أهلاً!',
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 26,
                     color: Colors.white,
                   ),
                 ),
-
                 SizedBox(height: 8.h),
-
                 Text(
                   'أدخل رمز الحيوانات السري الخاص بك',
                   style: MainTextStyle.regularTextStyle(
@@ -257,10 +355,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-
                 SizedBox(height: 32.h),
-
-                // PIN dots
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(3, (index) {
@@ -294,9 +389,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                                 color: const Color(0xFFFFC107),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(
-                                      0xFFFFC107,
-                                    ).withValues(alpha: 0.6),
+                                    color: const Color(0xFFFFC107)
+                                        .withValues(alpha: 0.6),
                                     blurRadius: 10.r,
                                     spreadRadius: 2.r,
                                   ),
@@ -309,10 +403,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                     );
                   }),
                 ),
-
                 SizedBox(height: 40.h),
-
-                // Animal buttons grid
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -322,7 +413,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                     mainAxisSpacing: 16.h,
                     childAspectRatio: 1,
                   ),
-                  itemCount: animals.length,
+                  itemCount: displayAnimals.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: _onAnimalTap,
@@ -345,7 +436,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                         ),
                         child: Center(
                           child: Text(
-                            animals[index],
+                            displayAnimals[index],
                             style: TextStyle(fontSize: 48.sp),
                           ),
                         ),
@@ -353,9 +444,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                     );
                   },
                 ),
-
                 SizedBox(height: 32.h),
-
                 TextButton(
                   onPressed: () {},
                   child: Text(
