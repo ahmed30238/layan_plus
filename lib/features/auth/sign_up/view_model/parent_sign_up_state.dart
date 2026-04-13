@@ -6,7 +6,10 @@ class ParentSignUpLoadingState extends ParentSignUpState {}
 
 class ParentSignUpSuccessState extends ParentSignUpState {}
 
-class ParentSignUpErrorState extends ParentSignUpState {}
+class ParentSignUpErrorState extends ParentSignUpState {
+  final String message;
+  ParentSignUpErrorState({this.message = ''});
+}
 
 class ChangePasswordVisibilityState extends ParentSignUpState {}
 

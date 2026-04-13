@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/dashboard_bottom_nav.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/placeholders.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/settings_body.dart';
@@ -92,6 +93,7 @@ class _ReportsPagePlaceholderState extends State<ReportsPagePlaceholder> {
         }
         
         if (state is ReportsError) {
+          final loc = AppLocalizations.of(context);
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -103,7 +105,7 @@ class _ReportsPagePlaceholderState extends State<ReportsPagePlaceholder> {
                 const SizedBox(height: 16),
                 ElevatedButton(
                   onPressed: () => context.read<ReportsCubit>().loadReports(),
-                  child: const Text('إعادة المحاولة'),
+                  child: Text(loc?.retry ?? 'Retry'),
                 ),
               ],
             ),
@@ -123,6 +125,7 @@ class _ReportsPageContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ReportsCubit>();
     final reports = cubit.reports;
+    final loc = AppLocalizations.of(context);
 
     return SafeArea(
       child: SingleChildScrollView(
@@ -130,28 +133,28 @@ class _ReportsPageContent extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const Text(
-              'التقارير',
-              style: TextStyle(
+            Text(
+              loc?.reports ?? 'Reports',
+              style: const TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'تتبع تقدم أطفالك',
-              style: TextStyle(
+            Text(
+              loc?.trackChildrenProgress ?? "Track your children's progress",
+              style: const TextStyle(
                 fontSize: 14,
                 color: Color(0xFF9CA3AF),
               ),
             ),
             const SizedBox(height: 24),
             if (reports.isEmpty)
-              const Center(
+              Center(
                 child: Text(
-                  'لا توجد تقارير حالياً',
-                  style: TextStyle(color: Colors.white70),
+                  loc?.noReportsYet ?? 'No reports available yet',
+                  style: const TextStyle(color: Colors.white70),
                 ),
               )
             else

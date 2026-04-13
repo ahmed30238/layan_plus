@@ -46,6 +46,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
     return BlocListener<DashBoardSettingsCubit, DashBoardSettingsState>(
       listener: (context, state) {
         // Populate fields when profile loads
@@ -58,10 +59,9 @@ class _ProfilePageState extends State<ProfilePage> {
         }
         // Show success snackbar on update
         if (state is UpdateProfileSettingsSuccessState) {
-          final loc = AppLocalizations.of(context)!;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(loc.changesSaved),
+              content: Text(loc?.changesSaved ?? 'Changes saved'),
               backgroundColor: const Color(0xFF10B981),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
@@ -74,7 +74,7 @@ class _ProfilePageState extends State<ProfilePage> {
               context.read<DashBoardSettingsCubit>().updateProfileSettingsError;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(error ?? 'حدث خطأ'),
+              content: Text(error ?? (loc?.unexpectedErrorOccurred ?? 'An unexpected error occurred')),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(

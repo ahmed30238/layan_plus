@@ -28,6 +28,7 @@ class LayanApp extends StatelessWidget {
         builder: (context, child) {
           return BlocListener<ConnectivityCubit, ConnectivityState>(
             listener: (context, state) {
+              final loc = AppLocalizations.of(context);
               if (state is ConnectivityDisconnected) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -37,7 +38,7 @@ class LayanApp extends StatelessWidget {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            'No internet connection',
+                            loc?.noInternet ?? 'No internet connection',
                             style: const TextStyle(color: Colors.white),
                           ),
                         ),
@@ -47,7 +48,7 @@ class LayanApp extends StatelessWidget {
                     duration: const Duration(days: 1),
                     behavior: SnackBarBehavior.floating,
                     action: SnackBarAction(
-                      label: 'DISMISS',
+                      label: loc?.dismiss ?? 'DISMISS',
                       textColor: Colors.white,
                       onPressed: () {
                         ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -63,9 +64,9 @@ class LayanApp extends StatelessWidget {
                       children: [
                         const Icon(Icons.wifi, color: Colors.white),
                         const SizedBox(width: 12),
-                        const Text(
-                          'Connection restored',
-                          style: TextStyle(color: Colors.white),
+                        Text(
+                          loc?.connectionRestored ?? 'Connection restored',
+                          style: const TextStyle(color: Colors.white),
                         ),
                       ],
                     ),
@@ -90,8 +91,12 @@ class LayanApp extends StatelessWidget {
                         statusBarColor: Colors.transparent,
                       ),
                 child: MaterialApp.router(
+                  locale: const Locale('ar'),
                   localizationsDelegates: AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
+                  localeListResolutionCallback: (locales, supportedLocales) {
+                    return const Locale('ar');
+                  },
                   debugShowCheckedModeBanner: false,
                   theme: ThemeData(
                     fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,

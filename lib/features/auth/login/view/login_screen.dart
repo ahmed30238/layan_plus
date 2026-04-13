@@ -86,6 +86,7 @@ class _LoginView extends StatelessWidget {
 
   void _handleStateChange(BuildContext context, LoginState state) {
     // final cubit = LoginCubit.get(context);
+    final loc = AppLocalizations.of(context);
 
     if (state is LoginSuccessState) {
       context.go(RoutePaths.dashBoardLayout);
@@ -93,7 +94,7 @@ class _LoginView extends StatelessWidget {
     }
 
     if (state is LoginRequiresStepState) {
-      _navigateToNextStep(context, state);
+      _navigateToNextStep(context, state, loc);
       return;
     }
 
@@ -112,7 +113,7 @@ class _LoginView extends StatelessWidget {
     }
   }
 
-  void _navigateToNextStep(BuildContext context, LoginRequiresStepState state) {
+  void _navigateToNextStep(BuildContext context, LoginRequiresStepState state, AppLocalizations? loc) {
     switch (state.stepType) {
       case AuthStepType.otpVerification:
         context.push(
@@ -124,10 +125,10 @@ class _LoginView extends StatelessWidget {
         );
         break;
 
-      case AuthStepType.emailVerification:
+        case AuthStepType.emailVerification:
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('يرجى التحقق من بريدك الإلكتروني'),
+            content: Text(loc?.checkEmailMessage ?? 'يرجى التحقق من بريدك الإلكتروني'),
             backgroundColor: Colors.orange.shade700,
             behavior: SnackBarBehavior.floating,
           ),
@@ -268,7 +269,8 @@ class _LoginCard extends StatelessWidget {
                 _buildPasswordField(cubit, loc),
                 SizedBox(height: 40.h),
                 _buildSubmitButton(cubit, context, loc),
-                _buildGoogleSignInButton(cubit, context),
+                _buildGoogleSignInButton(cubit, context, loc),
+                _buildSignUpLink(context, loc),
               ],
             ),
           ),
@@ -443,7 +445,7 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildGoogleSignInButton(LoginCubit cubit, BuildContext context) {
+  Widget _buildGoogleSignInButton(LoginCubit cubit, BuildContext context, AppLocalizations loc) {
     return BlocBuilder<LoginCubit, LoginState>(
       buildWhen: (_, s) => s is LoginLoadingState,
       builder: (_, state) {
@@ -473,7 +475,7 @@ class _LoginCard extends StatelessWidget {
                     ),
                   ),
             label: Text(
-              'تسجيل الدخول بـ Google',
+              loc.loginWithGoogle,
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 16,
                 color: Colors.white.withValues(alpha: 0.9),
@@ -493,6 +495,23 @@ class _LoginCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildSignUpLink(BuildContext context, AppLocalizations loc) {
+    return Container(
+      width: double.infinity,
+      margin: EdgeInsets.only(top: 16.h),
+      child: TextButton(
+        onPressed: () => context.push(RoutePaths.signUpScreen),
+        child: Text(
+          loc.dontHaveAccountSignUp,
+          style: MainTextStyle.mediumTextStyle(
+            fontSize: 14,
+            color: Colors.white.withValues(alpha: 0.8),
+          ),
+        ),
+      ),
     );
   }
 }

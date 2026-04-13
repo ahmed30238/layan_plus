@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class NoInternetWidget extends StatelessWidget {
   final VoidCallback? onRetry;
-  final String message;
+  final String? message;
 
   const NoInternetWidget({
     super.key,
     this.onRetry,
-    this.message = 'No Internet Connection',
+    this.message,
   });
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
     return Center(
       child: Padding(
         padding: EdgeInsets.all(24.w),
@@ -26,7 +28,7 @@ class NoInternetWidget extends StatelessWidget {
             ),
             SizedBox(height: 24.h),
             Text(
-              message,
+              message ?? (loc?.noInternet ?? 'No internet connection'),
               style: TextStyle(
                 fontSize: 20.sp,
                 fontWeight: FontWeight.w600,
@@ -36,7 +38,7 @@ class NoInternetWidget extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              'Please check your internet connection and try again.',
+              loc?.pleaseCheckInternet ?? 'Please check your internet connection and try again.',
               style: TextStyle(
                 fontSize: 14.sp,
                 color: Colors.white70,
@@ -48,7 +50,7 @@ class NoInternetWidget extends StatelessWidget {
               ElevatedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Retry'),
+                label: Text(loc?.retry ?? 'Retry'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Theme.of(context).colorScheme.primary,
                   foregroundColor: Colors.white,

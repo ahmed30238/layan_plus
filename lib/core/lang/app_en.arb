@@ -998,5 +998,206 @@
   "heroSubtitle": "Islamic stories, Arabic learning, and fun quizzes for the whole family",
   "@heroSubtitle": {
     "description": "Hero section subtitle"
+  },
+  "story": "Story",
+  "@story": {
+    "description": "Default story title"
+  },
+  "pleaseCheckInternet": "Please check your internet connection and try again.",
+  "@pleaseCheckInternet": {
+    "description": "Please check internet message"
+  },
+  "storyEnded": "Story ended!",
+  "@storyEnded": {
+    "description": "Story ended message"
+  },
+  "swipeToFlip": "Swipe to flip page",
+  "@swipeToFlip": {
+    "description": "Swipe instruction"
+  },
+  "readAloud": "Read to Me",
+  "@readAloud": {
+    "description": "Read aloud label"
+  },
+  "whyDidProphetGoToCave": "Why did the Prophet go to Hira Cave?",
+  "@whyDidProphetGoToCave": {
+    "description": "Quiz question about Prophet"
+  },
+  "forSleepingAndResting": "For sleeping and rest",
+  "@forSleepingAndResting": {
+    "description": "Option for sleeping"
+  },
+  "forContemplationAndPrayer": "For contemplation and prayer",
+  "@forContemplationAndPrayer": {
+    "description": "Option for contemplation"
+  },
+  "toHideFromRain": "To hide from the rain",
+  "@toHideFromRain": {
+    "description": "Option for hiding from rain"
+  },
+  "connectionRestored": "Connection restored",
+  "@connectionRestored": {
+    "description": "Connection restored message"
+  },
+  "dismiss": "DISMISS",
+  "@dismiss": {
+    "description": "Dismiss button"
+  },
+  "checkEmailMessage": "Please check your email",
+  "@checkEmailMessage": {
+    "description": "Check email message"
+  },
+  "loginWithGoogle": "Login with Google",
+  "@loginWithGoogle": {
+    "description": "Login with Google button"
+  },
+  "reports": "Reports",
+  "@reports": {
+    "description": "Reports title"
+  },
+  "trackChildrenProgress": "Track your children's progress",
+  "@trackChildrenProgress": {
+    "description": "Track children progress"
+  },
+  "noReportsYet": "No reports available yet",
+  "@noReportsYet": {
+    "description": "No reports yet"
+  },
+  "updateProfile": "Update Profile",
+  "@updateProfile": {
+    "description": "Update profile"
+  },
+  "accountPicture": "Account Picture",
+  "@accountPicture": {
+    "description": "Account picture"
+  },
+  "supportsJpgPng": "Supports JPG, PNG up to 5MB",
+  "@supportsJpgPng": {
+    "description": "Supports JPG PNG"
+  },
+  "firstName": "First Name",
+  "@firstName": {
+    "description": "First name"
+  },
+  "lastName": "Last Name",
+  "@lastName": {
+    "description": "Last name"
+  },
+  "saveChanges": "Save Changes",
+  "@saveChanges": {
+    "description": "Save changes button"
+  },
+  "addNewChild": "Add New Child",
+  "@addNewChild": {
+    "description": "Add new child"
+  },
+  "age": "Age",
+  "@age": {
+    "description": "Age"
+  },
+  "name": "Name",
+  "@name": {
+    "description": "Name"
+  },
+  "setRewardGoal": "Set Reward Goal",
+  "@setRewardGoal": {
+    "description": "Set reward goal"
+  },
+  "goalPoints": "Goal Points",
+  "@goalPoints": {
+    "description": "Goal points"
+  },
+  "rewardNameExample": "Reward name (e.g., bicycle)",
+  "@rewardNameExample": {
+    "description": "Reward name example"
+  },
+  "childPin": "Child PIN (choose 3 animals)",
+  "@childPin": {
+    "description": "Child PIN"
+  },
+  "noPinSelected": "No PIN selected yet",
+  "@noPinSelected": {
+    "description": "No PIN selected"
+  },
+  "cancelButton": "Cancel",
+  "@cancelButton": {
+    "description": "Cancel button"
+  },
+  "ageYears": "{age} years",
+  "@ageYears": {
+    "description": "Age years",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "addButton": "Add",
+  "@addButton": {
+    "description": "Add button"
+  },
+  "unexpectedErrorOccurred": "An unexpected error occurred",
+  "@unexpectedErrorOccurred": {
+    "description": "Unexpected error occurred"
+  },
+  "signupTitle": "Create Account",
+  "@signupTitle": {
+    "description": "Sign up screen title"
+  },
+  "signupSubtitle": "Join us and start your journey",
+  "@signupSubtitle": {
+    "description": "Sign up screen subtitle"
+  },
+  "signupButton": "Sign Up",
+  "@signupButton": {
+    "description": "Sign up button text"
+  },
+  "alreadyHaveAccount": "Already have an account? Login",
+  "@alreadyHaveAccount": {
+    "description": "Already have account link"
+  },
+  "dontHaveAccountSignUp": "Don't have an account? Sign Up",
+  "@dontHaveAccountSignUp": {
+    "description": "Sign up link for login screen"
+  },
+  "username": "Username",
+  "@username": {
+    "description": "Username field label"
+  },
+  "firstName": "First Name",
+  "@firstName": {
+    "description": "First name field label"
+  },
+  "lastName": "Last Name",
+  "@lastName": {
+    "description": "Last name field label"
+  },
+  "confirmPassword": "Confirm Password",
+  "@confirmPassword": {
+    "description": "Confirm password field label"
+  },
+  "passwordNotMatch": "Passwords do not match",
+  "@passwordNotMatch": {
+    "description": "Password mismatch validation"
+  },
+  "invalidEmail": "Please enter a valid email",
+  "@invalidEmail": {
+    "description": "Invalid email validation"
+  },
+  "requiredField": "This field is required",
+  "@requiredField": {
+    "description": "Required field validation"
+  },
+  "passwordTooShort": "Password must be at least 8 characters",
+  "@passwordTooShort": {
+    "description": "Password too short validation"
+  },
+  "signupSuccessMessage": "Account created successfully!",
+  "@signupSuccessMessage": {
+    "description": "Sign up success message"
+  },
+  "usernameHint": "Enter your username",
+  "@usernameHint": {
+    "description": "Username field hint"
   }
 }

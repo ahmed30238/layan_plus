@@ -702,7 +702,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get thisFieldRequired => 'هذا الحقل مطلوب';
 
   @override
-  String get passwordTooShort => 'كلمة المرور قصيرة جداً';
+  String get passwordTooShort => 'يجب أن تكون كلمة المرور 8 أحرف على الأقل';
 
   @override
   String get totalAmount => 'إجمالي المبلغ';
@@ -738,4 +738,142 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get heroSubtitle =>
       'قصص إسلامية، تعلم العربية، ومسابقات ممتعة للعائلة';
+
+  @override
+  String get story => 'القصة';
+
+  @override
+  String get pleaseCheckInternet =>
+      'يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+
+  @override
+  String get storyEnded => 'انتهت القصة!';
+
+  @override
+  String get swipeToFlip => 'اسحب لتقليب الصفحة';
+
+  @override
+  String get readAloud => 'اقرأ لي';
+
+  @override
+  String get whyDidProphetGoToCave => 'لماذا ذهب النبي ﷺ إلى غار حراء؟';
+
+  @override
+  String get forSleepingAndResting => 'للنوم والراحة';
+
+  @override
+  String get forContemplationAndPrayer => 'للتفكر والدعاء';
+
+  @override
+  String get toHideFromRain => 'للاختباء من المطر';
+
+  @override
+  String get connectionRestored => 'تم استعادة الاتصال';
+
+  @override
+  String get dismiss => 'إغلاق';
+
+  @override
+  String get checkEmailMessage => 'يرجى التحقق من بريدك الإلكتروني';
+
+  @override
+  String get loginWithGoogle => 'تسجيل الدخول بـ Google';
+
+  @override
+  String get reports => 'التقارير';
+
+  @override
+  String get trackChildrenProgress => 'تتبع تقدم أطفالك';
+
+  @override
+  String get noReportsYet => 'لا توجد تقارير حالياً';
+
+  @override
+  String get updateProfile => 'تحديث الملف الشخصي';
+
+  @override
+  String get accountPicture => 'صورة الحساب';
+
+  @override
+  String get supportsJpgPng => 'يدعم JPG, PNG بحد أقصى 5 ميج';
+
+  @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get lastName => 'اسم العائلة';
+
+  @override
+  String get saveChanges => 'حفظ التغييرات';
+
+  @override
+  String get addNewChild => 'إضافة طفل جديد';
+
+  @override
+  String get age => 'العمر';
+
+  @override
+  String get name => 'الاسم';
+
+  @override
+  String get setRewardGoal => 'تحديد هدف الجائزة';
+
+  @override
+  String get goalPoints => 'نقاط الهدف';
+
+  @override
+  String get rewardNameExample => 'اسم الجائزة (مثلاً: دراجة)';
+
+  @override
+  String get childPin => 'رمز دخول الطفل (اختر 3 حيوانات)';
+
+  @override
+  String get noPinSelected => 'لم يتم اختيار رمز بعد';
+
+  @override
+  String get cancelButton => 'إلغاء';
+
+  @override
+  String ageYears(String age) {
+    return '$age سنوات';
+  }
+
+  @override
+  String get addButton => 'إضافة';
+
+  @override
+  String get unexpectedErrorOccurred => 'حدث خطأ غير متوقع';
+
+  @override
+  String get signupTitle => 'إنشاء حساب';
+
+  @override
+  String get signupSubtitle => 'انضم إلينا وابدأ رحلتك';
+
+  @override
+  String get signupButton => 'إنشاء حساب';
+
+  @override
+  String get alreadyHaveAccount => 'لديك حساب بالفعل؟ تسجيل الدخول';
+
+  @override
+  String get dontHaveAccountSignUp => 'ليس لديك حساب؟ إنشاء حساب';
+
+  @override
+  String get username => 'اسم المستخدم';
+
+  @override
+  String get passwordNotMatch => 'كلمات المرور غير متطابقة';
+
+  @override
+  String get invalidEmail => 'الرجاء إدخال بريد إلكتروني صحيح';
+
+  @override
+  String get requiredField => 'هذا الحقل مطلوب';
+
+  @override
+  String get signupSuccessMessage => 'تم إنشاء الحساب بنجاح!';
+
+  @override
+  String get usernameHint => 'أدخل اسم المستخدم';
 }

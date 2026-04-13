@@ -6,6 +6,7 @@ import 'package:flutter_realistic_flipbook/flutter_realistic_flipbook.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/utils/screen_capture_manager.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
@@ -30,6 +31,7 @@ class StoryReaderScreen extends StatefulWidget {
 class _StoryReaderScreenState extends State<StoryReaderScreen> {
   late final FlipbookController _flipbookController;
   late final StoryReaderCubit _storyReaderCubit;
+  AppLocalizations? _loc;
 
   @override
   void initState() {
@@ -65,12 +67,14 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context);
     return BlocProvider.value(
       value: _storyReaderCubit,
       child: BlocBuilder<StoryReaderCubit, StoryReaderState>(
         builder: (context, state) {
+          final loc = _loc;
           final storyModel = widget.storyModel;
-          final storyTitle = storyModel?.title?.ar ?? 'القصة';
+          final storyTitle = storyModel?.title?.ar ?? (loc?.story ?? 'Story');
           final audioUrl = storyModel?.accentAudioFiles?.arEg?.url;
           final audioCubit = context.read<AudioCubit>();
           final direction = storyModel?.direction ?? 'ltr';
@@ -97,7 +101,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                       children: [
                         Column(
                           children: [
-                            _buildTopBar(context, storyTitle, state),
+                            _buildTopBar(context, storyTitle, state, loc),
                             Expanded(
                               child: Padding(
                                 padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
@@ -110,18 +114,18 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                                     : _buildFlipbook(state),
                               ),
                             ),
-                            _buildAudioFooter(position, audioCubit, audioUrl, state),
-                            _buildProgressBar(state),
+                            _buildAudioFooter(position, audioCubit, audioUrl, state, loc),
+                            _buildProgressBar(state, loc),
                           ],
                         ),
                         if (state.showQuiz)
                           QuizOverlay(
                             onDismiss: () => _storyReaderCubit.hideQuiz(),
-                            question: 'لماذا ذهب النبي ﷺ إلى غار حراء؟',
+                            question: loc?.whyDidProphetGoToCave ?? 'Why did the Prophet go to Hira Cave?',
                             options: [
-                              'للنوم والراحة',
-                              'للتفكر والدعاء',
-                              'للاختباء من المطر',
+                              loc?.forSleepingAndResting ?? 'For sleeping and rest',
+                              loc?.forContemplationAndPrayer ?? 'For contemplation and prayer',
+                              loc?.toHideFromRain ?? 'To hide from the rain',
                             ],
                             correctAnswerIndex: 1,
                           ),
@@ -179,7 +183,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     );
   }
 
-  Widget _buildTopBar(BuildContext context, String storyTitle, StoryReaderState state) {
+  Widget _buildTopBar(BuildContext context, String storyTitle, StoryReaderState state, AppLocalizations? loc) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
       child: Row(
@@ -230,7 +234,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     );
   }
 
-  Widget _buildAudioFooter(Duration position, AudioCubit audioCubit, String? audioUrl, StoryReaderState state) {
+  Widget _buildAudioFooter(Duration position, AudioCubit audioCubit, String? audioUrl, StoryReaderState state, AppLocalizations? loc) {
     final isReadAloudEnabled = audioUrl != null && audioUrl.isNotEmpty;
     final audioState = audioCubit.state;
     final isPlaying = audioState.isPlaying;
@@ -258,7 +262,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                   children: [
                     if (isReadAloudEnabled) ...[
                       Text(
-                        'اقرأ لي',
+                        loc?.readAloud ?? 'Read to Me',
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 12,
                           color: AppColors.white,
@@ -353,7 +357,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     return '$minutes:${seconds.toString().padLeft(2, '0')}';
   }
 
-  Widget _buildProgressBar(StoryReaderState state) {
+  Widget _buildProgressBar(StoryReaderState state, AppLocalizations? loc) {
     final progress = state.totalPages == 0 
         ? 0.0 
         : ((state.currentPage + 1) / state.totalPages).clamp(0.0, 1.0);
@@ -375,8 +379,8 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
           SizedBox(height: 6.h),
           Text(
             state.currentPage == state.totalPages - 1
-                ? 'انتهت القصة!'
-                : 'اسحب لتقليب الصفحة',
+                ? (loc?.storyEnded ?? 'Story ended!')
+                : (loc?.swipeToFlip ?? 'Swipe to flip page'),
             style: MainTextStyle.regularTextStyle(
               fontSize: 12,
               color: AppColors.white.withValues(alpha: 0.65),

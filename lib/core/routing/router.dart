@@ -4,6 +4,8 @@ import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubit.dart';
 import 'package:layan_plus/features/auth/forgot_password_screen/view/forgot_password_view.dart';
 import 'package:layan_plus/features/auth/login/view_model/login_cubit.dart';
+import 'package:layan_plus/features/auth/sign_up/view/parent_sign_up_screen.dart';
+import 'package:layan_plus/features/auth/sign_up/view_model/parent_sign_up_cubit.dart';
 import 'package:layan_plus/features/on_boarding/view/onboarding_page.dart';
 import 'package:layan_plus/features/pin_entry_view/view/pin_entry_view.dart';
 import 'package:layan_plus/features/quiz_result_view/view/quiz_result_view.dart';
@@ -157,6 +159,13 @@ final router = GoRouter(
       path: RoutePaths.loginScreen,
       builder: (context, state) =>
           BlocProvider(create: (context) => LoginCubit(), child: LoginScreen()),
+    ),
+    GoRoute(
+      path: RoutePaths.signUpScreen,
+      builder: (context, state) => BlocProvider(
+        create: (context) => ParentSignUpCubit(),
+        child: const ParentSignUpScreen(),
+      ),
     ),
     GoRoute(
       path: RoutePaths.forgotPasswordView,

@@ -1208,7 +1208,7 @@ abstract class AppLocalizations {
   /// **'New Password'**
   String get newPassword;
 
-  /// Confirm password label
+  /// Confirm password field label
   ///
   /// In en, this message translates to:
   /// **'Confirm Password'**
@@ -1457,7 +1457,7 @@ abstract class AppLocalizations {
   /// Password too short validation
   ///
   /// In en, this message translates to:
-  /// **'Password is too short'**
+  /// **'Password must be at least 8 characters'**
   String get passwordTooShort;
 
   /// Total amount label
@@ -1525,6 +1525,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Islamic stories, Arabic learning, and fun quizzes for the whole family'**
   String get heroSubtitle;
+
+  /// Default story title
+  ///
+  /// In en, this message translates to:
+  /// **'Story'**
+  String get story;
+
+  /// Please check internet message
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your internet connection and try again.'**
+  String get pleaseCheckInternet;
+
+  /// Story ended message
+  ///
+  /// In en, this message translates to:
+  /// **'Story ended!'**
+  String get storyEnded;
+
+  /// Swipe instruction
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to flip page'**
+  String get swipeToFlip;
+
+  /// Read aloud label
+  ///
+  /// In en, this message translates to:
+  /// **'Read to Me'**
+  String get readAloud;
+
+  /// Quiz question about Prophet
+  ///
+  /// In en, this message translates to:
+  /// **'Why did the Prophet go to Hira Cave?'**
+  String get whyDidProphetGoToCave;
+
+  /// Option for sleeping
+  ///
+  /// In en, this message translates to:
+  /// **'For sleeping and rest'**
+  String get forSleepingAndResting;
+
+  /// Option for contemplation
+  ///
+  /// In en, this message translates to:
+  /// **'For contemplation and prayer'**
+  String get forContemplationAndPrayer;
+
+  /// Option for hiding from rain
+  ///
+  /// In en, this message translates to:
+  /// **'To hide from the rain'**
+  String get toHideFromRain;
+
+  /// Connection restored message
+  ///
+  /// In en, this message translates to:
+  /// **'Connection restored'**
+  String get connectionRestored;
+
+  /// Dismiss button
+  ///
+  /// In en, this message translates to:
+  /// **'DISMISS'**
+  String get dismiss;
+
+  /// Check email message
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email'**
+  String get checkEmailMessage;
+
+  /// Login with Google button
+  ///
+  /// In en, this message translates to:
+  /// **'Login with Google'**
+  String get loginWithGoogle;
+
+  /// Reports title
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reports;
+
+  /// Track children progress
+  ///
+  /// In en, this message translates to:
+  /// **'Track your children\'s progress'**
+  String get trackChildrenProgress;
+
+  /// No reports yet
+  ///
+  /// In en, this message translates to:
+  /// **'No reports available yet'**
+  String get noReportsYet;
+
+  /// Update profile
+  ///
+  /// In en, this message translates to:
+  /// **'Update Profile'**
+  String get updateProfile;
+
+  /// Account picture
+  ///
+  /// In en, this message translates to:
+  /// **'Account Picture'**
+  String get accountPicture;
+
+  /// Supports JPG PNG
+  ///
+  /// In en, this message translates to:
+  /// **'Supports JPG, PNG up to 5MB'**
+  String get supportsJpgPng;
+
+  /// First name field label
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get firstName;
+
+  /// Last name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name'**
+  String get lastName;
+
+  /// Save changes button
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChanges;
+
+  /// Add new child
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Child'**
+  String get addNewChild;
+
+  /// Age
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get age;
+
+  /// Name
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get name;
+
+  /// Set reward goal
+  ///
+  /// In en, this message translates to:
+  /// **'Set Reward Goal'**
+  String get setRewardGoal;
+
+  /// Goal points
+  ///
+  /// In en, this message translates to:
+  /// **'Goal Points'**
+  String get goalPoints;
+
+  /// Reward name example
+  ///
+  /// In en, this message translates to:
+  /// **'Reward name (e.g., bicycle)'**
+  String get rewardNameExample;
+
+  /// Child PIN
+  ///
+  /// In en, this message translates to:
+  /// **'Child PIN (choose 3 animals)'**
+  String get childPin;
+
+  /// No PIN selected
+  ///
+  /// In en, this message translates to:
+  /// **'No PIN selected yet'**
+  String get noPinSelected;
+
+  /// Cancel button
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelButton;
+
+  /// Age years
+  ///
+  /// In en, this message translates to:
+  /// **'{age} years'**
+  String ageYears(String age);
+
+  /// Add button
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addButton;
+
+  /// Unexpected error occurred
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred'**
+  String get unexpectedErrorOccurred;
+
+  /// Sign up screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get signupTitle;
+
+  /// Sign up screen subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Join us and start your journey'**
+  String get signupSubtitle;
+
+  /// Sign up button text
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signupButton;
+
+  /// Already have account link
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Login'**
+  String get alreadyHaveAccount;
+
+  /// Sign up link for login screen
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? Sign Up'**
+  String get dontHaveAccountSignUp;
+
+  /// Username field label
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
+
+  /// Password mismatch validation
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordNotMatch;
+
+  /// Invalid email validation
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email'**
+  String get invalidEmail;
+
+  /// Required field validation
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get requiredField;
+
+  /// Sign up success message
+  ///
+  /// In en, this message translates to:
+  /// **'Account created successfully!'**
+  String get signupSuccessMessage;
+
+  /// Username field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username'**
+  String get usernameHint;
 }
 
 class _AppLocalizationsDelegate

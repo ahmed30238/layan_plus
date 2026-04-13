@@ -6,6 +6,7 @@ class RoutePaths {
   static const checkoutScreen = "/checkoutScreen";
   static const profileSelectionView = "/profileSelectionView";
   static const loginScreen = "/loginScreen";
+  static const signUpScreen = "/signUpScreen";
   static const forgotPasswordView = "/forgotPasswordView";
   static const parentDashboard = "/parentDashboard";
   static const dashBoardLayout = "/dashBoardLayout";

@@ -706,7 +706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get thisFieldRequired => 'This field is required';
 
   @override
-  String get passwordTooShort => 'Password is too short';
+  String get passwordTooShort => 'Password must be at least 8 characters';
 
   @override
   String get totalAmount => 'Total Amount';
@@ -742,4 +742,142 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get heroSubtitle =>
       'Islamic stories, Arabic learning, and fun quizzes for the whole family';
+
+  @override
+  String get story => 'Story';
+
+  @override
+  String get pleaseCheckInternet =>
+      'Please check your internet connection and try again.';
+
+  @override
+  String get storyEnded => 'Story ended!';
+
+  @override
+  String get swipeToFlip => 'Swipe to flip page';
+
+  @override
+  String get readAloud => 'Read to Me';
+
+  @override
+  String get whyDidProphetGoToCave => 'Why did the Prophet go to Hira Cave?';
+
+  @override
+  String get forSleepingAndResting => 'For sleeping and rest';
+
+  @override
+  String get forContemplationAndPrayer => 'For contemplation and prayer';
+
+  @override
+  String get toHideFromRain => 'To hide from the rain';
+
+  @override
+  String get connectionRestored => 'Connection restored';
+
+  @override
+  String get dismiss => 'DISMISS';
+
+  @override
+  String get checkEmailMessage => 'Please check your email';
+
+  @override
+  String get loginWithGoogle => 'Login with Google';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get trackChildrenProgress => 'Track your children\'s progress';
+
+  @override
+  String get noReportsYet => 'No reports available yet';
+
+  @override
+  String get updateProfile => 'Update Profile';
+
+  @override
+  String get accountPicture => 'Account Picture';
+
+  @override
+  String get supportsJpgPng => 'Supports JPG, PNG up to 5MB';
+
+  @override
+  String get firstName => 'First Name';
+
+  @override
+  String get lastName => 'Last Name';
+
+  @override
+  String get saveChanges => 'Save Changes';
+
+  @override
+  String get addNewChild => 'Add New Child';
+
+  @override
+  String get age => 'Age';
+
+  @override
+  String get name => 'Name';
+
+  @override
+  String get setRewardGoal => 'Set Reward Goal';
+
+  @override
+  String get goalPoints => 'Goal Points';
+
+  @override
+  String get rewardNameExample => 'Reward name (e.g., bicycle)';
+
+  @override
+  String get childPin => 'Child PIN (choose 3 animals)';
+
+  @override
+  String get noPinSelected => 'No PIN selected yet';
+
+  @override
+  String get cancelButton => 'Cancel';
+
+  @override
+  String ageYears(String age) {
+    return '$age years';
+  }
+
+  @override
+  String get addButton => 'Add';
+
+  @override
+  String get unexpectedErrorOccurred => 'An unexpected error occurred';
+
+  @override
+  String get signupTitle => 'Create Account';
+
+  @override
+  String get signupSubtitle => 'Join us and start your journey';
+
+  @override
+  String get signupButton => 'Sign Up';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account? Login';
+
+  @override
+  String get dontHaveAccountSignUp => 'Don\'t have an account? Sign Up';
+
+  @override
+  String get username => 'Username';
+
+  @override
+  String get passwordNotMatch => 'Passwords do not match';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email';
+
+  @override
+  String get requiredField => 'This field is required';
+
+  @override
+  String get signupSuccessMessage => 'Account created successfully!';
+
+  @override
+  String get usernameHint => 'Enter your username';
 }

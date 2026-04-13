@@ -2,6 +2,9 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
+import 'package:layan_plus/core/network/connectivity_cubit.dart';
+import 'package:layan_plus/core/network/connectivity_state.dart';
 import 'package:layan_plus/features/auth/sign_up/view_model/parent_sign_up_state.dart';
 import '../model/parent_sign_up_model.dart';
 import '../repo/parent_sign_up_repo.dart';
@@ -9,6 +12,9 @@ import '../repo/parent_sign_up_repo.dart';
 
 class ParentSignUpCubit extends Cubit<ParentSignUpState> {
   ParentSignUpCubit() : super(ParentSignUpInitialState());
+
+  static ParentSignUpCubit get(BuildContext context) =>
+      BlocProvider.of(context);
 
 
   final TextEditingController emailController = TextEditingController();
@@ -48,6 +54,14 @@ class ParentSignUpCubit extends Cubit<ParentSignUpState> {
   Future<void> registerUser(BuildContext context) async {
     if (!formKey.currentState!.validate()) return;
 
+    final connectivityCubit = context.read<ConnectivityCubit>();
+    if (connectivityCubit.state is ConnectivityDisconnected) {
+      final loc = _getAppLocalizations(context);
+      errorMessage = loc?.noInternet ?? 'No internet connection';
+      emit(ParentSignUpErrorState(message: errorMessage));
+      return;
+    }
+
     FocusScope.of(context).unfocus();
     emit(ParentSignUpLoadingState());
 
@@ -65,12 +79,17 @@ class ParentSignUpCubit extends Cubit<ParentSignUpState> {
     } on DioException catch (e, stack) {
       log('DioException during register', error: e, stackTrace: stack);
       errorMessage = _parseDioError(e);
-      emit(ParentSignUpErrorState());
+      emit(ParentSignUpErrorState(message: errorMessage));
     } catch (e, stack) {
       log('Unexpected error during register', error: e, stackTrace: stack);
-      errorMessage = 'حدث خطأ غير متوقع، حاول مجدداً';
-      emit(ParentSignUpErrorState());
+      final loc = _getAppLocalizations(context);
+      errorMessage = loc?.unexpectedError ?? 'An unexpected error occurred';
+      emit(ParentSignUpErrorState(message: errorMessage));
     }
+  }
+
+  AppLocalizations? _getAppLocalizations(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
   String _parseDioError(DioException e) {
