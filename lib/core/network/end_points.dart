@@ -27,6 +27,8 @@ class EndPoints {
   static const getChildrenAvailableAnimals = "app/users/children/available_animal_codes/";
   static const getChildrenList = "app/users/children/";
   static const signInWithGoogle = "users/auth/google/";
+  static const paymentUpload = "app/users/payment/upload/";
+  static const childDashBoard = "app/users/child/dashboard/";
   static const trackPublicStoryRead =
       "app/users/subscription/track-story-read/";
   static const trackPublicAudioPlay =

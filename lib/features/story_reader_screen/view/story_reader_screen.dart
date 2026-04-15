@@ -142,19 +142,20 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
   }
 
   Widget _buildFlipbook(StoryReaderState state) {
-    final pages = state.pages;
+    final spreads = state.spreads;
     
-    final flipbookPages = pages.asMap().entries.map((entry) {
+    final flipbookPages = spreads.asMap().entries.map((entry) {
       final index = entry.key;
-      final isLocked = state.isPageLocked(index);
+      final spread = spreads[index];
+      final isLocked = state.isPageLocked(index * 2) || state.isPageLocked(index * 2 + 1);
       return FlipbookPage(
         widgetBuilder: (context) => StoryPageWidget(
-          page: pages[index],
+          page: spread,
           isLocked: isLocked,
           onLockedPressed: _navigateToSubscription,
         ),
-        headerText: '${index + 1}',
-        footerText: '${pages.length}',
+        headerText: '${index * 2 + 1}',
+        footerText: '${state.totalPages}',
       );
     }).toList();
 
@@ -171,14 +172,14 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
       bookTopInsetRatio: 0.05,
       bookBottomInsetRatio: 0.05,
       bookSideInsetRatio: 0.03,
-      startPage: state.currentPage,
+      startPage: state.currentSpreadIndex,
       onFlipRightStart: (pageIndex) {
-        _storyReaderCubit.goToPage(pageIndex);
-        _storyReaderCubit.checkPageAccess(pageIndex);
+        _storyReaderCubit.goToSpread(pageIndex);
+        _storyReaderCubit.checkPageAccess(pageIndex * 2);
       },
       onFlipLeftStart: (pageIndex) {
-        _storyReaderCubit.goToPage(pageIndex);
-        _storyReaderCubit.checkPageAccess(pageIndex);
+        _storyReaderCubit.goToSpread(pageIndex);
+        _storyReaderCubit.checkPageAccess(pageIndex * 2);
       },
     );
   }
@@ -222,7 +223,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
               borderRadius: BorderRadius.circular(20.r),
             ),
             child: Text(
-              state.totalPages == 0 ? '0 / 0' : '${state.currentPage + 1} / ${state.totalPages}',
+              state.totalPages == 0 ? '0 / 0' : '${state.currentPageIndex + 1} / ${state.totalPages}',
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 13,
                 color: AppColors.white,
@@ -236,11 +237,8 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
 
   Widget _buildAudioFooter(Duration position, AudioCubit audioCubit, String? audioUrl, StoryReaderState state, AppLocalizations? loc) {
     final isReadAloudEnabled = audioUrl != null && audioUrl.isNotEmpty;
-    final audioState = audioCubit.state;
-    final isPlaying = audioState.isPlaying;
-    final progress = audioState.duration.inMilliseconds > 0
-        ? audioState.position.inMilliseconds / audioState.duration.inMilliseconds
-        : 0.0;
+    final isPlaying = state.isPlaying;
+    final progress = state.audioProgress;
 
     return Container(
       margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 0),
@@ -301,9 +299,11 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                     const Spacer(),
                     _PlaybackControls(
                       isPlaying: isPlaying,
-                      onPrevious: () => _storyReaderCubit.goToPreviousPage(),
-                      onPlayPause: isReadAloudEnabled ? () => _storyReaderCubit.toggleReadAloud() : null,
-                      onNext: () => _storyReaderCubit.goToNextPage(),
+                      onPrevious: () => _storyReaderCubit.goToPreviousSpread(),
+                      onPlayPause: isReadAloudEnabled ? () => _storyReaderCubit.togglePlayPause() : null,
+                      onNext: () => _storyReaderCubit.goToNextSpread(),
+                      onSeekBackward: isReadAloudEnabled ? () => _storyReaderCubit.seekBackward() : null,
+                      onSeekForward: isReadAloudEnabled ? () => _storyReaderCubit.seekForward() : null,
                     ),
                   ],
                 ),
@@ -325,7 +325,10 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                       child: _ProgressBar(
                         progress: progress,
                         onChanged: isReadAloudEnabled ? (value) {
-                          audioCubit.seekToPercent(value);
+                          final duration = state.totalAudioDuration;
+                          final newPosition = Duration(milliseconds: (duration.inMilliseconds * value).round());
+                          audioCubit.seek(newPosition);
+                          _storyReaderCubit.updatePageFromPosition(newPosition.inMilliseconds / 1000.0);
                         } : null,
                       ),
                     ),
@@ -333,7 +336,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                     SizedBox(
                       width: 42.w,
                       child: Text(
-                        _formatDuration(audioState.duration),
+                        _formatDuration(state.totalAudioDuration),
                         textAlign: TextAlign.end,
                         style: MainTextStyle.regularTextStyle(
                           fontSize: 11,
@@ -360,7 +363,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
   Widget _buildProgressBar(StoryReaderState state, AppLocalizations? loc) {
     final progress = state.totalPages == 0 
         ? 0.0 
-        : ((state.currentPage + 1) / state.totalPages).clamp(0.0, 1.0);
+        : ((state.currentPageIndex + 1) / state.totalPages).clamp(0.0, 1.0);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
       child: Column(
@@ -378,7 +381,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
           ),
           SizedBox(height: 6.h),
           Text(
-            state.currentPage == state.totalPages - 1
+            state.currentPageIndex == state.totalPages - 1
                 ? (loc?.storyEnded ?? 'Story ended!')
                 : (loc?.swipeToFlip ?? 'Swipe to flip page'),
             style: MainTextStyle.regularTextStyle(
@@ -450,19 +453,33 @@ class _PlaybackControls extends StatelessWidget {
   final VoidCallback onPrevious;
   final VoidCallback? onPlayPause;
   final VoidCallback onNext;
+  final VoidCallback? onSeekBackward;
+  final VoidCallback? onSeekForward;
 
   const _PlaybackControls({
     required this.isPlaying,
     required this.onPrevious,
     this.onPlayPause,
     required this.onNext,
+    this.onSeekBackward,
+    this.onSeekForward,
   });
 
   @override
   Widget build(BuildContext context) {
+    final bool hasAudioControls = onSeekBackward != null && onSeekForward != null;
+    
     return RepaintBoundary(
       child: Row(
         children: [
+          if (hasAudioControls) ...[
+            _SeekButton(
+              icon: Icons.replay_10_rounded,
+              onTap: onSeekBackward!,
+              label: '-10',
+            ),
+            SizedBox(width: 8.w),
+          ],
           GestureDetector(
             onTap: onPrevious,
             child: Icon(
@@ -510,7 +527,60 @@ class _PlaybackControls extends StatelessWidget {
               color: AppColors.white.withValues(alpha: 0.7),
             ),
           ),
+          if (hasAudioControls) ...[
+            SizedBox(width: 8.w),
+            _SeekButton(
+              icon: Icons.forward_10_rounded,
+              onTap: onSeekForward!,
+              label: '+10',
+            ),
+          ],
         ],
+      ),
+    );
+  }
+}
+
+class _SeekButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+  final String label;
+
+  const _SeekButton({
+    required this.icon,
+    required this.onTap,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 4.h),
+        decoration: BoxDecoration(
+          color: AppColors.white.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(8.r),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 16.sp,
+              color: AppColors.white.withValues(alpha: 0.8),
+            ),
+            SizedBox(width: 2.w),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10.sp,
+                color: AppColors.white.withValues(alpha: 0.8),
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

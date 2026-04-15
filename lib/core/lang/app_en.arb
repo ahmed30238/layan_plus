@@ -1199,5 +1199,61 @@
   "usernameHint": "Enter your username",
   "@usernameHint": {
     "description": "Username field hint"
+  },
+  "scanQRCode": "Scan QR Code",
+  "@scanQRCode": {
+    "description": "Scan QR code title"
+  },
+  "scanQRCodeDescription": "Scan the QR code through your bank's app to complete the transfer quickly",
+  "@scanQRCodeDescription": {
+    "description": "Scan QR code description"
+  },
+  "uploadReceipt": "Upload Receipt",
+  "@uploadReceipt": {
+    "description": "Upload receipt title"
+  },
+  "receiptSelected": "Receipt selected",
+  "@receiptSelected": {
+    "description": "Receipt selected message"
+  },
+  "tapToChangeReceipt": "Tap to change receipt",
+  "@tapToChangeReceipt": {
+    "description": "Tap to change receipt message"
+  },
+  "tapToUploadReceipt": "Tap to upload receipt image",
+  "@tapToUploadReceipt": {
+    "description": "Tap to upload receipt message"
+  },
+  "supportedFormats": "JPG, PNG supported",
+  "@supportedFormats": {
+    "description": "Supported formats message"
+  },
+  "paymentSuccess": "Payment submitted successfully!",
+  "@paymentSuccess": {
+    "description": "Payment success message"
+  },
+  "paymentError": "Payment failed. Please try again.",
+  "@paymentError": {
+    "description": "Payment error message"
+  },
+  "submitReceipt": "Submit Receipt",
+  "@submitReceipt": {
+    "description": "Submit receipt button"
+  },
+  "pleaseUploadReceipt": "Please upload receipt",
+  "@pleaseUploadReceipt": {
+    "description": "Please upload receipt message"
+  },
+  "amount": "Amount",
+  "@amount": {
+    "description": "Amount"
+  },
+  "paymentDetails": "Payment Details",
+  "@paymentDetails": {
+    "description": "Payment Details"
+  },
+  "account": "Account",
+  "@account": {
+    "description": "Account"
   }
 }

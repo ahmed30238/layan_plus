@@ -1795,6 +1795,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter your username'**
   String get usernameHint;
+
+  /// Scan QR code title
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR Code'**
+  String get scanQRCode;
+
+  /// Scan QR code description
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code through your bank\'s app to complete the transfer quickly'**
+  String get scanQRCodeDescription;
+
+  /// Upload receipt title
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Receipt'**
+  String get uploadReceipt;
+
+  /// Receipt selected message
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt selected'**
+  String get receiptSelected;
+
+  /// Tap to change receipt message
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change receipt'**
+  String get tapToChangeReceipt;
+
+  /// Tap to upload receipt message
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to upload receipt image'**
+  String get tapToUploadReceipt;
+
+  /// Supported formats message
+  ///
+  /// In en, this message translates to:
+  /// **'JPG, PNG supported'**
+  String get supportedFormats;
+
+  /// Payment success message
+  ///
+  /// In en, this message translates to:
+  /// **'Payment submitted successfully!'**
+  String get paymentSuccess;
+
+  /// Payment error message
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed. Please try again.'**
+  String get paymentError;
+
+  /// Submit receipt button
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Receipt'**
+  String get submitReceipt;
+
+  /// Please upload receipt message
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload receipt'**
+  String get pleaseUploadReceipt;
+
+  /// Amount
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get amount;
+
+  /// Payment Details
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Details'**
+  String get paymentDetails;
+
+  /// Account
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
 }
 
 class _AppLocalizationsDelegate

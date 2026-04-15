@@ -468,7 +468,7 @@ class _LoginCard extends StatelessWidget {
                     'assets/icons/google_icon.png',
                     width: 20.w,
                     height: 20.h,
-                    errorBuilder: (_, __, ___) => const Icon(
+                    errorBuilder: (_, _, _) => const Icon(
                       Icons.g_mobiledata,
                       color: Color(0xFF4285F4),
                       size: 24,

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/parent_dashboard_cubit.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
 
@@ -13,6 +16,132 @@ class ParentDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => ParentDashboardCubit()..loadDashboard(),
+      child: const _ParentDashboardContent(),
+    );
+  }
+}
+
+class _ParentDashboardContent extends StatelessWidget {
+  const _ParentDashboardContent();
+
+  String _formatNumber(int number) {
+    final arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return number.toString().split('').map((digit) {
+      final index = int.tryParse(digit);
+      return index != null ? arabicDigits[index] : digit;
+    }).join();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ParentDashboardCubit, ParentDashboardState>(
+      builder: (context, state) {
+        if (state is ParentDashboardLoading) {
+          return _buildLoadingState();
+        }
+        
+        if (state is ParentDashboardError) {
+          return _buildErrorState(context, state.message);
+        }
+        
+        if (state is ParentDashboardLoaded) {
+          return _buildContent(context, state);
+        }
+        
+        return _buildLoadingState();
+      },
+    );
+  }
+
+  Widget _buildLoadingState() {
+    return const Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: Color(0xFF051129),
+        body: Center(
+          child: CircularProgressIndicator(
+            color: Color(0xFFFFC107),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildErrorState(BuildContext context, String message) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        backgroundColor: const Color(0xFF051129),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                Icons.error_outline_rounded,
+                color: const Color(0xFFEF4444),
+                size: 48.sp,
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                'حدث خطأ',
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 18,
+                  color: Colors.white,
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                message,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 14,
+                  color: const Color(0xFF9CA3AF),
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 24.h),
+              GlassButton(
+                onTap: () {
+                  context.read<ParentDashboardCubit>().retry();
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.refresh_rounded,
+                      color: const Color(0xFF111827),
+                      size: 20.sp,
+                    ),
+                    SizedBox(width: 8.w),
+                    Text(
+                      'إعادة المحاولة',
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
+                        color: const Color(0xFF111827),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, ParentDashboardLoaded state) {
+    final stats = state.stats;
+    final hours = stats.totalReadingTimeHours ?? 0;
+    final minutes = stats.totalReadingTimeMinutes ?? 0;
+    final changePercent = stats.readingTimeChangePercent?.toInt() ?? 0;
+    final streakDays = stats.streakDays ?? 0;
+    final bestStreak = stats.bestStreakDays ?? 0;
+    final completedStories = stats.completedStoriesCount ?? 0;
+    final newStories = stats.newStoriesThisWeek ?? 0;
+    final children = stats.children ?? [];
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -137,7 +266,7 @@ class ParentDashboard extends StatelessWidget {
                                       ),
                                       SizedBox(width: 4.w),
                                       Text(
-                                        '+12%',
+                                        changePercent > 0 ? '+${_formatNumber(changePercent)}%' : '${_formatNumber(changePercent)}%',
                                         style: MainTextStyle.boldTextStyle(
                                           fontSize: 10,
                                           color: const Color(0xFF10B981),
@@ -171,7 +300,7 @@ class ParentDashboard extends StatelessWidget {
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
-                                  '٢٠',
+                                  _formatNumber(minutes),
                                   style: MainTextStyle.boldTextStyle(
                                     fontSize: 30,
                                     color: Colors.white,
@@ -187,7 +316,7 @@ class ParentDashboard extends StatelessWidget {
                                 ),
                                 SizedBox(width: 8.w),
                                 Text(
-                                  '١٤',
+                                  _formatNumber(hours),
                                   style: MainTextStyle.boldTextStyle(
                                     fontSize: 30,
                                     color: Colors.white,
@@ -260,7 +389,7 @@ class ParentDashboard extends StatelessWidget {
                                           ),
                                           SizedBox(width: 4.w),
                                           Text(
-                                            '١٢',
+                                            _formatNumber(streakDays),
                                             style: MainTextStyle.boldTextStyle(
                                               fontSize: 30,
                                               color: Colors.white,
@@ -288,7 +417,7 @@ class ParentDashboard extends StatelessWidget {
                                           ),
                                         ),
                                         child: Text(
-                                          'الأفضل: 15 يوم',
+                                          'الأفضل: ${_formatNumber(bestStreak)} يوم',
                                           style: MainTextStyle.regularTextStyle(
                                             fontSize: 10,
                                             color: const Color(0xFF10B981),
@@ -336,7 +465,7 @@ class ParentDashboard extends StatelessWidget {
                                       ),
                                       SizedBox(height: 4.h),
                                       Text(
-                                        '٢٤',
+                                        _formatNumber(completedStories),
                                         style: MainTextStyle.boldTextStyle(
                                           fontSize: 30,
                                           color: Colors.white,
@@ -362,7 +491,7 @@ class ParentDashboard extends StatelessWidget {
                                           ),
                                         ),
                                         child: Text(
-                                          '٣ جديدة هذا الأسبوع',
+                                          '$newStories جديدة هذا الأسبوع',
                                           style: MainTextStyle.regularTextStyle(
                                             fontSize: 10,
                                             color: const Color(0xFFD8B4FE),
@@ -392,23 +521,27 @@ class ParentDashboard extends StatelessWidget {
                               ),
                             ),
                             SizedBox(height: 12.h),
-                            Row(
-                              children: [
-                                ChildAvatar(
-                                  imageUrl:
-                                      'https://lh3.googleusercontent.com/aida-public/AB6AXuCXpbDuP5bptbYioQuSFv4Leqf5JgFbutrT20CfFGIpPp4jO47ddNMFWumE8zbZwNU9KT1oZb7GTanrSCFHPszdaN3DECF-kfRXvGu06O9uPk8GedN5TXQ5xnUSl7w4TcQbuNKsPqcx0HhTw6FuQM824mUR-X66Jkfi9JYvLf36wXJyuxgVbgV1WhIaY2ovlzkgNzZjU99NTadmTvfoyv6tMerfnRAJQHgjAi8O-PBTsWhnUheTejE-5WcFNhX4_yGgHcK9RPZBbpM',
-                                  name: 'ليان',
-                                  isActive: true,
-                                ),
-                                SizedBox(width: 12.w),
-                                ChildAvatar(
-                                  imageUrl:
-                                      'https://lh3.googleusercontent.com/aida-public/AB6AXuBz-wHcU5CAGX8MysTCXMPLH4biDSmr0ut8IL3Ur_St1XLD1w-vg9mCVJQgPL5V2vJpBFO5jS8wZDMLLyVsqgvi3zCkkL384IDjoU-yFItrw5r0NvuvHRHYQtJepDRpilJJ5OM3NRhQsMT2CZugxPXkyx10d3yKB2Ka1TGpEDTLege5uO8AWnJQRNobZUPTAptdTLiP1WOT8VSS-VRWFhua2vFrlNwa_orTCBeNmr5OiWczGMwrjFqsKh-_CBBTkvgjdtwI-KGVFQA',
-                                  name: 'عمر',
-                                  isActive: false,
-                                ),
-                              ],
-                            ),
+                            children.isEmpty
+                                ? Center(
+                                    child: Text(
+                                      'لا توجد أطفال مضافين',
+                                      style: MainTextStyle.regularTextStyle(
+                                        fontSize: 14,
+                                        color: const Color(0xFF9CA3AF),
+                                      ),
+                                    ),
+                                  )
+                                : Wrap(
+                                    spacing: 12.w,
+                                    runSpacing: 12.h,
+                                    children: children.map((child) {
+                                      return ChildAvatar(
+                                        imageUrl: child.avatar?.toString() ?? '',
+                                        name: child.displayName ?? child.name ?? '',
+                                        isActive: child.isActive ?? false,
+                                      );
+                                    }).toList(),
+                                  ),
                           ],
                         ),
                       ),
@@ -504,6 +637,16 @@ class ParentDashboard extends StatelessWidget {
                         ),
                         Row(
                           children: [
+                            IconButton(
+                              icon: Icon(
+                                Icons.arrow_back_rounded,
+                                color: const Color(0xFFD1D5DB),
+                                size: 24.sp,
+                              ),
+                              onPressed: () {
+                                context.go(RoutePaths.homePath);
+                              },
+                            ),
                             Image.asset(
                               MyImages.logo(),
                               width: 50.w,

@@ -19,7 +19,6 @@ class TokenUtil {
 
   static String getTokenFromMemory() => _token;
 
-  // ✅ الفانكشن الجديدة
   static String getRefreshTokenFromMemory() => _refreshToken;
 
   static Future<void> saveToken(String myToken) async {

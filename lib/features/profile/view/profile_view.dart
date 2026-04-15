@@ -1,71 +1,123 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
+import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/lang/language_cubit.dart';
+import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
+import 'package:layan_plus/features/profile/view_model/child_dashboard_cubit.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final userName = UserData().userName ?? 'المستخدم';
-    final userAvatar = UserData().userAvatar;
-
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        body: ResponsiveHelper.isTablet(context)
-            ? _buildTabletLayout(context, userName, userAvatar)
-            : _buildMobileLayout(context, userName, userAvatar),
+    return BlocProvider(
+      create: (_) => ChildDashboardCubit()..loadDashboard(),
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          body: ResponsiveHelper.isTablet(context)
+              ? _buildTabletLayout(context)
+              : _buildMobileLayout(context),
+        ),
       ),
     );
   }
 
-  Widget _buildTabletLayout(BuildContext context, String userName, String? userAvatar) {
-    return Stack(
-      children: [
-        _buildBackgroundElements(context),
-        Center(
-          child: Container(
-            constraints: BoxConstraints(
-              maxWidth: ResponsiveHelper.getResponsiveValue(
-                context,
-                mobile: double.infinity,
-                tablet: 700,
-              ),
+  Widget _buildTabletLayout(BuildContext context) {
+    return BlocBuilder<ChildDashboardCubit, ChildDashboardState>(
+      builder: (context, state) {
+        return _buildContent(context, state);
+      },
+    );
+  }
+
+  Widget _buildMobileLayout(BuildContext context) {
+    return BlocBuilder<ChildDashboardCubit, ChildDashboardState>(
+      builder: (context, state) {
+        return _buildContent(context, state);
+      },
+    );
+  }
+
+  Widget _buildContent(BuildContext context, ChildDashboardState state) {
+    String userName = UserData().userName ?? 'المستخدم';
+    String? userAvatar = UserData().userAvatar;
+    int? points;
+    int? level;
+    String? message;
+
+    if (state is ChildDashboardLoaded) {
+      final dashboard = state.dashboard;
+      userName = dashboard.displayName ?? dashboard.childName ?? dashboard.name ?? userName;
+      userAvatar = dashboard.avatar?.toString() ?? userAvatar;
+      points = dashboard.points;
+      level = dashboard.level;
+      message = dashboard.message;
+    }
+
+    if (state is ChildDashboardLoading) {
+      return Stack(
+        children: [
+          _buildBackgroundElements(context),
+          Center(
+            child: CircularProgressIndicator(
+              color: const Color(0xFFFFC107),
             ),
+          ),
+        ],
+      );
+    }
+
+    if (state is ChildDashboardError) {
+      return Stack(
+        children: [
+          _buildBackgroundElements(context),
+          Center(
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildHeader(context),
-                Expanded(
-                  child: ListView(
-                    padding: Spacing.paddingSymmetric(
-                      horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32),
-                    ),
-                    physics: const BouncingScrollPhysics(),
-                    children: [
-                      Spacing.verticalL(),
-                      _buildProfileCard(context, userName, userAvatar),
-                      Spacing.verticalL(),
-                      _buildBadgesSection(context),
-                      Spacing.verticalL(),
-                      _buildLeaderboard(context),
-                      Spacing.verticalXL(),
-                    ],
+                Icon(
+                  Icons.error_outline,
+                  color: Colors.red,
+                  size: 48.sp,
+                ),
+                SizedBox(height: 16.h),
+                Text(
+                  'حدث خطأ',
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 18,
+                    color: Colors.white,
                   ),
+                ),
+                SizedBox(height: 8.h),
+                Text(
+                  state.message,
+                  style: MainTextStyle.regularTextStyle(
+                    fontSize: 14,
+                    color: Colors.grey[400] ?? Colors.white70,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                SizedBox(height: 24.h),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<ChildDashboardCubit>().retry();
+                  },
+                  child: Text('إعادة المحاولة'),
                 ),
               ],
             ),
           ),
-        ),
-      ],
-    );
-  }
+        ],
+      );
+    }
 
-  Widget _buildMobileLayout(BuildContext context, String userName, String? userAvatar) {
     return Stack(
       children: [
         _buildBackgroundElements(context),
@@ -78,7 +130,7 @@ class ProfileScreen extends StatelessWidget {
                 physics: const BouncingScrollPhysics(),
                 children: [
                   SizedBox(height: 80.h),
-                  _buildProfileCard(context, userName, userAvatar),
+                  _buildProfileCard(context, userName, userAvatar, points, level, message),
                   Spacing.verticalL(),
                   _buildBadgesSection(context),
                   Spacing.verticalL(),
@@ -189,7 +241,7 @@ class ProfileScreen extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildHeaderButton(context, Icons.arrow_back_rounded),
+              _buildHeaderButton(context, Icons.arrow_back_rounded, null),
               Text(
                 'ملفي الشخصي',
                 style: MainTextStyle.boldTextStyle(
@@ -197,7 +249,9 @@ class ProfileScreen extends StatelessWidget {
                   color: Colors.white,
                 ),
               ),
-              _buildHeaderButton(context, Icons.settings_rounded),
+              _buildHeaderButton(context, Icons.settings_rounded, () {
+                _showSettingsBottomSheet(context);
+              }),
             ],
           ),
         ),
@@ -205,22 +259,79 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHeaderButton(BuildContext context, IconData icon) {
-    return Container(
-      padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 10).r),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: Colors.white.withValues(alpha: 0.0),
-      ),
-      child: Icon(
-        icon,
-        color: Colors.white.withValues(alpha: 0.8),
-        size: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).sp,
+  Widget _buildHeaderButton(BuildContext context, IconData icon, VoidCallback? onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 8, tablet: 10).r),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.white.withValues(alpha: 0.0),
+        ),
+        child: Icon(
+          icon,
+          color: Colors.white.withValues(alpha: 0.8),
+          size: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).sp,
+        ),
       ),
     );
   }
 
-  Widget _buildProfileCard(BuildContext context, String userName, String? userAvatar) {
+  Widget _buildActionButton(BuildContext context, IconData icon, String label, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20.r),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(20.r),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: 0.05),
+              ),
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: 12.w,
+              vertical: 6.h,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  icon,
+                  color: Colors.white.withValues(alpha: 0.7),
+                  size: 14.sp,
+                ),
+                SizedBox(width: 4.w),
+                Text(
+                  label,
+                  style: MainTextStyle.mediumTextStyle(
+                    fontSize: 12,
+                    color: Colors.white.withValues(alpha: 0.7),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfileCard(
+    BuildContext context,
+    String userName,
+    String? userAvatar,
+    int? points,
+    int? level,
+    String? message,
+  ) {
+    final displayPoints = points?.toString() ?? '0';
+    final displayLevel = level?.toString() ?? '1';
+    final displayMessage = message ?? 'أحب قراءة قصص الأنبياء وتعلّم كلمات عربية جديدة!';
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r),
       child: BackdropFilter(
@@ -240,7 +351,6 @@ class ProfileScreen extends StatelessWidget {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  // Avatar with glow
                   Container(
                     width: 112.r,
                     height: 112.r,
@@ -263,23 +373,16 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       child: ClipOval(
-                        child: userAvatar != null
+                        child: userAvatar != null && userAvatar.isNotEmpty
                             ? Image.network(
                                 userAvatar,
                                 fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => _buildAvatarPlaceholder(),
                               )
-                            : Container(
-                                color: Colors.grey[300],
-                                child: Icon(
-                                  Icons.person,
-                                  size: 50.sp,
-                                  color: Colors.grey[600],
-                                ),
-                              ),
+                            : _buildAvatarPlaceholder(),
                       ),
                     ),
                   ),
-                  // Badge
                   Positioned(
                     bottom: -12.h,
                     left: 0,
@@ -317,7 +420,7 @@ class ProfileScreen extends StatelessWidget {
                             ),
                             SizedBox(width: 4.w),
                             Text(
-                              'مستكشف ٥٠',
+                              'مستكشف $displayLevel',
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 12,
                                 color: const Color(0xFF051628),
@@ -328,46 +431,28 @@ class ProfileScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Edit button
                   Positioned(
                     top: 0,
-                    left: -100.w,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20.r),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(20.r),
-                            border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.05),
-                            ),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 6.h,
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.edit_rounded,
-                                color: Colors.white.withValues(alpha: 0.7),
-                                size: 14.sp,
-                              ),
-                              SizedBox(width: 4.w),
-                              Text(
-                                'تعديل',
-                                style: MainTextStyle.mediumTextStyle(
-                                  fontSize: 12,
-                                  color: Colors.white.withValues(alpha: 0.7),
-                                ),
-                              ),
-                            ],
-                          ),
+                    left: -150.w,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildActionButton(
+                          context,
+                          Icons.swap_horiz_rounded,
+                          'تغيير الملف',
+                          () {
+                            context.push(RoutePaths.profileSelectionView);
+                          },
                         ),
-                      ),
+                        SizedBox(width: 8.w),
+                        _buildActionButton(
+                          context,
+                          Icons.edit_rounded,
+                          'تعديل',
+                          () {},
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -381,31 +466,43 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 8.h),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Text(
-                  '"أحب قراءة قصص الأنبياء وتعلّم كلمات عربية جديدة!"',
-                  textAlign: TextAlign.center,
-                  style: MainTextStyle.regularTextStyle(
-                    fontSize: 14,
-                    color: Colors.grey[300] ?? Colors.white70,
-                    height: 1.5,
+              if (message != null && message.isNotEmpty)
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16.w),
+                  child: Text(
+                    '"$displayMessage"',
+                    textAlign: TextAlign.center,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 14,
+                      color: Colors.grey[300] ?? Colors.white70,
+                      height: 1.5,
+                    ),
                   ),
                 ),
-              ),
               SizedBox(height: 32.h),
               Row(
                 children: [
-                  Expanded(child: _buildStatCard('١,٢٥٠', 'نقاط الخبرة')),
+                  Expanded(child: _buildStatCard(displayPoints, 'نقاط الخبرة')),
                   SizedBox(width: 12.w),
-                  Expanded(child: _buildStatCard('٢٤', 'قصة')),
+                  Expanded(child: _buildStatCard(displayLevel, 'مستوى')),
                   SizedBox(width: 12.w),
-                  Expanded(child: _buildStatCard('١٢', 'شارة')),
+                  Expanded(child: _buildStatCard('٠', 'شارة')),
                 ],
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildAvatarPlaceholder() {
+    return Container(
+      color: Colors.grey[300],
+      child: Icon(
+        Icons.person,
+        size: 50.sp,
+        color: Colors.grey[600],
       ),
     );
   }
@@ -500,19 +597,9 @@ class ProfileScreen extends StatelessWidget {
           child: ListView.builder(
             itemCount: 4,
             itemBuilder: (context, index) =>
-                _buildBadge(Icons.menu_book_rounded, 'دودة كتب', Colors.purple),
-
+                _buildBadge(Icons.menu_book_rounded, 'دودة الكتب', Colors.purple),
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            // children: [
-            //   _buildBadge(Icons.handshake_rounded, 'سيد الأخلاق', Colors.teal),
-            //   _buildBadge(Icons.travel_explore_rounded, 'مستكشف', Colors.blue),
-            //   _buildBadge(
-            //     Icons.local_fire_department_rounded,
-            //     'تتابع ٧ أيام',
-            //     Colors.orange,
-            //   ),
-            // ],
           ),
         ),
       ],
@@ -658,17 +745,17 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 12.h),
               _buildLeaderboardItem(
                 '#٢',
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuAkDlwmqCdytDf7PZp74TlDk0c1hayAy-NeZxvbvKb0do-34uCsJgQyzerU2NmpRstbe6xnrkXSHIqPLIs3DlQaLWj2NWdJIA_n7pttIlNsoY72BrWaso0K3BrbtRHWGVYyrHAixJZa8RrPTYn-2HPWT2uB2Mz5EjLZPAQjHL19s5hpi-Hs2JAjY3P4mdCHOcNiCepUc0SEs3czKOhtTsVRw8X3-Nul-RCd7vnc4d2mNHjLOSaGTu-GtdIlXIiTuU58mF957cqp_mA',
+                '',
                 'أنت',
-                '١,٢٥٠',
+                '٠',
                 true,
               ),
               SizedBox(height: 12.h),
               _buildLeaderboardItem(
                 '#٣',
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuAcD6U2M6qjJ8X98a4cZTYqZhN8kcPxXx5h2VnvTRhftpLwGJqAeyyqoDQDQCd5W93FQ4U2VFKLJHZdxDgPIBk__H8a79730JE7nTNZ1ikiWqQeZRe5GSNiZlkrU1gLR9go0CTqIzAC0QxRpV-I-49fygf1kdwKSwlB37g1vYDXtucTrefZ86k50sTxT6XHkm5BtSuh3C3wIhODz6jEj1SE-FIk807r_lnb7Q9uJcoglKPX0MkAv4FRO5iEyw9CG5NlaSmgKC0ZqP8',
+                '',
                 'يوسف',
-                '٩٨٠',
+                '٠',
                 false,
               ),
               SizedBox(height: 20.h),
@@ -763,7 +850,18 @@ class ProfileScreen extends StatelessWidget {
                   ? Border.all(color: const Color(0xFFFFC107), width: 2)
                   : null,
             ),
-            child: ClipOval(child: Image.network(avatar, fit: BoxFit.cover)),
+            child: ClipOval(
+              child: avatar.isNotEmpty
+                  ? Image.network(avatar, fit: BoxFit.cover)
+                  : Container(
+                      color: Colors.grey[400],
+                      child: Icon(
+                        Icons.person,
+                        size: 24.sp,
+                        color: Colors.white,
+                      ),
+                    ),
+            ),
           ),
           SizedBox(width: 16.w),
           Expanded(
@@ -807,6 +905,133 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showSettingsBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      builder: (sheetContext) => MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: context.read<ChildDashboardCubit>()),
+          BlocProvider.value(value: context.read<LanguageCubit>()),
+        ],
+        child: const _SettingsBottomSheet(),
+      ),
+    );
+  }
+}
+
+class _SettingsBottomSheet extends StatefulWidget {
+  const _SettingsBottomSheet();
+
+  @override
+  State<_SettingsBottomSheet> createState() => _SettingsBottomSheetState();
+}
+
+class _SettingsBottomSheetState extends State<_SettingsBottomSheet> {
+  late LanguageCubit languageCubit;
+  late String currentLang;
+
+  @override
+  Widget build(BuildContext context) {
+    languageCubit = context.read<LanguageCubit>();
+    currentLang = languageCubit.state.languageCode;
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF051628),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 40.w,
+            height: 4.h,
+            margin: EdgeInsets.only(top: 12.h),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.3),
+              borderRadius: BorderRadius.circular(2.r),
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.all(24.r),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'الإعدادات',
+                  style: MainTextStyle.boldTextStyle(
+                    fontSize: 20,
+                    color: Colors.white,
+                  ),
+                ),
+                SizedBox(height: 24.h),
+                Text(
+                  'تغيير اللغة',
+                  style: MainTextStyle.mediumTextStyle(
+                    fontSize: 16,
+                    color: Colors.white.withValues(alpha: 0.7),
+                  ),
+                ),
+                SizedBox(height: 12.h),
+                _buildLanguageOption('ar', 'العربية'),
+                SizedBox(height: 8.h),
+                _buildLanguageOption('en', 'English'),
+                SizedBox(height: 24.h),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLanguageOption(String langCode, String langName) {
+    final isSelected = currentLang == langCode;
+    
+    return GestureDetector(
+      onTap: () {
+        languageCubit.changeLanguage(langCode);
+        setState(() {
+          currentLang = langCode;
+        });
+        Navigator.of(context).pop();
+      },
+      child: Container(
+        padding: EdgeInsets.all(16.r),
+        decoration: BoxDecoration(
+          color: isSelected 
+              ? const Color(0xFFFFC107).withValues(alpha: 0.1)
+              : Colors.white.withValues(alpha: 0.05),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(
+            color: isSelected 
+                ? const Color(0xFFFFC107)
+                : Colors.white.withValues(alpha: 0.1),
+          ),
+        ),
+        child: Row(
+          children: [
+            Text(
+              langName,
+              style: MainTextStyle.boldTextStyle(
+                fontSize: 16,
+                color: isSelected ? const Color(0xFFFFC107) : Colors.white,
+              ),
+            ),
+            const Spacer(),
+            if (isSelected)
+              Icon(
+                Icons.check_circle,
+                color: const Color(0xFFFFC107),
+                size: 24.sp,
+              ),
+          ],
+        ),
       ),
     );
   }

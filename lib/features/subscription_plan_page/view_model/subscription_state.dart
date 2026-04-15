@@ -23,3 +23,9 @@ class SubscriptionPlanRetrieveLoadingState extends SubscriptionState {}
 class SubscriptionPlanRetrieveSuccessState extends SubscriptionState {}
 
 class SubscriptionPlanRetrieveErrorState extends SubscriptionState {}
+
+class PaymentUploadLoadingState extends SubscriptionState {}
+
+class PaymentUploadSuccessState extends SubscriptionState {}
+
+class PaymentUploadErrorState extends SubscriptionState {}

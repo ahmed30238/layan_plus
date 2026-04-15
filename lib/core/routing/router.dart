@@ -69,7 +69,7 @@ final router = GoRouter(
         final animalCodes = extra?['animalCodes'] as List<String>?;
 
         return BlocProvider(
-          create: (context) => ChildrenCubit()..getAvailableAnimals(),
+          create: (context) => ChildrenCubit()..fetchAvailableAnimals(),
           child: ChildPinEntryScreen(
             childName: childName,
             childAvatar: childAvatar,

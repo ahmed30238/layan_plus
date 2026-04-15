@@ -876,4 +876,47 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get usernameHint => 'أدخل اسم المستخدم';
+
+  @override
+  String get scanQRCode => 'امسح الكود';
+
+  @override
+  String get scanQRCodeDescription =>
+      'امسح الكود عبر تطبيق البنك الخاص بك لإتمام عملية التحويل بسرعة';
+
+  @override
+  String get uploadReceipt => 'رفع إيصال الدفع';
+
+  @override
+  String get receiptSelected => 'تم اختيار الإيصال';
+
+  @override
+  String get tapToChangeReceipt => 'انقر لتغيير الإيصال';
+
+  @override
+  String get tapToUploadReceipt => 'انقر لرفع صورة الإيصال';
+
+  @override
+  String get supportedFormats => 'JPG, PNG مدعوم';
+
+  @override
+  String get paymentSuccess => 'تم تقديم الدفع بنجاح!';
+
+  @override
+  String get paymentError => 'فشل الدفع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get submitReceipt => 'إرسال الإيصال';
+
+  @override
+  String get pleaseUploadReceipt => 'يرجى رفع الإيصال';
+
+  @override
+  String get amount => 'المبلغ';
+
+  @override
+  String get paymentDetails => 'تفاصيل الدفع';
+
+  @override
+  String get account => 'الحساب';
 }

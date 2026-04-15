@@ -31,7 +31,7 @@ class ChildrenState {
 class ChildrenCubit extends Cubit<ChildrenState> {
   ChildrenCubit() : super(const ChildrenState());
 
-  Future<void> getAvailableAnimals() async {
+  Future<void> fetchAvailableAnimals() async {
     emit(state.copyWith(status: ChildrenStatus.loading));
 
     try {

@@ -8,11 +8,7 @@ part of 'login_model.dart';
 
 ParentLoginModel _$ParentLoginModelFromJson(Map<String, dynamic> json) =>
     ParentLoginModel(
-      user: json['user'] == null
-          ? null
-          : json['user'] is User
-              ? json['user'] as User
-              : User.fromJson(json['user'] as Map<String, dynamic>),
+      user: ParentLoginModel._userFromJson(json['user']),
       access: json['access'] as String?,
       refresh: json['refresh'] as String?,
       message: json['message'] as String?,

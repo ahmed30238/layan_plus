@@ -880,4 +880,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usernameHint => 'Enter your username';
+
+  @override
+  String get scanQRCode => 'Scan QR Code';
+
+  @override
+  String get scanQRCodeDescription =>
+      'Scan the QR code through your bank\'s app to complete the transfer quickly';
+
+  @override
+  String get uploadReceipt => 'Upload Receipt';
+
+  @override
+  String get receiptSelected => 'Receipt selected';
+
+  @override
+  String get tapToChangeReceipt => 'Tap to change receipt';
+
+  @override
+  String get tapToUploadReceipt => 'Tap to upload receipt image';
+
+  @override
+  String get supportedFormats => 'JPG, PNG supported';
+
+  @override
+  String get paymentSuccess => 'Payment submitted successfully!';
+
+  @override
+  String get paymentError => 'Payment failed. Please try again.';
+
+  @override
+  String get submitReceipt => 'Submit Receipt';
+
+  @override
+  String get pleaseUploadReceipt => 'Please upload receipt';
+
+  @override
+  String get amount => 'Amount';
+
+  @override
+  String get paymentDetails => 'Payment Details';
+
+  @override
+  String get account => 'Account';
 }

@@ -8,6 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'core/routing/router.dart';
 import 'core/lang/app_localizations.dart';
+import 'core/lang/language_cubit.dart';
 import 'core/utils/app_constants.dart';
 import 'core/network/connectivity_cubit.dart';
 import 'core/network/connectivity_state.dart';
@@ -17,8 +18,11 @@ class LayanApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => ConnectivityCubit(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (_) => ConnectivityCubit()),
+        BlocProvider(create: (_) => LanguageCubit()),
+      ],
       child: ScreenUtilInit(
         designSize: _getDesignSize(context),
         minTextAdapt: true,
@@ -90,20 +94,24 @@ class LayanApp extends StatelessWidget {
                         statusBarIconBrightness: Brightness.light,
                         statusBarColor: Colors.transparent,
                       ),
-                child: MaterialApp.router(
-                  locale: const Locale('ar'),
-                  localizationsDelegates: AppLocalizations.localizationsDelegates,
-                  supportedLocales: AppLocalizations.supportedLocales,
-                  localeListResolutionCallback: (locales, supportedLocales) {
-                    return const Locale('ar');
+                child: BlocBuilder<LanguageCubit, Locale>(
+                  builder: (context, locale) {
+                    return MaterialApp.router(
+                      locale: locale,
+                      localizationsDelegates: AppLocalizations.localizationsDelegates,
+                      supportedLocales: AppLocalizations.supportedLocales,
+                      localeListResolutionCallback: (locales, supportedLocales) {
+                        return locale;
+                      },
+                      debugShowCheckedModeBanner: false,
+                      theme: ThemeData(
+                        fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
+                        textTheme: _buildTextTheme(),
+                        scaffoldBackgroundColor: const Color(0xFF051129),
+                      ),
+                      routerConfig: router,
+                    );
                   },
-                  debugShowCheckedModeBanner: false,
-                  theme: ThemeData(
-                    fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
-                    textTheme: _buildTextTheme(),
-                    scaffoldBackgroundColor: const Color(0xFF051129),
-                  ),
-                  routerConfig: router,
                 ),
               ),
             ),

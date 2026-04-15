@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/features/subscription_plan_page/model/get_subscription_plans_list_model.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
@@ -46,9 +47,7 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
     return Column(
       children: [
         _buildHeader(),
-        Expanded(
-          child: _buildPlansContent(isTablet: true),
-        ),
+        Expanded(child: _buildPlansContent(isTablet: true)),
       ],
     );
   }
@@ -57,9 +56,7 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
     return Column(
       children: [
         _buildHeader(),
-        Expanded(
-          child: _buildPlansContent(isTablet: false),
-        ),
+        Expanded(child: _buildPlansContent(isTablet: false)),
       ],
     );
   }
@@ -69,9 +66,7 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
       builder: (context, state) {
         if (state is SubscriptionPlansListLoadingState) {
           return const Center(
-            child: CircularProgressIndicator(
-              color: Color(0xFFFFC107),
-            ),
+            child: CircularProgressIndicator(color: Color(0xFFFFC107)),
           );
         }
 
@@ -83,29 +78,53 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                 Icon(
                   Icons.error_outline,
                   color: Colors.red,
-                  size: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 56).sp,
+                  size: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 48,
+                    tablet: 56,
+                  ).sp,
                 ),
                 Spacing.verticalM(),
                 Text(
                   'حدث خطأ في تحميل الخطط',
                   style: MainTextStyle.regularTextStyle(
-                    fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20),
+                    fontSize: ResponsiveHelper.getResponsiveValue(
+                      context,
+                      mobile: 16,
+                      tablet: 20,
+                    ),
                     color: Colors.white,
                   ),
                 ),
                 Spacing.verticalM(),
                 GestureDetector(
                   onTap: () {
-                    context.read<SubscriptionCubit>().getSubscriptionPlansList();
+                    context
+                        .read<SubscriptionCubit>()
+                        .getSubscriptionPlansList();
                   },
                   child: Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).w,
-                      vertical: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).h,
+                      horizontal: ResponsiveHelper.getResponsiveValue(
+                        context,
+                        mobile: 24,
+                        tablet: 32,
+                      ).w,
+                      vertical: ResponsiveHelper.getResponsiveValue(
+                        context,
+                        mobile: 12,
+                        tablet: 16,
+                      ).h,
                     ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFC107),
-                      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).r),
+                      borderRadius: BorderRadius.circular(
+                        ResponsiveHelper.getResponsiveValue(
+                          context,
+                          mobile: 12,
+                          tablet: 16,
+                        ).r,
+                      ),
                     ),
                     child: Text(
                       'إعادة المحاولة',
@@ -121,14 +140,23 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
           );
         }
 
-        final plans = context.read<SubscriptionCubit>().subscriptionPlansListModel?.results ?? [];
-        
+        final plans =
+            context
+                .read<SubscriptionCubit>()
+                .subscriptionPlansListModel
+                ?.results ??
+            [];
+
         if (plans.isEmpty) {
           return Center(
             child: Text(
               'لا توجد خطط اشتراك حالياً',
               style: MainTextStyle.regularTextStyle(
-                fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20),
+                fontSize: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 16,
+                  tablet: 20,
+                ),
                 color: Colors.white.withValues(alpha: 0.7),
               ),
             ),
@@ -141,9 +169,13 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
   }
 
   Widget _buildPlansList(List<Result> plans, bool isTablet) {
-    final horizontalPadding = ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48);
+    final horizontalPadding = ResponsiveHelper.getResponsiveValue(
+      context,
+      mobile: 24,
+      tablet: 48,
+    );
     final isGrid = isTablet && plans.length > 2;
-    
+
     return SingleChildScrollView(
       physics: const BouncingScrollPhysics(),
       child: Padding(
@@ -161,10 +193,18 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
         Spacing.verticalXL(),
         _buildToggleSwitch(),
         Spacing.verticalXL(),
-        ...plans.map((plan) => Padding(
-          padding: EdgeInsets.only(bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).h),
-          child: _buildPlanCard(plan),
-        )),
+        ...plans.map(
+          (plan) => Padding(
+            padding: EdgeInsets.only(
+              bottom: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 24,
+                tablet: 32,
+              ).h,
+            ),
+            child: _buildPlanCard(plan),
+          ),
+        ),
         Spacing.verticalXL(),
         _buildFooter(),
         Spacing.verticalL(),
@@ -181,13 +221,29 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
         _buildToggleSwitch(),
         Spacing.verticalXL(),
         Wrap(
-          spacing: ResponsiveHelper.getResponsiveValue(context, mobile: 0, tablet: 24).w,
-          runSpacing: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).h,
+          spacing: ResponsiveHelper.getResponsiveValue(
+            context,
+            mobile: 0,
+            tablet: 24,
+          ).w,
+          runSpacing: ResponsiveHelper.getResponsiveValue(
+            context,
+            mobile: 24,
+            tablet: 32,
+          ).h,
           alignment: WrapAlignment.center,
-          children: plans.map((plan) => SizedBox(
-            width: ResponsiveHelper.getResponsiveValue(context, mobile: double.infinity, tablet: 300),
-            child: _buildPlanCard(plan),
-          )).toList(),
+          children: plans
+              .map(
+                (plan) => SizedBox(
+                  width: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: double.infinity,
+                    tablet: 300,
+                  ),
+                  child: _buildPlanCard(plan),
+                ),
+              )
+              .toList(),
         ),
         Spacing.verticalXL(),
         _buildFooter(),
@@ -224,19 +280,16 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                   width: 1,
                 ),
               ),
-              child: Icon(Icons.arrow_forward, color: Colors.white, size: 20.sp),
+              child: Icon(
+                Icons.arrow_forward,
+                color: Colors.white,
+                size: 20.sp,
+              ),
             ),
           ),
           Row(
             children: [
-              Text(
-                'Layan+ | لايان+',
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 14,
-                  color: Colors.white,
-                  letterSpacing: -0.5,
-                ),
-              ),
+              Image.asset(MyImages.logo(), width: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).w, height: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).h),
               SizedBox(width: 8.w),
               Container(
                 width: 32.w,
@@ -295,29 +348,6 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
           ),
         ),
         SizedBox(height: 8.h),
-        Text(
-          'استثمر في مستقبل طفلتك',
-          textAlign: TextAlign.center,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 28,
-            color: Colors.white,
-            height: 1.2,
-          ),
-        ),
-        SizedBox(height: 16.h),
-        SizedBox(
-          width: 280.w,
-          child: Text(
-            'احصل على وصول غير محدود لجميع القصص وأدوات الرقابة الأبوية المتقدمة.',
-            textAlign: TextAlign.center,
-            style: MainTextStyle.regularTextStyle(
-              fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.7),
-              height: 1.5,
-            ),
-          ),
-        ),
-        SizedBox(height: 16.h),
       ],
     );
   }
@@ -407,8 +437,8 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
   Widget _buildPlanCard(Result plan) {
     final isPopular = plan.isPopular ?? false;
     final isFree = plan.isFree ?? false;
-    final price = isAnnual 
-        ? (plan.priceYearly ?? '0') 
+    final price = isAnnual
+        ? (plan.priceYearly ?? '0')
         : (plan.priceMonthly ?? (isFree ? '0' : '0'));
     final currency = plan.currencySymbol?.ar ?? 'ر.س';
     final period = isAnnual ? 'سنوياً' : 'شهرياً';
@@ -484,10 +514,7 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                   ...features.asMap().entries.map((entry) {
                     return Padding(
                       padding: EdgeInsets.only(bottom: 16.h),
-                      child: _buildFeature(
-                        entry.value.ar ?? '',
-                        isPopular,
-                      ),
+                      child: _buildFeature(entry.value.ar ?? '', isPopular),
                     );
                   }),
                   SizedBox(height: 32.h),
@@ -561,22 +588,25 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
 
   Widget _buildSubscribeButton(Result plan, String text, bool isPrimary) {
     final isAnnual = this.isAnnual;
-    final price = isAnnual 
-        ? (plan.priceYearly ?? '0') 
+    final price = isAnnual
+        ? (plan.priceYearly ?? '0')
         : (plan.priceMonthly ?? (plan.isFree == true ? '0' : '0'));
     final currency = plan.currencySymbol?.ar ?? 'ر.س';
     final features = (plan.featuresJson ?? []).map((e) => e.ar ?? '').toList();
-    
+
     return GestureDetector(
       onTap: () {
-        context.push(RoutePaths.checkoutScreen, extra: {
-          'planId': plan.id,
-          'planName': plan.name?.ar ?? 'باقة',
-          'price': price,
-          'currency': currency,
-          'isAnnual': isAnnual,
-          'features': features,
-        });
+        context.push(
+          RoutePaths.checkoutScreen,
+          extra: {
+            'planId': plan.id,
+            'planName': plan.name?.ar ?? 'باقة',
+            'price': price,
+            'currency': currency,
+            'isAnnual': isAnnual,
+            'features': features,
+          },
+        );
       },
       child: AnimatedScale(
         scale: 1.0,

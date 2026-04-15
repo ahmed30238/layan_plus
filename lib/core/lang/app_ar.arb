@@ -289,5 +289,61 @@
   "requiredField": "هذا الحقل مطلوب",
   "passwordTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
   "signupSuccessMessage": "تم إنشاء الحساب بنجاح!",
-  "usernameHint": "أدخل اسم المستخدم"
+  "usernameHint": "أدخل اسم المستخدم",
+  "scanQRCode": "امسح الكود",
+  "@scanQRCode": {
+    "description": "امسح الكود"
+  },
+  "scanQRCodeDescription": "امسح الكود عبر تطبيق البنك الخاص بك لإتمام عملية التحويل بسرعة",
+  "@scanQRCodeDescription": {
+    "description": "امسح الكود عبر تطبيق البنك"
+  },
+  "uploadReceipt": "رفع إيصال الدفع",
+  "@uploadReceipt": {
+    "description": "رفع إيصال الدفع"
+  },
+  "receiptSelected": "تم اختيار الإيصال",
+  "@receiptSelected": {
+    "description": "تم اختيار الإيصال"
+  },
+  "tapToChangeReceipt": "انقر لتغيير الإيصال",
+  "@tapToChangeReceipt": {
+    "description": "انقر لتغيير الإيصال"
+  },
+  "tapToUploadReceipt": "انقر لرفع صورة الإيصال",
+  "@tapToUploadReceipt": {
+    "description": "انقر لرفع صورة الإيصال"
+  },
+  "supportedFormats": "JPG, PNG مدعوم",
+  "@supportedFormats": {
+    "description": "صيغ مدعومة"
+  },
+  "paymentSuccess": "تم تقديم الدفع بنجاح!",
+  "@paymentSuccess": {
+    "description": "نجاح الدفع"
+  },
+  "paymentError": "فشل الدفع. يرجى المحاولة مرة أخرى.",
+  "@paymentError": {
+    "description": "خطأ في الدفع"
+  },
+  "submitReceipt": "إرسال الإيصال",
+  "@submitReceipt": {
+    "description": "إرسال الإيصال"
+  },
+  "pleaseUploadReceipt": "يرجى رفع الإيصال",
+  "@pleaseUploadReceipt": {
+    "description": "يرجى رفع الإيصال"
+  },
+  "amount": "المبلغ",
+  "@amount": {
+    "description": "المبلغ"
+  },
+  "paymentDetails": "تفاصيل الدفع",
+  "@paymentDetails": {
+    "description": "تفاصيل الدفع"
+  },
+  "account": "الحساب",
+  "@account": {
+    "description": "الحساب"
+  }
 }

@@ -1,7 +1,10 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:layan_plus/features/subscription_plan_page/model/get_subscription_plan_retrieve_model.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_cubit.dart';
 import 'package:layan_plus/features/subscription_plan_page/view_model/subscription_state.dart';
@@ -35,6 +38,8 @@ class CheckoutScreen extends StatefulWidget {
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
   GetSubscriptionPlanRetrieveModel? _planData;
+  File? _selectedReceiptImage;
+  final ImagePicker _imagePicker = ImagePicker();
 
   @override
   void initState() {
@@ -50,6 +55,47 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         _planData = cubit.subscriptionPlanRetrieveModel;
       });
     }
+  }
+
+  Future<void> _pickReceiptImage() async {
+    try {
+      final XFile? pickedFile = await _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 1920,
+        maxHeight: 1920,
+        imageQuality: 85,
+      );
+      if (pickedFile != null) {
+        setState(() {
+          _selectedReceiptImage = File(pickedFile.path);
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to pick image'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _uploadReceipt() async {
+    if (_selectedReceiptImage == null) return;
+
+    final currencyCode = _planData?.currencyCode ?? 'SAR';
+    final amount = widget.isAnnual
+        ? (_planData?.priceYearly ?? widget.price)
+        : (_planData?.priceMonthly ?? widget.price);
+
+    await context.read<SubscriptionCubit>().uploadPaymentReceipt(
+      plan: widget.planId,
+      currencyCode: currencyCode,
+      amount: double.tryParse(amount) ?? 0,
+      paymentReceiptPath: _selectedReceiptImage!.path,
+    );
   }
 
   String get _displayName => _planData?.name?.ar ?? widget.planName;
@@ -84,11 +130,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       Spacing.verticalL(),
                       _buildOrderSummary(loc),
                       Spacing.verticalL(),
-                      _buildPaymentMethods(loc),
+                      _buildInstapayPaymentDetails(loc),
+                      Spacing.verticalL(),
+                      _buildPaymentDetails(loc),
+                      Spacing.verticalL(),
+                      _buildQRCodeSection(loc),
+                      Spacing.verticalL(),
+                      _buildReceiptUploadSection(loc),
                       Spacing.verticalL(),
                       _buildTotalSection(loc),
                       Spacing.verticalL(),
-                      _buildSubscribeButton(loc),
+                      _buildSubmitButton(loc),
                       Spacing.verticalM(),
                       _buildTermsText(loc),
                     ],
@@ -290,112 +342,380 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildPaymentMethods(AppLocalizations loc) {
+  Widget _buildPaymentDetails(AppLocalizations loc) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          loc.paymentMethod,
+          loc.bankTransferDetails,
           style: MainTextStyle.boldTextStyle(
             fontSize: 16,
             color: Colors.white,
           ),
         ),
         SizedBox(height: 16.h),
-        _buildPaymentOption(
-          icon: Icons.credit_card,
-          title: loc.creditCard,
-          subtitle: loc.cardSubtitle,
-          isSelected: true,
-        ),
-        SizedBox(height: 12.h),
-        _buildPaymentOption(
-          icon: Icons.account_balance_wallet,
-          title: loc.applePay,
-          subtitle: loc.applePaySubtitle,
-          isSelected: false,
-        ),
-        SizedBox(height: 12.h),
-        _buildPaymentOption(
-          icon: Icons.account_balance,
-          title: loc.bankTransfer,
-          subtitle: loc.bankTransferSubtitle,
-          isSelected: false,
+        Container(
+          padding: EdgeInsets.all(20.w),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.05),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.1),
+            ),
+          ),
+          child: Column(
+            children: [
+              _buildDetailRow(loc.accountName, 'Celestial Academy', loc: loc),
+              SizedBox(height: 16.h),
+              _buildDetailRow(loc.iban, 'SA 43 0000 1234 5678 9012', showCopy: true, loc: loc),
+              SizedBox(height: 16.h),
+              _buildDetailRow(loc.bank, 'National Arab Bank', loc: loc),
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildPaymentOption({
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required bool isSelected,
-  }) {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: isSelected
-            ? const Color(0xFFFFC107).withValues(alpha: 0.1)
-            : Colors.white.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: isSelected
-              ? const Color(0xFFFFC107)
-              : Colors.white.withValues(alpha: 0.1),
-          width: isSelected ? 2 : 1,
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 40.w,
-            height: 40.w,
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(8.r),
-            ),
-            child: Icon(icon, color: Colors.white, size: 20.sp),
+  Widget _buildInstapayPaymentDetails(AppLocalizations loc) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          loc.paymentDetails,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
+            color: Colors.white,
           ),
-          SizedBox(width: 12.w),
-          Expanded(
+        ),
+        SizedBox(height: 16.h),
+        Container(
+          padding: EdgeInsets.all(20.w),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.05),
+            borderRadius: BorderRadius.circular(16.r),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.1),
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                loc.paymentMethod,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: 0.6),
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFC107).withValues(alpha: 0.2),
+                      borderRadius: BorderRadius.circular(8.r),
+                    ),
+                    child: Text(
+                      'Instapay',
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 14,
+                        color: const Color(0xFFFFC107),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 16.h),
+              Divider(color: Colors.white.withValues(alpha: 0.1)),
+              SizedBox(height: 16.h),
+              Text(
+                loc.account,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: 0.6),
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      'layanplus@instapay.com',
+                      style: MainTextStyle.mediumTextStyle(
+                        fontSize: 14,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Clipboard.setData(const ClipboardData(text: 'layanplus@instapay.com'));
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(loc.copiedToClipboard),
+                          duration: const Duration(seconds: 1),
+                        ),
+                      );
+                    },
+                    child: Icon(
+                      Icons.content_copy,
+                      size: 18.sp,
+                      color: const Color(0xFFFFC107),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 16.h),
+              Text(
+                loc.amount,
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 12,
+                  color: Colors.white.withValues(alpha: 0.6),
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Row(
+                children: [
+                  Text(
+                    _displayPrice,
+                    style: MainTextStyle.boldTextStyle(
+                      fontSize: 20,
+                      color: const Color(0xFFFFC107),
+                    ),
+                  ),
+                  SizedBox(width: 4.w),
+                  Text(
+                    _displayCurrency,
+                    style: MainTextStyle.mediumTextStyle(
+                      fontSize: 14,
+                      color: Colors.white.withValues(alpha: 0.6),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDetailRow(String label, String value, {bool showCopy = false, required AppLocalizations loc}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 12,
+            color: Colors.white.withValues(alpha: 0.6),
+          ),
+        ),
+        SizedBox(height: 4.h),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                value,
+                style: MainTextStyle.mediumTextStyle(
+                  fontSize: 14,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+            if (showCopy)
+              GestureDetector(
+                onTap: () {
+                  Clipboard.setData(ClipboardData(text: value));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(loc.copiedToClipboard),
+                      duration: const Duration(seconds: 1),
+                    ),
+                  );
+                },
+                child: Icon(
+                  Icons.content_copy,
+                  size: 18.sp,
+                  color: const Color(0xFFFFC107),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQRCodeSection(AppLocalizations loc) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          loc.scanQRCode,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
+            color: Colors.white,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Center(
+          child: Container(
+            padding: EdgeInsets.all(24.w),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16.r),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFFFFC107).withValues(alpha: 0.15),
+                  blurRadius: 20,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  title,
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 14,
-                    color: Colors.white,
+                Container(
+                  width: 140.w,
+                  height: 140.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(8.r),
+                  ),
+                  child: Image.network(
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDCUZs11qguzEevf4Fmyo7oA77wZnbDHADf_qBoSuQlz8KdgxtpHtVUbb9S1Bels4vpfkIjFIyHZC-N-72CsuX8NakrzexDoqvrypW5afqJyOqunz6wveKojXODd-2NSOM5GwwEzasAprfhTdmXbp-hm0eGEkad-lmnfKFB1q7qWacYfeOD7qq1L3NR7yp4EREX-t7TbgbDTVpm3pTiio58tf4PO_Fc76YCNxyy3yO5NgWMR2SKDOpIo_tfEins4_t6OrkktZegZmU',
+                    width: 140.w,
+                    height: 140.w,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => Icon(
+                      Icons.qr_code_scanner,
+                      size: 80.sp,
+                      color: Colors.black87,
+                    ),
                   ),
                 ),
+                SizedBox(height: 12.h),
                 Text(
-                  subtitle,
+                  loc.scanQRCodeDescription,
                   style: MainTextStyle.regularTextStyle(
-                    fontSize: 11,
-                    color: Colors.white.withValues(alpha: 0.5),
+                    fontSize: 12,
+                    color: Colors.black87,
                   ),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
           ),
-          Container(
-            width: 24.w,
-            height: 24.w,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildReceiptUploadSection(AppLocalizations loc) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          loc.uploadReceipt,
+          style: MainTextStyle.boldTextStyle(
+            fontSize: 16,
+            color: Colors.white,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        GestureDetector(
+          onTap: _pickReceiptImage,
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(20.w),
             decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isSelected ? const Color(0xFFFFC107) : Colors.transparent,
+              color: Colors.white.withValues(alpha: 0.05),
+              borderRadius: BorderRadius.circular(16.r),
               border: Border.all(
-                color: isSelected ? const Color(0xFFFFC107) : Colors.white.withValues(alpha: 0.3),
+                color: const Color(0xFFFFC107).withValues(alpha: 0.3),
                 width: 2,
+                style: BorderStyle.solid,
               ),
             ),
-            child: isSelected
-                ? Icon(Icons.check, size: 14.sp, color: const Color(0xFF050D1F))
-                : null,
+            child: _selectedReceiptImage != null
+                ? Column(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12.r),
+                        child: Image.file(
+                          _selectedReceiptImage!,
+                          width: double.infinity,
+                          height: 200.h,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.check_circle,
+                            color: const Color(0xFFFFC107),
+                            size: 18.sp,
+                          ),
+                          SizedBox(width: 8.w),
+                          Text(
+                            loc.receiptSelected,
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 14,
+                              color: const Color(0xFFFFC107),
+                            ),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 8.h),
+                      Text(
+                        loc.tapToChangeReceipt,
+                        style: MainTextStyle.regularTextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ],
+                  )
+                : Column(
+                    children: [
+                      Container(
+                        width: 60.w,
+                        height: 60.w,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFC107).withValues(alpha: 0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.upload_file,
+                          color: const Color(0xFFFFC107),
+                          size: 28.sp,
+                        ),
+                      ),
+                      SizedBox(height: 16.h),
+                      Text(
+                        loc.tapToUploadReceipt,
+                        style: MainTextStyle.mediumTextStyle(
+                          fontSize: 14,
+                          color: Colors.white,
+                        ),
+                      ),
+                      SizedBox(height: 4.h),
+                      Text(
+                        loc.supportedFormats,
+                        style: MainTextStyle.regularTextStyle(
+                          fontSize: 12,
+                          color: Colors.white.withValues(alpha: 0.5),
+                        ),
+                      ),
+                    ],
+                  ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
@@ -442,26 +762,55 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildSubscribeButton(AppLocalizations loc) {
-    return BlocBuilder<SubscriptionCubit, SubscriptionState>(
+  Widget _buildSubmitButton(AppLocalizations loc) {
+    return BlocConsumer<SubscriptionCubit, SubscriptionState>(
+      listener: (context, state) {
+        if (state is PaymentUploadSuccessState) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(loc.paymentSuccess),
+              backgroundColor: const Color(0xFF4CAF50),
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+            ),
+          );
+          context.pop();
+        } else if (state is PaymentUploadErrorState) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(context.read<SubscriptionCubit>().paymentUploadError ?? loc.paymentError),
+              backgroundColor: Colors.red,
+              behavior: SnackBarBehavior.floating,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12.r),
+              ),
+            ),
+          );
+        }
+      },
       builder: (context, state) {
-        final isLoading = state is SubscriptionPlanRetrieveLoadingState;
+        final isLoading = state is PaymentUploadLoadingState;
+        final hasReceipt = _selectedReceiptImage != null;
 
         return GestureDetector(
-          onTap: isLoading ? null : () => _handleSubscribe(context, loc),
+          onTap: isLoading || !hasReceipt ? null : () => _uploadReceipt(),
           child: Container(
             width: double.infinity,
             height: 56.h,
             decoration: BoxDecoration(
-              color: const Color(0xFFFFD700),
+              color: hasReceipt ? const Color(0xFFFFD700) : Colors.grey.shade600,
               borderRadius: BorderRadius.circular(16.r),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFFFFD700).withValues(alpha: 0.3),
-                  blurRadius: 20,
-                  offset: const Offset(0, 4),
-                ),
-              ],
+              boxShadow: hasReceipt
+                  ? [
+                      BoxShadow(
+                        color: const Color(0xFFFFD700).withValues(alpha: 0.3),
+                        blurRadius: 20,
+                        offset: const Offset(0, 4),
+                      ),
+                    ]
+                  : null,
             ),
             child: Center(
               child: isLoading
@@ -473,32 +822,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         strokeWidth: 2,
                       ),
                     )
-                  : Text(
-                      loc.subscribeNow,
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 18,
-                        color: const Color(0xFF050D1F),
-                      ),
+                  : Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          hasReceipt ? loc.submitReceipt : loc.pleaseUploadReceipt,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 18,
+                            color: const Color(0xFF050D1F),
+                          ),
+                        ),
+                        if (hasReceipt) ...[
+                          SizedBox(width: 8.w),
+                          Icon(Icons.check_circle, color: const Color(0xFF050D1F), size: 20.sp),
+                        ],
+                      ],
                     ),
             ),
           ),
         );
       },
-    );
-  }
-
-  void _handleSubscribe(BuildContext context, AppLocalizations loc) {
-    // Here you would integrate with payment gateway
-    // For now, just show a success message
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(loc.processingPayment),
-        backgroundColor: const Color(0xFFFFC107),
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-      ),
     );
   }
 

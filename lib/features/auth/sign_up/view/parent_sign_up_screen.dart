@@ -584,7 +584,6 @@ class _GlassTextField extends StatefulWidget {
   final String? Function(String?)? validator;
 
   const _GlassTextField({
-    super.key,
     required this.controller,
     required this.hintText,
     this.obscureText = false,

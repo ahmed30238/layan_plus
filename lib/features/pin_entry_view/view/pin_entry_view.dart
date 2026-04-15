@@ -7,7 +7,97 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/children/view_model/children_cubit.dart';
 
-class ChildPinEntryScreen extends StatefulWidget {
+class _AnimatedAnimalCell extends StatefulWidget {
+  final String emoji;
+  final VoidCallback onTap;
+
+  const _AnimatedAnimalCell({
+    required this.emoji,
+    required this.onTap,
+  });
+
+  @override
+  State<_AnimatedAnimalCell> createState() => _AnimatedAnimalCellState();
+}
+
+class _AnimatedAnimalCellState extends State<_AnimatedAnimalCell>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      duration: const Duration(milliseconds: 100),
+      vsync: this,
+    );
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.9).animate(
+      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _handleTapDown(TapDownDetails details) {
+    _controller.forward();
+  }
+
+  void _handleTapUp(TapUpDetails details) {
+    _controller.reverse();
+    widget.onTap();
+  }
+
+  void _handleTapCancel() {
+    _controller.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: _handleTapDown,
+      onTapUp: _handleTapUp,
+      onTapCancel: _handleTapCancel,
+      child: AnimatedBuilder(
+        animation: _scaleAnimation,
+        builder: (context, child) {
+          return Transform.scale(
+            scale: _scaleAnimation.value,
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.15),
+                  width: 1.r,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.2),
+                    blurRadius: 15.r,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Text(
+                  widget.emoji,
+                  style: TextStyle(fontSize: 48.sp),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _Anclass ChildPinEntryScreen extends StatefulWidget {
   final String? childName;
   final String? childAvatar;
   final List<String>? animalCodes;
@@ -24,7 +114,9 @@ class ChildPinEntryScreen extends StatefulWidget {
 }
 
 class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
-  int currentPinLength = 0;
+  int currentPinLeng  List<String>? _cachedDisplayAnimals;
+  DateTime? _lastTapTime;
+th = 0;
 
   static const Map<String, String> animalEmojis = {
     'dog': '🐶',
@@ -54,18 +146,19 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
     'unicorn': '🦄',
     'butterfly': '🦋',
     'ladybug': '🐞',
-    'bee': '🐝',
-  };
-
-  late List<String> displayAnimals;
+    'bee': '🐝', als;
 
   @override
   void initState() {
-    super.initState();
-    displayAnimals = _getDisplayAnimals(null);
-  }
+    super.initS    context.read<ChildrenCubit>().fetchAvailableAnimals();
+(null);   List<String> get displayAnimals => _cachedDisplayAnimals ?? [];
 
-  List<String> _getDisplayAnimals(ChildrenState? cubitState) {
+ List<String> _getDisplayAnimals(ChildrenState? cubitState, bool forceRecompute) {
+    if (!forceRecompute && _cachedDisplayAnimals != null) {
+      return _cachedDisplayAnimals!;
+    }
+
+tate) {
     final codes = widget.animalCodes;
 
     if (codes != null && codes.isNotEmpty) {
@@ -114,7 +207,12 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
     return allEmojis.take(9).toList();
   }
 
-  void _onAnimalTap() {
+  void _onAnimalT    final now = DateTime.now();
+    if (_lastTapTime != null && now.difference(_lastTapTime!).inMilliseconds < 300) {
+      return;
+    }
+    _lastTapTime = now;
+
     if (currentPinLength >= 3) return;
 
     setState(() {
@@ -123,18 +221,136 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
 
     if (currentPinLength == 3) {
       Future.delayed(const Duration(milliseconds: 600), () {
-        setState(() {
-          currentPinLength = 0;
-        });
+        if (mounted) {
+          setState(() {
+            currentPinLength = 0;
+          });
+        }
       });
     }
+  }
+
+  void _onRetry() {
+    context.read<ChildrenCubit>().fetchAvailableAnimals();
+
+    }  Widget _buildShimmerGrid() {
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 16.w,
+        mainAxisSpacing: 16.h,
+        childAspectRatio: 1,
+      ),
+      itemCount: 9,
+      itemBuilder: (context, index) {
+        return Container(
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(20.r),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.15),
+              width: 1.r,
+            ),
+          ),
+          child: Center(
+            child: Container(
+              width: 48.r,
+              height: 48.r,
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildErrorWidget() {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(
+          Icons.error_outline,
+          color: Colors.red[400],
+          size: 48.r,
+        ),
+        SizedBox(height: 16.h),
+        Text(
+          'حدث خطأ في تحميل الحيوانات',
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 14,
+            color: Colors.red[300] ?? Colors.redAccent,
+          ),
+        ),
+        SizedBox(height: 16.h),
+        ElevatedButton(
+          onPressed: _onRetry,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.red[700],
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+          ),
+          child: Text(
+            'إعادة المحاولة',
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAnimalGrid(List<String> displayAnimals, ChildrenState cubitState) {
+    if (cubitState.status == ChildrenStatus.loading && _cachedDisplayAnimals == null) {
+      return _buildShimmerGrid();
+    }
+
+    if (cubitState.status == ChildrenStatus.error) {
+      return _buildErrorWidget();
+    }
+
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 16.w,
+        mainAxisSpacing: 16.h,
+        childAspectRatio: 1,
+      ),
+      itemCount: displayAnimals.length,
+      itemBuilder: (context, index) {
+        return _AnimatedAnimalCell(
+          emoji: displayAnimals[index],
+          onTap: _onAnimalTap,
+        );
+      },
+    );
+  }
+
+
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<ChildrenCubit, ChildrenState>(
-      builder: (context, cubitState) {
-        displayAnimals = _getDisplayAnimals(cubitState);
+      builder: (context, cubitS        final forceRecompute = cubitState.status == ChildrenStatus.loaded && _cachedDisplayAnimals == null;
+        final displayAnimals = _getDisplayAnimals(cubitState, forceRecompute);
+        if (forceRecompute) {
+          _cachedDisplayAnimals = displayAnimals;
+        }
+Sta        final cubitStateForPanel = cubitState;
+        final displayAnimalsForPanel = displayAnimals;
+
+te);
 
         return Scaffold(
           body: ScreenUtilInit(
@@ -233,8 +449,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                           Expanded(
                             child: Center(
                               child: ConstrainedBox(
-                                constraints: BoxConstraints(maxWidth: 360.w),
-                                child: _buildGlassPanel(),
+                                constraints: BoxConstraints(maxWidth: 3                                child: _buildGlassPanel(displayAnimalsForPanel, cubitStateForPanel),
+nel(),
                               ),
                             ),
                           ),
@@ -258,10 +474,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildGlassPanel() {
+    );  Widget _buildGlassPanel(List<String> displayAnimals, ChildrenState cubitState) {
+el() {
     return ClipRRect(
       borderRadius: BorderRadius.circular(28.r),
       child: BackdropFilter(
@@ -294,7 +508,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                     Container(
                       width: 110.r,
                       height: 110.r,
-                      decoration: BoxDecoration(
+                      decoration  : BoxDecoration(
                         shape: BoxShape.circle,
                         color: const Color(0xFFFFC107).withValues(alpha: 0.3),
                         boxShadow: [
@@ -403,64 +617,5 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
                     );
                   }),
                 ),
-                SizedBox(height: 40.h),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 3,
-                    crossAxisSpacing: 16.w,
-                    mainAxisSpacing: 16.h,
-                    childAspectRatio: 1,
-                  ),
-                  itemCount: displayAnimals.length,
-                  itemBuilder: (context, index) {
-                    return GestureDetector(
-                      onTap: _onAnimalTap,
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 150),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(20.r),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.15),
-                            width: 1.r,
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.2),
-                              blurRadius: 15.r,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Center(
-                          child: Text(
-                            displayAnimals[index],
-                            style: TextStyle(fontSize: 48.sp),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                SizedBox(height: 32.h),
-                TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    'نسيت الرمز؟',
-                    style: MainTextStyle.regularTextStyle(
-                      fontSize: 14,
-                      color: const Color(0xFFFFC107),
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
+                SizedBox(height:                 _buildAnimalGrid(displayAnimals, cubitState),
+    ),
