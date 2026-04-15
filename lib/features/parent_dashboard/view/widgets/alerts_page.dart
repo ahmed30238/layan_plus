@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../view_model/alerts_schedule_cubit.dart';

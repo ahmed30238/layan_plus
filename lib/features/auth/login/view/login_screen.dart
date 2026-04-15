@@ -84,6 +84,16 @@ class _LoginView extends StatelessWidget {
     );
   }
 
+  String _getLocalizedErrorMessage(String? apiMessage, AppLocalizations? loc) {
+    if (apiMessage == null || apiMessage.isEmpty) {
+      return loc?.unexpectedError ?? 'An unexpected error occurred';
+    }
+    if (apiMessage.contains('credentials') || apiMessage.contains('غير صحيحة')) {
+      return loc?.invalidCredentials ?? apiMessage;
+    }
+    return apiMessage;
+  }
+
   void _handleStateChange(BuildContext context, LoginState state) {
     // final cubit = LoginCubit.get(context);
     final loc = AppLocalizations.of(context);
@@ -99,9 +109,10 @@ class _LoginView extends StatelessWidget {
     }
 
     if (state is LoginErrorState) {
+      final displayMessage = _getLocalizedErrorMessage(state.message, loc);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(state.message),
+          content: Text(displayMessage),
           backgroundColor: Colors.red.shade700,
           behavior: SnackBarBehavior.floating,
           margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),

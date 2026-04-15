@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/children/view_model/children_cubit.dart';
 
@@ -97,7 +98,7 @@ class _AnimatedAnimalCellState extends State<_AnimatedAnimalCell>
   }
 }
 
-class _Anclass ChildPinEntryScreen extends StatefulWidget {
+class ChildPinEntryScreen extends StatefulWidget {
   final String? childName;
   final String? childAvatar;
   final List<String>? animalCodes;
@@ -113,10 +114,16 @@ class _Anclass ChildPinEntryScreen extends StatefulWidget {
   State<ChildPinEntryScreen> createState() => _ChildPinEntryScreenState();
 }
 
-class _ChildPinEntryScreenState extends State<ChildPinEntryScreen> {
-  int currentPinLeng  List<String>? _cachedDisplayAnimals;
+class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
+    with TickerProviderStateMixin {
+  int currentPinLength = 0;
+  List<String>? _cachedDisplayAnimals;
+  bool _hasFetchedAnimals = false;
   DateTime? _lastTapTime;
-th = 0;
+  bool _isVerifying = false;
+  bool _showError = false;
+  late AnimationController _shakeController;
+  late Animation<double> _shakeAnimation;
 
   static const Map<String, String> animalEmojis = {
     'dog': '🐶',
@@ -146,20 +153,46 @@ th = 0;
     'unicorn': '🦄',
     'butterfly': '🦋',
     'ladybug': '🐞',
-    'bee': '🐝', als;
+    'bee': '🐝',
+  };
 
   @override
   void initState() {
-    super.initS    context.read<ChildrenCubit>().fetchAvailableAnimals();
-(null);   List<String> get displayAnimals => _cachedDisplayAnimals ?? [];
+    super.initState();
+    _shakeController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _shakeAnimation = Tween<double>(begin: 0, end: 24)
+        .chain(CurveTween(curve: Curves.elasticIn))
+        .animate(_shakeController);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_hasFetchedAnimals) {
+        _hasFetchedAnimals = true;
+        context.read<ChildrenCubit>().fetchAvailableAnimals();
+      }
+    });
+  }
 
- List<String> _getDisplayAnimals(ChildrenState? cubitState, bool forceRecompute) {
-    if (!forceRecompute && _cachedDisplayAnimals != null) {
-      return _cachedDisplayAnimals!;
-    }
+  @override
+  void dispose() {
+    _shakeController.dispose();
+    super.dispose();
+  }
 
-tate) {
+  List<String> _computeDisplayAnimals(ChildrenState? cubitState) {
     final codes = widget.animalCodes;
+
+    List<String> fillRemainingSlots(List<String> existing) {
+      final result = List<String>.from(existing);
+      for (final emoji in animalEmojis.values) {
+        if (result.length >= 9) break;
+        if (!result.contains(emoji)) {
+          result.add(emoji);
+        }
+      }
+      return result;
+    }
 
     if (codes != null && codes.isNotEmpty) {
       final emojis = <String>[];
@@ -170,44 +203,29 @@ tate) {
         }
       }
       if (emojis.isNotEmpty) {
-        while (emojis.length < 9) {
-          final randomAnimal = animalEmojis.entries.toList()..shuffle();
-          for (final entry in randomAnimal) {
-            if (!emojis.contains(entry.value)) {
-              emojis.add(entry.value);
-              if (emojis.length >= 9) break;
-            }
-          }
-        }
-        return emojis.take(9).toList();
+        return fillRemainingSlots(emojis);
       }
     }
 
     if (cubitState?.availableAnimals != null && cubitState!.availableAnimals!.isNotEmpty) {
-      final animalMap = <String, String>{};
-      for (final animal in cubitState.availableAnimals!) {
-        if (animal.code != null && animal.icon != null) {
-          animalMap[animal.code!.toLowerCase()] = animal.icon!;
-        }
-      }
       final availableEmojis = <String>[];
-      for (final code in animalMap.keys) {
-        final emoji = animalMap[code];
-        if (emoji != null) {
-          availableEmojis.add(emoji);
+      for (final animal in cubitState.availableAnimals!) {
+        if (animal.icon != null) {
+          availableEmojis.add(animal.icon!);
         }
       }
-      if (availableEmojis.length >= 9) {
-        availableEmojis.shuffle();
-        return availableEmojis.take(9).toList();
+      if (availableEmojis.isNotEmpty) {
+        return fillRemainingSlots(availableEmojis);
       }
     }
 
-    final allEmojis = animalEmojis.values.toList()..shuffle();
-    return allEmojis.take(9).toList();
+    return fillRemainingSlots(<String>[]);
   }
 
-  void _onAnimalT    final now = DateTime.now();
+  void _onAnimalTap() {
+    if (_isVerifying) return;
+    
+    final now = DateTime.now();
     if (_lastTapTime != null && now.difference(_lastTapTime!).inMilliseconds < 300) {
       return;
     }
@@ -217,23 +235,55 @@ tate) {
 
     setState(() {
       currentPinLength++;
+      _showError = false;
     });
 
     if (currentPinLength == 3) {
-      Future.delayed(const Duration(milliseconds: 600), () {
-        if (mounted) {
-          setState(() {
-            currentPinLength = 0;
-          });
-        }
+      _verifyPin();
+    }
+  }
+
+  void _onBackspace() {
+    if (_isVerifying) return;
+    if (currentPinLength > 0) {
+      setState(() {
+        currentPinLength--;
+        _showError = false;
       });
     }
   }
 
+  void _verifyPin() {
+    setState(() {
+      _isVerifying = true;
+    });
+
+    Future.delayed(const Duration(milliseconds: 600), () {
+      if (!mounted) return;
+      
+      final isValid = widget.animalCodes != null && widget.animalCodes!.isNotEmpty;
+      
+      setState(() {
+        _isVerifying = false;
+        if (!isValid) {
+          _showError = true;
+          _shakeController.forward(from: 0);
+        } else {
+          currentPinLength = 0;
+        }
+      });
+
+      if (isValid) {
+        context.go('/home');
+      }
+    });
+  }
+
   void _onRetry() {
     context.read<ChildrenCubit>().fetchAvailableAnimals();
+  }
 
-    }  Widget _buildShimmerGrid() {
+  Widget _buildShimmerGrid() {
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -269,21 +319,21 @@ tate) {
     );
   }
 
-  Widget _buildErrorWidget() {
+  Widget _buildErrorWidget(AppLocalizations? loc) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
           Icons.error_outline,
-          color: Colors.red[400],
+          color: Colors.red[300],
           size: 48.r,
         ),
         SizedBox(height: 16.h),
         Text(
-          'حدث خطأ في تحميل الحيوانات',
+          loc?.errorLoadingStories ?? 'حدث خطأ في تحميل الحيوانات',
           style: MainTextStyle.regularTextStyle(
             fontSize: 14,
-            color: Colors.red[300] ?? Colors.redAccent,
+            color: Colors.red,
           ),
         ),
         SizedBox(height: 16.h),
@@ -297,7 +347,7 @@ tate) {
             ),
           ),
           child: Text(
-            'إعادة المحاولة',
+            loc?.retry ?? 'إعادة المحاولة',
             style: MainTextStyle.mediumTextStyle(
               fontSize: 14,
               color: Colors.white,
@@ -308,13 +358,15 @@ tate) {
     );
   }
 
-  Widget _buildAnimalGrid(List<String> displayAnimals, ChildrenState cubitState) {
-    if (cubitState.status == ChildrenStatus.loading && _cachedDisplayAnimals == null) {
+  Widget _buildAnimalGrid(List<String> displayAnimals, ChildrenState cubitState, AppLocalizations? loc) {
+    final hasData = displayAnimals.isNotEmpty;
+    
+    if (cubitState.status == ChildrenStatus.loading && !hasData) {
       return _buildShimmerGrid();
     }
 
-    if (cubitState.status == ChildrenStatus.error) {
-      return _buildErrorWidget();
+    if (cubitState.status == ChildrenStatus.error && cubitState.errorMessage != null && !hasData) {
+      return _buildErrorWidget(loc);
     }
 
     return GridView.builder(
@@ -336,21 +388,20 @@ tate) {
     );
   }
 
-
-  }
-
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context);
+    
     return BlocBuilder<ChildrenCubit, ChildrenState>(
-      builder: (context, cubitS        final forceRecompute = cubitState.status == ChildrenStatus.loaded && _cachedDisplayAnimals == null;
-        final displayAnimals = _getDisplayAnimals(cubitState, forceRecompute);
-        if (forceRecompute) {
-          _cachedDisplayAnimals = displayAnimals;
+      builder: (context, cubitState) {
+        final needsRecompute = cubitState.status == ChildrenStatus.loaded || 
+                             cubitState.status == ChildrenStatus.initial;
+        
+        if (needsRecompute && (_cachedDisplayAnimals == null || widget.animalCodes != null)) {
+          _cachedDisplayAnimals = _computeDisplayAnimals(cubitState);
         }
-Sta        final cubitStateForPanel = cubitState;
-        final displayAnimalsForPanel = displayAnimals;
 
-te);
+        final displayAnimals = _cachedDisplayAnimals ?? _computeDisplayAnimals(cubitState);
 
         return Scaffold(
           body: ScreenUtilInit(
@@ -358,124 +409,137 @@ te);
             minTextAdapt: true,
             splitScreenMode: true,
             builder: (context, child) {
-              return Container(
-                decoration: const BoxDecoration(
-                  gradient: RadialGradient(
-                    center: Alignment.topRight,
-                    radius: 1.2,
-                    colors: [
-                      Color(0xFF1A2C55),
-                      Color(0xFF051635),
-                      Color(0xFF020A1C),
-                    ],
-                    stops: [0.0, 0.6, 1.0],
-                  ),
-                ),
-                child: Stack(
-                  children: [
-                    Positioned(
-                      top: -80.h,
-                      left: -80.h,
-                      child: Container(
-                        width: 400.w,
-                        height: 400.h,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.purple.withValues(alpha: 0.12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.purple.withValues(alpha: 0.4),
-                              blurRadius: 120.r,
-                            ),
+              return AnimatedBuilder(
+                animation: _shakeAnimation,
+                builder: (context, child) {
+                  return Transform.translate(
+                    offset: Offset(
+                      _shakeAnimation.value * ((_shakeAnimation.value > 0) ? 1 : -1),
+                      0,
+                    ),
+                    child: Container(
+                      decoration: const BoxDecoration(
+                        gradient: RadialGradient(
+                          center: Alignment.topRight,
+                          radius: 1.2,
+                          colors: [
+                            Color(0xFF1A2C55),
+                            Color(0xFF051635),
+                            Color(0xFF020A1C),
                           ],
+                          stops: [0.0, 0.6, 1.0],
                         ),
                       ),
-                    ),
-                    Positioned(
-                      bottom: -80.h,
-                      right: -80.h,
-                      child: Container(
-                        width: 400.w,
-                        height: 400.h,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.blue.withValues(alpha: 0.12),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.blue.withValues(alpha: 0.4),
-                              blurRadius: 120.r,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 0.4.sh,
-                      right: 0.1.sw,
-                      child: Container(
-                        width: 200.w,
-                        height: 200.h,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: const Color(0xFFFFC107).withValues(alpha: 0.07),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFFFFC107).withValues(alpha: 0.3),
-                              blurRadius: 100.r,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SafeArea(
-                      child: Column(
+                      child: Stack(
                         children: [
-                          Align(
-                            alignment: Alignment.topRight,
-                            child: Padding(
-                              padding: EdgeInsets.all(16.w),
-                              child: IconButton(
-                                icon: Icon(
-                                  Icons.arrow_forward_rounded,
-                                  size: 32.sp,
-                                  color: Colors.white70,
+                          Positioned(
+                            top: -80.h,
+                            left: -80.h,
+                            child: Container(
+                              width: 400.w,
+                              height: 400.h,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.purple.withValues(alpha: 0.12),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.purple.withValues(alpha: 0.4),
+                                    blurRadius: 120.r,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: -80.h,
+                            right: -80.h,
+                            child: Container(
+                              width: 400.w,
+                              height: 400.h,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.blue.withValues(alpha: 0.12),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.blue.withValues(alpha: 0.4),
+                                    blurRadius: 120.r,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            top: 0.4.sh,
+                            right: 0.1.sw,
+                            child: Container(
+                              width: 200.w,
+                              height: 200.h,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: const Color(0xFFFFC107).withValues(alpha: 0.07),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFFFFC107).withValues(alpha: 0.3),
+                                    blurRadius: 100.r,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SafeArea(
+                            child: Column(
+                              children: [
+                                Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(16.w),
+                                    child: IconButton(
+                                      icon: Icon(
+                                        Icons.arrow_forward_rounded,
+                                        size: 32.sp,
+                                        color: Colors.white70,
+                                      ),
+                                      onPressed: () {
+                                        context.pop();
+                                      },
+                                    ),
+                                  ),
                                 ),
-                                onPressed: () {
-                                  context.pop();
-                                },
-                              ),
-                            ),
-                          ),
-                          Expanded(
-                            child: Center(
-                              child: ConstrainedBox(
-                                constraints: BoxConstraints(maxWidth: 3                                child: _buildGlassPanel(displayAnimalsForPanel, cubitStateForPanel),
-nel(),
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(bottom: 24.h),
-                            child: Text(
-                              'Layan+ | قصص تفاعلية',
-                              style: MainTextStyle.mediumTextStyle(
-                                fontSize: 12,
-                                color: Colors.blue[200]!.withValues(alpha: 0.8),
-                              ),
+                                Expanded(
+                                  child: Center(
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(maxWidth: 360.w),
+                                      child: _buildGlassPanel(displayAnimals, cubitState, loc),
+                                    ),
+                                  ),
+                                ),
+                                Padding(
+                                  padding: EdgeInsets.only(bottom: 24.h),
+                                  child: Text(
+          loc?.appTitle != null ? '${loc!.appTitle} | ${loc.stories}' : 'Layan+ | قصص تفاعلية',
+                                    style: MainTextStyle.mediumTextStyle(
+                                      fontSize: 12,
+                                      color: Colors.blue[200]!.withValues(alpha: 0.8),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ],
-                ),
+                  );
+                },
               );
             },
           ),
         );
       },
-    );  Widget _buildGlassPanel(List<String> displayAnimals, ChildrenState cubitState) {
-el() {
+    );
+  }
+
+  Widget _buildGlassPanel(List<String> displayAnimals, ChildrenState cubitState, AppLocalizations? loc) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(28.r),
       child: BackdropFilter(
@@ -508,7 +572,7 @@ el() {
                     Container(
                       width: 110.r,
                       height: 110.r,
-                      decoration  : BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: const Color(0xFFFFC107).withValues(alpha: 0.3),
                         boxShadow: [
@@ -535,7 +599,7 @@ el() {
                             ? Image.network(
                                 widget.childAvatar!,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, _, __) =>
+                                errorBuilder: (_, __, ___) =>
                                     Container(color: Colors.blue[900]),
                               )
                             : Container(
@@ -553,8 +617,8 @@ el() {
                 SizedBox(height: 24.h),
                 Text(
                   widget.childName != null
-                      ? 'أهلاً ${widget.childName}!'
-                      : 'أهلاً!',
+                      ? loc?.helloUser(widget.childName!) ?? 'أهلاً ${widget.childName}!'
+                      : loc?.helloWorld ?? 'أهلاً!',
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 26,
                     color: Colors.white,
@@ -562,7 +626,7 @@ el() {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  'أدخل رمز الحيوانات السري الخاص بك',
+                  loc?.pinEntry ?? 'أدخل رمز الحيوانات السري خاص بك',
                   style: MainTextStyle.regularTextStyle(
                     fontSize: 14,
                     color: Colors.grey[300]!,
@@ -570,52 +634,109 @@ el() {
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: 32.h),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(3, (index) {
-                    bool isFilled = index < currentPinLength;
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 12.w),
-                      child: Container(
-                        width: 56.w,
-                        height: 64.h,
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: isFilled
-                                ? const Color(0xFFFFC107)
-                                : Colors.white.withValues(alpha: 0.2),
-                            width: 2.r,
-                          ),
-                          borderRadius: BorderRadius.circular(20.r),
-                          color: isFilled
-                              ? Colors.black.withValues(alpha: 0.4)
-                              : Colors.black.withValues(alpha: 0.2),
-                        ),
-                        child: Center(
-                          child: AnimatedOpacity(
-                            opacity: isFilled ? 1.0 : 0.0,
-                            duration: const Duration(milliseconds: 200),
-                            child: Container(
-                              width: 16.r,
-                              height: 16.r,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: const Color(0xFFFFC107),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: const Color(0xFFFFC107)
-                                        .withValues(alpha: 0.6),
-                                    blurRadius: 10.r,
-                                    spreadRadius: 2.r,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+                _buildPinDots(),
+                SizedBox(height: 40.h),
+                if (_isVerifying)
+                  _buildLoadingIndicator(loc)
+                else
+                  _buildAnimalGrid(displayAnimals, cubitState, loc),
+                if (_showError)
+                  Padding(
+                    padding: EdgeInsets.only(top: 16.h),
+                    child: Text(
+                      'الرمز غير صحيح',
+                      style: MainTextStyle.regularTextStyle(
+                        fontSize: 14,
+                        color: Colors.red[300] ?? Colors.red,
                       ),
-                    );
-                  }),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPinDots() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(3, (index) {
+        bool isFilled = index < currentPinLength;
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12.w),
+          child: GestureDetector(
+            onLongPress: _onBackspace,
+            child: Container(
+              width: 56.w,
+              height: 64.h,
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: _showError
+                      ? Colors.red[400]!
+                      : isFilled
+                          ? const Color(0xFFFFC107)
+                          : Colors.white.withValues(alpha: 0.2),
+                  width: 2.r,
                 ),
-                SizedBox(height:                 _buildAnimalGrid(displayAnimals, cubitState),
-    ),
+                borderRadius: BorderRadius.circular(20.r),
+                color: isFilled
+                    ? Colors.black.withValues(alpha: 0.4)
+                    : Colors.black.withValues(alpha: 0.2),
+              ),
+              child: Center(
+                child: AnimatedOpacity(
+                  opacity: isFilled ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: Container(
+                    width: 16.r,
+                    height: 16.r,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: const Color(0xFFFFC107),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFFFFC107)
+                              .withValues(alpha: 0.6),
+                          blurRadius: 10.r,
+                          spreadRadius: 2.r,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget _buildLoadingIndicator(AppLocalizations? loc) {
+    return Column(
+      children: [
+        SizedBox(
+          width: 40.r,
+          height: 40.r,
+          child: CircularProgressIndicator(
+            strokeWidth: 3.r,
+            valueColor: AlwaysStoppedAnimation<Color>(
+              const Color(0xFFFFC107).withValues(alpha: 0.8),
+            ),
+          ),
+        ),
+        SizedBox(height: 16.h),
+        Text(
+          loc?.loading ?? 'جاري التحقق...',
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 14,
+            color: Colors.grey[300] ?? Colors.grey,
+          ),
+        ),
+        SizedBox(height: 100.h),
+      ],
+    );
+  }
+}

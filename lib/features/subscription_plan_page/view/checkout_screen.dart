@@ -72,9 +72,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
     } catch (e) {
       if (mounted) {
+        final loc = AppLocalizations.of(context);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Failed to pick image'),
+            content: Text(loc?.failedToPickImage ?? 'Failed to pick image'),
             backgroundColor: Colors.red,
           ),
         );

@@ -1,7 +1,4 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -10,8 +7,6 @@ import 'core/routing/router.dart';
 import 'core/lang/app_localizations.dart';
 import 'core/lang/language_cubit.dart';
 import 'core/utils/app_constants.dart';
-import 'core/network/connectivity_cubit.dart';
-import 'core/network/connectivity_state.dart';
 
 class LayanApp extends StatelessWidget {
   const LayanApp({super.key});
@@ -20,7 +15,6 @@ class LayanApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => ConnectivityCubit()),
         BlocProvider(create: (_) => LanguageCubit()),
       ],
       child: ScreenUtilInit(
@@ -30,91 +24,24 @@ class LayanApp extends StatelessWidget {
         useInheritedMediaQuery: true,
         rebuildFactor: (old, data) => true,
         builder: (context, child) {
-          return BlocListener<ConnectivityCubit, ConnectivityState>(
-            listener: (context, state) {
-              final loc = AppLocalizations.of(context);
-              if (state is ConnectivityDisconnected) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Row(
-                      children: [
-                        const Icon(Icons.wifi_off, color: Colors.white),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            loc?.noInternet ?? 'No internet connection',
-                            style: const TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ],
-                    ),
-                    backgroundColor: Colors.red.shade700,
-                    duration: const Duration(days: 1),
-                    behavior: SnackBarBehavior.floating,
-                    action: SnackBarAction(
-                      label: loc?.dismiss ?? 'DISMISS',
-                      textColor: Colors.white,
-                      onPressed: () {
-                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                      },
-                    ),
-                  ),
-                );
-              } else if (state is ConnectivityConnected) {
-                ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Row(
-                      children: [
-                        const Icon(Icons.wifi, color: Colors.white),
-                        const SizedBox(width: 12),
-                        Text(
-                          loc?.connectionRestored ?? 'Connection restored',
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                    backgroundColor: Colors.green.shade700,
-                    duration: const Duration(seconds: 2),
-                    behavior: SnackBarBehavior.floating,
-                  ),
-                );
-              }
-            },
-            child: GestureDetector(
-              onTap: () => FocusManager.instance.primaryFocus!.unfocus(),
-              child: AnnotatedRegion<SystemUiOverlayStyle>(
-                value: Platform.isIOS
-                    ? SystemUiOverlayStyle.light
-                    : SystemUiOverlayStyle(
-                        systemNavigationBarColor: Theme.of(
-                          context,
-                        ).colorScheme.onSurface,
-                        systemNavigationBarIconBrightness: Brightness.light,
-                        statusBarIconBrightness: Brightness.light,
-                        statusBarColor: Colors.transparent,
-                      ),
-                child: BlocBuilder<LanguageCubit, Locale>(
-                  builder: (context, locale) {
-                    return MaterialApp.router(
-                      locale: locale,
-                      localizationsDelegates: AppLocalizations.localizationsDelegates,
-                      supportedLocales: AppLocalizations.supportedLocales,
-                      localeListResolutionCallback: (locales, supportedLocales) {
-                        return locale;
-                      },
-                      debugShowCheckedModeBanner: false,
-                      theme: ThemeData(
-                        fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
-                        textTheme: _buildTextTheme(),
-                        scaffoldBackgroundColor: const Color(0xFF051129),
-                      ),
-                      routerConfig: router,
-                    );
-                  },
+          return BlocBuilder<LanguageCubit, Locale>(
+            builder: (context, locale) {
+              return MaterialApp.router(
+                locale: locale,
+                localizationsDelegates: AppLocalizations.localizationsDelegates,
+                supportedLocales: AppLocalizations.supportedLocales,
+                localeListResolutionCallback: (locales, supportedLocales) {
+                  return locale;
+                },
+                debugShowCheckedModeBanner: false,
+                theme: ThemeData(
+                  fontFamily: GoogleFonts.ibmPlexSansArabic().fontFamily,
+                  textTheme: _buildTextTheme(),
+                  scaffoldBackgroundColor: const Color(0xFF051129),
                 ),
-              ),
-            ),
+                routerConfig: router,
+              );
+            },
           );
         },
       ),
@@ -139,21 +66,90 @@ class LayanApp extends StatelessWidget {
 
   TextTheme _buildTextTheme() {
     return TextTheme(
-      displayLarge: TextStyle(fontSize: 32.sp, fontWeight: FontWeight.bold),
-      displayMedium: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.bold),
-      displaySmall: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold),
-      headlineLarge: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.w600),
-      headlineMedium: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.w600),
-      headlineSmall: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.w600),
-      titleLarge: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
-      titleMedium: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
-      titleSmall: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500),
-      bodyLarge: TextStyle(fontSize: 16.sp),
-      bodyMedium: TextStyle(fontSize: 14.sp),
-      bodySmall: TextStyle(fontSize: 12.sp),
-      labelLarge: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w500),
-      labelMedium: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.w500),
-      labelSmall: TextStyle(fontSize: 10.sp, fontWeight: FontWeight.w500),
+      displayLarge: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 57,
+        fontWeight: FontWeight.w400,
+        letterSpacing: -0.25,
+        color: Colors.white,
+      ),
+      displayMedium: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 45,
+        fontWeight: FontWeight.w400,
+        color: Colors.white,
+      ),
+      displaySmall: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 36,
+        fontWeight: FontWeight.w400,
+        color: Colors.white,
+      ),
+      headlineLarge: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 32,
+        fontWeight: FontWeight.w400,
+        color: Colors.white,
+      ),
+      headlineMedium: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 28,
+        fontWeight: FontWeight.w400,
+        color: Colors.white,
+      ),
+      headlineSmall: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 24,
+        fontWeight: FontWeight.w400,
+        color: Colors.white,
+      ),
+      titleLarge: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 22,
+        fontWeight: FontWeight.w500,
+        color: Colors.white,
+      ),
+      titleMedium: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.15,
+        color: Colors.white,
+      ),
+      titleSmall: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.1,
+        color: Colors.white,
+      ),
+      bodyLarge: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.5,
+        color: Colors.white,
+      ),
+      bodyMedium: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.25,
+        color: Colors.white,
+      ),
+      bodySmall: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.4,
+        color: Colors.white,
+      ),
+      labelLarge: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.1,
+        color: Colors.white,
+      ),
+      labelMedium: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.5,
+        color: Colors.white,
+      ),
+      labelSmall: GoogleFonts.ibmPlexSansArabic(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        letterSpacing: 0.5,
+        color: Colors.white,
+      ),
     );
   }
 }

@@ -345,5 +345,142 @@
   "account": "الحساب",
   "@account": {
     "description": "الحساب"
+  },
+  "failedToPickImage": "فشل في اختيار الصورة",
+  "@failedToPickImage": {
+    "description": "فشل في اختيار الصورة"
+  },
+  "passwordChangedSuccessfully": "تم تغيير كلمة المرور بنجاح",
+  "@passwordChangedSuccessfully": {
+    "description": "تم تغيير كلمة المرور بنجاح"
+  },
+  "invalidLoginData": "بيانات تسجيل الدخول غير صالحة",
+  "@invalidLoginData": {
+    "description": "بيانات تسجيل الدخول غير صالحة"
+  },
+  "invalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+  "@invalidCredentials": {
+    "description": "البريد الإلكتروني أو كلمة المرور غير صحيحة"
+  },
+  "unexpectedApiError": "حدث خطأ غير متوقع في الخدمة",
+  "@unexpectedApiError": {
+    "description": "حدث خطأ غير متوقع في الخدمة"
+  },
+  "invalidResponse": "استجابة غير صالحة",
+  "@invalidResponse": {
+    "description": "استجابة غير صالحة"
+  },
+  "checkEmailForVerification": "يرجى التحقق من بريدك الإلكتروني",
+  "@checkEmailForVerification": {
+    "description": "يرجى التحقق من بريدك الإلكتروني"
+  },
+  "changesSavedSuccessfully": "تم حفظ التغييرات بنجاح",
+  "@changesSavedSuccessfully": {
+    "description": "تم حفظ التغييرات بنجاح"
+  },
+  "generalNotifications": "التنبيهات العامة",
+  "@generalNotifications": {
+    "description": "التنبيهات العامة"
+  },
+  "newStories": "قصص جديدة",
+  "@newStories": {
+    "description": "قصص جديدة"
+  },
+  "childAchievements": "إنجازات الطفل",
+  "@childAchievements": {
+    "description": "إنجازات الطفل"
+  },
+  "appUpdatesNotification": "تحديثات التطبيق",
+  "@appUpdatesNotification": {
+    "description": "تحديثات التطبيق"
+  },
+  "familyPlay": "لعب عائلي",
+  "@familyPlay": {
+    "description": "لعب عائلي"
+  },
+  "whoWillWinPoints": "من سيجمع نقاطاً أكثر؟",
+  "@whoWillWinPoints": {
+    "description": "من سيجمع نقاطاً أكثر؟"
+  },
+  "soloPlay": "لعب فردي",
+  "@soloPlay": {
+    "description": "لعب فردي"
+  },
+  "challengeYourselfPoints": "تحدَّ نفسك واجمع النقاط",
+  "@challengeYourselfPoints": {
+    "description": "تحدَّ نفسك واجمع النقاط"
+  },
+  "premiumPackAnnual": "الباقة المميزة (سنوي)",
+  "@premiumPackAnnual": {
+    "description": "الباقة المميزة (سنوي)"
+  },
+  "annualSubscriptionLabel": "اشتراك سنوي",
+  "@annualSubscriptionLabel": {
+    "description": "اشتراك سنوي"
+  },
+  "prophetCompetition": "مسابقة الأنبياء",
+  "@prophetCompetition": {
+    "description": "مسابقة الأنبياء"
+  },
+  "wordMatch": "وصل الكلمة",
+  "@wordMatch": {
+    "description": "وصل الكلمة"
+  },
+  "historyMemory": "ذاكرة التاريخ",
+  "@historyMemory": {
+    "description": "ذاكرة التاريخ"
+  },
+  "wheelOfLuckGame": "عجلة الحظ",
+  "@wheelOfLuckGame": {
+    "description": "عجلة الحظ"
+  },
+  "marchReadingReport": "تقرير قراءة شهر مارس",
+  "@marchReadingReport": {
+    "description": "تقرير قراءة شهر مارس"
+  },
+  "zaidProgress": "تقدم زيد في القصص",
+  "@zaidProgress": {
+    "description": "تقدم زيد في القصص"
+  },
+  "correctQuestionsResult": "الأسئلة الصحيحة",
+  "@correctQuestionsResult": {
+    "description": "الأسئلة الصحيحة"
+  },
+  "questionsCount": "{count} أسئلة",
+  "@questionsCount": {
+    "description": "عدد الأسئلة",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questions": "أسئلة",
+  "@questions": {
+    "description": "أسئلة"
+  },
+  "options": "خيارات",
+  "@options": {
+    "description": "خيارات"
+  },
+  "matching": "توصيل",
+  "@matching": {
+    "description": "توصيل"
+  },
+  "cards": "بطاقات",
+  "@cards": {
+    "description": "بطاقات"
+  },
+  "luck": "حظ",
+  "@luck": {
+    "description": "حظ"
+  },
+  "threeQuestions": "3 أسئلة",
+  "@threeQuestions": {
+    "description": "3 أسئلة"
+  },
+  "fourQuestions": "4 أسئلة",
+  "@fourQuestions": {
+    "description": "4 أسئلة"
   }
 }

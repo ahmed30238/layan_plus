@@ -151,9 +151,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
           _currentPasswordController.clear();
           _newPasswordController.clear();
           _confirmPasswordController.clear();
+          final loc = AppLocalizations.of(context);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(message ?? 'تم تغيير كلمة المرور بنجاح'),
+              content: Text(message ?? loc?.passwordChangedSuccessfully ?? 'Password changed successfully'),
               backgroundColor: const Color(0xFF10B981),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
@@ -164,9 +165,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
         if (state is ChangePasswordErrorState) {
           final error =
               context.read<DashBoardSettingsCubit>().changePasswordError;
+          final loc = AppLocalizations.of(context);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(error ?? 'حدث خطأ'),
+              content: Text(error ?? loc?.errorOccurred ?? 'An error occurred'),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(

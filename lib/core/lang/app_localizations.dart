@@ -1238,7 +1238,7 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTab;
 
-  /// New stories notification title
+  /// New stories notification
   ///
   /// In en, this message translates to:
   /// **'New Stories'**
@@ -1250,7 +1250,7 @@ abstract class AppLocalizations {
   /// **'Alert when new stories are added to the library.'**
   String get newStoriesSubtitle;
 
-  /// Child achievements notification title
+  /// Child achievements notification
   ///
   /// In en, this message translates to:
   /// **'Child Achievements'**
@@ -1394,19 +1394,19 @@ abstract class AppLocalizations {
   /// **'Your adventure'**
   String get yourAdventure;
 
-  /// Prophet competition title
+  /// Prophet competition game
   ///
   /// In en, this message translates to:
   /// **'Prophet Competition'**
   String get prophetCompetition;
 
-  /// Word match title
+  /// Word match game
   ///
   /// In en, this message translates to:
   /// **'Word Match'**
   String get wordMatch;
 
-  /// History memory title
+  /// History memory game
   ///
   /// In en, this message translates to:
   /// **'History Memory'**
@@ -1879,6 +1879,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account'**
   String get account;
+
+  /// Failed to pick image message
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to pick image'**
+  String get failedToPickImage;
+
+  /// Password changed success message
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed successfully'**
+  String get passwordChangedSuccessfully;
+
+  /// Invalid login data message
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid login data'**
+  String get invalidLoginData;
+
+  /// Invalid credentials message
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid email or password'**
+  String get invalidCredentials;
+
+  /// Unexpected API error message
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected API error occurred'**
+  String get unexpectedApiError;
+
+  /// Invalid response message
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid response'**
+  String get invalidResponse;
+
+  /// Check email for verification message
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email for verification'**
+  String get checkEmailForVerification;
+
+  /// Changes saved message
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved successfully'**
+  String get changesSavedSuccessfully;
+
+  /// General notifications title
+  ///
+  /// In en, this message translates to:
+  /// **'General Notifications'**
+  String get generalNotifications;
+
+  /// App updates notification
+  ///
+  /// In en, this message translates to:
+  /// **'App Updates'**
+  String get appUpdatesNotification;
+
+  /// Family play mode
+  ///
+  /// In en, this message translates to:
+  /// **'Family Play'**
+  String get familyPlay;
+
+  /// Family play subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Who will win more points?'**
+  String get whoWillWinPoints;
+
+  /// Solo play mode
+  ///
+  /// In en, this message translates to:
+  /// **'Solo Play'**
+  String get soloPlay;
+
+  /// Solo play subtitle
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge yourself and earn points'**
+  String get challengeYourselfPoints;
+
+  /// Premium pack annual title
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Pack (Annual)'**
+  String get premiumPackAnnual;
+
+  /// Annual subscription label
+  ///
+  /// In en, this message translates to:
+  /// **'Annual subscription'**
+  String get annualSubscriptionLabel;
+
+  /// Wheel of luck game
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel of Luck'**
+  String get wheelOfLuckGame;
+
+  /// March reading report title
+  ///
+  /// In en, this message translates to:
+  /// **'March Reading Report'**
+  String get marchReadingReport;
+
+  /// Zaid's progress title
+  ///
+  /// In en, this message translates to:
+  /// **'Zaid\'s Progress'**
+  String get zaidProgress;
+
+  /// Correct questions result
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Questions'**
+  String get correctQuestionsResult;
+
+  /// Questions count
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String questionsCount(int count);
+
+  /// Questions suffix
+  ///
+  /// In en, this message translates to:
+  /// **'questions'**
+  String get questions;
+
+  /// Options type
+  ///
+  /// In en, this message translates to:
+  /// **'options'**
+  String get options;
+
+  /// Matching type
+  ///
+  /// In en, this message translates to:
+  /// **'matching'**
+  String get matching;
+
+  /// Cards type
+  ///
+  /// In en, this message translates to:
+  /// **'cards'**
+  String get cards;
+
+  /// Luck type
+  ///
+  /// In en, this message translates to:
+  /// **'luck'**
+  String get luck;
+
+  /// 3 questions text
+  ///
+  /// In en, this message translates to:
+  /// **'3 questions'**
+  String get threeQuestions;
+
+  /// 4 questions text
+  ///
+  /// In en, this message translates to:
+  /// **'4 questions'**
+  String get fourQuestions;
 }
 
 class _AppLocalizationsDelegate

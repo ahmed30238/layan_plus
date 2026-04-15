@@ -10,6 +10,7 @@ import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 import 'package:layan_plus/features/profile/view_model/child_dashboard_cubit.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -46,6 +47,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildContent(BuildContext context, ChildDashboardState state) {
+    final loc = AppLocalizations.of(context);
     String userName = UserData().userName ?? 'المستخدم';
     String? userAvatar = UserData().userAvatar;
     int? points;
@@ -89,7 +91,7 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'حدث خطأ',
+                  loc?.errorOccurred ?? 'Error',
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 18,
                     color: Colors.white,
@@ -109,7 +111,7 @@ class ProfileScreen extends StatelessWidget {
                   onPressed: () {
                     context.read<ChildDashboardCubit>().retry();
                   },
-                  child: Text('إعادة المحاولة'),
+                  child: Text(loc?.retry ?? 'Retry'),
                 ),
               ],
             ),

@@ -919,4 +919,90 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get account => 'الحساب';
+
+  @override
+  String get failedToPickImage => 'فشل في اختيار الصورة';
+
+  @override
+  String get passwordChangedSuccessfully => 'تم تغيير كلمة المرور بنجاح';
+
+  @override
+  String get invalidLoginData => 'بيانات تسجيل الدخول غير صالحة';
+
+  @override
+  String get invalidCredentials => 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String get unexpectedApiError => 'حدث خطأ غير متوقع في الخدمة';
+
+  @override
+  String get invalidResponse => 'استجابة غير صالحة';
+
+  @override
+  String get checkEmailForVerification => 'يرجى التحقق من بريدك الإلكتروني';
+
+  @override
+  String get changesSavedSuccessfully => 'تم حفظ التغييرات بنجاح';
+
+  @override
+  String get generalNotifications => 'التنبيهات العامة';
+
+  @override
+  String get appUpdatesNotification => 'تحديثات التطبيق';
+
+  @override
+  String get familyPlay => 'لعب عائلي';
+
+  @override
+  String get whoWillWinPoints => 'من سيجمع نقاطاً أكثر؟';
+
+  @override
+  String get soloPlay => 'لعب فردي';
+
+  @override
+  String get challengeYourselfPoints => 'تحدَّ نفسك واجمع النقاط';
+
+  @override
+  String get premiumPackAnnual => 'الباقة المميزة (سنوي)';
+
+  @override
+  String get annualSubscriptionLabel => 'اشتراك سنوي';
+
+  @override
+  String get wheelOfLuckGame => 'عجلة الحظ';
+
+  @override
+  String get marchReadingReport => 'تقرير قراءة شهر مارس';
+
+  @override
+  String get zaidProgress => 'تقدم زيد في القصص';
+
+  @override
+  String get correctQuestionsResult => 'الأسئلة الصحيحة';
+
+  @override
+  String questionsCount(int count) {
+    return '$count أسئلة';
+  }
+
+  @override
+  String get questions => 'أسئلة';
+
+  @override
+  String get options => 'خيارات';
+
+  @override
+  String get matching => 'توصيل';
+
+  @override
+  String get cards => 'بطاقات';
+
+  @override
+  String get luck => 'حظ';
+
+  @override
+  String get threeQuestions => '3 أسئلة';
+
+  @override
+  String get fourQuestions => '4 أسئلة';
 }

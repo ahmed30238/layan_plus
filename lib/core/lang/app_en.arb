@@ -1255,5 +1255,142 @@
   "account": "Account",
   "@account": {
     "description": "Account"
+  },
+  "failedToPickImage": "Failed to pick image",
+  "@failedToPickImage": {
+    "description": "Failed to pick image message"
+  },
+  "passwordChangedSuccessfully": "Password changed successfully",
+  "@passwordChangedSuccessfully": {
+    "description": "Password changed success message"
+  },
+  "invalidLoginData": "Invalid login data",
+  "@invalidLoginData": {
+    "description": "Invalid login data message"
+  },
+  "invalidCredentials": "Invalid email or password",
+  "@invalidCredentials": {
+    "description": "Invalid credentials message"
+  },
+  "unexpectedApiError": "An unexpected API error occurred",
+  "@unexpectedApiError": {
+    "description": "Unexpected API error message"
+  },
+  "invalidResponse": "Invalid response",
+  "@invalidResponse": {
+    "description": "Invalid response message"
+  },
+  "checkEmailForVerification": "Please check your email for verification",
+  "@checkEmailForVerification": {
+    "description": "Check email for verification message"
+  },
+  "changesSavedSuccessfully": "Changes saved successfully",
+  "@changesSavedSuccessfully": {
+    "description": "Changes saved message"
+  },
+  "generalNotifications": "General Notifications",
+  "@generalNotifications": {
+    "description": "General notifications title"
+  },
+  "newStories": "New Stories",
+  "@newStories": {
+    "description": "New stories notification"
+  },
+  "childAchievements": "Child Achievements",
+  "@childAchievements": {
+    "description": "Child achievements notification"
+  },
+  "appUpdatesNotification": "App Updates",
+  "@appUpdatesNotification": {
+    "description": "App updates notification"
+  },
+  "familyPlay": "Family Play",
+  "@familyPlay": {
+    "description": "Family play mode"
+  },
+  "whoWillWinPoints": "Who will win more points?",
+  "@whoWillWinPoints": {
+    "description": "Family play subtitle"
+  },
+  "soloPlay": "Solo Play",
+  "@soloPlay": {
+    "description": "Solo play mode"
+  },
+  "challengeYourselfPoints": "Challenge yourself and earn points",
+  "@challengeYourselfPoints": {
+    "description": "Solo play subtitle"
+  },
+  "premiumPackAnnual": "Premium Pack (Annual)",
+  "@premiumPackAnnual": {
+    "description": "Premium pack annual title"
+  },
+  "annualSubscriptionLabel": "Annual subscription",
+  "@annualSubscriptionLabel": {
+    "description": "Annual subscription label"
+  },
+  "prophetCompetition": "Prophet Competition",
+  "@prophetCompetition": {
+    "description": "Prophet competition game"
+  },
+  "wordMatch": "Word Match",
+  "@wordMatch": {
+    "description": "Word match game"
+  },
+  "historyMemory": "History Memory",
+  "@historyMemory": {
+    "description": "History memory game"
+  },
+  "wheelOfLuckGame": "Wheel of Luck",
+  "@wheelOfLuckGame": {
+    "description": "Wheel of luck game"
+  },
+  "marchReadingReport": "March Reading Report",
+  "@marchReadingReport": {
+    "description": "March reading report title"
+  },
+  "zaidProgress": "Zaid's Progress",
+  "@zaidProgress": {
+    "description": "Zaid's progress title"
+  },
+  "correctQuestionsResult": "Correct Questions",
+  "@correctQuestionsResult": {
+    "description": "Correct questions result"
+  },
+  "questionsCount": "{count} questions",
+  "@questionsCount": {
+    "description": "Questions count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questions": "questions",
+  "@questions": {
+    "description": "Questions suffix"
+  },
+  "options": "options",
+  "@options": {
+    "description": "Options type"
+  },
+  "matching": "matching",
+  "@matching": {
+    "description": "Matching type"
+  },
+  "cards": "cards",
+  "@cards": {
+    "description": "Cards type"
+  },
+  "luck": "luck",
+  "@luck": {
+    "description": "Luck type"
+  },
+  "threeQuestions": "3 questions",
+  "@threeQuestions": {
+    "description": "3 questions text"
+  },
+  "fourQuestions": "4 questions",
+  "@fourQuestions": {
+    "description": "4 questions text"
   }
 }

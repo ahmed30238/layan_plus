@@ -923,4 +923,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get account => 'Account';
+
+  @override
+  String get failedToPickImage => 'Failed to pick image';
+
+  @override
+  String get passwordChangedSuccessfully => 'Password changed successfully';
+
+  @override
+  String get invalidLoginData => 'Invalid login data';
+
+  @override
+  String get invalidCredentials => 'Invalid email or password';
+
+  @override
+  String get unexpectedApiError => 'An unexpected API error occurred';
+
+  @override
+  String get invalidResponse => 'Invalid response';
+
+  @override
+  String get checkEmailForVerification =>
+      'Please check your email for verification';
+
+  @override
+  String get changesSavedSuccessfully => 'Changes saved successfully';
+
+  @override
+  String get generalNotifications => 'General Notifications';
+
+  @override
+  String get appUpdatesNotification => 'App Updates';
+
+  @override
+  String get familyPlay => 'Family Play';
+
+  @override
+  String get whoWillWinPoints => 'Who will win more points?';
+
+  @override
+  String get soloPlay => 'Solo Play';
+
+  @override
+  String get challengeYourselfPoints => 'Challenge yourself and earn points';
+
+  @override
+  String get premiumPackAnnual => 'Premium Pack (Annual)';
+
+  @override
+  String get annualSubscriptionLabel => 'Annual subscription';
+
+  @override
+  String get wheelOfLuckGame => 'Wheel of Luck';
+
+  @override
+  String get marchReadingReport => 'March Reading Report';
+
+  @override
+  String get zaidProgress => 'Zaid\'s Progress';
+
+  @override
+  String get correctQuestionsResult => 'Correct Questions';
+
+  @override
+  String questionsCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String get questions => 'questions';
+
+  @override
+  String get options => 'options';
+
+  @override
+  String get matching => 'matching';
+
+  @override
+  String get cards => 'cards';
+
+  @override
+  String get luck => 'luck';
+
+  @override
+  String get threeQuestions => '3 questions';
+
+  @override
+  String get fourQuestions => '4 questions';
 }
