@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../view_model/navigation_cubit.dart';
-import '../parent_dashboard_view.dart';
+ import '../../view_model/navigation_cubit.dart';
+ import '../parent_dashboard_view.dart';
+ import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class DashBoardBottomNavBar extends StatelessWidget {
   const DashBoardBottomNavBar({super.key});
@@ -31,35 +32,36 @@ class DashBoardBottomNavBar extends StatelessWidget {
                     color: Colors.white.withValues(alpha: 0.1),
                   ),
                 ),
-                child: BlocBuilder<DashBoardBottomNavCubit, int>(
-                  builder: (context, currentIndex) {
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        DashBoardNavItem(
-                          icon: Icons.dashboard_rounded,
-                          label: 'الرئيسية',
-                          index: 0,
-                          isActive: currentIndex == 0,
-                        ),
-                        DashBoardNavItem(
-                          icon: Icons.emoji_events_rounded,
-                          label: 'الجوائز',
-                          index: 1,
-                          isActive: currentIndex == 1,
-                        ),
-                        DashBoardNavItem(
-                          icon: Icons.bar_chart_rounded,
-                          label: 'التقارير',
-                          index: 2,
-                          isActive: currentIndex == 2,
-                        ),
-                        DashBoardNavItem(
-                          icon: Icons.settings_rounded,
-                          label: 'الإعدادات',
-                          index: 3,
-                          isActive: currentIndex == 3,
-                        ),
+                 child: BlocBuilder<DashBoardBottomNavCubit, int>(
+                   builder: (context, currentIndex) {
+                     final loc = AppLocalizations.of(context)!;
+                     return Row(
+                       mainAxisAlignment: MainAxisAlignment.spaceAround,
+                       children: [
+                         DashBoardNavItem(
+                           icon: Icons.dashboard_rounded,
+                           label: loc.homeTab,
+                           index: 0,
+                           isActive: currentIndex == 0,
+                         ),
+                         DashBoardNavItem(
+                           icon: Icons.emoji_events_rounded,
+                           label: loc.awardsTab,
+                           index: 1,
+                           isActive: currentIndex == 1,
+                         ),
+                         DashBoardNavItem(
+                           icon: Icons.bar_chart_rounded,
+                           label: loc.reportsTab,
+                           index: 2,
+                           isActive: currentIndex == 2,
+                         ),
+                         DashBoardNavItem(
+                           icon: Icons.settings_rounded,
+                           label: loc.settingsTab,
+                           index: 3,
+                           isActive: currentIndex == 3,
+                         ),
                       ],
                     );
                   },

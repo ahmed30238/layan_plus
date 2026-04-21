@@ -12,6 +12,7 @@ import 'package:layan_plus/features/adventures_screen/view_model/adventures_cubi
 import 'package:layan_plus/features/adventures_screen/view_model/adventures_state.dart';
 import '../../../core/services/user_data.dart';
 import '../../../core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class AdventureSelectionScreen extends StatefulWidget {
   const AdventureSelectionScreen({super.key});
@@ -133,10 +134,22 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
 
                       return SliverPadding(
                         padding: EdgeInsets.fromLTRB(
-                          ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                          ResponsiveHelper.getResponsiveValue(
+                            context,
+                            mobile: 24,
+                            tablet: 48,
+                          ).w,
                           0,
-                          ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
-                          ResponsiveHelper.getResponsiveValue(context, mobile: 120, tablet: 160).h,
+                          ResponsiveHelper.getResponsiveValue(
+                            context,
+                            mobile: 24,
+                            tablet: 48,
+                          ).w,
+                          ResponsiveHelper.getResponsiveValue(
+                            context,
+                            mobile: 120,
+                            tablet: 160,
+                          ).h,
                         ),
                         sliver: SliverList(
                           delegate: SliverChildBuilderDelegate(
@@ -186,14 +199,13 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
               children: [
                 // Background image
                 Positioned.fill(
-                  child: adventure.imageUrl != null
-                      ? Image.network(
-                          adventure.imageUrl!,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) =>
-                              Container(color: const Color(0xFF1E293B)),
-                        )
-                      : Container(color: const Color(0xFF1E293B)),
+                  child: SafeNetworkImage(
+                    url: adventure.imageUrl,
+                    fit: BoxFit.cover,
+                    customPlaceholder: Container(
+                      color: const Color(0xFF1E293B),
+                    ),
+                  ),
                 ),
 
                 // Gradient overlay
@@ -214,12 +226,30 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
 
                 // Content card at bottom
                 Positioned(
-                  bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).h,
-                  left: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).w,
-                  right: ResponsiveHelper.getResponsiveValue(context, mobile: 12, tablet: 16).w,
+                  bottom: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 12,
+                    tablet: 16,
+                  ).h,
+                  left: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 12,
+                    tablet: 16,
+                  ).w,
+                  right: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 12,
+                    tablet: 16,
+                  ).w,
                   child: _buildGlassCardOverlay(
                     child: Padding(
-                      padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24).w),
+                      padding: EdgeInsets.all(
+                        ResponsiveHelper.getResponsiveValue(
+                          context,
+                          mobile: 16,
+                          tablet: 24,
+                        ).w,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -379,8 +409,16 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
             ),
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
-                vertical: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 24).h,
+                horizontal: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 24,
+                  tablet: 48,
+                ).w,
+                vertical: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 16,
+                  tablet: 24,
+                ).h,
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -414,8 +452,8 @@ class _AdventureSelectionScreenState extends State<AdventureSelectionScreen>
                                 color: Colors.white.withValues(alpha: 0.1),
                                 width: 2,
                               ),
-                              image: DecorationImage(
-                                image: NetworkImage('${UserData().userAvatar}'),
+                              image: getSafeDecorationImage(
+                                UserData().userAvatar,
                                 fit: BoxFit.cover,
                               ),
                             ),

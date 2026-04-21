@@ -141,9 +141,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocListener<DashBoardSettingsCubit, DashBoardSettingsState>(
+   @override
+   Widget build(BuildContext context) {
+     final loc = AppLocalizations.of(context)!;
+     return BlocListener<DashBoardSettingsCubit, DashBoardSettingsState>(
       listener: (context, state) {
         if (state is ChangePasswordSuccessState) {
           final message =
@@ -210,47 +211,47 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                             ),
                           ],
                         ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              'تغيير كلمة المرور',
-                              style: MainTextStyle.boldTextStyle(
-                                fontSize: 24,
-                                color: Colors.white,
-                              ),
-                            ),
-                            SizedBox(height: 8.h),
-                            Text(
-                              'قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.',
-                              style: MainTextStyle.regularTextStyle(
-                                fontSize: 14,
-                                color: const Color(0xFFD1D5DB),
-                                height: 1.5,
-                              ),
-                              textAlign: TextAlign.right,
-                            ),
+                         child: Column(
+                           crossAxisAlignment: CrossAxisAlignment.end,
+                           children: [
+                             Text(
+                               loc.changePasswordTitle,
+                               style: MainTextStyle.boldTextStyle(
+                                 fontSize: 24,
+                                 color: Colors.white,
+                               ),
+                             ),
+                             SizedBox(height: 8.h),
+                             Text(
+                               loc.changePasswordDescription,
+                               style: MainTextStyle.regularTextStyle(
+                                 fontSize: 14,
+                                 color: const Color(0xFFD1D5DB),
+                                 height: 1.5,
+                               ),
+                               textAlign: TextAlign.right,
+                             ),
                             SizedBox(height: 32.h),
-                            _buildGlassInput(
-                              controller: _currentPasswordController,
-                              label: 'كلمة المرور الحالية',
-                              placeholder: '••••••••',
-                              icon: Icons.lock,
-                            ),
+                             _buildGlassInput(
+                               controller: _currentPasswordController,
+                               label: loc.currentPasswordLabel,
+                               placeholder: '••••••••',
+                               icon: Icons.lock,
+                             ),
                             SizedBox(height: 24.h),
-                            _buildGlassInput(
-                              controller: _newPasswordController,
-                              label: 'كلمة المرور الجديدة',
-                              placeholder: '••••••••',
-                              icon: Icons.vpn_key,
-                            ),
+                             _buildGlassInput(
+                               controller: _newPasswordController,
+                               label: loc.newPasswordLabel,
+                               placeholder: '••••••••',
+                               icon: Icons.vpn_key,
+                             ),
                             SizedBox(height: 24.h),
-                            _buildGlassInput(
-                              controller: _confirmPasswordController,
-                              label: 'تأكيد كلمة المرور',
-                              placeholder: '••••••••',
-                              icon: Icons.check_circle_outline,
-                            ),
+                             _buildGlassInput(
+                               controller: _confirmPasswordController,
+                               label: loc.confirmPasswordLabel,
+                               placeholder: '••••••••',
+                               icon: Icons.check_circle_outline,
+                             ),
                             SizedBox(height: 48.h),
                             Align(
                               alignment: Alignment.centerLeft,
@@ -280,13 +281,13 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                                       : Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Text(
-                                        'تحديث كلمة المرور',
-                                        style: MainTextStyle.boldTextStyle(
-                                          fontSize: 16,
-                                          color: const Color(0xFF0B1638),
-                                        ),
-                                      ),
+                                       Text(
+                                         loc.updatePasswordButton,
+                                         style: MainTextStyle.boldTextStyle(
+                                           fontSize: 16,
+                                           color: const Color(0xFF0B1638),
+                                         ),
+                                       ),
                                       SizedBox(width: 8.w),
                                       Icon(Icons.arrow_back,
                                           size: 16.sp,

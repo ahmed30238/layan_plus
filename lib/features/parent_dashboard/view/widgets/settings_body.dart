@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/settings_tabbar.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
@@ -87,8 +88,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                       padding: EdgeInsets.symmetric(horizontal: 20.w),
                       child: Column(
                         children: [
-                          BlocBuilder<DashBoardSettingsCubit,
-                              DashBoardSettingsState>(
+                          BlocBuilder<
+                            DashBoardSettingsCubit,
+                            DashBoardSettingsState
+                          >(
                             builder: (context, state) =>
                                 _buildUserCard(context),
                           ),
@@ -100,7 +103,7 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           BlocBuilder(
                             bloc: cubit,
                             builder: (context, state) =>
-                            cubit.dashBoardCurrentPage,
+                                cubit.dashBoardCurrentPage,
                           ),
                           SizedBox(height: 32.h),
                         ],
@@ -173,9 +176,10 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     final profile = cubit.getProfileModel;
     final subscription = cubit.getSubscriptionStatusModel;
 
-    final fullName = [profile?.firstName, profile?.lastName]
-        .where((e) => e != null && e.isNotEmpty)
-        .join(' ');
+    final fullName = [
+      profile?.firstName,
+      profile?.lastName,
+    ].where((e) => e != null && e.isNotEmpty).join(' ');
 
     final planLabel = subscription?.isSubscribed == true
         ? 'مشترك'
@@ -216,20 +220,14 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFFFC107)
-                                  .withValues(alpha: 0.5),
+                              color: const Color(
+                                0xFFFFC107,
+                              ).withValues(alpha: 0.5),
                               width: 2.w,
                             ),
-                            image: profile?.avatar != null
-                                ? DecorationImage(
-                              image:
-                              NetworkImage(profile!.avatar as String),
-                              fit: BoxFit.cover,
-                            )
-                                : const DecorationImage(
-                              image: NetworkImage(
-                                'https://lh3.googleusercontent.com/aida-public/AB6AXuC4wvWrgq_KBMpdeCa_YZYB4P1FyCI2AoswT3MPwtVKJgZMIS-FhoJt5Zw1lz9NY1mMGkeQN45dvamnJSRe0IAvfrJoQ5aIxmC_1Snw6nX3s9DAquyRryhIeR44uT7Q1Pa0aNKd2tkhFxNjgp_M6Cs6DTfwW1gdZYGS7q66QEOiHA4xoHv9qv0_aNrzJtUg0d6SBhwMvOrQ4Zv4Qr7nWqBBaK_3rUdkzl-IS_HtIbwGYFfyNYRGpWByf37v1HZ2nMFORh2Bgg0_NTA',
-                              ),
+                            image: getSafeDecorationImage(
+                              profile?.avatar ??
+                                  'https://lh3.googleusercontent.com/aida-public/AB6AXuC4wvWrgq_KBMpdeCa_YZYB4P1FyCI2AoswT3MPwtVKJgZMIS-FhoJt5Zw1lz9NY1mMGkeQN45dvamnJSRe0IAvfrJoQ5aIxmC_1Snw6nX3s9DAquyRryhIeR44uT7Q1Pa0aNKd2tkhFxNjgp_M6Cs6DTfwW1gdZYGS7q66QEOiHA4xoHv9qv0_aNrzJtUg0d6SBhwMvOrQ4Zv4Qr7nWqBBaK_3rUdkzl-IS_HtIbwGYFfyNYRGpWByf37v1HZ2nMFORh2Bgg0_NTA',
                               fit: BoxFit.cover,
                             ),
                           ),

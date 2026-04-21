@@ -13,6 +13,7 @@ import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class CheckoutScreen extends StatefulWidget {
   final int planId;
@@ -48,7 +49,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> _loadPlanData() async {
-    await context.read<SubscriptionCubit>().getSubscriptionPlanRetrieve(planId: widget.planId);
+    await context.read<SubscriptionCubit>().getSubscriptionPlanRetrieve(
+      planId: widget.planId,
+    );
     final cubit = context.read<SubscriptionCubit>();
     if (cubit.subscriptionPlanRetrieveModel != null) {
       setState(() {
@@ -100,11 +103,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   String get _displayName => _planData?.name?.ar ?? widget.planName;
-  String get _displayPrice => widget.isAnnual 
-      ? (_planData?.priceYearly ?? widget.price) 
+  String get _displayPrice => widget.isAnnual
+      ? (_planData?.priceYearly ?? widget.price)
       : (_planData?.priceMonthly ?? widget.price);
-  String get _displayCurrency => _planData?.currencySymbol?.ar ?? widget.currency;
-  List<String> get _displayFeatures => (_planData?.featuresJson ?? []).map((e) => e.ar ?? '').toList();
+  String get _displayCurrency =>
+      _planData?.currencySymbol?.ar ?? widget.currency;
+  List<String> get _displayFeatures =>
+      (_planData?.featuresJson ?? []).map((e) => e.ar ?? '').toList();
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +128,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               Expanded(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).w),
+                  padding: EdgeInsets.all(
+                    ResponsiveHelper.getResponsiveValue(
+                      context,
+                      mobile: 24,
+                      tablet: 32,
+                    ).w,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -178,7 +189,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 color: Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(20.r),
               ),
-              child: Icon(Icons.arrow_forward, color: Colors.white, size: 20.sp),
+              child: Icon(
+                Icons.arrow_forward,
+                color: Colors.white,
+                size: 20.sp,
+              ),
             ),
           ),
           SizedBox(width: 16.w),
@@ -200,9 +215,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.1),
-        ),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         children: [
@@ -255,10 +268,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.orderSummary,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 16,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 16, color: Colors.white),
         ),
         SizedBox(height: 16.h),
         Container(
@@ -266,15 +276,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.1),
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: Column(
             children: [
               _buildSummaryRow(loc.planName, _displayName),
               SizedBox(height: 12.h),
-              _buildSummaryRow(loc.period, widget.isAnnual ? loc.annual : loc.monthly),
+              _buildSummaryRow(
+                loc.period,
+                widget.isAnnual ? loc.annual : loc.monthly,
+              ),
               SizedBox(height: 12.h),
               _buildSummaryRow(
                 loc.price,
@@ -294,28 +305,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             ),
           ),
           SizedBox(height: 8.h),
-          ..._displayFeatures.map((feature) => Padding(
-            padding: EdgeInsets.only(bottom: 8.h),
-            child: Row(
-              children: [
-                Icon(
-                  Icons.check_circle,
-                  color: const Color(0xFFFFC107),
-                  size: 16.sp,
-                ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Text(
-                    feature,
-                    style: MainTextStyle.regularTextStyle(
-                      fontSize: 13,
-                      color: Colors.white.withValues(alpha: 0.8),
+          ..._displayFeatures.map(
+            (feature) => Padding(
+              padding: EdgeInsets.only(bottom: 8.h),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.check_circle,
+                    color: const Color(0xFFFFC107),
+                    size: 16.sp,
+                  ),
+                  SizedBox(width: 8.w),
+                  Expanded(
+                    child: Text(
+                      feature,
+                      style: MainTextStyle.regularTextStyle(
+                        fontSize: 13,
+                        color: Colors.white.withValues(alpha: 0.8),
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          )),
+          ),
         ],
       ],
     );
@@ -349,10 +362,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.bankTransferDetails,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 16,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 16, color: Colors.white),
         ),
         SizedBox(height: 16.h),
         Container(
@@ -360,15 +370,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.1),
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: Column(
             children: [
               _buildDetailRow(loc.accountName, 'Celestial Academy', loc: loc),
               SizedBox(height: 16.h),
-              _buildDetailRow(loc.iban, 'SA 43 0000 1234 5678 9012', showCopy: true, loc: loc),
+              _buildDetailRow(
+                loc.iban,
+                'SA 43 0000 1234 5678 9012',
+                showCopy: true,
+                loc: loc,
+              ),
               SizedBox(height: 16.h),
               _buildDetailRow(loc.bank, 'National Arab Bank', loc: loc),
             ],
@@ -384,10 +397,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.paymentDetails,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 16,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 16, color: Colors.white),
         ),
         SizedBox(height: 16.h),
         Container(
@@ -395,9 +405,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.1),
-            ),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,7 +421,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               Row(
                 children: [
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 6.h,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFFFC107).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8.r),
@@ -453,7 +464,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   ),
                   GestureDetector(
                     onTap: () {
-                      Clipboard.setData(const ClipboardData(text: 'layanplus@instapay.com'));
+                      Clipboard.setData(
+                        const ClipboardData(text: 'layanplus@instapay.com'),
+                      );
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text(loc.copiedToClipboard),
@@ -504,7 +517,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget _buildDetailRow(String label, String value, {bool showCopy = false, required AppLocalizations loc}) {
+  Widget _buildDetailRow(
+    String label,
+    String value, {
+    bool showCopy = false,
+    required AppLocalizations loc,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -557,10 +575,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.scanQRCode,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 16,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 16, color: Colors.white),
         ),
         SizedBox(height: 16.h),
         Center(
@@ -585,12 +600,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8.r),
                   ),
-                  child: Image.network(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDCUZs11qguzEevf4Fmyo7oA77wZnbDHADf_qBoSuQlz8KdgxtpHtVUbb9S1Bels4vpfkIjFIyHZC-N-72CsuX8NakrzexDoqvrypW5afqJyOqunz6wveKojXODd-2NSOM5GwwEzasAprfhTdmXbp-hm0eGEkad-lmnfKFB1q7qWacYfeOD7qq1L3NR7yp4EREX-t7TbgbDTVpm3pTiio58tf4PO_Fc76YCNxyy3yO5NgWMR2SKDOpIo_tfEins4_t6OrkktZegZmU',
+                  child: SafeNetworkImage(
+                    url:
+                        'https://lh3.googleusercontent.com/aida-public/AB6AXuDCUZs11qguzEevf4Fmyo7oA77wZnbDHADf_qBoSuQlz8KdgxtpHtVUbb9S1Bels4vpfkIjFIyHZC-N-72CsuX8NakrzexDoqvrypW5afqJyOqunz6wveKojXODd-2NSOM5GwwEzasAprfhTdmXbp-hm0eGEkad-lmnfKFB1q7qWacYfeOD7qq1L3NR7yp4EREX-t7TbgbDTVpm3pTiio58tf4PO_Fc76YCNxyy3yO5NgWMR2SKDOpIo_tfEins4_t6OrkktZegZmU',
                     width: 140.w,
                     height: 140.w,
                     fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => Icon(
+                    customPlaceholder: Icon(
                       Icons.qr_code_scanner,
                       size: 80.sp,
                       color: Colors.black87,
@@ -620,10 +636,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       children: [
         Text(
           loc.uploadReceipt,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 16,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 16, color: Colors.white),
         ),
         SizedBox(height: 16.h),
         GestureDetector(
@@ -781,7 +794,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         } else if (state is PaymentUploadErrorState) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(context.read<SubscriptionCubit>().paymentUploadError ?? loc.paymentError),
+              content: Text(
+                context.read<SubscriptionCubit>().paymentUploadError ??
+                    loc.paymentError,
+              ),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
@@ -801,7 +817,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             width: double.infinity,
             height: 56.h,
             decoration: BoxDecoration(
-              color: hasReceipt ? const Color(0xFFFFD700) : Colors.grey.shade600,
+              color: hasReceipt
+                  ? const Color(0xFFFFD700)
+                  : Colors.grey.shade600,
               borderRadius: BorderRadius.circular(16.r),
               boxShadow: hasReceipt
                   ? [
@@ -827,7 +845,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          hasReceipt ? loc.submitReceipt : loc.pleaseUploadReceipt,
+                          hasReceipt
+                              ? loc.submitReceipt
+                              : loc.pleaseUploadReceipt,
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 18,
                             color: const Color(0xFF050D1F),
@@ -835,7 +855,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ),
                         if (hasReceipt) ...[
                           SizedBox(width: 8.w),
-                          Icon(Icons.check_circle, color: const Color(0xFF050D1F), size: 20.sp),
+                          Icon(
+                            Icons.check_circle,
+                            color: const Color(0xFF050D1F),
+                            size: 20.sp,
+                          ),
                         ],
                       ],
                     ),

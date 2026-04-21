@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import '../view_model/wheel_of_luck_cubit.dart';
 import '../view_model/wheel_of_luck_state.dart';
 
@@ -34,12 +35,12 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
     );
 
     // تهيئة اللعبة
-            context.read<WheelOfLuckCubit>().initializeGame(
-              playerNames: [
-                AppLocalizations.of(context)!.user,
-                AppLocalizations.of(context)!.user,
-                AppLocalizations.of(context)!.user,
-              ],
+    context.read<WheelOfLuckCubit>().initializeGame(
+      playerNames: [
+        AppLocalizations.of(context)!.user,
+        AppLocalizations.of(context)!.user,
+        AppLocalizations.of(context)!.user,
+      ],
       playerImages: [
         'https://picsum.photos/80/80?random=1',
         'https://picsum.photos/80/80?random=2',
@@ -159,15 +160,15 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                             color: Colors.white.withValues(alpha: 0.1),
                           ),
                         ),
-                          child: Center(
-                            child: Text(
-                              AppLocalizations.of(context)!.nextQuestion,
-                              style: MainTextStyle.boldTextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                              ),
+                        child: Center(
+                          child: Text(
+                            AppLocalizations.of(context)!.nextQuestion,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 16,
+                              color: Colors.white,
                             ),
                           ),
+                        ),
                       ),
                     );
                   }
@@ -218,19 +219,17 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                       : null,
                 ),
                 child: ClipOval(
-                  child: Image.network(
-                    player.imageUrl,
+                  child: SafeNetworkImage(
+                    url: player.imageUrl,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
-                        color: Colors.grey.shade800,
-                        child: Icon(
-                          Icons.person,
-                          size: 30.sp,
-                          color: Colors.grey.shade600,
-                        ),
-                      );
-                    },
+                    customPlaceholder: Container(
+                      color: Colors.grey.shade800,
+                      child: Icon(
+                        Icons.person,
+                        size: 30.sp,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -374,7 +373,9 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                               ),
                             ),
                             Text(
-                              AppLocalizations.of(context)!.pointsKey(player.score),
+                              AppLocalizations.of(
+                                context,
+                              )!.pointsKey(player.score),
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 16,
                                 color: const Color(0xFFFFC107),
@@ -400,8 +401,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                                 borderRadius: BorderRadius.circular(12.r),
                               ),
                               child: Center(
-                                  child: Text(
-                                    AppLocalizations.of(context)!.playAgain,
+                                child: Text(
+                                  AppLocalizations.of(context)!.playAgain,
                                   style: MainTextStyle.boldTextStyle(
                                     fontSize: 16,
                                     color: Colors.black,
@@ -535,8 +536,8 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                       ),
                     ),
                     child: ClipOval(
-                      child: Image.network(
-                        'https://picsum.photos/80/80?random=user',
+                      child: SafeNetworkImage(
+                        url: 'https://picsum.photos/80/80?random=user',
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -785,7 +786,10 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
               SizedBox(width: 4.w),
               Text(
                 AppLocalizations.of(context)!.exit,
-                style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.grey.shade400),
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 14,
+                  color: Colors.grey.shade400,
+                ),
               ),
             ],
           ),
@@ -855,7 +859,10 @@ class _WheelOfLuckPageState extends State<WheelOfLuckPage>
                     : null,
               ),
               child: ClipOval(
-                child: Image.network(player.imageUrl, fit: BoxFit.cover),
+                child: SafeNetworkImage(
+                  url: player.imageUrl,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
             Positioned(

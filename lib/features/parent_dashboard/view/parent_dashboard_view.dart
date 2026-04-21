@@ -8,6 +8,7 @@ import 'package:layan_plus/features/parent_dashboard/view_model/navigation_cubit
 import 'package:layan_plus/features/parent_dashboard/view_model/parent_dashboard_cubit.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 import '../../../core/images/images.dart';
 
@@ -41,15 +42,15 @@ class _ParentDashboardContent extends StatelessWidget {
         if (state is ParentDashboardLoading) {
           return _buildLoadingState();
         }
-        
+
         if (state is ParentDashboardError) {
           return _buildErrorState(context, state.message);
         }
-        
+
         if (state is ParentDashboardLoaded) {
           return _buildContent(context, state);
         }
-        
+
         return _buildLoadingState();
       },
     );
@@ -61,9 +62,7 @@ class _ParentDashboardContent extends StatelessWidget {
       child: Scaffold(
         backgroundColor: Color(0xFF051129),
         body: Center(
-          child: CircularProgressIndicator(
-            color: Color(0xFFFFC107),
-          ),
+          child: CircularProgressIndicator(color: Color(0xFFFFC107)),
         ),
       ),
     );
@@ -151,7 +150,11 @@ class _ParentDashboardContent extends StatelessWidget {
             gradient: RadialGradient(
               center: Alignment.topRight,
               radius: 1.5,
-              colors: [AppColors.deepBlue, AppColors.overlay, AppColors.darkNavy],
+              colors: [
+                AppColors.deepBlue,
+                AppColors.overlay,
+                AppColors.darkNavy,
+              ],
               stops: const [0.0, 0.4, 1.0],
             ),
           ),
@@ -266,7 +269,9 @@ class _ParentDashboardContent extends StatelessWidget {
                                       ),
                                       SizedBox(width: 4.w),
                                       Text(
-                                        changePercent > 0 ? '+${_formatNumber(changePercent)}%' : '${_formatNumber(changePercent)}%',
+                                        changePercent > 0
+                                            ? '+${_formatNumber(changePercent)}%'
+                                            : '${_formatNumber(changePercent)}%',
                                         style: MainTextStyle.boldTextStyle(
                                           fontSize: 10,
                                           color: const Color(0xFF10B981),
@@ -382,10 +387,13 @@ class _ParentDashboardContent extends StatelessWidget {
                                         children: [
                                           Text(
                                             'يوم',
-                                            style: MainTextStyle.regularTextStyle(
-                                              fontSize: 14,
-                                              color: const Color(0xFF9CA3AF),
-                                            ),
+                                            style:
+                                                MainTextStyle.regularTextStyle(
+                                                  fontSize: 14,
+                                                  color: const Color(
+                                                    0xFF9CA3AF,
+                                                  ),
+                                                ),
                                           ),
                                           SizedBox(width: 4.w),
                                           Text(
@@ -536,8 +544,12 @@ class _ParentDashboardContent extends StatelessWidget {
                                     runSpacing: 12.h,
                                     children: children.map((child) {
                                       return ChildAvatar(
-                                        imageUrl: child.avatar?.toString() ?? '',
-                                        name: child.displayName ?? child.name ?? '',
+                                        imageUrl:
+                                            child.avatar?.toString() ?? '',
+                                        name:
+                                            child.displayName ??
+                                            child.name ??
+                                            '',
                                         isActive: child.isActive ?? false,
                                       );
                                     }).toList(),
@@ -802,6 +814,32 @@ class ChildAvatar extends StatelessWidget {
     required this.isActive,
   });
 
+  DecorationImage? _buildSafeDecorationImage() {
+    final decImage = getSafeDecorationImage(imageUrl, fit: BoxFit.cover);
+    if (decImage == null || !isActive) {
+      return DecorationImage(
+        image: const AssetImage('assets/images/placeholder.png'),
+        fit: BoxFit.cover,
+        colorFilter: isActive
+            ? null
+            : ColorFilter.mode(
+                Colors.grey.withValues(alpha: 0.5),
+                BlendMode.saturation,
+              ),
+      );
+    }
+    return DecorationImage(
+      image: decImage.image,
+      fit: BoxFit.cover,
+      colorFilter: isActive
+          ? null
+          : ColorFilter.mode(
+              Colors.grey.withValues(alpha: 0.5),
+              BlendMode.saturation,
+            ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -815,16 +853,7 @@ class ChildAvatar extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.2),
               width: 2,
             ),
-            image: DecorationImage(
-              image: NetworkImage(imageUrl),
-              fit: BoxFit.cover,
-              colorFilter: isActive
-                  ? null
-                  : ColorFilter.mode(
-                      Colors.grey.withValues(alpha: 0.5),
-                      BlendMode.saturation,
-                    ),
-            ),
+            image: _buildSafeDecorationImage(),
           ),
         ),
         SizedBox(height: 8.h),
@@ -885,8 +914,14 @@ class DashBoardNavItem extends StatelessWidget {
             Text(
               label,
               style: isActive
-                  ? MainTextStyle.boldTextStyle(fontSize: 10, color: Colors.white)
-                  : MainTextStyle.mediumTextStyle(fontSize: 10, color: const Color(0xFF9CA3AF)),
+                  ? MainTextStyle.boldTextStyle(
+                      fontSize: 10,
+                      color: Colors.white,
+                    )
+                  : MainTextStyle.mediumTextStyle(
+                      fontSize: 10,
+                      color: const Color(0xFF9CA3AF),
+                    ),
             ),
           ],
         ),

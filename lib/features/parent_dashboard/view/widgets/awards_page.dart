@@ -1,69 +1,202 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
+import 'package:layan_plus/features/parent_dashboard/view_model/states/children_state.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
-class ManageChildrenScreen extends StatelessWidget {
+class ManageChildrenScreen extends StatefulWidget {
   const ManageChildrenScreen({super.key});
 
   @override
+  State<ManageChildrenScreen> createState() => _ManageChildrenScreenState();
+}
+
+class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<ChildrenCubit>().getChildren();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        _BackgroundBlur(),
-        SafeArea(
+    return BlocConsumer<ChildrenCubit, ChildrenState>(
+      listener: (context, state) {
+        if (state is ChildDeletingError) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+          );
+        } else if (state is ChildDeleted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('تم حذف الطفل بنجاح'),
+              backgroundColor: Colors.green,
+            ),
+          );
+        }
+      },
+      builder: (context, state) {
+        return Stack(
+          children: [
+            _BackgroundBlur(),
+            SafeArea(
+              child: Column(
+                children: [
+                  _Header(),
+                  Expanded(child: _buildChildrenList(state)),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildChildrenList(ChildrenState state) {
+    if (state is ChildrenLoading) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (state is ChildrenError) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              state.message,
+              style: MainTextStyle.regularTextStyle(
+                fontSize: 14,
+                color: Colors.red,
+              ),
+            ),
+            16.verticalSpace,
+            ElevatedButton(
+              onPressed: () => context.read<ChildrenCubit>().getChildren(),
+              child: const Text('إعادة المحاولة'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (state is ChildrenLoaded) {
+      final children = state.children;
+
+      if (children.isEmpty) {
+        return Center(
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _Header(),
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: BouncingScrollPhysics(),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 32).w,
-                  ),
-                  child: Column(
-                    children: [
-                      SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 24).h),
-                      _TitleSection(),
-                      SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).h),
-                      _ChildCard(
-                        name: 'زيد',
-                        age: '8 سنوات',
-                        avatar:
-                            'https://lh3.googleusercontent.com/aida-public/AB6AXuAm7N_gDkJ3sy1npohoLrdkvIxR37iFXv5r68WUKOL3-wKwlzY0fZIPPI2pCF0eR_ocsLZVWmZQJ8Vlaw8ENJ0XmLwmOEbZMnYOPWarsSuGj3wNFXCjN3X_sFstnkhTdvIQnw_3IQ5zNLzfqpwSwJ53_G9M7uaKmPmvudcg5sswKJXF0rvm8Lhn-CbPNram0wYck60vZ0xu86W9mfZqc9gCM-sb1oKGTw6AkUJLsqPYW_L-bVjsWkU0mSHogghysCJ5bHrO1-WNuSA',
-                        level: '5',
-                        progress: 0.64,
-                        current: '3200',
-                        total: '5000',
-                        reward: 'دراجة هوائية',
-                        icon: Icons.pedal_bike,
-                      ),
-                      20.verticalSpace,
-                      _ChildCard(
-                        name: 'ليلى',
-                        age: '6 سنوات',
-                        avatar:
-                            'https://lh3.googleusercontent.com/aida-public/AB6AXuCnnswtGDR8OnJIIH17RUwTDhIdPo3bazNuoCS_TZ9qw-AaYVxAhd5DBpL-IaEf6ADwaW5ojuj6nR66UcA8XwhMAxgzMaHm90WCKWUpzRW03b2yslQWfeCo3zPSf2uUYHe-FEQKNUu9bb4HDhxg45BVZD_ut3yl6i-WC1VUiMavJPDodizRuPqx5cdWnStdSxMo4mdGrbuVjMtINabLBqS-KefORVsV7x3u4lFOlzmJLt2Vpwc3EIQ23IX7PCLR2n2z1QA6YiNtwkc',
-                        level: '3',
-                        progress: 0.62,
-                        current: '1250',
-                        total: '2000',
-                        reward: 'مجموعة تلوين',
-                        icon: Icons.palette,
-                      ),
-                      24.verticalSpace,
-                      _AddChildButton(),
-                      120.verticalSpace,
-                    ],
-                  ),
+              Text(
+                'لا يوجد أطفال',
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 16,
+                  color: Colors.grey,
                 ),
               ),
+              24.verticalSpace,
+              _AddChildButton(),
             ],
           ),
+        );
+      }
+
+      return SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(
+          horizontal: ResponsiveHelper.getResponsiveValue(
+            context,
+            mobile: 20,
+            tablet: 32,
+          ).w,
         ),
-      ],
+        child: Column(
+          children: [
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 20,
+                tablet: 24,
+              ).h,
+            ),
+            _TitleSection(),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 24,
+                tablet: 32,
+              ).h,
+            ),
+            ...children.asMap().entries.map((entry) {
+              final index = entry.key;
+              final child = entry.value;
+              return Padding(
+                padding: EdgeInsets.only(
+                  bottom: index == children.length - 1 ? 24 : 20,
+                ).h,
+                child: _ChildCard(
+                  childData: child,
+                  onDelete: () {
+                    if (child.isDefaultChild == true) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'لا يمكن حذف الملف الشخصي الافتراضي للحساب الرئيسي.',
+                          ),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    } else {
+                      _showDeleteConfirmation(
+                        context,
+                        child.id.toString(),
+                        child.name,
+                      );
+                    }
+                  },
+                ),
+              );
+            }),
+            _AddChildButton(),
+            120.verticalSpace,
+          ],
+        ),
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  void _showDeleteConfirmation(
+    BuildContext context,
+    String childId,
+    String childName,
+  ) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('حذف الطفل'),
+        content: Text('هل أنت متأكد من حذف $childName؟'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              context.read<ChildrenCubit>().deleteChild(childId);
+            },
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('حذف'),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -182,10 +315,7 @@ class _TitleSection extends StatelessWidget {
       children: [
         Text(
           'إدارة الملفات والجوائز',
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 22,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 22, color: Colors.white),
         ),
         8.verticalSpace,
         Text(
@@ -201,21 +331,19 @@ class _TitleSection extends StatelessWidget {
 }
 
 class _ChildCard extends StatelessWidget {
-  final String name, age, avatar, level, current, total, reward;
-  final double progress;
-  final IconData icon;
+  final ChildData childData;
+  final VoidCallback onDelete;
 
-  const _ChildCard({
-    required this.name,
-    required this.age,
-    required this.avatar,
-    required this.level,
-    required this.progress,
-    required this.current,
-    required this.total,
-    required this.reward,
-    required this.icon,
-  });
+  const _ChildCard({required this.childData, required this.onDelete});
+
+  String get name => childData.name;
+  String get age => childData.age ?? '';
+  String get avatar => childData.avatar ?? '';
+  String get level => childData.level?.toString() ?? '1';
+  String get current => childData.points?.toString() ?? '0';
+  String get total => childData.targetPoints?.toString() ?? '0';
+  String get reward => childData.rewardName ?? '';
+  double get progress => childData.progress;
 
   @override
   Widget build(BuildContext context) {
@@ -232,16 +360,27 @@ class _ChildCard extends StatelessWidget {
           child: Column(
             children: [
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _ActionBtn(Icons.delete, Colors.red),
-                      8.horizontalSpace,
-                      _ActionBtn(Icons.edit, Colors.white),
+                      _ActionBtn(
+                        icon: Icons.delete,
+                        color: Colors.red,
+                        onDelete: onDelete,
+                      ),
+                      SizedBox(height: 8.h),
+                      _ActionBtn(
+                        icon: Icons.edit,
+                        color: Colors.white,
+                        onDelete: () {},
+                      ),
                     ],
                   ),
+                  Spacer(),
                   Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -267,8 +406,8 @@ class _ChildCard extends StatelessWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(16.r),
-                            child: Image.network(
-                              avatar,
+                            child: SafeNetworkImage(
+                              url: avatar,
                               width: 64.w,
                               height: 64.w,
                               fit: BoxFit.cover,
@@ -305,7 +444,6 @@ class _ChildCard extends StatelessWidget {
                 current: current,
                 total: total,
                 reward: reward,
-                icon: icon,
               ),
             ],
           ),
@@ -318,29 +456,34 @@ class _ChildCard extends StatelessWidget {
 class _ActionBtn extends StatelessWidget {
   final IconData icon;
   final Color color;
+  final VoidCallback onDelete;
 
-  const _ActionBtn(this.icon, this.color);
+  const _ActionBtn({
+    required this.icon,
+    required this.color,
+    required this.onDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Row(
-        children: [
-          Icon(icon, size: 14.sp, color: color),
-          4.horizontalSpace,
-          Text(
-            icon == Icons.delete ? 'حذف' : 'تعديل',
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 11,
-              color: color,
+    return GestureDetector(
+      onTap: onDelete,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.15),
+          borderRadius: BorderRadius.circular(12.r),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 14.sp, color: color),
+            4.horizontalSpace,
+            Text(
+              icon == Icons.delete ? 'حذف' : 'تعديل',
+              style: MainTextStyle.boldTextStyle(fontSize: 11, color: color),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -349,14 +492,12 @@ class _ActionBtn extends StatelessWidget {
 class _ProgressSection extends StatelessWidget {
   final double progress;
   final String current, total, reward;
-  final IconData icon;
 
   const _ProgressSection({
     required this.progress,
     required this.current,
     required this.total,
     required this.reward,
-    required this.icon,
   });
 
   @override
@@ -393,15 +534,21 @@ class _ProgressSection extends StatelessWidget {
               ),
               Row(
                 children: [
-                  Icon(icon, color: const Color(0xFFFFC107), size: 16.sp),
-                  4.horizontalSpace,
-                  Text(
-                    reward,
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 12,
+                  if (reward.isNotEmpty) ...[
+                    Icon(
+                      reward.isNotEmpty ? Icons.card_giftcard : Icons.star,
                       color: const Color(0xFFFFC107),
+                      size: 16.sp,
                     ),
-                  ),
+                    4.horizontalSpace,
+                    Text(
+                      reward,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 12,
+                        color: const Color(0xFFFFC107),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ],

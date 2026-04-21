@@ -31,38 +31,39 @@ class _AlertsSchedulePageContent extends StatelessWidget {
 
         final cubit = context.read<AlertsScheduleCubit>();
 
-        return SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
-          child: Column(
-            children: [
-              SizedBox(height: 16.h),
-              _buildBedtimeSection(cubit),
-              SizedBox(height: 24.h),
-              _buildFamilyTimeSection(cubit),
-              SizedBox(height: 24.h),
-              Divider(
-                color: Colors.white.withValues(alpha: 0.05),
-                thickness: 1,
-              ),
-              SizedBox(height: 24.h),
-              _buildGeneralNotifications(cubit),
-              SizedBox(height: 60.h),
-            ],
-          ),
-        );
+         return SingleChildScrollView(
+           padding: EdgeInsets.symmetric(horizontal: 16.w),
+           child: Column(
+             children: [
+               SizedBox(height: 16.h),
+               _buildBedtimeSection(context, cubit),
+               SizedBox(height: 24.h),
+               _buildFamilyTimeSection(context, cubit),
+               SizedBox(height: 24.h),
+               Divider(
+                 color: Colors.white.withValues(alpha: 0.05),
+                 thickness: 1,
+               ),
+               SizedBox(height: 24.h),
+               _buildGeneralNotifications(context, cubit),
+               SizedBox(height: 60.h),
+             ],
+           ),
+         );
       },
     );
   }
 
-  Widget _buildBedtimeSection(AlertsScheduleCubit cubit) {
-    return _buildGlassPanel(
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: [
+   Widget _buildBedtimeSection(BuildContext context, AlertsScheduleCubit cubit) {
+     final loc = AppLocalizations.of(context)!;
+     return _buildGlassPanel(
+       child: Column(
+         children: [
+           Row(
+             mainAxisAlignment: MainAxisAlignment.end,
+             children: [
               Text(
-                'قصة ما قبل النوم',
+                loc.bedtimeStoryAlert,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 18,
                   color: const Color(0xFFE9D5FF),
@@ -95,7 +96,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildFamilyTimeSection(AlertsScheduleCubit cubit) {
+  Widget _buildFamilyTimeSection(BuildContext context, AlertsScheduleCubit cubit) {
+    final loc = AppLocalizations.of(context)!;
     return _buildGlassPanel(
       child: Column(
         children: [
@@ -103,7 +105,7 @@ class _AlertsSchedulePageContent extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(
-                'الوقت النوعي للعائلة',
+                loc.familyQualityTime,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 18,
                   color: const Color(0xFFBBF7D0),
@@ -136,12 +138,13 @@ class _AlertsSchedulePageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildGeneralNotifications(AlertsScheduleCubit cubit) {
+  Widget _buildGeneralNotifications(BuildContext context, AlertsScheduleCubit cubit) {
+    final loc = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
-          'التنبيهات العامة',
+          loc.generalNotifications,
           style: MainTextStyle.boldTextStyle(
             fontSize: 18,
             color: Colors.white,
@@ -149,8 +152,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         _buildNotificationItem(
-          title: 'قصص جديدة',
-          subtitle: 'تنبيه عند إضافة قصص جديدة للمكتبة.',
+          title: loc.newStories,
+          subtitle: loc.newStoriesSubtitle,
           value: cubit.newStoriesNotif,
           onChanged: (value) {
             cubit.toggleNewStoriesNotif();
@@ -158,8 +161,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         _buildNotificationItem(
-          title: 'إنجازات الطفل',
-          subtitle: 'تنبيه فوري عند إكمال طفلك لقصة.',
+          title: loc.childAchievements,
+          subtitle: loc.childAchievementsSubtitle,
           value: cubit.childAchievementsNotif,
           onChanged: (value) {
             cubit.toggleChildAchievementsNotif();
@@ -167,8 +170,8 @@ class _AlertsSchedulePageContent extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         _buildNotificationItem(
-          title: 'تحديثات التطبيق',
-          subtitle: 'أخبار عن ميزات وتحسينات جديدة.',
+          title: loc.appUpdates,
+          subtitle: loc.appUpdatesSubtitle,
           value: cubit.appUpdatesNotif,
           onChanged: (value) {
             cubit.toggleAppUpdatesNotif();

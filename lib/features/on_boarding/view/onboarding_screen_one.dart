@@ -4,6 +4,7 @@ import 'package:layan_plus/features/on_boarding/view/widgets/skip_btn.dart';
 
 import '../../../core/images/images.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import '../../../core/utils/responsive_helper.dart';
 
 class OnboardingScreenOne extends StatelessWidget {
@@ -36,14 +37,38 @@ class OnboardingScreenOne extends StatelessWidget {
               // Top bar
               Padding(
                 padding: EdgeInsets.only(
-                  top: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 64).h,
-                  left: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
-                  right: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                  top: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 48,
+                    tablet: 64,
+                  ).h,
+                  left: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 24,
+                    tablet: 48,
+                  ).w,
+                  right: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 24,
+                    tablet: 48,
+                  ).w,
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Image.asset(MyImages.logo(), width: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).w, height: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).h),
+                    Image.asset(
+                      MyImages.logo(),
+                      width: ResponsiveHelper.getResponsiveValue(
+                        context,
+                        mobile: 30,
+                        tablet: 40,
+                      ).w,
+                      height: ResponsiveHelper.getResponsiveValue(
+                        context,
+                        mobile: 30,
+                        tablet: 40,
+                      ).h,
+                    ),
 
                     SkipBtn(onSkip: onSkip),
                   ],
@@ -106,16 +131,10 @@ class OnboardingScreenOne extends StatelessWidget {
                                 // Image
                                 AspectRatio(
                                   aspectRatio: 1,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(24.r),
-                                      image: const DecorationImage(
-                                        image: NetworkImage(
-                                          'https://lh3.googleusercontent.com/aida-public/AB6AXuDmwDITtqJgAnCaQ9HjT9cNXk3Ann06M3DY1TOSByy5aHxFzBxgoDY4lQw-XGI-T91w7S4eAS5ZkrEUvO06Id8c18WQWO2gPUe1Cj9a624spjuDsHiUiz2LB6UYJBv3PDa3-BxPzvnFxGaDUnyZhu4WIYLkRxUg9ciO66i7mHQSBhBU_RPmhYWNJ-PXiX1ZBUvu4oiFBNKWdLuFHpBbJfw6yXQHRlvwbPTBdGA1o5h9gV76-GJVTZePnIlOZBgBS5UZ6DIGYt3WLz8',
-                                        ),
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
+                                  child: SafeBoxDecoration(
+                                    url:
+                                        'https://lh3.googleusercontent.com/aida-public/AB6AXuDmwDITtqJgAnCaQ9HjT9cNXk3Ann06M3DY1TOSByy5aHxFzBxgoDY4lQw-XGI-T91w7S4eAS5ZkrEUvO06Id8c18WQWO2gPUe1Cj9a624spjuDsHiUiz2LB6UYJBv3PDa3-BxPzvnFxGaDUnyZhu4WIYLkRxUg9ciO66i7mHQSBhBU_RPmhYWNJ-PXiX1ZBUvu4oiFBNKWdLuFHpBbJfw6yXQHRlvwbPTBdGA1o5h9gV76-GJVTZePnIlOZBgBS5UZ6DIGYt3WLz8',
+                                    borderRadius: BorderRadius.circular(24.r),
                                   ),
                                 ),
                                 SizedBox(height: 32.h),

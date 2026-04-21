@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:layan_plus/core/lang/app_localizations.dart';
 
 class QuizResultsScreen extends StatefulWidget {
   const QuizResultsScreen({super.key});
@@ -85,9 +86,9 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+   @override
+   Widget build(BuildContext context) {
+     return Scaffold(
       backgroundColor: const Color(0xFF111827),
       body: Center(
         child: Container(
@@ -564,6 +565,8 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
   }
 
   Widget _buildResultsCard() {
+    final loc = AppLocalizations.of(context)!;
+
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(bottom: 32.h),
@@ -584,23 +587,23 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
       ),
       child: Column(
         children: [
-          // Score section
-          _buildResultRow(
-            icon: Icons.assignment_turned_in,
-            iconColor: const Color(0xFF60A5FA),
-            iconBg: const Color(0xFF3B82F6).withValues(alpha: 0.2),
-            label: 'النتيجة',
-            title: 'الأسئلة الصحيحة',
-            value: '10',
-            maxValue: '/ 10',
-          ),
+           // Score section
+           _buildResultRow(
+             icon: Icons.assignment_turned_in,
+             iconColor: const Color(0xFF60A5FA),
+             iconBg: const Color(0xFF3B82F6).withValues(alpha: 0.2),
+             label: loc.quizResultTitle,
+             title: loc.quizCorrectQuestions,
+             value: '10',
+             maxValue: '/ 10',
+           ),
           Container(
             height: 1,
             margin: EdgeInsets.symmetric(vertical: 24.h),
             color: Colors.white.withValues(alpha: 0.1),
           ),
-          // Coins section
-          _buildCoinsRow(),
+           // Coins section
+           _buildCoinsRow(context),
         ],
       ),
     );
@@ -698,8 +701,8 @@ class _QuizResultsScreenState extends State<QuizResultsScreen>
     );
   }
 
-  Widget _buildCoinsRow() {
-    return Row(
+   Widget _buildCoinsRow(BuildContext context) {
+     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(

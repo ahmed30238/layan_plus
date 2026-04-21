@@ -3,6 +3,7 @@ class EndPoints {
 
   static const parentLogin = "users/auth/login/";
   static const childLogin = "users/auth/login/child/";
+  static const createChild = "app/users/children/";
   static const parentSignUp = "users/auth/signup/";
   static const refreshToken = "users/auth/refresh/";
   static const switchToChild = "users/auth/switch-to-child/";
@@ -25,8 +26,12 @@ class EndPoints {
   static const getPublicSubscriptionStatus = "app/users/subscription/status/";
   static const getPublicSubscriptionUsage = "app/users/subscription/usage/";
   static const getPublicSubscriptionCurrent = "app/users/subscription/current/";
-  static const getChildrenAvailableAnimals = "app/users/children/available_animal_codes/";
+  static const getChildrenAvailableAnimals =
+      "app/users/children/available_animal_codes/";
   static const getChildrenList = "app/users/children/";
+
+  static String deleteChildren({required int childrenId}) =>
+      "app/users/children/$childrenId/";
   static const signInWithGoogle = "users/auth/google/";
   static const paymentUpload = "app/users/payment/upload/";
   static const childDashBoard = "app/users/child/dashboard/";

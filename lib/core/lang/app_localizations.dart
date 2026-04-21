@@ -2000,11 +2000,11 @@ abstract class AppLocalizations {
   /// **'Correct Questions'**
   String get correctQuestionsResult;
 
-  /// Questions count
+  /// Number of questions
   ///
   /// In en, this message translates to:
   /// **'{count} questions'**
-  String questionsCount(int count);
+  String questionsCount(Object count);
 
   /// Questions suffix
   ///
@@ -2047,6 +2047,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'4 questions'**
   String get fourQuestions;
+
+  /// Display name field label
+  ///
+  /// In en, this message translates to:
+  /// **'Display Name'**
+  String get displayNameLabel;
+
+  /// Display name field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Child\'s visible name'**
+  String get displayNameHint;
+
+  /// Birth date field label
+  ///
+  /// In en, this message translates to:
+  /// **'Birth Date'**
+  String get birthDateLabel;
+
+  /// Birth date field hint
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get birthDateHint;
+
+  /// Gender field label
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get genderLabel;
+
+  /// Male gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// Female gender option
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No animals available message
+  ///
+  /// In en, this message translates to:
+  /// **'No animals available'**
+  String get noAnimalsAvailable;
+
+  /// Validation message for empty name
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter name'**
+  String get validationEnterName;
+
+  /// Validation message for missing birth date
+  ///
+  /// In en, this message translates to:
+  /// **'Please select birth date'**
+  String get validationSelectBirthDate;
+
+  /// Validation message for incomplete animal selection
+  ///
+  /// In en, this message translates to:
+  /// **'Please select 3 animals'**
+  String get validationSelect3Animals;
+
+  /// Success message after adding child
+  ///
+  /// In en, this message translates to:
+  /// **'Child added successfully'**
+  String get childAddedSuccess;
+
+  /// Bedtime story alert title
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime Story'**
+  String get bedtimeStoryAlert;
+
+  /// Family quality time alert title
+  ///
+  /// In en, this message translates to:
+  /// **'Family Quality Time'**
+  String get familyQualityTime;
+
+  /// Prophet competition challenge title
+  ///
+  /// In en, this message translates to:
+  /// **'Prophet Competition'**
+  String get prophetCompetitionTitle;
+
+  /// Word match challenge title
+  ///
+  /// In en, this message translates to:
+  /// **'Word Match'**
+  String get wordMatchTitle;
+
+  /// History memory challenge title
+  ///
+  /// In en, this message translates to:
+  /// **'History Memory'**
+  String get historyMemoryTitle;
+
+  /// Wheel of luck challenge title
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel of Luck'**
+  String get wheelOfLuckTitle;
+
+  /// Current password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get currentPasswordLabel;
+
+  /// New password field label
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPasswordLabel;
+
+  /// Confirm password field label
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPasswordLabel;
+
+  /// Plan name in checkout
+  ///
+  /// In en, this message translates to:
+  /// **'Premium Pack'**
+  String get planNameCheckout;
+
+  /// Stories per month limit
+  ///
+  /// In en, this message translates to:
+  /// **'{count} story / month'**
+  String storiesPerMonthLimit(Object count);
+
+  /// Audio plays per day limit
+  ///
+  /// In en, this message translates to:
+  /// **'{count} audio play / day'**
+  String audioPlaysPerDayLimit(Object count);
+
+  /// Children count limit
+  ///
+  /// In en, this message translates to:
+  /// **'{count} children'**
+  String childrenCountLimit(Object count);
+
+  /// Monthly subscription label
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly subscription'**
+  String get monthlySubscriptionLabel;
+
+  /// Correct questions label in quiz result
+  ///
+  /// In en, this message translates to:
+  /// **'Correct Questions'**
+  String get quizCorrectQuestions;
+
+  /// Quiz result title
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get quizResultTitle;
+
+  /// Quiz selection screen description
+  ///
+  /// In en, this message translates to:
+  /// **'Test your knowledge about prophets with multiple-choice questions.'**
+  String get quizSelectionDescription;
+
+  /// Change password screen title
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePasswordTitle;
+
+  /// Change password screen description
+  ///
+  /// In en, this message translates to:
+  /// **'Update your password to keep your account secure.'**
+  String get changePasswordDescription;
+
+  /// Update password button text
+  ///
+  /// In en, this message translates to:
+  /// **'Update Password'**
+  String get updatePasswordButton;
+
+  /// Current plan title
+  ///
+  /// In en, this message translates to:
+  /// **'Current Plan'**
+  String get currentPlan;
+
+  /// Subscription status when subscribed to family plan
+  ///
+  /// In en, this message translates to:
+  /// **'You are subscribed to the family plan.'**
+  String get subscribedToFamilyPlan;
+
+  /// Message when there is no active subscription
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription currently.'**
+  String get noActiveSubscription;
+
+  /// Active status label
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get activeStatus;
+
+  /// Inactive status label
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactiveStatus;
+
+  /// Current usage section title
+  ///
+  /// In en, this message translates to:
+  /// **'Current Usage'**
+  String get currentUsage;
+
+  /// Danger zone section title
+  ///
+  /// In en, this message translates to:
+  /// **'Danger Zone'**
+  String get dangerZone;
+
+  /// Warning message about cancelling subscription
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelling subscription will result in loss of access to all premium features at the end of the current period.'**
+  String get cancelSubscriptionWarning;
+
+  /// Cancel subscription button text
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Subscription'**
+  String get cancelSubscription;
 }
 
 class _AppLocalizationsDelegate

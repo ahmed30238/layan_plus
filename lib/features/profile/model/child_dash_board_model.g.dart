@@ -23,19 +23,20 @@ ChildDashBoardModel _$ChildDashBoardModelFromJson(Map<String, dynamic> json) =>
       goalMessage: json['goal_message'] as String?,
     );
 
-Map<String, dynamic> _$ChildDashBoardModelToJson(ChildDashBoardModel instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'display_name': instance.displayName,
-      'child_name': instance.childName,
-      'level': instance.level,
-      'points': instance.points,
-      'total_points_earned': instance.totalPointsEarned,
-      'avatar': instance.avatar,
-      'has_prize': instance.hasPrize,
-      'prize': instance.prize,
-      'streak_days': instance.streakDays,
-      'message': instance.message,
-      'goal_message': instance.goalMessage,
-    };
+Map<String, dynamic> _$ChildDashBoardModelToJson(
+  ChildDashBoardModel instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'display_name': instance.displayName,
+  'child_name': instance.childName,
+  'level': instance.level,
+  'points': instance.points,
+  'total_points_earned': instance.totalPointsEarned,
+  'avatar': instance.avatar,
+  'has_prize': instance.hasPrize,
+  'prize': instance.prize,
+  'streak_days': instance.streakDays,
+  'message': instance.message,
+  'goal_message': instance.goalMessage,
+};

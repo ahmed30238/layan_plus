@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import 'package:layan_plus/features/challenge_arena/model/challenge_card_model.dart';
 import 'dart:ui';
 
@@ -27,11 +28,27 @@ class ChallengeArenaScreen extends StatelessWidget {
           child: Stack(
             children: [
               Positioned(
-                top: ResponsiveHelper.getResponsiveValue(context, mobile: 80, tablet: 100).h,
-                right: -ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 60).w,
+                top: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 80,
+                  tablet: 100,
+                ).h,
+                right: -ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 40,
+                  tablet: 60,
+                ).w,
                 child: Container(
-                  width: ResponsiveHelper.getResponsiveValue(context, mobile: 300, tablet: 400).w,
-                  height: ResponsiveHelper.getResponsiveValue(context, mobile: 300, tablet: 400).h,
+                  width: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 300,
+                    tablet: 400,
+                  ).w,
+                  height: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 300,
+                    tablet: 400,
+                  ).h,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: RadialGradient(
@@ -48,8 +65,16 @@ class ChallengeArenaScreen extends StatelessWidget {
                 ),
               ),
               Positioned(
-                bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 160, tablet: 200).h,
-                left: -ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 60).w,
+                bottom: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 160,
+                  tablet: 200,
+                ).h,
+                left: -ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 40,
+                  tablet: 60,
+                ).w,
                 child: Container(
                   width: 250.w,
                   height: 250.h,
@@ -184,19 +209,18 @@ class ChallengeArenaScreen extends StatelessWidget {
                                 ),
                               ),
                               child: ClipOval(
-                                child: userAvatar != null
-                                    ? Image.network(
-                                        userAvatar,
-                                        fit: BoxFit.cover,
-                                      )
-                                    : Container(
-                                        color: Colors.grey[300],
-                                        child: Icon(
-                                          Icons.person,
-                                          size: 20.sp,
-                                          color: Colors.grey[600],
-                                        ),
-                                      ),
+                                child: SafeNetworkImage(
+                                  url: userAvatar,
+                                  fit: BoxFit.cover,
+                                  customPlaceholder: Container(
+                                    color: Colors.grey[300],
+                                    child: Icon(
+                                      Icons.person,
+                                      size: 20.sp,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
                             SizedBox(width: 8.w),
@@ -268,17 +292,17 @@ class ChallengeArenaScreen extends StatelessWidget {
           ],
         ),
         SizedBox(height: 8.h),
-          SizedBox(
-            width: 280.w,
-            child: Text(
-              'اختر لعبتك المفضلة، العب لوحدك أو تحدى العائلة!',
-              textAlign: TextAlign.center,
-              style: MainTextStyle.mediumTextStyle(
-                fontSize: 14,
-                color: Colors.grey[400]!,
-              ),
+        SizedBox(
+          width: 280.w,
+          child: Text(
+            'اختر لعبتك المفضلة، العب لوحدك أو تحدى العائلة!',
+            textAlign: TextAlign.center,
+            style: MainTextStyle.mediumTextStyle(
+              fontSize: 14,
+              color: Colors.grey[400]!,
             ),
           ),
+        ),
       ],
     );
   }

@@ -981,7 +981,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get correctQuestionsResult => 'الأسئلة الصحيحة';
 
   @override
-  String questionsCount(int count) {
+  String questionsCount(Object count) {
     return '$count أسئلة';
   }
 
@@ -1005,4 +1005,136 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fourQuestions => '4 أسئلة';
+
+  @override
+  String get displayNameLabel => 'الاسم المعروض';
+
+  @override
+  String get displayNameHint => 'اسم الطفل الذي سيراه';
+
+  @override
+  String get birthDateLabel => 'تاريخ الميلاد';
+
+  @override
+  String get birthDateHint => 'اختر التاريخ';
+
+  @override
+  String get genderLabel => 'الجنس';
+
+  @override
+  String get male => 'ذكر';
+
+  @override
+  String get female => 'أنثى';
+
+  @override
+  String get noAnimalsAvailable => 'لا توجد حيوانات متاحة';
+
+  @override
+  String get validationEnterName => 'الرجاء إدخال الاسم';
+
+  @override
+  String get validationSelectBirthDate => 'الرجاء اختيار تاريخ الميلاد';
+
+  @override
+  String get validationSelect3Animals => 'الرجاء اختيار 3 حيوانات';
+
+  @override
+  String get childAddedSuccess => 'تم إضافة الطفل بنجاح';
+
+  @override
+  String get bedtimeStoryAlert => 'قصة ما قبل النوم';
+
+  @override
+  String get familyQualityTime => 'الوقت النوعي للعائلة';
+
+  @override
+  String get prophetCompetitionTitle => 'مسابقة الأنبياء';
+
+  @override
+  String get wordMatchTitle => 'وصل الكلمة';
+
+  @override
+  String get historyMemoryTitle => 'ذاكرة التاريخ';
+
+  @override
+  String get wheelOfLuckTitle => 'عجلة الحظ';
+
+  @override
+  String get currentPasswordLabel => 'كلمة المرور الحالية';
+
+  @override
+  String get newPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get confirmPasswordLabel => 'تأكيد كلمة المرور';
+
+  @override
+  String get planNameCheckout => 'الباقة المميزة';
+
+  @override
+  String storiesPerMonthLimit(Object count) {
+    return '$count قصة / شهر';
+  }
+
+  @override
+  String audioPlaysPerDayLimit(Object count) {
+    return '$count تشغيل صوتي / يوم';
+  }
+
+  @override
+  String childrenCountLimit(Object count) {
+    return '$count أطفال';
+  }
+
+  @override
+  String get monthlySubscriptionLabel => 'اشتراك شهري';
+
+  @override
+  String get quizCorrectQuestions => 'الأسئلة الصحيحة';
+
+  @override
+  String get quizResultTitle => 'النتيجة';
+
+  @override
+  String get quizSelectionDescription =>
+      'اختبر معلوماتك في قصص الأنبياء بخيارات متعددة.';
+
+  @override
+  String get changePasswordTitle => 'تغيير كلمة المرور';
+
+  @override
+  String get changePasswordDescription =>
+      'قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.';
+
+  @override
+  String get updatePasswordButton => 'تحديث كلمة المرور';
+
+  @override
+  String get currentPlan => 'الخطة الحالية';
+
+  @override
+  String get subscribedToFamilyPlan => 'أنت مشترك في باقة العائلة.';
+
+  @override
+  String get noActiveSubscription => 'لا يوجد اشتراك نشط حالياً.';
+
+  @override
+  String get activeStatus => 'نشط';
+
+  @override
+  String get inactiveStatus => 'غير نشط';
+
+  @override
+  String get currentUsage => 'الاستخدام الحالي';
+
+  @override
+  String get dangerZone => 'منطقة الخطر';
+
+  @override
+  String get cancelSubscriptionWarning =>
+      'إلغاء الاشتراك سيؤدي إلى فقدان الوصول لجميع الميزات المدفوعة بنهاية الفترة الحالية.';
+
+  @override
+  String get cancelSubscription => 'إلغاء الاشتراك';
 }

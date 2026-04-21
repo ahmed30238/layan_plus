@@ -986,7 +986,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get correctQuestionsResult => 'Correct Questions';
 
   @override
-  String questionsCount(int count) {
+  String questionsCount(Object count) {
     return '$count questions';
   }
 
@@ -1010,4 +1010,136 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fourQuestions => '4 questions';
+
+  @override
+  String get displayNameLabel => 'Display Name';
+
+  @override
+  String get displayNameHint => 'Child\'s visible name';
+
+  @override
+  String get birthDateLabel => 'Birth Date';
+
+  @override
+  String get birthDateHint => 'Select date';
+
+  @override
+  String get genderLabel => 'Gender';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get noAnimalsAvailable => 'No animals available';
+
+  @override
+  String get validationEnterName => 'Please enter name';
+
+  @override
+  String get validationSelectBirthDate => 'Please select birth date';
+
+  @override
+  String get validationSelect3Animals => 'Please select 3 animals';
+
+  @override
+  String get childAddedSuccess => 'Child added successfully';
+
+  @override
+  String get bedtimeStoryAlert => 'Bedtime Story';
+
+  @override
+  String get familyQualityTime => 'Family Quality Time';
+
+  @override
+  String get prophetCompetitionTitle => 'Prophet Competition';
+
+  @override
+  String get wordMatchTitle => 'Word Match';
+
+  @override
+  String get historyMemoryTitle => 'History Memory';
+
+  @override
+  String get wheelOfLuckTitle => 'Wheel of Luck';
+
+  @override
+  String get currentPasswordLabel => 'Current Password';
+
+  @override
+  String get newPasswordLabel => 'New Password';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm Password';
+
+  @override
+  String get planNameCheckout => 'Premium Pack';
+
+  @override
+  String storiesPerMonthLimit(Object count) {
+    return '$count story / month';
+  }
+
+  @override
+  String audioPlaysPerDayLimit(Object count) {
+    return '$count audio play / day';
+  }
+
+  @override
+  String childrenCountLimit(Object count) {
+    return '$count children';
+  }
+
+  @override
+  String get monthlySubscriptionLabel => 'Monthly subscription';
+
+  @override
+  String get quizCorrectQuestions => 'Correct Questions';
+
+  @override
+  String get quizResultTitle => 'Result';
+
+  @override
+  String get quizSelectionDescription =>
+      'Test your knowledge about prophets with multiple-choice questions.';
+
+  @override
+  String get changePasswordTitle => 'Change Password';
+
+  @override
+  String get changePasswordDescription =>
+      'Update your password to keep your account secure.';
+
+  @override
+  String get updatePasswordButton => 'Update Password';
+
+  @override
+  String get currentPlan => 'Current Plan';
+
+  @override
+  String get subscribedToFamilyPlan => 'You are subscribed to the family plan.';
+
+  @override
+  String get noActiveSubscription => 'No active subscription currently.';
+
+  @override
+  String get activeStatus => 'Active';
+
+  @override
+  String get inactiveStatus => 'Inactive';
+
+  @override
+  String get currentUsage => 'Current Usage';
+
+  @override
+  String get dangerZone => 'Danger Zone';
+
+  @override
+  String get cancelSubscriptionWarning =>
+      'Cancelling subscription will result in loss of access to all premium features at the end of the current period.';
+
+  @override
+  String get cancelSubscription => 'Cancel Subscription';
 }

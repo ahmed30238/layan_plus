@@ -7,15 +7,13 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/children/view_model/children_cubit.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class _AnimatedAnimalCell extends StatefulWidget {
   final String emoji;
   final VoidCallback onTap;
 
-  const _AnimatedAnimalCell({
-    required this.emoji,
-    required this.onTap,
-  });
+  const _AnimatedAnimalCell({required this.emoji, required this.onTap});
 
   @override
   State<_AnimatedAnimalCell> createState() => _AnimatedAnimalCellState();
@@ -33,9 +31,10 @@ class _AnimatedAnimalCellState extends State<_AnimatedAnimalCell>
       duration: const Duration(milliseconds: 100),
       vsync: this,
     );
-    _scaleAnimation = Tween<double>(begin: 1.0, end: 0.9).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _scaleAnimation = Tween<double>(
+      begin: 1.0,
+      end: 0.9,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -85,10 +84,7 @@ class _AnimatedAnimalCellState extends State<_AnimatedAnimalCell>
                 ],
               ),
               child: Center(
-                child: Text(
-                  widget.emoji,
-                  style: TextStyle(fontSize: 48.sp),
-                ),
+                child: Text(widget.emoji, style: TextStyle(fontSize: 48.sp)),
               ),
             ),
           );
@@ -163,9 +159,10 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
-    _shakeAnimation = Tween<double>(begin: 0, end: 24)
-        .chain(CurveTween(curve: Curves.elasticIn))
-        .animate(_shakeController);
+    _shakeAnimation = Tween<double>(
+      begin: 0,
+      end: 24,
+    ).chain(CurveTween(curve: Curves.elasticIn)).animate(_shakeController);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_hasFetchedAnimals) {
         _hasFetchedAnimals = true;
@@ -207,7 +204,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
       }
     }
 
-    if (cubitState?.availableAnimals != null && cubitState!.availableAnimals!.isNotEmpty) {
+    if (cubitState?.availableAnimals != null &&
+        cubitState!.availableAnimals!.isNotEmpty) {
       final availableEmojis = <String>[];
       for (final animal in cubitState.availableAnimals!) {
         if (animal.icon != null) {
@@ -224,9 +222,10 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
 
   void _onAnimalTap() {
     if (_isVerifying) return;
-    
+
     final now = DateTime.now();
-    if (_lastTapTime != null && now.difference(_lastTapTime!).inMilliseconds < 300) {
+    if (_lastTapTime != null &&
+        now.difference(_lastTapTime!).inMilliseconds < 300) {
       return;
     }
     _lastTapTime = now;
@@ -260,9 +259,10 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
 
     Future.delayed(const Duration(milliseconds: 600), () {
       if (!mounted) return;
-      
-      final isValid = widget.animalCodes != null && widget.animalCodes!.isNotEmpty;
-      
+
+      final isValid =
+          widget.animalCodes != null && widget.animalCodes!.isNotEmpty;
+
       setState(() {
         _isVerifying = false;
         if (!isValid) {
@@ -323,11 +323,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          Icons.error_outline,
-          color: Colors.red[300],
-          size: 48.r,
-        ),
+        Icon(Icons.error_outline, color: Colors.red[300], size: 48.r),
         SizedBox(height: 16.h),
         Text(
           loc?.errorLoadingStories ?? 'حدث خطأ في تحميل الحيوانات',
@@ -358,14 +354,20 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
     );
   }
 
-  Widget _buildAnimalGrid(List<String> displayAnimals, ChildrenState cubitState, AppLocalizations? loc) {
+  Widget _buildAnimalGrid(
+    List<String> displayAnimals,
+    ChildrenState cubitState,
+    AppLocalizations? loc,
+  ) {
     final hasData = displayAnimals.isNotEmpty;
-    
+
     if (cubitState.status == ChildrenStatus.loading && !hasData) {
       return _buildShimmerGrid();
     }
 
-    if (cubitState.status == ChildrenStatus.error && cubitState.errorMessage != null && !hasData) {
+    if (cubitState.status == ChildrenStatus.error &&
+        cubitState.errorMessage != null &&
+        !hasData) {
       return _buildErrorWidget(loc);
     }
 
@@ -391,17 +393,20 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context);
-    
+
     return BlocBuilder<ChildrenCubit, ChildrenState>(
       builder: (context, cubitState) {
-        final needsRecompute = cubitState.status == ChildrenStatus.loaded || 
-                             cubitState.status == ChildrenStatus.initial;
-        
-        if (needsRecompute && (_cachedDisplayAnimals == null || widget.animalCodes != null)) {
+        final needsRecompute =
+            cubitState.status == ChildrenStatus.loaded ||
+            cubitState.status == ChildrenStatus.initial;
+
+        if (needsRecompute &&
+            (_cachedDisplayAnimals == null || widget.animalCodes != null)) {
           _cachedDisplayAnimals = _computeDisplayAnimals(cubitState);
         }
 
-        final displayAnimals = _cachedDisplayAnimals ?? _computeDisplayAnimals(cubitState);
+        final displayAnimals =
+            _cachedDisplayAnimals ?? _computeDisplayAnimals(cubitState);
 
         return Scaffold(
           body: ScreenUtilInit(
@@ -414,7 +419,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                 builder: (context, child) {
                   return Transform.translate(
                     offset: Offset(
-                      _shakeAnimation.value * ((_shakeAnimation.value > 0) ? 1 : -1),
+                      _shakeAnimation.value *
+                          ((_shakeAnimation.value > 0) ? 1 : -1),
                       0,
                     ),
                     child: Container(
@@ -476,10 +482,14 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                               height: 200.h,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: const Color(0xFFFFC107).withValues(alpha: 0.07),
+                                color: const Color(
+                                  0xFFFFC107,
+                                ).withValues(alpha: 0.07),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFFFFC107).withValues(alpha: 0.3),
+                                    color: const Color(
+                                      0xFFFFC107,
+                                    ).withValues(alpha: 0.3),
                                     blurRadius: 100.r,
                                   ),
                                 ],
@@ -508,18 +518,28 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                                 Expanded(
                                   child: Center(
                                     child: ConstrainedBox(
-                                      constraints: BoxConstraints(maxWidth: 360.w),
-                                      child: _buildGlassPanel(displayAnimals, cubitState, loc),
+                                      constraints: BoxConstraints(
+                                        maxWidth: 360.w,
+                                      ),
+                                      child: _buildGlassPanel(
+                                        displayAnimals,
+                                        cubitState,
+                                        loc,
+                                      ),
                                     ),
                                   ),
                                 ),
                                 Padding(
                                   padding: EdgeInsets.only(bottom: 24.h),
                                   child: Text(
-          loc?.appTitle != null ? '${loc!.appTitle} | ${loc.stories}' : 'Layan+ | قصص تفاعلية',
+                                    loc?.appTitle != null
+                                        ? '${loc!.appTitle} | ${loc.stories}'
+                                        : 'Layan+ | قصص تفاعلية',
                                     style: MainTextStyle.mediumTextStyle(
                                       fontSize: 12,
-                                      color: Colors.blue[200]!.withValues(alpha: 0.8),
+                                      color: Colors.blue[200]!.withValues(
+                                        alpha: 0.8,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -539,7 +559,11 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
     );
   }
 
-  Widget _buildGlassPanel(List<String> displayAnimals, ChildrenState cubitState, AppLocalizations? loc) {
+  Widget _buildGlassPanel(
+    List<String> displayAnimals,
+    ChildrenState cubitState,
+    AppLocalizations? loc,
+  ) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(28.r),
       child: BackdropFilter(
@@ -577,7 +601,9 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                         color: const Color(0xFFFFC107).withValues(alpha: 0.3),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFFC107).withValues(alpha: 0.4),
+                            color: const Color(
+                              0xFFFFC107,
+                            ).withValues(alpha: 0.4),
                             blurRadius: 40.r,
                             spreadRadius: 10.r,
                           ),
@@ -595,21 +621,18 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                         ),
                       ),
                       child: ClipOval(
-                        child: widget.childAvatar != null
-                            ? Image.network(
-                                widget.childAvatar!,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) =>
-                                    Container(color: Colors.blue[900]),
-                              )
-                            : Container(
-                                color: Colors.blue[900],
-                                child: const Icon(
-                                  Icons.person,
-                                  color: Colors.white,
-                                  size: 48,
-                                ),
-                              ),
+                        child: SafeNetworkImage(
+                          url: widget.childAvatar,
+                          fit: BoxFit.cover,
+                          customPlaceholder: Container(
+                            color: Colors.blue[900],
+                            child: const Icon(
+                              Icons.person,
+                              color: Colors.white,
+                              size: 48,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],
@@ -617,7 +640,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                 SizedBox(height: 24.h),
                 Text(
                   widget.childName != null
-                      ? loc?.helloUser(widget.childName!) ?? 'أهلاً ${widget.childName}!'
+                      ? loc?.helloUser(widget.childName!) ??
+                            'أهلاً ${widget.childName}!'
                       : loc?.helloWorld ?? 'أهلاً!',
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 26,
@@ -676,8 +700,8 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                   color: _showError
                       ? Colors.red[400]!
                       : isFilled
-                          ? const Color(0xFFFFC107)
-                          : Colors.white.withValues(alpha: 0.2),
+                      ? const Color(0xFFFFC107)
+                      : Colors.white.withValues(alpha: 0.2),
                   width: 2.r,
                 ),
                 borderRadius: BorderRadius.circular(20.r),
@@ -697,8 +721,7 @@ class _ChildPinEntryScreenState extends State<ChildPinEntryScreen>
                       color: const Color(0xFFFFC107),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFFFC107)
-                              .withValues(alpha: 0.6),
+                          color: const Color(0xFFFFC107).withValues(alpha: 0.6),
                           blurRadius: 10.r,
                           spreadRadius: 2.r,
                         ),

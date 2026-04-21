@@ -35,11 +35,7 @@ class StoriesCubit extends Cubit<StoriesState> {
       storiesListModel = data;
       emit(StoriesListSuccessState());
     } on DioException catch (e, stack) {
-      log(
-        'DioException during getStoriesList',
-        error: e,
-        stackTrace: stack,
-      );
+      log('DioException during getStoriesList', error: e, stackTrace: stack);
       storiesListError = parseDioError(e);
       emit(StoriesListErrorState());
     } catch (e, stack) {
@@ -65,11 +61,7 @@ class StoriesCubit extends Cubit<StoriesState> {
       storiesDemoList = data;
       emit(StoriesDemoSuccessState());
     } on DioException catch (e, stack) {
-      log(
-        'DioException during getStoriesDemo',
-        error: e,
-        stackTrace: stack,
-      );
+      log('DioException during getStoriesDemo', error: e, stackTrace: stack);
       storiesDemoError = parseDioError(e);
       emit(StoriesDemoErrorState());
     } catch (e, stack) {
@@ -157,11 +149,7 @@ class StoriesCubit extends Cubit<StoriesState> {
       storiesFreeList = data;
       emit(StoriesFreeSuccessState());
     } on DioException catch (e, stack) {
-      log(
-        'DioException during getStoriesFree',
-        error: e,
-        stackTrace: stack,
-      );
+      log('DioException during getStoriesFree', error: e, stackTrace: stack);
       storiesFreeError = parseDioError(e);
       emit(StoriesFreeErrorState());
     } catch (e, stack) {
@@ -187,11 +175,7 @@ class StoriesCubit extends Cubit<StoriesState> {
       storiesPaidList = data;
       emit(StoriesPaidSuccessState());
     } on DioException catch (e, stack) {
-      log(
-        'DioException during getStoriesPaid',
-        error: e,
-        stackTrace: stack,
-      );
+      log('DioException during getStoriesPaid', error: e, stackTrace: stack);
       storiesPaidError = parseDioError(e);
       emit(StoriesPaidErrorState());
     } catch (e, stack) {
@@ -209,6 +193,7 @@ class StoriesCubit extends Cubit<StoriesState> {
 
   GetStoriesRetrieveModel? storiesRetrieveModel;
   String? storiesRetrieveError;
+  int? storiesRetrieveStatusCode;
 
   Future<void> getStoriesRetrieve({required String storyId}) async {
     emit(StoriesRetrieveLoadingState());
@@ -225,6 +210,7 @@ class StoriesCubit extends Cubit<StoriesState> {
         stackTrace: stack,
       );
       storiesRetrieveError = parseDioError(e);
+      storiesRetrieveStatusCode = e.response?.statusCode;
       emit(StoriesRetrieveErrorState());
     } catch (e, stack) {
       log(
@@ -235,5 +221,24 @@ class StoriesCubit extends Cubit<StoriesState> {
       storiesRetrieveError = 'حدث خطأ غير متوقع، حاول مجدداً';
       emit(StoriesRetrieveErrorState());
     }
+  }
+
+  bool isSubscriptionError(String? errorMessage) {
+    if (errorMessage == null) return false;
+    final lower = errorMessage.toLowerCase();
+    return lower.contains('subscription') ||
+        lower.contains('اشتراك') ||
+        lower.contains('paid') ||
+        lower.contains('403') ||
+        lower.contains('permission') ||
+        lower.contains('صلاحية') ||
+        lower.contains('not subscribed') ||
+        lower.contains('غير مشترك') ||
+        lower.contains('requires subscription') ||
+        lower.contains('يتطلب اشتراك');
+  }
+
+  bool isSubscriptionRequiredByStatusCode() {
+    return storiesRetrieveStatusCode == 403;
   }
 }

@@ -4,6 +4,7 @@ import 'package:layan_plus/features/on_boarding/view/widgets/skip_btn.dart';
 
 import '../../../core/images/images.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import '../../../core/utils/responsive_helper.dart';
 
 class OnboardingScreenTwo extends StatelessWidget {
@@ -21,17 +22,29 @@ class OnboardingScreenTwo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // final isTablet = ResponsiveHelper.isTablet(context);
-    
+
     return Container(
       color: const Color(0xFF0A0C1A),
       child: Stack(
         children: [
           // Decorative background elements
           Positioned(
-            top: -ResponsiveHelper.getResponsiveValue(context, mobile: 50, tablet: 70).h,
-            left: -ResponsiveHelper.getResponsiveValue(context, mobile: 100, tablet: 150).w,
+            top: -ResponsiveHelper.getResponsiveValue(
+              context,
+              mobile: 50,
+              tablet: 70,
+            ).h,
+            left: -ResponsiveHelper.getResponsiveValue(
+              context,
+              mobile: 100,
+              tablet: 150,
+            ).w,
             child: Container(
-              width: ResponsiveHelper.getResponsiveValue(context, mobile: 288, tablet: 360).w,
+              width: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 288,
+                tablet: 360,
+              ).w,
               height: 288.h,
               decoration: BoxDecoration(
                 color: const Color(0xFFF4D125).withValues(alpha: 0.1),
@@ -67,8 +80,9 @@ class OnboardingScreenTwo extends StatelessWidget {
           Positioned.fill(
             child: Opacity(
               opacity: 0.1,
-              child: Image.network(
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuA4nMuMPUnBZSF7ID9id1JoiNM7RztHwk9xZOFdshdqV1yTkZFaqMUIQruz1CdYmtwIrsiiVzX108k3RG8T5pfmXIsfQOe_l3ADPVuvj38MLt_Ohc-c4paeXKHtRdNJCVEutXrU_qvOfEEzmaG7Fe4WudIXrY16KJlyluKe8hIeSCa4gFJCrE1U398HMmHK-XHyUBjB3z8UJt0dtO0b0925m4B7YurIW4rfJqFxUDZdQFECkmxf47OFdS-EtKlIrkaNisn9sv2hQlQ',
+              child: SafeNetworkImage(
+                url:
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuA4nMuMPUnBZSF7ID9id1JoiNM7RztHwk9xZOFdshdqV1yTkZFaqMUIQruz1CdYmtwIrsiiVzX108k3RG8T5pfmXIsfQOe_l3ADPVuvj38MLt_Ohc-c4paeXKHtRdNJCVEutXrU_qvOfEEzmaG7Fe4WudIXrY16KJlyluKe8hIeSCa4gFJCrE1U398HMmHK-XHyUBjB3z8UJt0dtO0b0925m4B7YurIW4rfJqFxUDZdQFECkmxf47OFdS-EtKlIrkaNisn9sv2hQlQ',
                 fit: BoxFit.cover,
               ),
             ),

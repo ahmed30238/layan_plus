@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class TrendingCard extends StatelessWidget {
   final String title;
@@ -51,7 +52,7 @@ class TrendingCard extends StatelessWidget {
                 child: Stack(
                   children: [
                     Positioned.fill(
-                      child: Image.network(imageUrl, fit: BoxFit.cover),
+                      child: SafeNetworkImage(url: imageUrl, fit: BoxFit.cover),
                     ),
                     Positioned.fill(
                       child: Container(

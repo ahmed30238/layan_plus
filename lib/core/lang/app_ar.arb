@@ -479,8 +479,176 @@
   "@threeQuestions": {
     "description": "3 أسئلة"
   },
-  "fourQuestions": "4 أسئلة",
-  "@fourQuestions": {
-    "description": "4 أسئلة"
-  }
-}
+   "fourQuestions": "4 أسئلة",
+   "@fourQuestions": {
+     "description": "4 أسئلة"
+   },
+   "displayNameLabel": "الاسم المعروض",
+   "@displayNameLabel": {
+     "description": "حقل الاسم المعروض"
+   },
+   "displayNameHint": "اسم الطفل الذي سيراه",
+   "@displayNameHint": {
+     "description": "نص افتراضي لحقل الاسم المعروض"
+   },
+   "birthDateLabel": "تاريخ الميلاد",
+   "@birthDateLabel": {
+     "description": "حقل تاريخ الميلاد"
+   },
+   "birthDateHint": "اختر التاريخ",
+   "@birthDateHint": {
+     "description": "نص افتراضي لحقل تاريخ الميلاد"
+   },
+   "genderLabel": "الجنس",
+   "@genderLabel": {
+     "description": "حقل الجنس"
+   },
+   "male": "ذكر",
+   "@male": {
+     "description": "خيار الذكر"
+   },
+   "female": "أنثى",
+   "@female": {
+     "description": "خيار الأنثى"
+   },
+   "noAnimalsAvailable": "لا توجد حيوانات متاحة",
+   "@noAnimalsAvailable": {
+     "description": "رسالة عدم توفر حيوانات"
+   },
+   "validationEnterName": "الرجاء إدخال الاسم",
+   "@validationEnterName": {
+     "description": "رسالة التحقق من إدخال الاسم"
+   },
+   "validationSelectBirthDate": "الرجاء اختيار تاريخ الميلاد",
+   "@validationSelectBirthDate": {
+     "description": "رسالة التحقق من اختيار تاريخ الميلاد"
+   },
+   "validationSelect3Animals": "الرجاء اختيار 3 حيوانات",
+   "@validationSelect3Animals": {
+     "description": "رسالة التحقق من اختيار 3 حيوانات"
+   },
+   "childAddedSuccess": "تم إضافة الطفل بنجاح",
+   "@childAddedSuccess": {
+     "description": "رسالة نجاح إضافة الطفل"
+   },
+   "bedtimeStoryAlert": "قصة ما قبل النوم",
+   "@bedtimeStoryAlert": {
+     "description": "عنوان تنبيه قصة ما قبل النوم"
+   },
+   "familyQualityTime": "الوقت النوعي للعائلة",
+   "@familyQualityTime": {
+     "description": "عنوان الوقت النوعي للعائلة"
+   },
+   "prophetCompetitionTitle": "مسابقة الأنبياء",
+   "@prophetCompetitionTitle": {
+     "description": "عنوان مسابقة الأنبياء"
+   },
+   "wordMatchTitle": "وصل الكلمة",
+   "@wordMatchTitle": {
+     "description": "عنوان وصل الكلمة"
+   },
+   "historyMemoryTitle": "ذاكرة التاريخ",
+   "@historyMemoryTitle": {
+     "description": "عنوان ذاكرة التاريخ"
+   },
+   "wheelOfLuckTitle": "عجلة الحظ",
+   "@wheelOfLuckTitle": {
+     "description": "عنوان عجلة الحظ"
+   },
+   "questionsCount": "{count} أسئلة",
+   "@questionsCount": {
+     "description": "عدد الأسئلة"
+   },
+   "currentPasswordLabel": "كلمة المرور الحالية",
+   "@currentPasswordLabel": {
+     "description": "حقل كلمة المرور الحالية"
+   },
+   "newPasswordLabel": "كلمة المرور الجديدة",
+   "@newPasswordLabel": {
+     "description": "حقل كلمة المرور الجديدة"
+   },
+   "confirmPasswordLabel": "تأكيد كلمة المرور",
+   "@confirmPasswordLabel": {
+     "description": "حقل تأكيد كلمة المرور"
+   },
+   "planNameCheckout": "الباقة المميزة",
+   "@planNameCheckout": {
+     "description": "اسم الباقة في صفحة الدفع"
+   },
+   "storiesPerMonthLimit": "{count} قصة / شهر",
+   "@storiesPerMonthLimit": {
+     "description": "حد القصص شهرياً"
+   },
+   "audioPlaysPerDayLimit": "{count} تشغيل صوتي / يوم",
+   "@audioPlaysPerDayLimit": {
+     "description": "حد التشغيل الصوتي يومياً"
+   },
+   "childrenCountLimit": "{count} أطفال",
+   "@childrenCountLimit": {
+     "description": "حد عدد الأطفال"
+   },
+   "monthlySubscriptionLabel": "اشتراك شهري",
+   "@monthlySubscriptionLabel": {
+     "description": "ملصق الاشتراك الشهري"
+   },
+   "quizCorrectQuestions": "الأسئلة الصحيحة",
+   "@quizCorrectQuestions": {
+     "description": "ملصق الأسئلة الصحيحة في نتيجة الكويز"
+   },
+    "quizResultTitle": "النتيجة",
+    "@quizResultTitle": {
+      "description": "عنوان نتيجة الكويز"
+    },
+    "quizSelectionDescription": "اختبر معلوماتك في قصص الأنبياء بخيارات متعددة.",
+    "@quizSelectionDescription": {
+      "description": "وصف شاشية اختيار الكويز"
+    },
+    "changePasswordTitle": "تغيير كلمة المرور",
+    "@changePasswordTitle": {
+      "description": "عنوان صفحة تغيير كلمة المرور"
+    },
+    "changePasswordDescription": "قم بتحديث كلمة المرور الخاصة بك للحفاظ على أمان حسابك.",
+    "@changePasswordDescription": {
+      "description": "وصف صفحة تغيير كلمة المرور"
+    },
+    "updatePasswordButton": "تحديث كلمة المرور",
+    "@updatePasswordButton": {
+      "description": "نص زر تحديث كلمة المرور"
+    },
+    "currentPlan": "الخطة الحالية",
+    "@currentPlan": {
+      "description": "عنوان الخطة الحالية"
+    },
+    "subscribedToFamilyPlan": "أنت مشترك في باقة العائلة.",
+    "@subscribedToFamilyPlan": {
+      "description": "حالة الاشتراك في باقة العائلة"
+    },
+    "noActiveSubscription": "لا يوجد اشتراك نشط حالياً.",
+    "@noActiveSubscription": {
+      "description": "رسالة عدم وجود اشتراك نشط"
+    },
+    "activeStatus": "نشط",
+    "@activeStatus": {
+      "description": "ملصق الحالة النشطة"
+    },
+    "inactiveStatus": "غير نشط",
+    "@inactiveStatus": {
+      "description": "ملصق الحالة غير النشطة"
+    },
+    "currentUsage": "الاستخدام الحالي",
+    "@currentUsage": {
+      "description": "عنوان قسم الاستخدام الحالي"
+    },
+    "dangerZone": "منطقة الخطر",
+    "@dangerZone": {
+      "description": "عنوان منطقة الخطر"
+    },
+    "cancelSubscriptionWarning": "إلغاء الاشتراك سيؤدي إلى فقدان الوصول لجميع الميزات المدفوعة بنهاية الفترة الحالية.",
+    "@cancelSubscriptionWarning": {
+      "description": "تحذير حول إلغاء الاشتراك"
+    },
+    "cancelSubscription": "إلغاء الاشتراك",
+    "@cancelSubscription": {
+      "description": "نص زر إلغاء الاشتراك"
+    }
+ }

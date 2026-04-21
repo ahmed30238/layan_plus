@@ -7,6 +7,7 @@ import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 import '../../../core/utils/cach_helper.dart';
 
@@ -110,10 +111,11 @@ class _SplashScreenState extends State<SplashScreen> {
           Positioned.fill(
             child: Opacity(
               opacity: 0.1,
-              child: Image.network(
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuCu4Lkyffur4qvW-dZinR5NJRWuwY-3-3xK-gSlRIg1UVgcpS47nDBcdI5QX4tfwd2oJg7omGTxwcM0aNnf5s-ignnLjDG3O5iEdmfGyqvgpwWWDuoKHPLErIHt1EM8Nto7HlMw0RzLYSuHCO3568uwAlWvECHo-RnNTXZBIey_O_XA7Niwss9_-7YLaYyeT1_pK4D5M7fdI3X4olj7RoiGNqAg0X-T5JmySXrixOoaPhmcHdePXlSlO7xrPBT7caR5B_lEZ7Qk-YQ',
+              child: SafeNetworkImage(
+                url:
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuCu4Lkyffur4qvW-dZinR5NJRWuwY-3-3xK-gSlRIg1UVgcpS47nDBcdI5QX4tfwd2oJg7omGTxwcM0aNnf5s-ignnLjDG3O5iEdmfGyqvgpwWWDuoKHPLErIHt1EM8Nto7HlMw0RzLYSuHCO3568uwAlWvECHo-RnNTXZBIey_O_XA7Niwss9_-7YLaYyeT1_pK4D5M7fdI3X4olj7RoiGNqAg0X-T5JmySXrixOoaPhmcHdePXlSlO7xrPBT7caR5B_lEZ7Qk-YQ',
                 fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(),
+                customPlaceholder: Container(),
               ),
             ),
           ),
@@ -163,7 +165,13 @@ class _SplashScreenState extends State<SplashScreen> {
                     ),
                   ),
 
-                  SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 64).h),
+                  SizedBox(
+                    height: ResponsiveHelper.getResponsiveValue(
+                      context,
+                      mobile: 48,
+                      tablet: 64,
+                    ).h,
+                  ),
 
                   // Welcome Message
                   Text(

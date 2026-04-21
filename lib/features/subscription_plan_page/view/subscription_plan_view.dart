@@ -11,6 +11,7 @@ import 'package:layan_plus/features/subscription_plan_page/view_model/subscripti
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class SubscriptionPlansPage extends StatefulWidget {
   const SubscriptionPlansPage({super.key});
@@ -289,7 +290,19 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
           ),
           Row(
             children: [
-              Image.asset(MyImages.logo(), width: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).w, height: ResponsiveHelper.getResponsiveValue(context, mobile: 30, tablet: 40).h),
+              Image.asset(
+                MyImages.logo(),
+                width: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 30,
+                  tablet: 40,
+                ).w,
+                height: ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 30,
+                  tablet: 40,
+                ).h,
+              ),
               SizedBox(width: 8.w),
               Container(
                 width: 32.w,
@@ -300,8 +313,9 @@ class _SubscriptionPlansPageState extends State<SubscriptionPlansPage> {
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8.r),
-                  child: Image.network(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuA-qcFbvdIsvNkMLcojTzatMikNMZYdtoOfwtcJZtxbZSXFiWIZKZvCjv_zxC-wIYkYLg3aPnpDO8OCLtlwNN-C9eXC1-lTTGja0D1zV03tSTUBwqv7ndFaTZPNzgxfX6-mP0slx4K8Z5Ic97IuO_MCkiphRRVPP_bfei-_u93R1_47pRUMEPxiXrqKuiUfhd5K0-T2QjZFZbQ_0YgcaN0BQ7U8-aP4KlNcjtXWen8UZZUVBwMsGyakvHO1s5wNKBn1jpTgDuGxtwE',
+                  child: SafeNetworkImage(
+                    url:
+                        'https://lh3.googleusercontent.com/aida-public/AB6AXuA-qcFbvdIsvNkMLcojTzatMikNMZYdtoOfwtcJZtxbZSXFiWIZKZvCjv_zxC-wIYkYLg3aPnpDO8OCLtlwNN-C9eXC1-lTTGja0D1zV03tSTUBwqv7ndFaTZPNzgxfX6-mP0slx4K8Z5Ic97IuO_MCkiphRRVPP_bfei-_u93R1_47pRUMEPxiXrqKuiUfhd5K0-T2QjZFZbQ_0YgcaN0BQ7U8-aP4KlNcjtXWen8UZZUVBwMsGyakvHO1s5wNKBn1jpTgDuGxtwE',
                     fit: BoxFit.cover,
                   ),
                 ),

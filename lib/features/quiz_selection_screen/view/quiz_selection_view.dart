@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
-import 'package:layan_plus/core/routing/routes.dart';
-import 'package:layan_plus/core/theme/text_styles.dart';
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:go_router/go_router.dart';
+ import 'package:layan_plus/core/lang/app_localizations.dart';
+ import 'package:layan_plus/core/routing/routes.dart';
+ import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../../core/component/back_button.dart';
 
@@ -39,9 +40,10 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
+   @override
+   Widget build(BuildContext context) {
+     final loc = AppLocalizations.of(context)!;
+     return Scaffold(
       backgroundColor: const Color(0xFF020617),
       body: Stack(
         children: [
@@ -136,39 +138,39 @@ class _QuizSelectionScreenState extends State<QuizSelectionScreen>
                                   ),
                                   textAlign: TextAlign.center,
                                 ),
-                                SizedBox(height: 8.h),
-                                Text(
-                                  'اختبر معلوماتك في قصص الأنبياء بخيارات متعددة.',
-                                  style: MainTextStyle.mediumTextStyle(
-                                    fontSize: 13,
-                                    color: const Color(0xFF94A3B8),
-                                    height: 1.5,
-                                  ),
-                                  textAlign: TextAlign.center,
-                                ),
+                                 SizedBox(height: 8.h),
+                                 Text(
+                                   loc.quizSelectionDescription,
+                                   style: MainTextStyle.mediumTextStyle(
+                                     fontSize: 13,
+                                     color: const Color(0xFF94A3B8),
+                                     height: 1.5,
+                                   ),
+                                   textAlign: TextAlign.center,
+                                 ),
                               ],
                             ),
                           ),
 
                           SizedBox(height: 40.h),
 
-                          // Game mode buttons
-                          _buildGameModeButton(
-                            icon: Icons.groups_rounded,
-                            title: 'لعب عائلي',
-                            subtitle: 'من سيجمع نقاطاً أكثر؟',
-                            accentColor: const Color(0xFF00B0FF),
-                            onTap: () {
+                           // Game mode buttons
+                           _buildGameModeButton(
+                             icon: Icons.groups_rounded,
+                             title: loc.familyPlay,
+                             subtitle: loc.whoWillWin,
+                             accentColor: const Color(0xFF00B0FF),
+                             onTap: () {
                               // Handle family mode
                             },
                           ),
-                          SizedBox(height: 20.h),
-                          _buildGameModeButton(
-                            icon: Icons.person_rounded,
-                            title: 'لعب فردي',
-                            subtitle: 'تحدَّ نفسك واجمع النقاط',
-                            accentColor: const Color(0xFFFFB300),
-                            onTap: () {
+                           SizedBox(height: 20.h),
+                           _buildGameModeButton(
+                             icon: Icons.person_rounded,
+                             title: loc.soloPlay,
+                             subtitle: loc.challengeYourself,
+                             accentColor: const Color(0xFFFFB300),
+                             onTap: () {
                               if (widget.title == "مسابقة الأنبياء") {
                                 context.push(RoutePaths.quizScreen);
                               } else if (widget.title == "وصل الكلمة") {

@@ -1389,8 +1389,176 @@
   "@threeQuestions": {
     "description": "3 questions text"
   },
-  "fourQuestions": "4 questions",
-  "@fourQuestions": {
-    "description": "4 questions text"
-  }
-}
+    "fourQuestions": "4 questions",
+    "@fourQuestions": {
+      "description": "4 questions text"
+    },
+    "displayNameLabel": "Display Name",
+    "@displayNameLabel": {
+      "description": "Display name field label"
+    },
+    "displayNameHint": "Child's visible name",
+    "@displayNameHint": {
+      "description": "Display name field hint"
+    },
+    "birthDateLabel": "Birth Date",
+    "@birthDateLabel": {
+      "description": "Birth date field label"
+    },
+    "birthDateHint": "Select date",
+    "@birthDateHint": {
+      "description": "Birth date field hint"
+    },
+    "genderLabel": "Gender",
+    "@genderLabel": {
+      "description": "Gender field label"
+    },
+    "male": "Male",
+    "@male": {
+      "description": "Male gender option"
+    },
+    "female": "Female",
+    "@female": {
+      "description": "Female gender option"
+    },
+    "noAnimalsAvailable": "No animals available",
+    "@noAnimalsAvailable": {
+      "description": "No animals available message"
+    },
+    "validationEnterName": "Please enter name",
+    "@validationEnterName": {
+      "description": "Validation message for empty name"
+    },
+    "validationSelectBirthDate": "Please select birth date",
+    "@validationSelectBirthDate": {
+      "description": "Validation message for missing birth date"
+    },
+    "validationSelect3Animals": "Please select 3 animals",
+    "@validationSelect3Animals": {
+      "description": "Validation message for incomplete animal selection"
+    },
+    "childAddedSuccess": "Child added successfully",
+    "@childAddedSuccess": {
+      "description": "Success message after adding child"
+    },
+   "bedtimeStoryAlert": "Bedtime Story",
+   "@bedtimeStoryAlert": {
+     "description": "Bedtime story alert title"
+   },
+   "familyQualityTime": "Family Quality Time",
+   "@familyQualityTime": {
+     "description": "Family quality time alert title"
+   },
+   "prophetCompetitionTitle": "Prophet Competition",
+   "@prophetCompetitionTitle": {
+     "description": "Prophet competition challenge title"
+   },
+   "wordMatchTitle": "Word Match",
+   "@wordMatchTitle": {
+     "description": "Word match challenge title"
+   },
+   "historyMemoryTitle": "History Memory",
+   "@historyMemoryTitle": {
+     "description": "History memory challenge title"
+   },
+   "wheelOfLuckTitle": "Wheel of Luck",
+   "@wheelOfLuckTitle": {
+     "description": "Wheel of luck challenge title"
+   },
+   "questionsCount": "{count} questions",
+   "@questionsCount": {
+     "description": "Number of questions"
+   },
+   "currentPasswordLabel": "Current Password",
+   "@currentPasswordLabel": {
+     "description": "Current password field label"
+   },
+   "newPasswordLabel": "New Password",
+   "@newPasswordLabel": {
+     "description": "New password field label"
+   },
+   "confirmPasswordLabel": "Confirm Password",
+   "@confirmPasswordLabel": {
+     "description": "Confirm password field label"
+   },
+   "planNameCheckout": "Premium Pack",
+   "@planNameCheckout": {
+     "description": "Plan name in checkout"
+   },
+   "storiesPerMonthLimit": "{count} story / month",
+   "@storiesPerMonthLimit": {
+     "description": "Stories per month limit"
+   },
+   "audioPlaysPerDayLimit": "{count} audio play / day",
+   "@audioPlaysPerDayLimit": {
+     "description": "Audio plays per day limit"
+   },
+   "childrenCountLimit": "{count} children",
+   "@childrenCountLimit": {
+     "description": "Children count limit"
+   },
+   "monthlySubscriptionLabel": "Monthly subscription",
+   "@monthlySubscriptionLabel": {
+     "description": "Monthly subscription label"
+   },
+   "quizCorrectQuestions": "Correct Questions",
+   "@quizCorrectQuestions": {
+     "description": "Correct questions label in quiz result"
+   },
+    "quizResultTitle": "Result",
+    "@quizResultTitle": {
+      "description": "Quiz result title"
+    },
+    "quizSelectionDescription": "Test your knowledge about prophets with multiple-choice questions.",
+    "@quizSelectionDescription": {
+      "description": "Quiz selection screen description"
+    },
+    "changePasswordTitle": "Change Password",
+    "@changePasswordTitle": {
+      "description": "Change password screen title"
+    },
+    "changePasswordDescription": "Update your password to keep your account secure.",
+    "@changePasswordDescription": {
+      "description": "Change password screen description"
+    },
+    "updatePasswordButton": "Update Password",
+    "@updatePasswordButton": {
+      "description": "Update password button text"
+    },
+    "currentPlan": "Current Plan",
+    "@currentPlan": {
+      "description": "Current plan title"
+    },
+    "subscribedToFamilyPlan": "You are subscribed to the family plan.",
+    "@subscribedToFamilyPlan": {
+      "description": "Subscription status when subscribed to family plan"
+    },
+    "noActiveSubscription": "No active subscription currently.",
+    "@noActiveSubscription": {
+      "description": "Message when there is no active subscription"
+    },
+    "activeStatus": "Active",
+    "@activeStatus": {
+      "description": "Active status label"
+    },
+    "inactiveStatus": "Inactive",
+    "@inactiveStatus": {
+      "description": "Inactive status label"
+    },
+    "currentUsage": "Current Usage",
+    "@currentUsage": {
+      "description": "Current usage section title"
+    },
+    "dangerZone": "Danger Zone",
+    "@dangerZone": {
+      "description": "Danger zone section title"
+    },
+    "cancelSubscriptionWarning": "Cancelling subscription will result in loss of access to all premium features at the end of the current period.",
+    "@cancelSubscriptionWarning": {
+      "description": "Warning message about cancelling subscription"
+    },
+    "cancelSubscription": "Cancel Subscription",
+    "@cancelSubscription": {
+      "description": "Cancel subscription button text"
+    }
+ }

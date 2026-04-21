@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:layan_plus/core/theme/text_styles.dart';
-import '../../view_model/dash_board_settings_cubit.dart';
-import '../../view_model/dash_board_settings_state.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter_bloc/flutter_bloc.dart';
+ import 'package:flutter_screenutil/flutter_screenutil.dart';
+ import 'package:layan_plus/core/theme/text_styles.dart';
+ import 'package:layan_plus/core/lang/app_localizations.dart';
+ import '../../view_model/dash_board_settings_cubit.dart';
+ import '../../view_model/dash_board_settings_state.dart';
 
 class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
@@ -21,9 +22,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     cubit.getSubscriptionUsage();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<DashBoardSettingsCubit, DashBoardSettingsState>(
+   @override
+   Widget build(BuildContext context) {
+     return BlocBuilder<DashBoardSettingsCubit, DashBoardSettingsState>(
       builder: (context, state) {
         final cubit = context.read<DashBoardSettingsCubit>();
         final isLoading = state is GetSubscriptionStatusLoadingState ||
@@ -41,29 +42,30 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         final status = cubit.getSubscriptionStatusModel;
         final usage = cubit.getSubscriptionUsageModel;
 
-        return Column(
-          children: [
-            _buildCurrentPlanCard(status, usage),
-            SizedBox(height: 20.h),
-            _buildUsageCard(usage),
-            SizedBox(height: 20.h),
-            _buildPaymentMethodCard(),
-            SizedBox(height: 20.h),
-            _buildDangerZoneCard(),
-            SizedBox(height: 100.h),
-          ],
-        );
+         return Column(
+           children: [
+             _buildCurrentPlanCard(context, status, usage),
+             SizedBox(height: 20.h),
+             _buildUsageCard(context, usage),
+             SizedBox(height: 20.h),
+             _buildPaymentMethodCard(),
+             SizedBox(height: 20.h),
+             _buildDangerZoneCard(context),
+             SizedBox(height: 100.h),
+           ],
+         );
       },
     );
   }
 
-  Widget _buildCurrentPlanCard(status, usage) {
-    final isSubscribed = status?.isSubscribed ?? false;
-    final maxStories = status?.limits?.maxStoriesPerMonth;
-    final maxAudio = status?.limits?.maxAudioPlaysPerDay;
-    final upgradeMsg = status?.upgradeMessage?.ar;
+   Widget _buildCurrentPlanCard(BuildContext context, status, usage) {
+     final loc = AppLocalizations.of(context)!;
+     final isSubscribed = status?.isSubscribed ?? false;
+     final maxStories = status?.limits?.maxStoriesPerMonth;
+     final maxAudio = status?.limits?.maxAudioPlaysPerDay;
+     final upgradeMsg = status?.upgradeMessage?.ar;
 
-    return Container(
+     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
@@ -110,23 +112,23 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          'الباقة الحالية',
-                          style: MainTextStyle.boldTextStyle(
-                            fontSize: 24,
-                            color: Colors.white,
-                          ),
-                        ),
-                        SizedBox(height: 4.h),
-                        Text(
-                          isSubscribed
-                              ? 'أنت مشترك في باقة العائلة.'
-                              : (upgradeMsg ?? 'لا يوجد اشتراك نشط حالياً.'),
-                          style: MainTextStyle.regularTextStyle(
-                            fontSize: 14,
-                            color: const Color(0xFFCBD5E1),
-                          ),
-                        ),
+                         Text(
+                           loc.currentPlan,
+                           style: MainTextStyle.boldTextStyle(
+                             fontSize: 24,
+                             color: Colors.white,
+                           ),
+                         ),
+                         SizedBox(height: 4.h),
+                         Text(
+                           isSubscribed
+                               ? loc.subscribedToFamilyPlan
+                               : (upgradeMsg ?? loc.noActiveSubscription),
+                           style: MainTextStyle.regularTextStyle(
+                             fontSize: 14,
+                             color: const Color(0xFFCBD5E1),
+                           ),
+                         ),
                       ],
                     ),
                   ),
@@ -145,15 +147,15 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                       ),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
-                    child: Text(
-                      isSubscribed ? 'نشط' : 'غير نشط',
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: isSubscribed
-                            ? const Color(0xFFFFD60A)
-                            : Colors.grey,
-                      ),
-                    ),
+                     child: Text(
+                       isSubscribed ? loc.activeStatus : loc.inactiveStatus,
+                       style: MainTextStyle.boldTextStyle(
+                         fontSize: 12,
+                         color: isSubscribed
+                             ? const Color(0xFFFFD60A)
+                             : Colors.grey,
+                       ),
+                     ),
                   ),
                 ],
               ),
@@ -168,24 +170,24 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    if (maxStories != null)
-                      _buildLimitItem(
-                        icon: Icons.menu_book,
-                        label: 'قصة / شهر',
-                        value: '$maxStories',
-                      ),
-                    if (maxAudio != null)
-                      _buildLimitItem(
-                        icon: Icons.headphones,
-                        label: 'تشغيل صوتي / يوم',
-                        value: '$maxAudio',
-                      ),
-                    if (status?.limits?.maxChildren != null)
-                      _buildLimitItem(
-                        icon: Icons.child_care,
-                        label: 'أطفال',
-                        value: '${status!.limits!.maxChildren}',
-                      ),
+                     if (maxStories != null)
+                       _buildLimitItem(
+                         icon: Icons.menu_book,
+                         label: loc.storiesPerMonth,
+                         value: '$maxStories',
+                       ),
+                     if (maxAudio != null)
+                       _buildLimitItem(
+                         icon: Icons.headphones,
+                         label: loc.audioPlaysPerDay,
+                         value: '$maxAudio',
+                       ),
+                     if (status?.limits?.maxChildren != null)
+                       _buildLimitItem(
+                         icon: Icons.child_care,
+                         label: loc.childrenCount,
+                         value: '${status!.limits!.maxChildren}',
+                       ),
                   ],
                 ),
               ],
@@ -220,8 +222,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     );
   }
 
-  Widget _buildUsageCard(usage) {
-    if (usage == null) return const SizedBox.shrink();
+   Widget _buildUsageCard(BuildContext context, usage) {
+     final loc = AppLocalizations.of(context)!;
+     if (usage == null) return const SizedBox.shrink();
 
     final storiesRead = usage.storiesReadThisMonth ?? 0;
     final maxStories = usage.limits?.maxStoriesPerMonth ?? 1;
@@ -245,37 +248,37 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'الاستخدام الحالي',
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 20,
-              color: Colors.white,
-            ),
-          ),
-          SizedBox(height: 20.h),
-          _buildUsageBar(
-            icon: Icons.menu_book,
-            label: 'القصص المقروءة هذا الشهر',
-            current: storiesRead,
-            max: maxStories,
-          ),
-          SizedBox(height: 16.h),
-          _buildUsageBar(
-            icon: Icons.headphones,
-            label: 'التشغيل الصوتي اليوم',
-            current: audioPlays,
-            max: maxAudio,
-          ),
-          SizedBox(height: 16.h),
-          _buildUsageBar(
-            icon: Icons.child_care,
-            label: 'الأطفال المضافون',
-            current: childrenCount,
-            max: maxChildren,
-          ),
+       child: Column(
+         crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+           Text(
+             loc.currentUsage,
+             style: MainTextStyle.boldTextStyle(
+               fontSize: 20,
+               color: Colors.white,
+             ),
+           ),
+           SizedBox(height: 20.h),
+           _buildUsageBar(
+             icon: Icons.menu_book,
+             label: loc.storiesReadThisMonth,
+             current: storiesRead,
+             max: maxStories,
+           ),
+           SizedBox(height: 16.h),
+           _buildUsageBar(
+             icon: Icons.headphones,
+             label: loc.dailyAudioPlays,
+             current: audioPlays,
+             max: maxAudio,
+           ),
+           SizedBox(height: 16.h),
+           _buildUsageBar(
+             icon: Icons.child_care,
+             label: loc.childrenAdded,
+             current: childrenCount,
+             max: maxChildren,
+           ),
         ],
       ),
     );
@@ -413,8 +416,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     );
   }
 
-  Widget _buildDangerZoneCard() {
-    return Container(
+   Widget _buildDangerZoneCard(BuildContext context) {
+     final loc = AppLocalizations.of(context)!;
+     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
@@ -432,26 +436,26 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Icon(Icons.warning, color: Color(0xFFF87171), size: 20),
-              SizedBox(width: 8.w),
-              Text(
-                'منطقة الخطر',
-                style: MainTextStyle.boldTextStyle(
-                    fontSize: 20,
-                    color: const Color(0xFFF87171)),
-              ),
-            ],
-          ),
-          SizedBox(height: 8.h),
-          Text(
-            'إلغاء الاشتراك سيؤدي إلى فقدان الوصول لجميع الميزات المدفوعة بنهاية الفترة الحالية.',
-            style: MainTextStyle.regularTextStyle(
-                fontSize: 14,
-                color: const Color(0xFFCBD5E1),
-                height: 1.5),
-          ),
+               Row(
+                 children: [
+                   const Icon(Icons.warning, color: Color(0xFFF87171), size: 20),
+                   SizedBox(width: 8.w),
+                   Text(
+                     loc.dangerZone,
+                     style: MainTextStyle.boldTextStyle(
+                         fontSize: 20,
+                         color: const Color(0xFFF87171)),
+                   ),
+                 ],
+               ),
+               SizedBox(height: 8.h),
+               Text(
+                 loc.cancelSubscriptionWarning,
+                 style: MainTextStyle.regularTextStyle(
+                     fontSize: 14,
+                     color: const Color(0xFFCBD5E1),
+                     height: 1.5),
+               ),
           SizedBox(height: 24.h),
           SizedBox(
             width: double.infinity,
@@ -471,10 +475,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 ),
                 elevation: 0,
               ),
-              child: Text(
-                'إلغاء الاشتراك',
-                style: MainTextStyle.boldTextStyle(fontSize: 16),
-              ),
+               child: Text(
+                 loc.cancelSubscription,
+                 style: MainTextStyle.boldTextStyle(fontSize: 16),
+               ),
             ),
           ),
         ],

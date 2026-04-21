@@ -12,6 +12,7 @@ import 'package:layan_plus/features/adventures_screen/view_model/adventures_stat
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import 'package:go_router/go_router.dart';
 
 class StoryDetailsScreen extends StatefulWidget {
@@ -103,15 +104,31 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
                   return SingleChildScrollView(
                     child: Column(
                       children: [
-                        SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 70, tablet: 90).h),
+                        SizedBox(
+                          height: ResponsiveHelper.getResponsiveValue(
+                            context,
+                            mobile: 70,
+                            tablet: 90,
+                          ).h,
+                        ),
                         Padding(
                           padding: EdgeInsets.symmetric(
-                            horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32).w,
+                            horizontal: ResponsiveHelper.getResponsiveValue(
+                              context,
+                              mobile: 16,
+                              tablet: 32,
+                            ).w,
                           ),
                           child: Column(
                             children: [
                               HeroSection(retrieve: retrieve),
-                              SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 32, tablet: 48).h),
+                              SizedBox(
+                                height: ResponsiveHelper.getResponsiveValue(
+                                  context,
+                                  mobile: 32,
+                                  tablet: 48,
+                                ).h,
+                              ),
                               _buildChaptersList(stories ?? [], loc),
                             ],
                           ),
@@ -169,15 +186,18 @@ class _StoryDetailsScreenState extends State<StoryDetailsScreen> {
     );
   }
 
-  Widget _buildChaptersList(List<GetAdventuresStoriesModel> stories, AppLocalizations loc) {
+  Widget _buildChaptersList(
+    List<GetAdventuresStoriesModel> stories,
+    AppLocalizations loc,
+  ) {
     if (stories.isEmpty) {
       return Center(
         child: Text(
           loc.noStoriesAvailable,
           style: MainTextStyle.regularTextStyle(
-              fontSize: 14,
-              color: const Color(0xFF9ca3af),
-            ),
+            fontSize: 14,
+            color: const Color(0xFF9ca3af),
+          ),
         ),
       );
     }
@@ -458,21 +478,18 @@ class HeroSection extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    retrieve?.imageUrl != null
-                        ? Image.network(
-                            retrieve!.imageUrl!,
-                            fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Container(
-                                  color: const Color(0xFF131a33),
-                                  child: Icon(
-                                    Icons.image,
-                                    size: 64.sp,
-                                    color: Colors.white30,
-                                  ),
-                                ),
-                          )
-                        : Container(color: const Color(0xFF131a33)),
+                    SafeNetworkImage(
+                      url: retrieve?.imageUrl,
+                      fit: BoxFit.cover,
+                      customPlaceholder: Container(
+                        color: const Color(0xFF131a33),
+                        child: Icon(
+                          Icons.image,
+                          size: 64.sp,
+                          color: Colors.white30,
+                        ),
+                      ),
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(

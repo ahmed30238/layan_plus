@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'dart:ui';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class PrintableScreens extends StatefulWidget {
   const PrintableScreens({super.key});
@@ -94,8 +95,9 @@ class _PrintableScreensState extends State<PrintableScreens> {
                           ),
                         ),
                         child: ClipOval(
-                          child: Image.network(
-                            'https://lh3.googleusercontent.com/aida-public/AB6AXuCuFSvo-h1uBh-io4SAoUbRSMKU6AQGnRijFVmMFC7NZObt9cen1P0QsJM6Bp55uh5j19Bk2SLAOk2jRLMsYOeif_4EqhF-rMcbSw3GCkyTpKrqYOxMcODUgaF8Yim4yVX3T2yaW4dQuT8vYhZ64WTXuA6h9pPHLMAmO68kpY0MU5Pk4h42J6r3rgNnez72OoMocDwzqk1-qZGSmMM1ZK9rsmVf3mV0PqAzrRfWYG-4CXedXey1-35HJTt0zTNiypdjyQn57PcCPHs',
+                          child: SafeNetworkImage(
+                            url:
+                                'https://lh3.googleusercontent.com/aida-public/AB6AXuCuFSvo-h1uBh-io4SAoUbRSMKU6AQGnRijFVmMFC7NZObt9cen1P0QsJM6Bp55uh5j19Bk2SLAOk2jRLMsYOeif_4EqhF-rMcbSw3GCkyTpKrqYOxMcODUgaF8Yim4yVX3T2yaW4dQuT8vYhZ64WTXuA6h9pPHLMAmO68kpY0MU5Pk4h42J6r3rgNnez72OoMocDwzqk1-qZGSmMM1ZK9rsmVf3mV0PqAzrRfWYG-4CXedXey1-35HJTt0zTNiypdjyQn57PcCPHs',
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -415,8 +417,8 @@ class _PrintableScreensState extends State<PrintableScreens> {
                     borderRadius: BorderRadius.circular(16.r),
                     child: AspectRatio(
                       aspectRatio: 4 / 3,
-                      child: Image.network(
-                        printable['image'] as String,
+                      child: SafeNetworkImage(
+                        url: printable['image'] as String,
                         fit: BoxFit.cover,
                       ),
                     ),

@@ -2,6 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:layan_plus/core/helper_methods/helper_methods.dart';
 import 'dart:developer';
 import 'package:dio/dio.dart';
+import 'package:layan_plus/core/network/end_points.dart';
+import 'package:layan_plus/core/network/network_call.dart';
+import 'package:layan_plus/features/children/repo/create_child_repo.dart';
+import 'package:layan_plus/features/children/repo/delete_child_repo.dart';
+import 'package:layan_plus/features/children/model/create_child_model.dart';
+import 'package:layan_plus/features/children/model/get_children_list_model.dart';
 
 abstract class ChildrenState {}
 
@@ -47,7 +53,8 @@ class ChildData {
   final int? targetPoints;
   final String? rewardName;
   final String? rewardIcon;
-  
+  final bool? isDefaultChild;
+
   ChildData({
     this.id,
     required this.name,
@@ -58,8 +65,9 @@ class ChildData {
     this.targetPoints,
     this.rewardName,
     this.rewardIcon,
+    this.isDefaultChild,
   });
-  
+
   double get progress {
     if (points != null && targetPoints != null && targetPoints! > 0) {
       return (points! / targetPoints!).clamp(0.0, 1.0);
@@ -71,46 +79,62 @@ class ChildData {
 class ChildrenCubit extends Cubit<ChildrenState> {
   List<ChildData> _children = [];
   List<ChildData> get children => _children;
-  
+
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
 
-  ChildrenCubit() : super(ChildrenInitial()) {
-    _loadMockChildren();
-  }
-  
-  void _loadMockChildren() {
-    _children = [
-      ChildData(
-        id: 1,
-        name: 'زيد',
-        age: '8 سنوات',
-        avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAm7N_gDkJ3sy1npohoLrdkvIxR37iFXv5r68WUKOL3-wKwlzY0fZIPPI2pCF0eR_ocsLZVWmZQJ8Vlaw8ENJ0XmLwmOEbZMnYOPWarsSuGj3wNFXCjN3X_sFstnkhTdvIQnw_3IQ5zNLzfqpwSwJ53_G9M7uaKmPmvudcg5sswKJXF0rvm8Lhn-CbPNram0wYck60vZ0xu86W9mfZqc9gCM-sb1oKGTw6AkUJLsqPYW_L-bVjsWkU0mSHogghysCJ5bHrO1-WNuSA',
-        level: 5,
-        points: 3200,
-        targetPoints: 5000,
-        rewardName: 'دراجة هوائية',
-        rewardIcon: 'pedal_bike',
-      ),
-      ChildData(
-        id: 2,
-        name: 'ليلى',
-        age: '6 سنوات',
-        avatar: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCnnswtGDR8OnJIIH17RUwTDhIdPo3bazNuoCS_TZ9qw-AaYVxAhd5DBpL-IaEf6ADwaW5ojuj6nR66UcA8XwhMAxgzMaHm90WCKWUpzRW03b2yslQWfeCo3zPSf2uUYHe-FEQKNUu9bb4HDhxg45BVZD_ut3yl6i-WC1VUiMavJPDodizRuPqx5cdWnStdSxMo4mdGrbuVjMtINabLBqS-KefORVsV7x3u4lFOlzmJLt2Vpwc3EIQ23IX7PCLR2n2z1QA6YiNtwkc',
-        level: 3,
-        points: 1250,
-        targetPoints: 2000,
-        rewardName: 'مجموعة تلوين',
-        rewardIcon: 'palette',
-      ),
-    ];
-    emit(ChildrenLoaded(_children));
+  ChildrenCubit() : super(ChildrenInitial());
+
+  Future<void> getChildren() async {
+    emit(ChildrenLoading());
+    try {
+      final response = await _fetchChildrenFromApi();
+      _children = response;
+      emit(ChildrenLoaded(_children));
+    } catch (e) {
+      _errorMessage = e.toString();
+      emit(ChildrenError(_errorMessage ?? 'Failed to load children'));
+    }
   }
 
-  Future<void> addChild({
-    required String name,
-    String? age,
-  }) async {
+  Future<List<ChildData>> _fetchChildrenFromApi() async {
+    try {
+      final response = await NetworkCall().get(path: EndPoints.getChildrenList);
+
+      if (response?.data == null) {
+        throw Exception('Invalid response');
+      }
+
+      final data = response!.data as Map<String, dynamic>;
+      final childrenModel = GetChildrenListModel.fromJson(data);
+
+      if (childrenModel.results == null) {
+        return [];
+      }
+
+      return childrenModel.results!.map((child) {
+        return ChildData(
+          id: child.id,
+          name: child.name ?? child.displayName ?? '',
+          age: child.age?.toString(),
+          avatar: child.avatar?.toString(),
+          level: child.level,
+          points: child.points,
+          targetPoints: child.prizePointsGoal,
+          rewardName: child.prize?.toString(),
+          isDefaultChild: child.isDefaultChild,
+        );
+      }).toList();
+    } on DioException catch (e) {
+      log('DioException in getChildren: ${e.message}');
+      rethrow;
+    } catch (e) {
+      log('Error in getChildren: $e');
+      rethrow;
+    }
+  }
+
+  Future<void> addChild({required String name, String? age}) async {
     emit(ChildAdding());
     try {
       await Future.delayed(const Duration(milliseconds: 500));
@@ -136,22 +160,47 @@ class ChildrenCubit extends Cubit<ChildrenState> {
     }
   }
 
-  Future<void> deleteChild(int childId) async {
+  Future<void> deleteChild(String childId) async {
     emit(ChildDeleting());
     try {
-      await Future.delayed(const Duration(milliseconds: 500));
-      _children.removeWhere((child) => child.id == childId);
+      await DeleteChildRepo.deleteChild(childId);
+      _children.removeWhere((child) => child.id == int.tryParse(childId));
       emit(ChildDeleted());
+      emit(ChildrenLoaded(_children));
+    } catch (e) {
+      final errorMessage = e.toString();
+      log('Error during deleteChild: $errorMessage');
+      emit(ChildDeletingError(errorMessage));
+    }
+  }
+
+  Future<void> createChild(Map<String, dynamic> body) async {
+    emit(ChildAdding());
+    try {
+      final CreateChildModel createdChild = await CreateChildRepo.createChild(
+        body,
+      );
+      final newChild = ChildData(
+        id: createdChild.animalCode != null ? _children.length + 1 : null,
+        name: createdChild.displayName ?? createdChild.name ?? '',
+        age: createdChild.birthDate,
+        avatar: createdChild.avatar?.toString(),
+        level: 1,
+        points: 0,
+        targetPoints: 1000,
+      );
+      _children.add(newChild);
+      emit(ChildAdded());
       emit(ChildrenLoaded(_children));
     } on DioException catch (e) {
       _errorMessage = parseDioError(e);
-      emit(ChildDeletingError(_errorMessage ?? 'Failed to delete child'));
+      emit(ChildAddingError(_errorMessage ?? 'Failed to add child'));
     } catch (e, stack) {
-      log('Unexpected error during deleteChild', error: e, stackTrace: stack);
-      emit(ChildDeletingError('حدث خطأ غير متوقع'));
+      log('Unexpected error during createChild', error: e, stackTrace: stack);
+      emit(ChildAddingError('حدث خطأ غير متوقع'));
     }
   }
-  
+
   void refresh() {
     emit(ChildrenLoaded(_children));
   }

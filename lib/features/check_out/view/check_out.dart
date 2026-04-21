@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class CheckoutPage extends StatelessWidget {
   const CheckoutPage({super.key});
@@ -74,13 +75,13 @@ class CheckoutPage extends StatelessWidget {
                   sliver: SliverList(
                     delegate: SliverChildListDelegate([
                       const SizedBox(height: 80),
-                      const TotalAmountDisplay(),
+                      TotalAmountDisplay(loc: loc),
                       const SizedBox(height: 32),
-                      const OrderSummarySection(),
+                      OrderSummarySection(loc: loc),
                       const SizedBox(height: 32),
                       PaymentDetailsSection(loc: loc),
                       const SizedBox(height: 32),
-                      const QRCodeSection(),
+                      QRCodeSection(loc: loc),
                       const SizedBox(height: 120),
                     ]),
                   ),
@@ -119,7 +120,9 @@ class CheckoutPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(9999),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFffd700).withValues(alpha: 0.2),
+                            color: const Color(
+                              0xFFffd700,
+                            ).withValues(alpha: 0.2),
                             blurRadius: 40,
                             spreadRadius: 0,
                             offset: const Offset(0, 20),
@@ -165,14 +168,15 @@ class CheckoutPage extends StatelessWidget {
 }
 
 class TotalAmountDisplay extends StatelessWidget {
-  const TotalAmountDisplay({super.key});
+  final AppLocalizations loc;
+  const TotalAmountDisplay({super.key, required this.loc});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Text(
-          'إجمالي المبلغ',
+          loc.totalAmount,
           style: MainTextStyle.mediumTextStyle(
             fontSize: 12,
             color: const Color(0xFF999077),
@@ -208,7 +212,8 @@ class TotalAmountDisplay extends StatelessWidget {
 }
 
 class OrderSummarySection extends StatelessWidget {
-  const OrderSummarySection({super.key});
+  final AppLocalizations loc;
+  const OrderSummarySection({super.key, required this.loc});
 
   @override
   Widget build(BuildContext context) {
@@ -260,7 +265,7 @@ class OrderSummarySection extends StatelessWidget {
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          'ملخص الطلب',
+                          loc.orderSummary,
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 18,
                             color: const Color(0xFFffe16d),
@@ -269,18 +274,15 @@ class OrderSummarySection extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 24),
-                    const OrderItemRow(
-                      title: 'الباقة المميزة (Premium Pack)',
-                      subtitle: 'اشتراك سنوي',
+                    OrderItemRow(
+                      title: loc.premiumPack,
+                      subtitle: loc.annualSubscription,
                       price: '799.00 SAR',
                     ),
                     const SizedBox(height: 16),
-                    const DiscountRow(
-                      label: 'خصم المجموع',
-                      amount: '-150.15 SAR',
-                    ),
+                    DiscountRow(label: loc.discount, amount: '-150.15 SAR'),
                     const SizedBox(height: 12),
-                    const TaxRow(label: 'الضريبة (15%)', amount: '40.00 SAR'),
+                    TaxRow(label: loc.tax, amount: '40.00 SAR'),
                     const SizedBox(height: 24),
                     const DiscountCodeInput(),
                   ],
@@ -439,9 +441,7 @@ class DiscountCodeInput extends StatelessWidget {
               ),
               child: Text(
                 loc.activate,
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 12,
-                ),
+                style: MainTextStyle.boldTextStyle(fontSize: 12),
               ),
             ),
           ),
@@ -508,7 +508,7 @@ class PaymentDetailsSection extends StatelessWidget {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      'تفاصيل التحويل البنكي',
+                      loc.bankTransferDetails,
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 18,
                         color: const Color(0xFFffe16d),
@@ -518,21 +518,21 @@ class PaymentDetailsSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 24),
                 PaymentDetailRow(
-                  label: 'اسم الحساب',
+                  label: loc.accountName,
                   value: 'Celestial Academy',
                   showCopy: true,
                   loc: loc,
                 ),
                 const SizedBox(height: 24),
                 PaymentDetailRow(
-                  label: 'الآيبان IBAN',
+                  label: loc.iban,
                   value: 'SA 43 0000 1234 5678 9012',
                   showCopy: true,
                   loc: loc,
                 ),
                 const SizedBox(height: 24),
                 PaymentDetailRow(
-                  label: 'البنك',
+                  label: loc.bank,
                   value: 'National Arab Bank (البنك العربي الوطني)',
                   showCopy: false,
                   loc: loc,
@@ -611,7 +611,8 @@ class PaymentDetailRow extends StatelessWidget {
 }
 
 class QRCodeSection extends StatelessWidget {
-  const QRCodeSection({super.key});
+  final AppLocalizations loc;
+  const QRCodeSection({super.key, required this.loc});
 
   @override
   Widget build(BuildContext context) {
@@ -620,7 +621,7 @@ class QRCodeSection extends StatelessWidget {
         const QRCodeContainer(),
         SizedBox(height: 16),
         Text(
-          'امسح الكود عبر تطبيق البنك الخاص بك لإتمام عملية التحويل بسرعة',
+          loc.scanQrCode,
           style: MainTextStyle.regularTextStyle(
             fontSize: 12,
             color: const Color(0xFFd0c6ab),
@@ -658,12 +659,13 @@ class QRCodeContainer extends StatelessWidget {
             SizedBox(
               width: 128,
               height: 128,
-              child: Image.network(
-                'https://lh3.googleusercontent.com/aida-public/AB6AXuDCUZs11qguzEevf4Fmyo7oA77wZnbDHADf_qBoSuQlz8KdgxtpHtVUbb9S1Bels4vpfkIjFIyHZC-N-72CsuX8NakrzexDoqvrypW5afqJyOqunz6wveKojXODd-2NSOM5GwwEzasAprfhTdmXbp-hm0eGEkad-lmnfKFB1q7qWacYfeOD7qq1L3NR7yp4EREX-t7TbgbDTVpm3pTiio58tf4PO_Fc76YCNxyy3yO5NgWMR2SKDOpIo_tfEins4_t6OrkktZegZmU',
+              child: SafeNetworkImage(
+                url:
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDCUZs11qguzEevf4Fmyo7oA77wZnbDHADf_qBoSuQlz8KdgxtpHtVUbb9S1Bels4vpfkIjFIyHZC-N-72CsuX8NakrzexDoqvrypW5afqJyOqunz6wveKojXODd-2NSOM5GwwEzasAprfhTdmXbp-hm0eGEkad-lmnfKFB1q7qWacYfeOD7qq1L3NR7yp4EREX-t7TbgbDTVpm3pTiio58tf4PO_Fc76YCNxyy3yO5NgWMR2SKDOpIo_tfEins4_t6OrkktZegZmU',
                 width: 128,
                 height: 128,
                 fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => const Icon(
+                customPlaceholder: const Icon(
                   Icons.qr_code_scanner,
                   size: 100,
                   color: Colors.black87,

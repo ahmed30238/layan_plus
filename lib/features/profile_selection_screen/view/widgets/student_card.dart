@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/routing/routes.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 import 'glass_card.dart';
 
@@ -37,19 +38,18 @@ class StudentCard extends StatelessWidget {
                 ],
               ),
               child: ClipOval(
-                child: Image.network(
-                  'https://lh3.googleusercontent.com/aida-public/AB6AXuBx8aTP4o40QD6Bv9tAFL-nGN4K6Av9Q7jL5N-LoY8vgwOweFbbzTjdEMj_236s5GTnpNJ7XGlqHk2Ya4Ct6B9NEhbJ4baiNtv2wJ2V5wjTzp1vLOM1cBPelSNKm3GlX6EfDN4ptME3VxAOPi3h6tfZ7jyOrIMUH8yXv9E9-namC3YJJ1Dl8TbI_B31j7mmBinJEe0NZX7NlKl4qoxu-MQoac4raeudqLivUo4yClRHxsbfDGGcmxddJEJjeHOYdreW78PLoek',
+                child: SafeNetworkImage(
+                  url:
+                      'https://lh3.googleusercontent.com/aida-public/AB6AXuBx8aTP4o40QD6Bv9tAFL-nGN4K6Av9Q7jL5N-LoY8vgwOweFbbzTjdEMj_236s5GTnpNJ7XGlqHk2Ya4Ct6B9NEhbJ4baiNtv2wJ2V5wjTzp1vLOM1cBPelSNKm3GlX6EfDN4ptME3VxAOPi3h6tfZ7jyOrIMUH8yXv9E9-namC3YJJ1Dl8TbI_B31j7mmBinJEe0NZX7NlKl4qoxu-MQoac4raeudqLivUo4yClRHxsbfDGGcmxddJEJjeHOYdreW78PLoek',
                   fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      color: const Color(0xFFFFEDD5),
-                      child: const Icon(
-                        Icons.person,
-                        size: 56,
-                        color: Colors.orange,
-                      ),
-                    );
-                  },
+                  customPlaceholder: Container(
+                    color: const Color(0xFFFFEDD5),
+                    child: const Icon(
+                      Icons.person,
+                      size: 56,
+                      color: Colors.orange,
+                    ),
+                  ),
                 ),
               ),
             ),

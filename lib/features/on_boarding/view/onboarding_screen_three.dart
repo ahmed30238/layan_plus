@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/images/images.dart';
 import '../../../core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/widgets/safe_network_image.dart';
 
 class OnboardingScreenThree extends StatelessWidget {
   final VoidCallback onStart;
@@ -19,18 +20,34 @@ class OnboardingScreenThree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // final isTablet = ResponsiveHelper.isTablet(context);
-    
+
     return Container(
       color: const Color(0xFF0A0A1A),
       child: Stack(
         children: [
           // Decorative glow backgrounds
           Positioned(
-            top: -ResponsiveHelper.getResponsiveValue(context, mobile: 80, tablet: 100).h,
-            right: -ResponsiveHelper.getResponsiveValue(context, mobile: 80, tablet: 120).w,
+            top: -ResponsiveHelper.getResponsiveValue(
+              context,
+              mobile: 80,
+              tablet: 100,
+            ).h,
+            right: -ResponsiveHelper.getResponsiveValue(
+              context,
+              mobile: 80,
+              tablet: 120,
+            ).w,
             child: Container(
-              width: ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320).w,
-              height: ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320).h,
+              width: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 256,
+                tablet: 320,
+              ).w,
+              height: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 256,
+                tablet: 320,
+              ).h,
               decoration: BoxDecoration(
                 color: const Color(0xFFF4D125).withValues(alpha: 0.2),
                 shape: BoxShape.circle,
@@ -148,8 +165,9 @@ class OnboardingScreenThree extends StatelessWidget {
                             Center(
                               child: AspectRatio(
                                 aspectRatio: 1,
-                                child: Image.network(
-                                  'https://lh3.googleusercontent.com/aida-public/AB6AXuBeSmXyKXxVzxYgHb6KrOgLMfL8Hv0cSbhGRS42thRzZX9D_ceKl3DjiTOjc92GoRGK5GJy9oMbqDxEB2FUeaKSs8f3ZLdVWm7JK9A_dSxUM4F4yJ0x2cPxKD9vpW9hAl2pxcQcBYjSustQP1kbiB7UbmUmAfW1P1TPeDTH5QzPjHS346xwhI-dxoQks_weHeEJ7cOSQc4df8jHyIB3_9j6cjBYlv8bBC2cVFRaREbpWnekj4va2tr-RuC-VQza2KeW-CJncU7Xnw8',
+                                child: SafeNetworkImage(
+                                  url:
+                                      'https://lh3.googleusercontent.com/aida-public/AB6AXuBeSmXyKXxVzxYgHb6KrOgLMfL8Hv0cSbhGRS42thRzZX9D_ceKl3DjiTOjc92GoRGK5GJy9oMbqDxEB2FUeaKSs8f3ZLdVWm7JK9A_dSxUM4F4yJ0x2cPxKD9vpW9hAl2pxcQcBYjSustQP1kbiB7UbmUmAfW1P1TPeDTH5QzPjHS346xwhI-dxoQks_weHeEJ7cOSQc4df8jHyIB3_9j6cjBYlv8bBC2cVFRaREbpWnekj4va2tr-RuC-VQza2KeW-CJncU7Xnw8',
                                   fit: BoxFit.contain,
                                 ),
                               ),
@@ -207,7 +225,7 @@ class OnboardingScreenThree extends StatelessWidget {
                         ),
                       ),
 
-// Text content
+                      // Text content
                       SizedBox(height: 40.h),
                       Text(
                         'تحديات وجوائز ممتعة',
