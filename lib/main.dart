@@ -16,10 +16,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await GoogleSignIn.instance.initialize(
-    serverClientId: '927233810783-iitg2rrsne0mi9j16dbiuica8f5dm3kb.apps.googleusercontent.com',
+    serverClientId:
+        '927233810783-iitg2rrsne0mi9j16dbiuica8f5dm3kb.apps.googleusercontent.com',
   );
   await CacheHelper.init();
-await TokenUtil.loadTokenToMemory();
+  await TokenUtil.loadTokenToMemory();
   log("this is access token ${TokenUtil.getTokenFromMemory()}");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

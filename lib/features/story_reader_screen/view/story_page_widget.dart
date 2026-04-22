@@ -47,7 +47,7 @@ class StoryPageWidget extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
-                child: _LazyLoadedImage(
+                child: LazyLoadedImage(
                   imageUrl: page.imageUrl1,
                   placeholderColor: AppColors.storyBeige,
                 ),
@@ -56,7 +56,7 @@ class StoryPageWidget extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 6, 16, 16),
-                child: _LazyLoadedImage(
+                child: LazyLoadedImage(
                   imageUrl: page.imageUrl2,
                   placeholderColor: AppColors.storyBeige,
                 ),
@@ -77,10 +77,7 @@ class StoryPageWidget extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                AppColors.primary,
-                AppColors.primaryDark,
-              ],
+              colors: [AppColors.primary, AppColors.primaryDark],
             ),
           ),
           child: Column(
@@ -143,20 +140,21 @@ class StoryPageWidget extends StatelessWidget {
   }
 }
 
-class _LazyLoadedImage extends StatefulWidget {
+class LazyLoadedImage extends StatefulWidget {
   final String imageUrl;
   final Color placeholderColor;
 
-  const _LazyLoadedImage({
+  const LazyLoadedImage({
+    super.key,
     required this.imageUrl,
     required this.placeholderColor,
   });
 
   @override
-  State<_LazyLoadedImage> createState() => _LazyLoadedImageState();
+  State<LazyLoadedImage> createState() => _LazyLoadedImageState();
 }
 
-class _LazyLoadedImageState extends State<_LazyLoadedImage> {
+class _LazyLoadedImageState extends State<LazyLoadedImage> {
   final ProtectedImageLoader _loader = ProtectedImageLoader();
   Uint8List? _imageBytes;
   bool _isLoading = true;
@@ -170,7 +168,7 @@ class _LazyLoadedImageState extends State<_LazyLoadedImage> {
   }
 
   @override
-  void didUpdateWidget(covariant _LazyLoadedImage oldWidget) {
+  void didUpdateWidget(covariant LazyLoadedImage oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.imageUrl != widget.imageUrl) {
       _loadImage();
@@ -278,18 +276,11 @@ class _LazyLoadedImageState extends State<_LazyLoadedImage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.lock_rounded,
-              size: 40,
-              color: AppColors.accent,
-            ),
+            Icon(Icons.lock_rounded, size: 40, color: AppColors.accent),
             const SizedBox(height: 8),
             Text(
               'مقفل',
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColors.accent,
-              ),
+              style: TextStyle(fontSize: 14, color: AppColors.accent),
             ),
           ],
         ),

@@ -82,7 +82,7 @@ Map<String, dynamic> _$GetStoriesFeaturedModelToJson(
   'created_at': instance.createdAt?.toIso8601String(),
 };
 
-const _$TypeEnumMap = {Type.AUDIO: 'audio'};
+const _$TypeEnumMap = {Type.AUDIO: 'audio', Type.COMICS: 'comics'};
 
 const _$PublishStatusEnumMap = {
   PublishStatus.COMING_SOON: 'COMING_SOON',

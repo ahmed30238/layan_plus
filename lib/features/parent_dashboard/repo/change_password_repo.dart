@@ -29,6 +29,15 @@ class ChangePasswordRepo {
       throw Exception('Invalid response format: $data');
     }
 
+    // Check if response contains validation errors instead of success message
+    if (!data.containsKey('message') && data.values.any((v) => v is List)) {
+      final messages = data.values
+          .whereType<List>()
+          .expand((list) => list)
+          .join('\n');
+      throw Exception(messages.isNotEmpty ? messages : 'Validation error');
+    }
+
     final model = ChangePasswordModel.fromJson(data);
     log('ChangePassword message: ${model.message}');
     return model;

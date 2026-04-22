@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/images/images.dart';
 import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/core/widgets/buttons.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 
 import '../../../../core/routing/routes.dart';
 
@@ -13,6 +15,7 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     final isAuthenticated = UserData().isLoggedIn;
 
     return Container(
@@ -21,9 +24,9 @@ class Header extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            const Color(0xFF051129),
-            const Color(0xFF081633),
-            const Color(0xFF051129),
+            AppColors.background,
+            AppColors.primaryLight,
+            AppColors.background,
           ],
         ),
         borderRadius: BorderRadius.only(
@@ -48,17 +51,22 @@ class Header extends StatelessWidget {
                   GestureDetector(
                     onTap: () => UserData().logout(),
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20.w,
+                        vertical: 8.h,
+                      ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.05),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                        color: AppColors.white.withValues(alpha: 0.05),
+                        border: Border.all(
+                          color: AppColors.white.withValues(alpha: 0.15),
+                        ),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Text(
-                        'خروج',
+                        loc.logout,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 13,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       ),
                     ),
@@ -67,17 +75,22 @@ class Header extends StatelessWidget {
                   GestureDetector(
                     onTap: () => context.push(RoutePaths.profileSelectionView),
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20.w,
+                        vertical: 8.h,
+                      ),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.05),
-                        border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                        color: AppColors.white.withValues(alpha: 0.05),
+                        border: Border.all(
+                          color: AppColors.white.withValues(alpha: 0.15),
+                        ),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Text(
-                        'دخول',
+                        loc.login,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 13,
-                          color: Colors.white,
+                          color: AppColors.white,
                         ),
                       ),
                     ),
@@ -96,9 +109,9 @@ class Header extends StatelessWidget {
                     vertical: 6.h,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.blue.shade500.withValues(alpha: 0.1),
+                    color: AppColors.blue500.withValues(alpha: 0.1),
                     border: Border.all(
-                      color: Colors.blue.shade400.withValues(alpha: 0.2),
+                      color: AppColors.blue400.withValues(alpha: 0.2),
                     ),
                     borderRadius: BorderRadius.circular(20.r),
                   ),
@@ -108,14 +121,14 @@ class Header extends StatelessWidget {
                       Icon(
                         Icons.diversity_1,
                         size: 14.sp,
-                        color: Colors.blue.shade200,
+                        color: AppColors.blue200,
                       ),
                       SizedBox(width: 6.w),
                       Text(
-                        'سفير الوقت النوعي للعائلة',
+                        loc.familyQualityTimeAmbassador,
                         style: MainTextStyle.boldTextStyle(
                           fontSize: 11,
-                          color: Colors.blue.shade200,
+                          color: AppColors.blue200,
                         ),
                       ),
                     ],
@@ -123,27 +136,27 @@ class Header extends StatelessWidget {
                 ),
                 SizedBox(height: 24.h),
                 Text(
-                  'اجعل اجتماعكم',
+                  loc.makeYourGathering,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 36,
-                    color: Colors.white,
+                    color: AppColors.white,
                     height: 1.2,
                   ),
                 ),
                 Text(
-                  'أجمل حول الهاتف',
+                  loc.beautifulAroundPhone,
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 36,
-                    color: const Color(0xFFFFC600),
+                    color: AppColors.accentLight,
                     height: 1.2,
                   ),
                 ),
                 SizedBox(height: 16.h),
                 Text(
-                  'نحول وقت الشاشة إلى وقت نوعي. قصص تفاعلية، تحديات عائلية، وقيم إسلامية تجمعكم معاً.',
+                  loc.headerSubtitle,
                   style: MainTextStyle.regularTextStyle(
                     fontSize: 14,
-                    color: Colors.blue.shade100.withValues(alpha: 0.7),
+                    color: AppColors.blue100.withValues(alpha: 0.7),
                     height: 1.5,
                   ),
                 ),
@@ -152,7 +165,7 @@ class Header extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: PrimaryButton(
-                      text: 'ابدأ الرحلة العائلية',
+                      text: loc.startFamilyJourney,
                       icon: Icons.rocket_launch,
                       onTap: () => context.push("/profile_selection_screen"),
                     ),
@@ -161,7 +174,7 @@ class Header extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: SecondaryButton(
-                      text: 'جولة للزوار',
+                      text: loc.guestTour,
                       icon: Icons.explore,
                       onTap: () {},
                     ),

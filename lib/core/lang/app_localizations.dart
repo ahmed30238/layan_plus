@@ -422,7 +422,7 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get badges;
 
-  /// View all button
+  /// View All
   ///
   /// In en, this message translates to:
   /// **'View All'**
@@ -494,19 +494,19 @@ abstract class AppLocalizations {
   /// **'Challenge Arena'**
   String get challengeArena;
 
-  /// Leaderboard title
+  /// Leaderboard
   ///
   /// In en, this message translates to:
   /// **'Leaderboard'**
   String get leaderboard;
 
-  /// Friends label
+  /// Friends
   ///
   /// In en, this message translates to:
   /// **'Friends'**
   String get friends;
 
-  /// All filter
+  /// All
   ///
   /// In en, this message translates to:
   /// **'All'**
@@ -980,7 +980,7 @@ abstract class AppLocalizations {
   /// **'Restart Quiz'**
   String get restartQuiz;
 
-  /// Badges collection title
+  /// Badges Collection
   ///
   /// In en, this message translates to:
   /// **'Badges Collection'**
@@ -2246,6 +2246,18 @@ abstract class AppLocalizations {
   /// **'Current Plan'**
   String get currentPlan;
 
+  /// Yearly plan
+  ///
+  /// In en, this message translates to:
+  /// **'per year'**
+  String get yearlyPlan;
+
+  /// Monthly plan
+  ///
+  /// In en, this message translates to:
+  /// **'per month'**
+  String get monthlyPlan;
+
   /// Subscription status when subscribed to family plan
   ///
   /// In en, this message translates to:
@@ -2293,6 +2305,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel Subscription'**
   String get cancelSubscription;
+
+  /// Success message after deleting child
+  ///
+  /// In en, this message translates to:
+  /// **'Child deleted successfully'**
+  String get childDeletedSuccessfully;
+
+  /// Message when there are no children
+  ///
+  /// In en, this message translates to:
+  /// **'No children'**
+  String get noChildren;
+
+  /// Error message when trying to delete default profile
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot delete the default profile for the main account.'**
+  String get cannotDeleteDefaultProfile;
+
+  /// Delete child title
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Child'**
+  String get deleteChild;
+
+  /// Delete child confirmation message
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {childName}?'**
+  String confirmDeleteChild(String childName);
+
+  /// Bilingual label
+  ///
+  /// In en, this message translates to:
+  /// **'Bilingual'**
+  String get bilingual;
+
+  /// Paid label
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paid;
+
+  /// Change Profile
+  ///
+  /// In en, this message translates to:
+  /// **'Change Profile'**
+  String get changeProfile;
+
+  /// Search Friends
+  ///
+  /// In en, this message translates to:
+  /// **'Search Friends'**
+  String get searchFriends;
+
+  /// Me
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get me;
+
+  /// Change Language
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguage;
+
+  /// Level
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get level;
+
+  /// Badge
+  ///
+  /// In en, this message translates to:
+  /// **'Badge'**
+  String get badge;
+
+  /// Family Quality Time Ambassador title
+  ///
+  /// In en, this message translates to:
+  /// **'Family Quality Time Ambassador'**
+  String get familyQualityTimeAmbassador;
+
+  /// Encouraging text for family gatherings
+  ///
+  /// In en, this message translates to:
+  /// **'Make Your Gathering'**
+  String get makeYourGathering;
+
+  /// Promotional text for enhancing phone experience
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful Around Phone'**
+  String get beautifulAroundPhone;
+
+  /// Subtitle in the main header
+  ///
+  /// In en, this message translates to:
+  /// **'We turn screen time into quality time...'**
+  String get headerSubtitle;
+
+  /// Start Family Journey button
+  ///
+  /// In en, this message translates to:
+  /// **'Start Family Journey'**
+  String get startFamilyJourney;
+
+  /// Guest Tour button
+  ///
+  /// In en, this message translates to:
+  /// **'Guest Tour'**
+  String get guestTour;
+
+  /// Explorer level with placeholder
+  ///
+  /// In en, this message translates to:
+  /// **'Explorer {level}'**
+  String explorerLevel(String level);
 }
 
 class _AppLocalizationsDelegate

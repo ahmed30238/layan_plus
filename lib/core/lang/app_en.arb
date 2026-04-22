@@ -1529,6 +1529,14 @@
     "@currentPlan": {
       "description": "Current plan title"
     },
+    "yearlyPlan": "per year",
+    "@yearlyPlan": {
+      "description": "Yearly plan"
+    },
+    "monthlyPlan": "per month",
+    "@monthlyPlan": {
+      "description": "Monthly plan"
+    },
     "subscribedToFamilyPlan": "You are subscribed to the family plan.",
     "@subscribedToFamilyPlan": {
       "description": "Subscription status when subscribed to family plan"
@@ -1557,8 +1565,118 @@
     "@cancelSubscriptionWarning": {
       "description": "Warning message about cancelling subscription"
     },
-    "cancelSubscription": "Cancel Subscription",
+"cancelSubscription": "Cancel Subscription",
     "@cancelSubscription": {
       "description": "Cancel subscription button text"
+    },
+    "childDeletedSuccessfully": "Child deleted successfully",
+    "@childDeletedSuccessfully": {
+      "description": "Success message after deleting child"
+    },
+    "noChildren": "No children",
+    "@noChildren": {
+      "description": "Message when there are no children"
+    },
+    "cannotDeleteDefaultProfile": "Cannot delete the default profile for the main account.",
+    "@cannotDeleteDefaultProfile": {
+      "description": "Error message when trying to delete default profile"
+    },
+    "deleteChild": "Delete Child",
+    "@deleteChild": {
+      "description": "Delete child title"
+    },
+    "confirmDeleteChild": "Are you sure you want to delete {childName}?",
+    "@confirmDeleteChild": {
+      "description": "Delete child confirmation message",
+      "placeholders": {
+        "childName": {
+          "type": "String"
+        }
+      }
+    },
+    "bilingual": "Bilingual",
+    "@bilingual": {
+      "description": "Bilingual label"
+    },
+    "paid": "Paid",
+    "@paid": {
+      "description": "Paid label"
+    },
+    "changeProfile": "Change Profile",
+    "@changeProfile": {
+      "description": "Change Profile"
+    },
+    "badgesCollection": "Badges Collection",
+    "@badgesCollection": {
+      "description": "Badges Collection"
+    },
+    "viewAll": "View All",
+    "@viewAll": {
+      "description": "View All"
+    },
+    "leaderboard": "Leaderboard",
+    "@leaderboard": {
+      "description": "Leaderboard"
+    },
+    "friends": "Friends",
+    "@friends": {
+      "description": "Friends"
+    },
+    "all": "All",
+    "@all": {
+      "description": "All"
+    },
+    "searchFriends": "Search Friends",
+    "@searchFriends": {
+      "description": "Search Friends"
+    },
+    "me": "Me",
+    "@me": {
+      "description": "Me"
+    },
+    "changeLanguage": "Change Language",
+    "@changeLanguage": {
+      "description": "Change Language"
+    },
+   "level": "Level",
+   "@level": {
+     "description": "Level"
+   },
+   "badge": "Badge",
+   "@badge": {
+     "description": "Badge"
+   },
+  "familyQualityTimeAmbassador": "Family Quality Time Ambassador",
+  "@familyQualityTimeAmbassador": {
+    "description": "Family Quality Time Ambassador title"
+  },
+  "makeYourGathering": "Make Your Gathering",
+  "@makeYourGathering": {
+    "description": "Encouraging text for family gatherings"
+  },
+  "beautifulAroundPhone": "Beautiful Around Phone",
+  "@beautifulAroundPhone": {
+    "description": "Promotional text for enhancing phone experience"
+  },
+  "headerSubtitle": "We turn screen time into quality time...",
+  "@headerSubtitle": {
+    "description": "Subtitle in the main header"
+  },
+  "startFamilyJourney": "Start Family Journey",
+  "@startFamilyJourney": {
+    "description": "Start Family Journey button"
+  },
+  "guestTour": "Guest Tour",
+  "@guestTour": {
+    "description": "Guest Tour button"
+  },
+  "explorerLevel": "Explorer {level}",
+  "@explorerLevel": {
+    "description": "Explorer level with placeholder",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
     }
- }
+  }
+}

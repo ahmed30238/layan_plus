@@ -57,6 +57,7 @@ dependencies:
   google_sign_in: ^7.2.0
   firebase_auth: ^6.3.0
   audioplayers: ^6.6.0
+  just_audio: ^0.9.37
   screen_security: ^1.0.0
   flutter_realistic_flipbook: ^0.1.4
   connectivity_plus: ^6.1.4

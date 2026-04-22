@@ -8,6 +8,7 @@ import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/settings_tabbar.dart';
 import '../../view_model/dash_board_settings_cubit.dart';
 import '../../view_model/dash_board_settings_state.dart';
+import '../../view_model/navigation_cubit.dart';
 
 class ProfileSettingsScreen extends StatefulWidget {
   const ProfileSettingsScreen({super.key});
@@ -272,23 +273,45 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
                     ),
                   ],
                 ),
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 4.h,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: const Color(0xFFFFC107).withValues(alpha: 0.3),
-                      width: 1,
-                    ),
+                // Dashboard Navigation Button
+                Material(
+                  color: Colors.transparent,
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(20.r),
-                  ),
-                  child: Text(
-                    'لوحة التحكم',
-                    style: MainTextStyle.regularTextStyle(
-                      fontSize: 12,
-                      color: const Color(0xFFFFC107).withValues(alpha: 0.8),
+                    onTap: () {
+                      // Navigate to dashboard home (tab index 0)
+                      context.read<DashBoardBottomNavCubit>().changeTab(0);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 16.w,
+                        vertical: 8.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFFC107).withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(20.r),
+                        border: Border.all(
+                          color: const Color(0xFFFFC107).withValues(alpha: 0.4),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.dashboard_outlined,
+                            size: 16.sp,
+                            color: const Color(0xFFFFC107),
+                          ),
+                          SizedBox(width: 6.w),
+                          Text(
+                            'لوحة التحكم',
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 12,
+                              color: const Color(0xFFFFC107),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

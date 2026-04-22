@@ -1,6 +1,8 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
+import 'package:layan_plus/core/services/protected_image_loader.dart';
 
 bool isValidImageUrl(dynamic url) {
   if (url == null) {
@@ -49,7 +51,7 @@ DecorationImage? getSafeDecorationImage(
   );
 }
 
-class SafeNetworkImage extends StatelessWidget {
+class SafeNetworkImage extends StatefulWidget {
   final dynamic url;
   final double? width;
   final double? height;
@@ -58,6 +60,7 @@ class SafeNetworkImage extends StatelessWidget {
   final Color? placeholderColor;
   final IconData? placeholderIcon;
   final Widget? customPlaceholder;
+  final bool useAuthHeaders;
 
   const SafeNetworkImage({
     super.key,
@@ -69,56 +72,160 @@ class SafeNetworkImage extends StatelessWidget {
     this.placeholderColor,
     this.placeholderIcon,
     this.customPlaceholder,
+    this.useAuthHeaders = false,
   });
 
   @override
+  State<SafeNetworkImage> createState() => _SafeNetworkImageState();
+}
+
+class _SafeNetworkImageState extends State<SafeNetworkImage> {
+  final ProtectedImageLoader _loader = ProtectedImageLoader();
+  Uint8List? _imageBytes;
+  bool _isLoading = true;
+  bool _hasError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadImage();
+  }
+
+  @override
+  void didUpdateWidget(covariant SafeNetworkImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.url != widget.url ||
+        oldWidget.useAuthHeaders != widget.useAuthHeaders) {
+      _loadImage();
+    }
+  }
+
+  Future<void> _loadImage() async {
+    final url = widget.url?.toString();
+    if (url == null || url.isEmpty) {
+      setState(() {
+        _hasError = true;
+        _isLoading = false;
+      });
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+      _hasError = false;
+    });
+
+    try {
+      if (!widget.useAuthHeaders) {
+        // Non-protected image: we'll just use Image.network in build
+        setState(() {
+          _imageBytes = null;
+          _isLoading = false;
+        });
+      } else {
+        // Use ProtectedImageLoader with auth headers
+        final cached = _loader.getCached(url);
+        if (cached != null) {
+          _handleResponse(cached);
+          return;
+        }
+
+        final response = await _loader.loadImage(url);
+        if (mounted) {
+          _handleResponse(response);
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _hasError = true;
+          _isLoading = false;
+        });
+      }
+    }
+  }
+
+  void _handleResponse(ImageLoadResponse response) {
+    if (response.isSuccess && response.bytes != null) {
+      setState(() {
+        _imageBytes = response.bytes;
+        _isLoading = false;
+      });
+    } else if (response.isSubscriptionRequired) {
+      setState(() {
+        _hasError = true;
+        _isLoading = false;
+      });
+    } else {
+      setState(() {
+        _hasError = true;
+        _isLoading = false;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (!isValidImageUrl(url)) {
+    final imageUrl = widget.url?.toString();
+
+    if (!isValidImageUrl(imageUrl)) {
       return _buildPlaceholder();
     }
 
-    final imageUrl = url.toString();
+    if (_isLoading) {
+      return _buildPlaceholder();
+    }
 
-    Widget imageWidget = Image.network(
-      imageUrl,
-      width: width,
-      height: height,
-      fit: fit,
-      loadingBuilder: (context, child, loadingProgress) {
-        if (loadingProgress == null) return child;
+    if (_hasError || _imageBytes == null) {
+      if (!widget.useAuthHeaders) {
+        Widget img = Image.network(
+          imageUrl!,
+          width: widget.width,
+          height: widget.height,
+          fit: widget.fit,
+          errorBuilder: (context, error, stackTrace) => _buildPlaceholder(),
+          loadingBuilder: (context, child, loadingProgress) {
+            if (loadingProgress == null) return child;
+            return _buildPlaceholder();
+          },
+        );
+        if (widget.borderRadius != null) {
+          img = ClipRRect(borderRadius: widget.borderRadius!, child: img);
+        }
+        return img;
+      } else {
         return _buildPlaceholder();
-      },
-      errorBuilder: (context, error, stackTrace) {
-        debugPrint('Image loading error for $imageUrl: $error');
-        return _buildPlaceholder();
-      },
+      }
+    }
+
+    Widget img = Image.memory(
+      _imageBytes!,
+      width: widget.width,
+      height: widget.height,
+      fit: widget.fit,
     );
 
-    if (borderRadius != null) {
-      imageWidget = ClipRRect(borderRadius: borderRadius!, child: imageWidget);
+    if (widget.borderRadius != null) {
+      img = ClipRRect(borderRadius: widget.borderRadius!, child: img);
     }
 
-    if (width != null || height != null) {
-      return SizedBox(width: width, height: height, child: imageWidget);
-    }
-
-    return imageWidget;
+    return img;
   }
 
   Widget _buildPlaceholder() {
-    if (customPlaceholder != null) {
-      return customPlaceholder!;
+    if (widget.customPlaceholder != null) {
+      return widget.customPlaceholder!;
     }
     return Container(
-      width: width,
-      height: height,
+      width: widget.width,
+      height: widget.height,
       decoration: BoxDecoration(
-        color: placeholderColor ?? AppColors.secondary,
-        borderRadius: borderRadius,
+        color: widget.placeholderColor ?? AppColors.secondary,
+        borderRadius: widget.borderRadius,
       ),
       child: Center(
         child: Icon(
-          placeholderIcon ?? Icons.image_outlined,
+          widget.placeholderIcon ?? Icons.image_outlined,
           size: 40.sp,
           color: AppColors.accent.withValues(alpha: 0.5),
         ),
@@ -173,7 +280,7 @@ class SafeBoxDecoration extends StatelessWidget {
           child: Icon(
             Icons.image_outlined,
             size: 40.sp,
-            color: AppColors.accent.withValues(alpha: 0.5),
+            color: const Color.fromARGB(255, 7, 7, 2).withValues(alpha: 0.5),
           ),
         ),
       );

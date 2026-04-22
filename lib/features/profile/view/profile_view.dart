@@ -7,6 +7,7 @@ import 'package:layan_plus/core/lang/language_cubit.dart';
 import 'package:layan_plus/core/routing/routes.dart';
 import 'package:layan_plus/core/services/user_data.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/widgets/safe_network_image.dart';
 import 'package:layan_plus/core/utils/spacing.dart';
@@ -227,6 +228,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return ClipRRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
@@ -269,9 +271,13 @@ class ProfileScreen extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildHeaderButton(context, Icons.arrow_back_rounded, null),
+              _buildHeaderButton(
+                context,
+                Icons.arrow_back_rounded,
+                () => context.pop(),
+              ),
               Text(
-                'ملفي الشخصي',
+                loc.myProfile,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: ResponsiveHelper.getResponsiveValue(
                     context,
@@ -325,36 +331,42 @@ class ProfileScreen extends StatelessWidget {
     String label,
     VoidCallback onTap,
   ) {
-    return GestureDetector(
-      onTap: onTap,
-      child: ClipRRect(
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
         borderRadius: BorderRadius.circular(20.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(20.r),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
-            ),
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  icon,
-                  color: Colors.white.withValues(alpha: 0.7),
-                  size: 14.sp,
+        onTap: onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20.r),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.white.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20.r),
+                border: Border.all(
+                  color: AppColors.white.withValues(alpha: 0.05),
                 ),
-                SizedBox(width: 4.w),
-                Text(
-                  label,
-                  style: MainTextStyle.mediumTextStyle(
-                    fontSize: 12,
-                    color: Colors.white.withValues(alpha: 0.7),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    color: AppColors.white.withValues(alpha: 0.7),
+                    size: 14.sp,
                   ),
-                ),
-              ],
+                  SizedBox(width: 4.w),
+                  Text(
+                    label,
+                    style: MainTextStyle.mediumTextStyle(
+                      fontSize: 12,
+                      color: AppColors.white.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
@@ -374,6 +386,7 @@ class ProfileScreen extends StatelessWidget {
     final displayLevel = level?.toString() ?? '1';
     final displayMessage =
         message ?? 'أحب قراءة قصص الأنبياء وتعلّم كلمات عربية جديدة!';
+    final loc = AppLocalizations.of(context)!;
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(
@@ -492,14 +505,14 @@ class ProfileScreen extends StatelessWidget {
                   ),
                   Positioned(
                     top: 0,
-                    left: -150.w,
+                    right: 0,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         _buildActionButton(
                           context,
                           Icons.swap_horiz_rounded,
-                          'تغيير الملف',
+                          loc.changeProfile,
                           () {
                             context.push(RoutePaths.profileSelectionView);
                           },
@@ -508,7 +521,7 @@ class ProfileScreen extends StatelessWidget {
                         _buildActionButton(
                           context,
                           Icons.edit_rounded,
-                          'تعديل',
+                          loc.edit,
                           () {},
                         ),
                       ],
@@ -541,11 +554,13 @@ class ProfileScreen extends StatelessWidget {
               SizedBox(height: 32.h),
               Row(
                 children: [
-                  Expanded(child: _buildStatCard(displayPoints, 'نقاط الخبرة')),
+                  Expanded(
+                    child: _buildStatCard(displayPoints, loc.experiencePoints),
+                  ),
                   SizedBox(width: 12.w),
-                  Expanded(child: _buildStatCard(displayLevel, 'مستوى')),
+                  Expanded(child: _buildStatCard(displayLevel, loc.level)),
                   SizedBox(width: 12.w),
-                  Expanded(child: _buildStatCard('٠', 'شارة')),
+                  Expanded(child: _buildStatCard('٠', loc.badge)),
                 ],
               ),
             ],
@@ -599,6 +614,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildBadgesSection(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Column(
       children: [
         Padding(
@@ -656,7 +672,7 @@ class ProfileScreen extends StatelessWidget {
                     ).w,
                   ),
                   Text(
-                    'خزانة الجوائز',
+                    loc.badgesCollection,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 18,
                       color: Colors.white,
@@ -665,7 +681,7 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               Text(
-                'عرض الكل',
+                loc.viewAll,
                 style: MainTextStyle.mediumTextStyle(
                   fontSize: 12,
                   color: Colors.grey[400] ?? Colors.white70,
@@ -679,11 +695,40 @@ class ProfileScreen extends StatelessWidget {
           height: 140.h,
           child: ListView.builder(
             itemCount: 4,
-            itemBuilder: (context, index) => _buildBadge(
-              Icons.menu_book_rounded,
-              'دودة الكتب',
-              Colors.purple,
-            ),
+            itemBuilder: (context, index) {
+              switch (index) {
+                case 0:
+                  return _buildBadge(
+                    Icons.star_rounded,
+                    loc.friends,
+                    const Color(0xFFFFC107),
+                  );
+                case 1:
+                  return _buildBadge(
+                    Icons.emoji_events_rounded,
+                    loc.level,
+                    const Color(0xFF9C27B0),
+                  );
+                case 2:
+                  return _buildBadge(
+                    Icons.emoji_events_rounded,
+                    loc.experiencePoints,
+                    const Color(0xFFFF9800),
+                  );
+                case 3:
+                  return _buildBadge(
+                    Icons.emoji_objects_rounded,
+                    loc.badge,
+                    const Color(0xFF4CAF50),
+                  );
+                default:
+                  return _buildBadge(
+                    Icons.menu_book_rounded,
+                    loc.storyworm,
+                    Colors.purple,
+                  );
+              }
+            },
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
           ),
@@ -753,6 +798,7 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildLeaderboard(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return ClipRRect(
       borderRadius: BorderRadius.circular(
         ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32).r,
@@ -813,43 +859,69 @@ class ProfileScreen extends StatelessWidget {
                       ).r,
                     ),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(
-                              ResponsiveHelper.getResponsiveValue(
-                                context,
-                                mobile: 6,
-                                tablet: 8,
-                              ).r,
+                        Text(
+                          loc.leaderboard,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: ResponsiveHelper.getResponsiveValue(
+                              context,
+                              mobile: 18,
+                              tablet: 22,
                             ),
-                          ),
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 6.h,
-                          ),
-                          child: Text(
-                            'الأصدقاء',
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 12,
-                              color: const Color(0xFFFFC107),
-                            ),
+                            color: Colors.white,
                           ),
                         ),
-                        SizedBox(width: 4.w),
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12.w,
-                            vertical: 6.h,
-                          ),
-                          child: Text(
-                            'الكل',
-                            style: MainTextStyle.mediumTextStyle(
-                              fontSize: 12,
-                              color: Colors.grey[400] ?? Colors.white70,
+                        Row(
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(
+                                  ResponsiveHelper.getResponsiveValue(
+                                    context,
+                                    mobile: 6,
+                                    tablet: 8,
+                                  ).r,
+                                ),
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 6.h,
+                              ),
+                              child: Text(
+                                loc.friends,
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 12,
+                                  color: const Color(0xFFFFC107),
+                                ),
+                              ),
                             ),
-                          ),
+                            SizedBox(width: 4.w),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(
+                                  ResponsiveHelper.getResponsiveValue(
+                                    context,
+                                    mobile: 6,
+                                    tablet: 8,
+                                  ).r,
+                                ),
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12.w,
+                                vertical: 6.h,
+                              ),
+                              child: Text(
+                                loc.all,
+                                style: MainTextStyle.mediumTextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[400] ?? Colors.white70,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),

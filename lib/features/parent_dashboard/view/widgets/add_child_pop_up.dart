@@ -5,8 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/states/children_state.dart';
-import 'package:layan_plus/features/children/model/get_children_available_animals_model.dart';
-import 'package:layan_plus/features/children/repo/get_children_available_animals_repo.dart';
 
 class AddChildPopup extends StatefulWidget {
   const AddChildPopup({super.key});

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:layan_plus/features/parent_dashboard/view/widgets/add_child_pop_up.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/states/children_state.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/core/utils/responsive_helper.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/widgets/safe_network_image.dart';
@@ -16,6 +17,8 @@ class ManageChildrenScreen extends StatefulWidget {
 }
 
 class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
+  late AppLocalizations _loc;
+
   @override
   void initState() {
     super.initState();
@@ -23,7 +26,14 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loc = AppLocalizations.of(context)!;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    _loc = AppLocalizations.of(context)!;
     return BlocConsumer<ChildrenCubit, ChildrenState>(
       listener: (context, state) {
         if (state is ChildDeletingError) {
@@ -32,8 +42,8 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
           );
         } else if (state is ChildDeleted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('تم حذف الطفل بنجاح'),
+            SnackBar(
+              content: Text(_loc.childDeletedSuccessfully),
               backgroundColor: Colors.green,
             ),
           );
@@ -77,7 +87,7 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
             16.verticalSpace,
             ElevatedButton(
               onPressed: () => context.read<ChildrenCubit>().getChildren(),
-              child: const Text('إعادة المحاولة'),
+              child: Text(_loc.retry),
             ),
           ],
         ),
@@ -93,7 +103,7 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                'لا يوجد أطفال',
+                _loc.noChildren,
                 style: MainTextStyle.regularTextStyle(
                   fontSize: 16,
                   color: Colors.grey,
@@ -144,10 +154,8 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
                   onDelete: () {
                     if (child.isDefaultChild == true) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'لا يمكن حذف الملف الشخصي الافتراضي للحساب الرئيسي.',
-                          ),
+                        SnackBar(
+                          content: Text(_loc.cannotDeleteDefaultProfile),
                           backgroundColor: Colors.red,
                         ),
                       );
@@ -180,12 +188,12 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('حذف الطفل'),
-        content: Text('هل أنت متأكد من حذف $childName؟'),
+        title: Text(_loc.deleteChild),
+        content: Text(_loc.confirmDeleteChild(childName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('إلغاء'),
+            child: Text(_loc.cancel),
           ),
           TextButton(
             onPressed: () {
@@ -193,7 +201,7 @@ class _ManageChildrenScreenState extends State<ManageChildrenScreen> {
               context.read<ChildrenCubit>().deleteChild(childId);
             },
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('حذف'),
+            child: Text(_loc.delete),
           ),
         ],
       ),
@@ -247,6 +255,7 @@ class _Glow extends StatelessWidget {
 class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Padding(
       padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, 16.h),
       child: Row(
@@ -254,7 +263,7 @@ class _Header extends StatelessWidget {
         children: [
           _IconGlass(Icons.menu),
           Text(
-            'إدارة العائلة',
+            loc.familyManagement,
             style: MainTextStyle.boldTextStyle(
               fontSize: 18,
               color: Colors.white,
@@ -311,15 +320,16 @@ class _IconGlass extends StatelessWidget {
 class _TitleSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Column(
       children: [
         Text(
-          'إدارة الملفات والجوائز',
+          loc.manageRewards,
           style: MainTextStyle.boldTextStyle(fontSize: 22, color: Colors.white),
         ),
         8.verticalSpace,
         Text(
-          'حدد أهدافاً تحفيزية لكل طفل لتشجيعهم.',
+          loc.setGoals,
           style: MainTextStyle.regularTextStyle(
             fontSize: 12,
             color: Colors.grey,
@@ -466,6 +476,7 @@ class _ActionBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return GestureDetector(
       onTap: onDelete,
       child: Container(
@@ -479,7 +490,7 @@ class _ActionBtn extends StatelessWidget {
             Icon(icon, size: 14.sp, color: color),
             4.horizontalSpace,
             Text(
-              icon == Icons.delete ? 'حذف' : 'تعديل',
+              icon == Icons.delete ? loc.delete : loc.edit,
               style: MainTextStyle.boldTextStyle(fontSize: 11, color: color),
             ),
           ],
@@ -502,6 +513,7 @@ class _ProgressSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Container(
       padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
@@ -517,7 +529,7 @@ class _ProgressSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'التقدم الحالي',
+                    loc.currentProgress,
                     style: MainTextStyle.regularTextStyle(
                       fontSize: 10,
                       color: Colors.grey,
@@ -572,6 +584,7 @@ class _ProgressSection extends StatelessWidget {
 class _AddChildButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return InkWell(
       onTap: () => AddChildPopup.show(context),
       child: Container(
@@ -598,7 +611,7 @@ class _AddChildButton extends StatelessWidget {
               ),
               12.horizontalSpace,
               Text(
-                'إضافة طفل آخر',
+                loc.addAnotherChild,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 18,
                   color: Colors.white,

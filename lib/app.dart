@@ -7,6 +7,7 @@ import 'core/routing/router.dart';
 import 'core/lang/app_localizations.dart';
 import 'core/lang/language_cubit.dart';
 import 'core/utils/app_constants.dart';
+import 'features/profile/view_model/subscription_cubit.dart';
 
 class LayanApp extends StatelessWidget {
   const LayanApp({super.key});
@@ -16,6 +17,9 @@ class LayanApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => LanguageCubit()),
+        BlocProvider(
+          create: (_) => SubscriptionCubit()..loadSubscriptionStatus(),
+        ),
       ],
       child: ScreenUtilInit(
         designSize: _getDesignSize(context),

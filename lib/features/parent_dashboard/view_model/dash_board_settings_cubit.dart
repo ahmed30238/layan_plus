@@ -9,12 +9,14 @@ import 'package:layan_plus/features/parent_dashboard/model/profile_settings_mode
 import 'package:layan_plus/features/parent_dashboard/model/track_audio_play_model.dart';
 import 'package:layan_plus/features/parent_dashboard/model/track_story_read_model.dart';
 import 'package:layan_plus/features/parent_dashboard/model/update_profile_settings_model.dart';
+import 'package:layan_plus/features/subscription_plan_page/model/get_current_subscription_model.dart';
 import 'package:layan_plus/features/parent_dashboard/repo/change_password_repo.dart';
 import 'package:layan_plus/features/parent_dashboard/repo/get_subscription_status_repo.dart';
 import 'package:layan_plus/features/parent_dashboard/repo/profile_settings_repo.dart';
 import 'package:layan_plus/features/parent_dashboard/repo/track_audio_play_repo.dart';
 import 'package:layan_plus/features/parent_dashboard/repo/track_story_read_repo.dart';
 import 'package:layan_plus/features/parent_dashboard/repo/update_profile_settings_repo.dart';
+import 'package:layan_plus/features/subscription_plan_page/repo/get_current_subscription_repo.dart';
 import 'package:layan_plus/features/parent_dashboard/view_model/alerts_schedule_cubit.dart';
 import '../../../core/helper_methods/helper_methods.dart';
 import '../../profile/repo/get_profile_repo.dart';
@@ -157,7 +159,21 @@ class DashBoardSettingsCubit extends Cubit<DashBoardSettingsState> {
       emit(ChangePasswordSuccessState());
     } on DioException catch (e, stack) {
       log('DioException during changePassword', error: e, stackTrace: stack);
-      changePasswordError = parseDioError(e);
+      final responseData = e.response?.data;
+      if (responseData is Map) {
+        // Join all error messages from all fields into one string
+        final messages = responseData.values
+            .whereType<List>()
+            .expand((list) => list)
+            .join('\n');
+        if (messages.isNotEmpty) {
+          changePasswordError = messages;
+        } else {
+          changePasswordError = parseDioError(e);
+        }
+      } else {
+        changePasswordError = parseDioError(e);
+      }
       emit(ChangePasswordErrorState());
     } catch (e, stack) {
       log(
@@ -174,6 +190,11 @@ class DashBoardSettingsCubit extends Cubit<DashBoardSettingsState> {
 
   GetSubscriptionStatusModel? getSubscriptionStatusModel;
   String? getSubscriptionStatusError;
+
+  /////////// Get Current Subscription
+
+  GetCurrentSubscriptionModel? getCurrentSubscriptionModel;
+  String? getCurrentSubscriptionError;
 
   Future<void> getSubscriptionStatus() async {
     emit(GetSubscriptionStatusLoadingState());
@@ -227,6 +248,33 @@ class DashBoardSettingsCubit extends Cubit<DashBoardSettingsState> {
       );
       getSubscriptionUsageError = 'حدث خطأ غير متوقع، حاول مجدداً';
       emit(GetSubscriptionUsageErrorState());
+    }
+  }
+
+  /////////// Get Current Subscription
+
+  Future<void> getCurrentSubscription() async {
+    emit(GetSubscriptionStatusLoadingState()); // Reuse existing loading state
+    try {
+      final data = await CurrentSubscriptionRepo.getCurrentSubscription();
+      getCurrentSubscriptionModel = data;
+      emit(GetSubscriptionStatusSuccessState()); // Reuse existing success state
+    } on DioException catch (e, stack) {
+      log(
+        'DioException during getCurrentSubscription',
+        error: e,
+        stackTrace: stack,
+      );
+      getCurrentSubscriptionError = parseDioError(e);
+      emit(GetSubscriptionStatusErrorState()); // Reuse existing error state
+    } catch (e, stack) {
+      log(
+        'Unexpected error during getCurrentSubscription',
+        error: e,
+        stackTrace: stack,
+      );
+      getCurrentSubscriptionError = 'حدث خطأ غير متوقع، حاول مجدداً';
+      emit(GetSubscriptionStatusErrorState()); // Reuse existing error state
     }
   }
 

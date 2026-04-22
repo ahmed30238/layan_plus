@@ -1119,6 +1119,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentPlan => 'Current Plan';
 
   @override
+  String get yearlyPlan => 'per year';
+
+  @override
+  String get monthlyPlan => 'per month';
+
+  @override
   String get subscribedToFamilyPlan => 'You are subscribed to the family plan.';
 
   @override
@@ -1142,4 +1148,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelSubscription => 'Cancel Subscription';
+
+  @override
+  String get childDeletedSuccessfully => 'Child deleted successfully';
+
+  @override
+  String get noChildren => 'No children';
+
+  @override
+  String get cannotDeleteDefaultProfile =>
+      'Cannot delete the default profile for the main account.';
+
+  @override
+  String get deleteChild => 'Delete Child';
+
+  @override
+  String confirmDeleteChild(String childName) {
+    return 'Are you sure you want to delete $childName?';
+  }
+
+  @override
+  String get bilingual => 'Bilingual';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String get changeProfile => 'Change Profile';
+
+  @override
+  String get searchFriends => 'Search Friends';
+
+  @override
+  String get me => 'Me';
+
+  @override
+  String get changeLanguage => 'Change Language';
+
+  @override
+  String get level => 'Level';
+
+  @override
+  String get badge => 'Badge';
+
+  @override
+  String get familyQualityTimeAmbassador => 'Family Quality Time Ambassador';
+
+  @override
+  String get makeYourGathering => 'Make Your Gathering';
+
+  @override
+  String get beautifulAroundPhone => 'Beautiful Around Phone';
+
+  @override
+  String get headerSubtitle => 'We turn screen time into quality time...';
+
+  @override
+  String get startFamilyJourney => 'Start Family Journey';
+
+  @override
+  String get guestTour => 'Guest Tour';
+
+  @override
+  String explorerLevel(String level) {
+    return 'Explorer $level';
+  }
 }

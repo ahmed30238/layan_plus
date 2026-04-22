@@ -36,6 +36,11 @@ class AppColors {
   static const Color textDark = Color(0xFF0F172A);
   static const Color textLight = Color(0xFFE5E7EB);
 
+  static const Color blue100 = Color(0xFF90CAF9);
+  static const Color blue200 = Color(0xFF64B5F6);
+  static const Color blue400 = Color(0xFF4FC3F7);
+  static const Color blue500 = Color(0xFF2196F3);
+
   static const Color success = Color(0xFF10B981);
   static const Color successLight = Color(0xFF34D399);
   static const Color successBg = Color(0xFFA7F3D0);
@@ -126,8 +131,10 @@ class AppColors {
   static Color get outlineVariant => lighten(primary, 0.35);
 
   static Color get muted => adjustSaturation(darken(secondary, 0.05), -0.1);
-  static Color get onSurfaceSecondary => adjustSaturation(darken(secondary, 0.05), -0.1);
-  static Color get onSurfaceVariant => adjustSaturation(darken(secondary, 0.05), -0.1);
+  static Color get onSurfaceSecondary =>
+      adjustSaturation(darken(secondary, 0.05), -0.1);
+  static Color get onSurfaceVariant =>
+      adjustSaturation(darken(secondary, 0.05), -0.1);
 
   static Color get tertiary => adjustSaturation(accent, 0.2);
   static Color get onTertiary => getContrastColor(tertiary);

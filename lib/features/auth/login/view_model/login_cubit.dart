@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'package:dio/dio.dart';
@@ -16,9 +15,7 @@ import '../repo/login_repo.dart';
 part 'login_state.dart';
 
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit() : super(LoginInitialState()) {
-    _listenToGoogleAuthEvents();
-  }
+  LoginCubit() : super(LoginInitialState());
 
   static LoginCubit get(BuildContext context) => BlocProvider.of(context);
 
@@ -27,111 +24,12 @@ class LoginCubit extends Cubit<LoginState> {
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
-  StreamSubscription<GoogleSignInAuthenticationEvent>? _googleAuthSub;
-
   bool isPasswordVisible = false;
   ParentLoginModel? loginData;
   String errorMessage = '';
 
-  Future<void> _processGoogleUser(GoogleSignInAccount user) async {
-    try {
-      final GoogleSignInClientAuthorization auth = await user
-          .authorizationClient
-          .authorizeScopes(const []);
-
-      final String accessToken = auth.accessToken;
-
-      final OAuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: accessToken,
-      );
-
-      final UserCredential userCredential = await _firebaseAuth
-          .signInWithCredential(credential);
-
-      log('Firebase UID: ${userCredential.user?.uid}');
-
-      final String? firebaseIdToken = await userCredential.user?.getIdToken();
-
-      if (firebaseIdToken == null) {
-        errorMessage = 'فشل الحصول على Firebase token';
-        emit(LoginErrorState(message: errorMessage));
-        return;
-      }
-
-      log('Firebase ID Token: $firebaseIdToken');
-
-      final data = await LoginRepo.loginWithGoogle(
-        googleIdToken: firebaseIdToken,
-      );
-      loginData = data;
-      await _handleAuthResult(AuthResult.fromApiResponse(data.toJson()));
-    } on FirebaseAuthException catch (e, stack) {
-      log('FirebaseAuthException', error: e, stackTrace: stack);
-      errorMessage = _parseFirebaseError(e);
-      emit(LoginErrorState(message: errorMessage));
-    } on DioException catch (e, stack) {
-      log('DioException', error: e, stackTrace: stack);
-      final result = AuthResult.fromApiResponse(e.response?.data);
-      errorMessage = result.message ?? _parseDioError(e);
-      emit(LoginErrorState(
-        message: errorMessage,
-        authStatus: result.status,
-      ));
-    } catch (e, stack) {
-      log('Error in _processGoogleUser', error: e, stackTrace: stack);
-      errorMessage = 'حدث خطأ أثناء تسجيل الدخول';
-      emit(LoginErrorState(message: errorMessage));
-    }
-  }
-
-  String _parseFirebaseError(FirebaseAuthException e) {
-    switch (e.code) {
-      case 'account-exists-with-different-credential':
-        return 'الحساب مرتبط بطريقة تسجيل دخول أخرى';
-      case 'network-request-failed':
-        return 'لا يوجد اتصال بالإنترنت';
-      case 'user-disabled':
-        return 'هذا الحساب موقوف';
-      case 'operation-not-allowed':
-        return 'تسجيل الدخول بـ Google غير مفعّل';
-      default:
-        return 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
-    }
-  }
-
-  void _listenToGoogleAuthEvents() {
-    _googleAuthSub = GoogleSignIn.instance.authenticationEvents.listen(
-      _onGoogleAuthEvent,
-    )..onError(_onGoogleAuthError);
-  }
-
-  Future<void> _onGoogleAuthEvent(GoogleSignInAuthenticationEvent event) async {
-    final GoogleSignInAccount? user = switch (event) {
-      GoogleSignInAuthenticationEventSignIn() => event.user,
-      GoogleSignInAuthenticationEventSignOut() => null,
-    };
-
-    if (user == null) return;
-
-    if (state is! LoginLoadingState) return;
-
-    await _processGoogleUser(user);
-  }
-
-  void _onGoogleAuthError(Object e) {
-    log('GoogleSignIn stream error', error: e);
-    if (e is GoogleSignInException &&
-        e.code == GoogleSignInExceptionCode.canceled) {
-      emit(LoginInitialState());
-      return;
-    }
-    errorMessage = 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
-    emit(LoginErrorState(message: errorMessage));
-  }
-
   @override
   Future<void> close() {
-    _googleAuthSub?.cancel();
     identifierController.dispose();
     passwordController.dispose();
     return super.close();
@@ -146,14 +44,14 @@ class LoginCubit extends Cubit<LoginState> {
     if (!formKey.currentState!.validate()) return;
 
     FocusScope.of(context).unfocus();
-    emit(LoginLoadingState());
+    emit(LoginLoadingState(method: LoginMethod.email));
 
     try {
       final responseData = await LoginRepo.loginUser(
         identifier: identifierController.text.trim(),
         password: passwordController.text,
       );
-      
+
       if (responseData.toJson().isEmpty) {
         errorMessage = 'حدث خطأ غير متوقع';
         emit(LoginErrorState(message: errorMessage));
@@ -166,14 +64,12 @@ class LoginCubit extends Cubit<LoginState> {
       log('DioException during login', error: e, stackTrace: stack);
       final result = AuthResult.fromApiResponse(e.response?.data);
       if (result.status == AuthStatus.invalidCredentials) {
-        errorMessage = result.message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+        errorMessage =
+            result.message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
       } else {
         errorMessage = result.message ?? _parseDioError(e);
       }
-      emit(LoginErrorState(
-        message: errorMessage,
-        authStatus: result.status,
-      ));
+      emit(LoginErrorState(message: errorMessage, authStatus: result.status));
     } catch (e, stack) {
       log('Unexpected error during login', error: e, stackTrace: stack);
       errorMessage = 'حدث خطأ غير متوقع، حاول مجدداً';
@@ -194,26 +90,33 @@ class LoginCubit extends Cubit<LoginState> {
         break;
 
       case AuthStatus.requiresAdditionalStep:
-        emit(LoginRequiresStepState(
-          stepType: result.nextStep,
-          stepData: result.nextStepData,
-          verificationType: result.verificationType,
-          childId: result.childId,
-        ));
+        emit(
+          LoginRequiresStepState(
+            stepType: result.nextStep,
+            stepData: result.nextStepData,
+            verificationType: result.verificationType,
+            childId: result.childId,
+          ),
+        );
         break;
 
       case AuthStatus.invalidCredentials:
-        emit(LoginErrorState(
-          message: result.message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
-          authStatus: AuthStatus.invalidCredentials,
-        ));
+        emit(
+          LoginErrorState(
+            message:
+                result.message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+            authStatus: AuthStatus.invalidCredentials,
+          ),
+        );
         break;
 
       case AuthStatus.error:
-        emit(LoginErrorState(
-          message: result.message ?? 'حدث خطأ غير متوقع',
-          authStatus: AuthStatus.error,
-        ));
+        emit(
+          LoginErrorState(
+            message: result.message ?? 'حدث خطأ غير متوقع',
+            authStatus: AuthStatus.error,
+          ),
+        );
         break;
     }
   }
@@ -228,22 +131,71 @@ class LoginCubit extends Cubit<LoginState> {
   }
 
   Future<void> loginWithGoogle() async {
-    emit(LoginLoadingState());
+    emit(LoginLoadingState(method: LoginMethod.google));
 
     try {
-      await GoogleSignIn.instance.authenticate();
+      // Trigger Google Sign-In flow
+      final GoogleSignInAccount? googleAccount = await GoogleSignIn.instance
+          .authenticate();
+
+      if (googleAccount == null) {
+        // User canceled the sign-in
+        emit(LoginInitialState());
+        return;
+      }
+
+      // Authenticate and get tokens
+      final GoogleSignInAuthentication googleAuth =
+          googleAccount.authentication;
+
+      final String? idToken = googleAuth.idToken;
+      if (idToken == null) {
+        errorMessage = 'فشل الحصول على بيانات Google';
+        emit(LoginErrorState(message: errorMessage));
+        return;
+      }
+
+      // Send token to backend
+      final data = await LoginRepo.loginWithGoogle(googleIdToken: idToken);
+      loginData = data;
+
+      await _handleAuthResult(AuthResult.fromApiResponse(data.toJson()));
     } on GoogleSignInException catch (e) {
+      log('GoogleSignInException', error: e);
       if (e.code == GoogleSignInExceptionCode.canceled) {
         emit(LoginInitialState());
       } else {
-        log('GoogleSignInException', error: e);
         errorMessage = 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
         emit(LoginErrorState(message: errorMessage));
       }
+    } on FirebaseAuthException catch (e, stack) {
+      log('FirebaseAuthException', error: e, stackTrace: stack);
+      errorMessage = _parseFirebaseError(e);
+      emit(LoginErrorState(message: errorMessage));
+    } on DioException catch (e, stack) {
+      log('DioException during Google login', error: e, stackTrace: stack);
+      final result = AuthResult.fromApiResponse(e.response?.data);
+      errorMessage = result.message ?? _parseDioError(e);
+      emit(LoginErrorState(message: errorMessage, authStatus: result.status));
     } catch (e, stack) {
       log('Unexpected Google error', error: e, stackTrace: stack);
       errorMessage = 'حدث خطأ غير متوقع، حاول مجدداً';
       emit(LoginErrorState(message: errorMessage));
+    }
+  }
+
+  String _parseFirebaseError(FirebaseAuthException e) {
+    switch (e.code) {
+      case 'account-exists-with-different-credential':
+        return 'الحساب مرتبط بطريقة تسجيل دخول أخرى';
+      case 'network-request-failed':
+        return 'لا يوجد اتصال بالإنترنت';
+      case 'user-disabled':
+        return 'هذا الحساب موقوف';
+      case 'operation-not-allowed':
+        return 'تسجيل الدخول بـ Google غير مفعّل';
+      default:
+        return 'فشل تسجيل الدخول بـ Google، حاول مجدداً';
     }
   }
 
@@ -265,7 +217,8 @@ class LoginCubit extends Cubit<LoginState> {
 
     if (statusCode == 400 || statusCode == 401) {
       if (responseData is Map) {
-        final msg = responseData['message'] ??
+        final msg =
+            responseData['message'] ??
             responseData['detail'] ??
             responseData['non_field_errors'];
         if (msg != null) {

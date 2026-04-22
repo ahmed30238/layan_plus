@@ -1114,6 +1114,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get currentPlan => 'الخطة الحالية';
 
   @override
+  String get yearlyPlan => 'سنوياً';
+
+  @override
+  String get monthlyPlan => 'شهرياً';
+
+  @override
   String get subscribedToFamilyPlan => 'أنت مشترك في باقة العائلة.';
 
   @override
@@ -1137,4 +1143,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cancelSubscription => 'إلغاء الاشتراك';
+
+  @override
+  String get childDeletedSuccessfully => 'تم حذف الطفل بنجاح';
+
+  @override
+  String get noChildren => 'لا يوجد أطفال';
+
+  @override
+  String get cannotDeleteDefaultProfile =>
+      'لا يمكن حذف الملف الشخصي الافتراضي للحساب الرئيسي.';
+
+  @override
+  String get deleteChild => 'حذف الطفل';
+
+  @override
+  String confirmDeleteChild(String childName) {
+    return 'هل أنت متأكد من حذف $childName؟';
+  }
+
+  @override
+  String get bilingual => 'ثنائي اللغة';
+
+  @override
+  String get paid => 'مدفوع';
+
+  @override
+  String get changeProfile => 'تغيير الملف';
+
+  @override
+  String get searchFriends => 'البحث عن أصدقاء';
+
+  @override
+  String get me => 'أنا';
+
+  @override
+  String get changeLanguage => 'تغيير اللغة';
+
+  @override
+  String get level => 'مستوى';
+
+  @override
+  String get badge => 'شارة';
+
+  @override
+  String get familyQualityTimeAmbassador => 'سفير الوقت النوعي للعائلة';
+
+  @override
+  String get makeYourGathering => 'اجعل اجتماعكم';
+
+  @override
+  String get beautifulAroundPhone => 'أجمل حول الهاتف';
+
+  @override
+  String get headerSubtitle => 'نحول وقت الشاشة إلى وقت نوعي...';
+
+  @override
+  String get startFamilyJourney => 'ابدأ الرحلة العائلية';
+
+  @override
+  String get guestTour => 'جولة للزوار';
+
+  @override
+  String explorerLevel(String level) {
+    return 'مستكشف $level';
+  }
 }

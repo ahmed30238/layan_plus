@@ -10,6 +10,7 @@ import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
 import 'package:layan_plus/core/lang/app_localizations.dart';
 import 'package:layan_plus/features/stories/view_model/stories_state.dart';
+import 'package:layan_plus/features/profile/view_model/subscription_cubit.dart';
 
 class ActionBtns extends StatefulWidget {
   final String storyId;
@@ -21,7 +22,7 @@ class ActionBtns extends StatefulWidget {
 }
 
 class _ActionBtnsState extends State<ActionBtns> {
-  bool _isLoading = false;
+  bool _isNavigating = false;
 
   void _showSubscribeModal(BuildContext context) {
     showModalBottomSheet(
@@ -168,144 +169,87 @@ class _ActionBtnsState extends State<ActionBtns> {
       return;
     }
 
-    final previousStatus = audioCubit.state.status;
-    try {
-      await audioCubit.play(audioUrl);
-      final newStatus = audioCubit.state.status;
-      if (newStatus == AudioStatus.error) {
-        final errorMsg = audioCubit.state.errorMessage?.toLowerCase() ?? '';
-        if (errorMsg.contains('subscription') ||
-            errorMsg.contains('اشتراك') ||
-            errorMsg.contains('paid') ||
-            errorMsg.contains('مدفوع') ||
-            errorMsg.contains('403') ||
-            errorMsg.contains('permission') ||
-            errorMsg.contains('صلاحية')) {
-          _showSubscribeModal(context);
-        } else {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  errorMsg.isNotEmpty ? errorMsg : 'حدث خطأ في تشغيل الصوت',
-                ),
-                backgroundColor: Colors.red,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-              ),
-            );
-          }
-        }
-      }
-    } catch (e) {
-      final errorStr = e.toString().toLowerCase();
-      if (errorStr.contains('subscription') ||
-          errorStr.contains('اشتراك') ||
-          errorStr.contains('paid') ||
-          errorStr.contains('403') ||
-          errorStr.contains('permission')) {
-        _showSubscribeModal(context);
-      } else {
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('حدث خطأ في تشغيل الصوت'),
-              backgroundColor: Colors.red,
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-            ),
-          );
-        }
-      }
+    if (!_canAccessStory()) {
+      _showSubscribeModal(context);
+      return;
+    }
+
+    await audioCubit.play(audioUrl);
+
+    if (!mounted) return;
+
+    if (audioCubit.state.status == AudioStatus.error) {
+      final errorMsg =
+          audioCubit.state.errorMessage ?? 'حدث خطأ في تشغيل الصوت';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(errorMsg),
+          backgroundColor: Colors.red,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+        ),
+      );
     }
   }
 
-  Future<void> _navigateToReader(
-    BuildContext context,
-    StoriesCubit storiesCubit,
-  ) async {
-    if (_isLoading) return;
+  bool _canAccessStory() {
+    final storiesCubit = context.read<StoriesCubit>();
+    final story = storiesCubit.storiesRetrieveModel;
+    final subscriptionCubit = context.read<SubscriptionCubit>();
+
+    if (story == null) return false;
+
+    if (story.isFree == true) return true;
+
+    final subscriptionModel = subscriptionCubit.state.subscriptionModel;
+    log("subscriptionModel $subscriptionModel");
+    final isSubscribed = subscriptionCubit.state.isSubscribed;
+    log("isSubscribed ${subscriptionCubit.state.isSubscribed}");
+    final subscriptionStatus = subscriptionModel?.subscription;
+    log("subscriptionStatus ${subscriptionModel?.subscription}");
+    final isActive =
+        subscriptionStatus is Map &&
+        subscriptionStatus['status']?.toString().toUpperCase() == 'ACTIVE';
+
+    return isSubscribed && isActive;
+  }
+
+  Future<void> _handleReadTap() async {
+    if (_isNavigating) return;
+
+    if (!_canAccessStory()) {
+      log("cant acess story");
+      _showSubscribeModal(context);
+      return;
+    }
 
     setState(() {
-      _isLoading = true;
+      _isNavigating = true;
     });
 
-    try {
-      await storiesCubit.getStoriesRetrieve(storyId: widget.storyId);
-      final state = storiesCubit.state;
+    final storiesCubit = context.read<StoriesCubit>();
+    final story = storiesCubit.storiesRetrieveModel;
+    final audioCubit = context.read<AudioCubit>();
 
-      if (state is StoriesRetrieveSuccessState) {
-        if (context.mounted) {
-          final story = storiesCubit.storiesRetrieveModel;
-          final audioCubit = context.read<AudioCubit>();
-          context.push(
-            RoutePaths.storyReaderScreen,
-            extra: {
-              'storyId': widget.storyId,
-              'storiesCubit': storiesCubit,
-              'storyModel': story,
-              'audioCubit': audioCubit,
-            },
-          );
-        }
-      } else if (state is StoriesRetrieveErrorState) {
-        final error = storiesCubit.storiesRetrieveError?.toLowerCase() ?? '';
-        if (storiesCubit.isSubscriptionError(error) ||
-            error.contains('subscription') ||
-            error.contains('اشتراك') ||
-            error.contains('paid') ||
-            error.contains('403') ||
-            error.contains('permission') ||
-            error.contains('صلاحية')) {
-          _showSubscribeModal(context);
-        } else {
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  storiesCubit.storiesRetrieveError ?? 'حدث خطأ غير متوقع',
-                ),
-                backgroundColor: Colors.red,
-                behavior: SnackBarBehavior.floating,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r),
-                ),
-              ),
-            );
-          }
-        }
-      }
-    } catch (e) {
-      final errorStr = e.toString().toLowerCase();
-      if (errorStr.contains('subscription') ||
-          errorStr.contains('اشتراك') ||
-          errorStr.contains('paid') ||
-          errorStr.contains('403')) {
-        _showSubscribeModal(context);
-      } else {
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text('حدث خطأ غير متوقع'),
-              backgroundColor: Colors.red,
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12.r),
-              ),
-            ),
-          );
-        }
-      }
-    } finally {
-      if (mounted) {
-        setState(() {
-          _isLoading = false;
-        });
-      }
+    if (story != null && mounted) {
+      log("navigating to story reader screen");
+      await context.push(
+        RoutePaths.storyReaderScreen,
+        extra: {
+          'storyId': widget.storyId,
+          'storiesCubit': storiesCubit,
+          'storyModel': story,
+          'audioCubit': audioCubit,
+        },
+      );
+    }
+
+    if (mounted) {
+      setState(() {
+        _isNavigating = false;
+      });
     }
   }
 
@@ -320,29 +264,27 @@ class _ActionBtnsState extends State<ActionBtns> {
         final isPlaying = audioState.isPlaying;
         final isPaused = audioState.isPaused;
         final isActive = audioState.isActive;
-        final isLoading = audioState.isLoading;
+        final isLoadingAudio = audioState.isLoading;
 
         return Column(
           children: [
             GestureDetector(
-              onTap: _isLoading
-                  ? null
-                  : () => _navigateToReader(context, storiesCubit),
+              onTap: _isNavigating ? null : _handleReadTap,
               child: Container(
                 width: double.infinity,
                 height: 56.h,
                 decoration: BoxDecoration(
-                  color: _isLoading
+                  color: _isNavigating
                       ? Colors.grey.shade700
                       : const Color(0xFFFFD700),
                   borderRadius: BorderRadius.circular(32.r),
                   border: Border.all(
-                    color: _isLoading
+                    color: _isNavigating
                         ? Colors.grey.shade600
                         : const Color(0xFFFFC107),
                     width: 1,
                   ),
-                  boxShadow: _isLoading
+                  boxShadow: _isNavigating
                       ? null
                       : [
                           BoxShadow(
@@ -356,7 +298,7 @@ class _ActionBtnsState extends State<ActionBtns> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (_isLoading)
+                    if (_isNavigating)
                       SizedBox(
                         width: 20.w,
                         height: 20.h,
@@ -373,12 +315,12 @@ class _ActionBtnsState extends State<ActionBtns> {
                       ),
                     SizedBox(width: 12.w),
                     Text(
-                      _isLoading ? 'جارٍ التحميل...' : 'قراءة القصة',
+                      _isNavigating ? 'جارٍ التحميل...' : 'قراءة القصة',
                       style: TextStyle(
                         fontFamily: 'Tajawal',
                         fontSize: 18.sp,
                         fontWeight: FontWeight.w700,
-                        color: _isLoading
+                        color: _isNavigating
                             ? Colors.grey.shade400
                             : const Color(0xFF00103A),
                       ),
@@ -417,7 +359,7 @@ class _ActionBtnsState extends State<ActionBtns> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            if (isLoading)
+                            if (isLoadingAudio)
                               SizedBox(
                                 width: 20.w,
                                 height: 20.h,
@@ -567,6 +509,7 @@ class _ActionBtnsState extends State<ActionBtns> {
   }
 }
 
+// -------- Below is the original PreReadingStory and other classes (unchanged) --------
 class PreReadingStory extends StatefulWidget {
   final String storyId;
 
@@ -580,7 +523,6 @@ class _PreReadingStoryState extends State<PreReadingStory> {
   @override
   void initState() {
     super.initState();
-
     log("this is story id from init ${widget.storyId}");
     context.read<StoriesCubit>().getStoriesRetrieve(storyId: widget.storyId);
   }
@@ -758,10 +700,15 @@ class _PreReadingStoryState extends State<PreReadingStory> {
   }
 
   Widget _buildMetaPills(GetStoriesRetrieveModel? story) {
-    // Estimate reading time from page count (avg 1 min per page)
+    final loc = AppLocalizations.of(context)!;
     final pageCount = story?.pages?.length ?? 0;
-    final readingTime = pageCount > 0 ? '$pageCount دقائق' : '١٠ دقائق';
+    final readingTime = pageCount > 0
+        ? '$pageCount ${loc.minutes}'
+        : '10 ${loc.minutes}';
     final isMultiLang = (story?.availableLanguages?.length ?? 0) > 1;
+    final isFree = story?.isFree ?? false;
+    final subscriptionCubit = context.read<SubscriptionCubit>();
+    final isSubscribed = subscriptionCubit.state.isSubscribed;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -769,11 +716,15 @@ class _PreReadingStoryState extends State<PreReadingStory> {
         _buildMetaPill(Icons.schedule, readingTime),
         if (isMultiLang) ...[
           SizedBox(width: 8.w),
-          _buildMetaPill(Icons.translate, 'ثنائي اللغة'),
+          _buildMetaPill(Icons.translate, loc.bilingual),
         ],
-        if (story?.isFree == true) ...[
+        if (isFree) ...[
           SizedBox(width: 8.w),
-          _buildMetaPill(Icons.lock_open, 'مجاني'),
+          _buildMetaPill(Icons.lock_open, loc.free),
+        ],
+        if (!isFree && !isSubscribed) ...[
+          SizedBox(width: 8.w),
+          _buildMetaPill(Icons.lock, loc.paid),
         ],
       ],
     );
@@ -957,7 +908,6 @@ class _PreReadingStoryState extends State<PreReadingStory> {
               SizedBox(height: 20.h),
               ...goals.asMap().entries.map((entry) {
                 final goal = entry.value;
-                // goal could be a String or Map with 'ar' key
                 final goalText = goal is String
                     ? goal
                     : (goal is Map

@@ -9,9 +9,13 @@ import '../../../adventures_screen/adventures_models/get_adventures_stories_mode
 
 part 'get_stories_featured_model.g.dart';
 
-List<GetStoriesFeaturedModel> getStoriesFeaturedModelFromJson(String str) => List<GetStoriesFeaturedModel>.from(json.decode(str).map((x) => GetStoriesFeaturedModel.fromJson(x)));
+List<GetStoriesFeaturedModel> getStoriesFeaturedModelFromJson(String str) =>
+    List<GetStoriesFeaturedModel>.from(
+      json.decode(str).map((x) => GetStoriesFeaturedModel.fromJson(x)),
+    );
 
-String getStoriesFeaturedModelToJson(List<GetStoriesFeaturedModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String getStoriesFeaturedModelToJson(List<GetStoriesFeaturedModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 @JsonSerializable()
 class GetStoriesFeaturedModel {
@@ -94,7 +98,8 @@ class GetStoriesFeaturedModel {
     this.createdAt,
   });
 
-  factory GetStoriesFeaturedModel.fromJson(Map<String, dynamic> json) => _$GetStoriesFeaturedModelFromJson(json);
+  factory GetStoriesFeaturedModel.fromJson(Map<String, dynamic> json) =>
+      _$GetStoriesFeaturedModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetStoriesFeaturedModelToJson(this);
 }
@@ -103,34 +108,34 @@ enum CreationStatus {
   @JsonValue("reviewed")
   REVIEWED,
   @JsonValue("uploaded")
-  UPLOADED
+  UPLOADED,
 }
 
 final creationStatusValues = EnumValues({
   "reviewed": CreationStatus.REVIEWED,
-  "uploaded": CreationStatus.UPLOADED
+  "uploaded": CreationStatus.UPLOADED,
 });
 
 enum PublishStatus {
   @JsonValue("COMING_SOON")
   COMING_SOON,
   @JsonValue("PUBLISHED")
-  PUBLISHED
+  PUBLISHED,
 }
 
 final publishStatusValues = EnumValues({
   "COMING_SOON": PublishStatus.COMING_SOON,
-  "PUBLISHED": PublishStatus.PUBLISHED
+  "PUBLISHED": PublishStatus.PUBLISHED,
 });
 
 enum Type {
   @JsonValue("audio")
-  AUDIO
+  AUDIO,
+  @JsonValue("comics")
+  COMICS,
 }
 
-final typeValues = EnumValues({
-  "audio": Type.AUDIO
-});
+final typeValues = EnumValues({"audio": Type.AUDIO, "comics": Type.COMICS});
 
 class EnumValues<T> {
   Map<String, T> map;

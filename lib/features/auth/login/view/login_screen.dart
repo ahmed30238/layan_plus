@@ -18,10 +18,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => LoginCubit(),
-      child: const _LoginView(),
-    );
+    return BlocProvider(create: (_) => LoginCubit(), child: const _LoginView());
   }
 }
 
@@ -32,7 +29,7 @@ class _LoginView extends StatelessWidget {
   Widget build(BuildContext context) {
     // final isTablet = ResponsiveHelper.isTablet(context);
     final loc = AppLocalizations.of(context)!;
-    
+
     return BlocListener<LoginCubit, LoginState>(
       listenWhen: (_, current) =>
           current is LoginSuccessState ||
@@ -46,20 +43,32 @@ class _LoginView extends StatelessWidget {
             _buildGlowCircle(
               top: -96.h,
               left: -96.w,
-              size: ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320),
+              size: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 256,
+                tablet: 320,
+              ),
               color: const Color(0xFFFFC107),
             ),
             _buildGlowCircle(
               top: MediaQuery.sizeOf(context).height * 0.5,
               right: -96.w,
-              size: ResponsiveHelper.getResponsiveValue(context, mobile: 320, tablet: 400),
+              size: ResponsiveHelper.getResponsiveValue(
+                context,
+                mobile: 320,
+                tablet: 400,
+              ),
               color: Colors.blue,
             ),
             _buildBackButton(context),
             Center(
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(
-                  horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                  horizontal: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 24,
+                    tablet: 48,
+                  ).w,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -69,7 +78,11 @@ class _LoginView extends StatelessWidget {
                     Text(
                       loc.copyright,
                       style: MainTextStyle.regularTextStyle(
-                        fontSize: ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 12),
+                        fontSize: ResponsiveHelper.getResponsiveValue(
+                          context,
+                          mobile: 10,
+                          tablet: 12,
+                        ),
                         color: Colors.white.withValues(alpha: 0.3),
                         letterSpacing: 2,
                       ),
@@ -88,7 +101,8 @@ class _LoginView extends StatelessWidget {
     if (apiMessage == null || apiMessage.isEmpty) {
       return loc?.unexpectedError ?? 'An unexpected error occurred';
     }
-    if (apiMessage.contains('credentials') || apiMessage.contains('غير صحيحة')) {
+    if (apiMessage.contains('credentials') ||
+        apiMessage.contains('غير صحيحة')) {
       return loc?.invalidCredentials ?? apiMessage;
     }
     return apiMessage;
@@ -124,7 +138,11 @@ class _LoginView extends StatelessWidget {
     }
   }
 
-  void _navigateToNextStep(BuildContext context, LoginRequiresStepState state, AppLocalizations? loc) {
+  void _navigateToNextStep(
+    BuildContext context,
+    LoginRequiresStepState state,
+    AppLocalizations? loc,
+  ) {
     switch (state.stepType) {
       case AuthStepType.otpVerification:
         context.push(
@@ -136,10 +154,12 @@ class _LoginView extends StatelessWidget {
         );
         break;
 
-        case AuthStepType.emailVerification:
+      case AuthStepType.emailVerification:
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(loc?.checkEmailMessage ?? 'يرجى التحقق من بريدك الإلكتروني'),
+            content: Text(
+              loc?.checkEmailMessage ?? 'يرجى التحقق من بريدك الإلكتروني',
+            ),
             backgroundColor: Colors.orange.shade700,
             behavior: SnackBarBehavior.floating,
           ),
@@ -149,9 +169,7 @@ class _LoginView extends StatelessWidget {
       case AuthStepType.profileSelection:
         context.push(
           RoutePaths.profileSelectionView,
-          extra: {
-            'childId': state.childId,
-          },
+          extra: {'childId': state.childId},
         );
         break;
 
@@ -265,7 +283,7 @@ class _LoginCard extends StatelessWidget {
           padding: EdgeInsets.all(32.w),
           child: Form(
             key: cubit.formKey,
-              child: Column(
+            child: Column(
               children: [
                 _buildLockIcon(),
                 SizedBox(height: 24.h),
@@ -311,10 +329,7 @@ class _LoginCard extends StatelessWidget {
   Widget _buildTitle(AppLocalizations loc) {
     return Text(
       loc.loginButton,
-      style: MainTextStyle.boldTextStyle(
-        fontSize: 30,
-        color: Colors.white,
-      ),
+      style: MainTextStyle.boldTextStyle(fontSize: 30, color: Colors.white),
     );
   }
 
@@ -414,11 +429,19 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildSubmitButton(LoginCubit cubit, BuildContext context, AppLocalizations loc) {
+  Widget _buildSubmitButton(
+    LoginCubit cubit,
+    BuildContext context,
+    AppLocalizations loc,
+  ) {
     return BlocBuilder<LoginCubit, LoginState>(
-      buildWhen: (_, s) => s is LoginLoadingState || s is LoginErrorState || s is LoginInitialState,
+      buildWhen: (_, s) =>
+          s is LoginLoadingState ||
+          s is LoginErrorState ||
+          s is LoginInitialState,
       builder: (_, state) {
-        final isLoading = state is LoginLoadingState;
+        final isLoading =
+            state is LoginLoadingState && state.method == LoginMethod.email;
         return SizedBox(
           width: double.infinity,
           child: ElevatedButton(
@@ -426,8 +449,9 @@ class _LoginCard extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFFFC107),
               foregroundColor: const Color(0xFF051636),
-              disabledBackgroundColor:
-                  const Color(0xFFFFC107).withValues(alpha: 0.5),
+              disabledBackgroundColor: const Color(
+                0xFFFFC107,
+              ).withValues(alpha: 0.5),
               padding: EdgeInsets.symmetric(vertical: 16.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16.r),
@@ -446,9 +470,7 @@ class _LoginCard extends StatelessWidget {
                   )
                 : Text(
                     loc.loginButton,
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 18,
-                    ),
+                    style: MainTextStyle.boldTextStyle(fontSize: 18),
                   ),
           ),
         );
@@ -456,11 +478,16 @@ class _LoginCard extends StatelessWidget {
     );
   }
 
-  Widget _buildGoogleSignInButton(LoginCubit cubit, BuildContext context, AppLocalizations loc) {
+  Widget _buildGoogleSignInButton(
+    LoginCubit cubit,
+    BuildContext context,
+    AppLocalizations loc,
+  ) {
     return BlocBuilder<LoginCubit, LoginState>(
       buildWhen: (_, s) => s is LoginLoadingState,
       builder: (_, state) {
-        final isLoading = state is LoginLoadingState;
+        final isLoading =
+            state is LoginLoadingState && state.method == LoginMethod.google;
         return Container(
           width: double.infinity,
           margin: EdgeInsets.only(top: 16.h),
@@ -578,7 +605,7 @@ class _GlassTextFieldState extends State<GlassTextField> {
                       color: const Color(0xFFFFC107).withValues(alpha: 0.2),
                       blurRadius: 8.r,
                     ),
-                ]
+                  ]
                 : null,
           ),
           child: Focus(

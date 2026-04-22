@@ -1,11 +1,12 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:just_audio/just_audio.dart';
 
 import '../../../models/story_page_model.dart';
 import '../../../models/story_page_timing.dart';
 import '../../../features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
-import 'package:audioplayers/audioplayers.dart';
 import '../../../features/stories/view_model/audio_cubit.dart';
 import '../../../features/stories/view_model/stories_cubit.dart';
 import '../../../core/services/protected_image_loader.dart';
@@ -87,8 +88,10 @@ class StoryReaderState {
   bool get hasPreviousSpread => currentSpreadIndex > 0;
   bool get hasNextPage => currentPageIndex < totalPages - 1;
   bool get hasPreviousPage => currentPageIndex > 0;
-  double get pageProgress => totalPages > 0 ? (currentPageIndex + 1) / totalPages : 0;
-  bool get isSubscriptionRequired => status == StoryReaderStatus.subscriptionRequired;
+  double get pageProgress =>
+      totalPages > 0 ? (currentPageIndex + 1) / totalPages : 0;
+  bool get isSubscriptionRequired =>
+      status == StoryReaderStatus.subscriptionRequired;
   bool isPageLocked(int index) => lockedPages.contains(index);
   bool get hasLockedPages => lockedPages.isNotEmpty;
   double get audioProgress => totalAudioDuration.inMilliseconds > 0
@@ -101,10 +104,10 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
   final StoriesCubit _storiesCubit;
   final String storyId;
   final ProtectedImageLoader _imageLoader = ProtectedImageLoader();
-  
-  StreamSubscription? _audioPositionSub;
-  StreamSubscription? _audioDurationSub;
-  StreamSubscription? _audioStateSub;
+
+  StreamSubscription<Duration>? _audioPositionSub;
+  StreamSubscription<Duration?>? _audioDurationSub;
+  StreamSubscription<PlayerState>? _audioStateSub;
   double _lastAutoPageTime = -1;
   bool _subscriptionRequiredDetected = false;
   bool _isAnimatingFlip = false;
@@ -113,20 +116,22 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
     required this.storyId,
     required AudioCubit audioCubit,
     required StoriesCubit storiesCubit,
-  })  : _audioCubit = audioCubit,
-        _storiesCubit = storiesCubit,
-        super(const StoryReaderState());
+  }) : _audioCubit = audioCubit,
+       _storiesCubit = storiesCubit,
+       super(const StoryReaderState());
 
   Future<void> initialize() async {
     emit(state.copyWith(status: StoryReaderStatus.loading));
-    
+
     await _storiesCubit.getStoriesRetrieve(storyId: storyId);
-    
+
     if (_storiesCubit.storiesRetrieveModel == null) {
-      emit(state.copyWith(
-        status: StoryReaderStatus.error,
-        errorMessage: 'Failed to load story',
-      ));
+      emit(
+        state.copyWith(
+          status: StoryReaderStatus.error,
+          errorMessage: 'Failed to load story',
+        ),
+      );
       return;
     }
 
@@ -134,70 +139,103 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
     final spreads = _buildSpreads(storyModel);
     final pageTimings = PageTimingHelper.buildTimings(storyModel.pages ?? []);
     final audioUrl = storyModel.accentAudioFiles?.arEg?.url;
-    final totalPages = storyModel.pages?.where((p) => 
-        p.images?.ar != null && p.images!.ar!.isNotEmpty).length ?? 0;
+    final totalPages =
+        storyModel.pages
+            ?.where((p) => p.images?.ar != null && p.images!.ar!.isNotEmpty)
+            .length ??
+        0;
 
-    emit(state.copyWith(
-      status: StoryReaderStatus.ready,
-      spreads: spreads,
-      pageTimings: pageTimings,
-      totalSpreads: spreads.length,
-      totalPages: totalPages,
-      isReadAloudEnabled: audioUrl != null && audioUrl.isNotEmpty,
-    ));
+    emit(
+      state.copyWith(
+        status: StoryReaderStatus.ready,
+        spreads: spreads,
+        pageTimings: pageTimings,
+        totalSpreads: spreads.length,
+        totalPages: totalPages,
+        isReadAloudEnabled: audioUrl != null && audioUrl.isNotEmpty,
+      ),
+    );
 
     _setupAudioListeners();
   }
 
   List<StoryPageModel> _buildSpreads(GetStoriesRetrieveModel storyModel) {
     final allPages = storyModel.pages ?? [];
-    final validPages = allPages
-        .where((p) => p.images?.ar != null && p.images!.ar!.isNotEmpty)
-        .toList()
-      ..sort((a, b) => (a.pageNumber ?? 0).compareTo(b.pageNumber ?? 0));
+    final validPages =
+        allPages
+            .where((p) => p.images?.ar != null && p.images!.ar!.isNotEmpty)
+            .toList()
+          ..sort((a, b) => (a.pageNumber ?? 0).compareTo(b.pageNumber ?? 0));
 
     final spreads = <StoryPageModel>[];
     for (int i = 0; i < validPages.length; i += 2) {
       final page1 = validPages[i];
-      final page2 = i + 1 < validPages.length ? validPages[i + 1] : validPages[i];
-      
-      final audioStart = (page1.accentTimings?.arEg?.audioStart ?? 0.0).toDouble();
-      
-      spreads.add(StoryPageModel(
-        imageUrl1: page1.images?.ar ?? '',
-        imageUrl2: page2.images?.ar ?? '',
-        pageNumber: (i ~/ 2) + 1,
-        startTime: audioStart,
-      ));
+      final page2 = i + 1 < validPages.length
+          ? validPages[i + 1]
+          : validPages[i];
+
+      final audioStart = (page1.accentTimings?.arEg?.audioStart ?? 0.0)
+          .toDouble();
+
+      spreads.add(
+        StoryPageModel(
+          imageUrl1: page1.images?.ar ?? '',
+          imageUrl2: page2.images?.ar ?? '',
+          pageNumber: (i ~/ 2) + 1,
+          startTime: audioStart,
+        ),
+      );
     }
 
     return spreads;
   }
 
   void _setupAudioListeners() {
-    _audioPositionSub = _audioCubit.player.onPositionChanged.listen((position) {
-      _onAudioPositionChanged(position.inMilliseconds / 1000.0);
-    });
+    // Position stream: directly provides Duration
+    _audioPositionSub = _audioCubit.player.positionStream.listen(
+      (Duration position) {
+        _onAudioPositionChanged(position.inMilliseconds / 1000.0);
+      },
+      onError: (e, stack) {
+        log('Audio position error: $e');
+      },
+    );
 
-    _audioDurationSub = _audioCubit.player.onDurationChanged.listen((duration) {
-      if (!isClosed) {
-        emit(state.copyWith(totalAudioDuration: duration));
-      }
-    });
+    // Duration stream
+    _audioDurationSub = _audioCubit.player.durationStream.listen(
+      (Duration? duration) {
+        if (!isClosed && duration != null) {
+          emit(state.copyWith(totalAudioDuration: duration));
+        }
+      },
+      onError: (e, stack) {
+        log('Audio duration error: $e');
+      },
+    );
 
-    _audioStateSub = _audioCubit.player.onPlayerStateChanged.listen((playerState) {
-      final isPlaying = playerState == PlayerState.playing;
-      if (!isClosed && state.isPlaying != isPlaying) {
-        emit(state.copyWith(isPlaying: isPlaying));
-      }
-    });
+    // Player state stream
+    _audioStateSub = _audioCubit.player.playerStateStream.listen(
+      (PlayerState playerState) {
+        final isPlaying = playerState.playing;
+        if (!isClosed && state.isPlaying != isPlaying) {
+          emit(state.copyWith(isPlaying: isPlaying));
+        }
+      },
+      onError: (e, stack) {
+        log('Audio state error: $e');
+      },
+    );
   }
 
   void _onAudioPositionChanged(double currentSeconds) {
-    if (!isClosed) {
-      emit(state.copyWith(
-        currentAudioPosition: Duration(milliseconds: (currentSeconds * 1000).round()),
-      ));
+    // Only emit position updates every 200ms to reduce rebuilds
+    final positionMs = (currentSeconds * 1000).round();
+    if (!isClosed && (positionMs % 200 == 0 || positionMs < 500)) {
+      emit(
+        state.copyWith(
+          currentAudioPosition: Duration(milliseconds: positionMs),
+        ),
+      );
     }
 
     if (!state.isReadAloudEnabled || !state.isPlaying) return;
@@ -212,8 +250,8 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
 
     final newSpreadIndex = PageTimingHelper.pageIndexToSpreadIndex(pageIndex);
 
-    if (newSpreadIndex != state.currentSpreadIndex && 
-        newSpreadIndex >= 0 && 
+    if (newSpreadIndex != state.currentSpreadIndex &&
+        newSpreadIndex >= 0 &&
         newSpreadIndex < state.totalSpreads) {
       _animateToSpread(newSpreadIndex);
     }
@@ -226,10 +264,12 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
     if (spreadIndex == state.currentSpreadIndex) return;
 
     _isAnimatingFlip = true;
-    emit(state.copyWith(
-      currentSpreadIndex: spreadIndex,
-      currentPageIndex: spreadIndex * 2,
-    ));
+    emit(
+      state.copyWith(
+        currentSpreadIndex: spreadIndex,
+        currentPageIndex: spreadIndex * 2,
+      ),
+    );
 
     Future.delayed(const Duration(milliseconds: 300), () {
       _isAnimatingFlip = false;
@@ -245,7 +285,7 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
 
     final nextStartTime = state.spreads[nextSpread].startTime;
 
-    if (currentSeconds >= nextStartTime && 
+    if (currentSeconds >= nextStartTime &&
         (currentSeconds - _lastAutoPageTime).abs() > 0.5) {
       _lastAutoPageTime = currentSeconds;
       goToNextSpread();
@@ -256,15 +296,14 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
     if (index < 0 || index >= state.totalSpreads) return;
     if (index == state.currentSpreadIndex) return;
 
-    emit(state.copyWith(
-      currentSpreadIndex: index,
-      currentPageIndex: index * 2,
-    ));
+    emit(
+      state.copyWith(currentSpreadIndex: index, currentPageIndex: index * 2),
+    );
   }
 
   void goToPage(int pageIndex) {
     if (pageIndex < 0 || pageIndex >= state.totalPages) return;
-    
+
     final spreadIndex = PageTimingHelper.pageIndexToSpreadIndex(pageIndex);
     if (spreadIndex != state.currentSpreadIndex) {
       goToSpread(spreadIndex);
@@ -302,18 +341,22 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
   Future<void> seekForward({int seconds = 10}) async {
     final newPosition = state.currentAudioPosition + Duration(seconds: seconds);
     final maxDuration = state.totalAudioDuration;
-    
-    final clampedPosition = newPosition > maxDuration ? maxDuration : newPosition;
+
+    final clampedPosition = newPosition > maxDuration
+        ? maxDuration
+        : newPosition;
     await _audioCubit.seek(clampedPosition);
-    
+
     updatePageFromPosition(clampedPosition.inMilliseconds / 1000.0);
   }
 
   Future<void> seekBackward({int seconds = 10}) async {
     final newPosition = state.currentAudioPosition - Duration(seconds: seconds);
-    final clampedPosition = newPosition.isNegative ? Duration.zero : newPosition;
+    final clampedPosition = newPosition.isNegative
+        ? Duration.zero
+        : newPosition;
     await _audioCubit.seek(clampedPosition);
-    
+
     updatePageFromPosition(clampedPosition.inMilliseconds / 1000.0);
   }
 
@@ -342,7 +385,8 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
   }
 
   Future<void> playReadAloud() async {
-    final audioUrl = _storiesCubit.storiesRetrieveModel?.accentAudioFiles?.arEg?.url;
+    final audioUrl =
+        _storiesCubit.storiesRetrieveModel?.accentAudioFiles?.arEg?.url;
     if (audioUrl == null || audioUrl.isEmpty) return;
 
     _lastAutoPageTime = -1;
@@ -380,7 +424,7 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
     if (_subscriptionRequiredDetected) return;
 
     final spread = state.spreads[spreadIndex];
-    
+
     if (spread.imageUrl1.isNotEmpty) {
       final response1 = await _imageLoader.loadImage(spread.imageUrl1);
       if (response1.isSubscriptionRequired) {
@@ -406,20 +450,24 @@ class StoryReaderCubit extends Cubit<StoryReaderState> {
       lockedPages.add(i * 2 + 1);
     }
 
-    emit(state.copyWith(
-      status: StoryReaderStatus.subscriptionRequired,
-      lockedPages: lockedPages,
-      firstLockedPageIndex: firstLockedSpreadIndex * 2,
-    ));
+    emit(
+      state.copyWith(
+        status: StoryReaderStatus.subscriptionRequired,
+        lockedPages: lockedPages,
+        firstLockedPageIndex: firstLockedSpreadIndex * 2,
+      ),
+    );
   }
 
   void clearSubscriptionRequired() {
     _subscriptionRequiredDetected = false;
-    emit(state.copyWith(
-      status: StoryReaderStatus.ready,
-      lockedPages: {},
-      firstLockedPageIndex: null,
-    ));
+    emit(
+      state.copyWith(
+        status: StoryReaderStatus.ready,
+        lockedPages: {},
+        firstLockedPageIndex: null,
+      ),
+    );
   }
 
   @override

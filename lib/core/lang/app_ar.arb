@@ -619,6 +619,14 @@
     "@currentPlan": {
       "description": "عنوان الخطة الحالية"
     },
+    "yearlyPlan": "سنوياً",
+    "@yearlyPlan": {
+      "description": "الباقة السنوية"
+    },
+    "monthlyPlan": "شهرياً",
+    "@monthlyPlan": {
+      "description": "الباقة الشهرية"
+    },
     "subscribedToFamilyPlan": "أنت مشترك في باقة العائلة.",
     "@subscribedToFamilyPlan": {
       "description": "حالة الاشتراك في باقة العائلة"
@@ -647,8 +655,118 @@
     "@cancelSubscriptionWarning": {
       "description": "تحذير حول إلغاء الاشتراك"
     },
-    "cancelSubscription": "إلغاء الاشتراك",
+"cancelSubscription": "إلغاء الاشتراك",
     "@cancelSubscription": {
       "description": "نص زر إلغاء الاشتراك"
+    },
+    "childDeletedSuccessfully": "تم حذف الطفل بنجاح",
+    "@childDeletedSuccessfully": {
+      "description": "رسالة نجاح حذف الطفل"
+    },
+    "noChildren": "لا يوجد أطفال",
+    "@noChildren": {
+      "description": "رسالة عدم وجود أطفال"
+    },
+    "cannotDeleteDefaultProfile": "لا يمكن حذف الملف الشخصي الافتراضي للحساب الرئيسي.",
+    "@cannotDeleteDefaultProfile": {
+      "description": "رسالة خطأ عند محاولة حذف الملف الافتراضي"
+    },
+    "deleteChild": "حذف الطفل",
+    "@deleteChild": {
+      "description": "عنوان حذف_child"
+    },
+    "confirmDeleteChild": "هل أنت متأكد من حذف {childName}؟",
+    "@confirmDeleteChild": {
+      "description": "رسالة تأكيد حذف_child",
+      "placeholders": {
+        "childName": {
+          "type": "String"
+        }
+      }
+    },
+    "bilingual": "ثنائي اللغة",
+    "@bilingual": {
+      "description": "تسمية ثنائي اللغة"
+    },
+    "paid": "مدفوع",
+    "@paid": {
+      "description": "تسمية مدفوع"
+    },
+    "changeProfile": "تغيير الملف",
+    "@changeProfile": {
+      "description": "تغيير الملف"
+    },
+    "badgesCollection": "خزانة الجوائز",
+    "@badgesCollection": {
+      "description": "خزانة الجوائز"
+    },
+    "viewAll": "عرض الكل",
+    "@viewAll": {
+      "description": "عرض الكل"
+    },
+    "leaderboard": "لوحة الصدارة",
+    "@leaderboard": {
+      "description": "لوحة الصدارة"
+    },
+    "friends": "الأصدقاء",
+    "@friends": {
+      "description": "الأصدقاء"
+    },
+    "all": "الكل",
+    "@all": {
+      "description": "الكل"
+    },
+    "searchFriends": "البحث عن أصدقاء",
+    "@searchFriends": {
+      "description": "البحث عن أصدقاء"
+    },
+    "me": "أنا",
+    "@me": {
+      "description": "أنا"
+    },
+    "changeLanguage": "تغيير اللغة",
+    "@changeLanguage": {
+      "description": "تغيير اللغة"
+    },
+   "level": "مستوى",
+   "@level": {
+     "description": "مستوى"
+   },
+   "badge": "شارة",
+   "@badge": {
+     "description": "شارة"
+   },
+  "familyQualityTimeAmbassador": "سفير الوقت النوعي للعائلة",
+  "@familyQualityTimeAmbassador": {
+    "description": "عنوان سفير الوقت النوعي للعائلة"
+  },
+  "makeYourGathering": "اجعل اجتماعكم",
+  "@makeYourGathering": {
+    "description": "نص تشجيعي لتجمعات العائلة"
+  },
+  "beautifulAroundPhone": "أجمل حول الهاتف",
+  "@beautifulAroundPhone": {
+    "description": "نص ترويجي لتحسين تجربة الهاتف"
+  },
+  "headerSubtitle": "نحول وقت الشاشة إلى وقت نوعي...",
+  "@headerSubtitle": {
+    "description": " subtitle في الهيدر الرئيسي"
+  },
+  "startFamilyJourney": "ابدأ الرحلة العائلية",
+  "@startFamilyJourney": {
+    "description": "زر بدء الرحلة العائلية"
+  },
+  "guestTour": "جولة للزوار",
+  "@guestTour": {
+    "description": "زر جولة للزوار"
+  },
+  "explorerLevel": "مستكشف {level}",
+  "@explorerLevel": {
+    "description": "مستكشف مع مبيلأحد",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
     }
- }
+  }
+}

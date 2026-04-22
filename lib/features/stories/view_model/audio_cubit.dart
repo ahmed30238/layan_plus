@@ -1,7 +1,8 @@
 import 'dart:developer';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:layan_plus/core/utils/token_util.dart';
 
 enum AudioStatus { idle, loading, playing, paused, completed, error }
 
@@ -59,69 +60,100 @@ class AudioCubit extends Cubit<AudioState> {
   }
 
   void initialize() {
-    player.onPlayerStateChanged.listen((playerState) {
-      if (!isClosed) {
-        switch (playerState) {
-          case PlayerState.playing:
-            emit(state.copyWith(status: AudioStatus.playing));
-            break;
-          case PlayerState.paused:
-            emit(state.copyWith(status: AudioStatus.paused));
-            break;
-          case PlayerState.stopped:
-            emit(state.copyWith(status: AudioStatus.idle, position: Duration.zero));
-            break;
-          case PlayerState.completed:
-            emit(state.copyWith(
-              status: AudioStatus.completed,
-              position: Duration.zero,
-            ));
-            break;
-          case PlayerState.disposed:
-            emit(const AudioState());
-            break;
+    // Position stream
+    player.positionStream.listen(
+      (Duration position) {
+        if (!isClosed) {
+          emit(state.copyWith(position: position));
         }
-      }
-    });
+      },
+      onError: (Object e, StackTrace stackTrace) {
+        log('Audio position error: $e');
+      },
+    );
 
-    player.onDurationChanged.listen((duration) {
-      if (!isClosed) {
-        emit(state.copyWith(duration: duration));
-      }
-    });
+    // Duration stream
+    player.durationStream.listen(
+      (Duration? duration) {
+        if (!isClosed && duration != null) {
+          emit(state.copyWith(duration: duration));
+        }
+      },
+      onError: (Object e, StackTrace stackTrace) {
+        log('Audio duration error: $e');
+      },
+    );
 
-    player.onPositionChanged.listen((position) {
-      if (!isClosed) {
-        emit(state.copyWith(position: position));
-      }
-    });
+    // Player state stream
+    player.playerStateStream.listen(
+      (PlayerState playerState) {
+        if (!isClosed) {
+          if (playerState.playing) {
+            emit(state.copyWith(status: AudioStatus.playing));
+          } else {
+            switch (playerState.processingState) {
+              case ProcessingState.idle:
+              case ProcessingState.loading:
+              case ProcessingState.buffering:
+                break;
+              case ProcessingState.ready:
+                emit(state.copyWith(status: AudioStatus.paused));
+                break;
+              case ProcessingState.completed:
+                emit(
+                  state.copyWith(
+                    status: AudioStatus.completed,
+                    position: Duration.zero,
+                  ),
+                );
+                break;
+            }
+          }
+        }
+      },
+      onError: (Object e, StackTrace stackTrace) {
+        log('Audio state error: $e');
+      },
+    );
   }
 
   Future<void> play(String url) async {
     try {
+      final token = TokenUtil.getTokenFromMemory();
+      final headers = {'Authorization': 'Bearer $token'};
+
       if (state.audioUrl != url) {
         await player.stop();
-        emit(state.copyWith(
-          status: AudioStatus.loading,
-          audioUrl: url,
-          position: Duration.zero,
-        ));
-        await player.play(UrlSource(url));
+        emit(
+          state.copyWith(
+            status: AudioStatus.loading,
+            audioUrl: url,
+            position: Duration.zero,
+          ),
+        );
+
+        final audioSource = AudioSource.uri(Uri.parse(url), headers: headers);
+        await player.setAudioSource(audioSource);
+        await player.play();
       } else if (state.isPaused) {
         emit(state.copyWith(status: AudioStatus.loading));
-        await player.resume();
+        await player.play();
       } else if (state.isPlaying) {
         await player.pause();
       } else {
         emit(state.copyWith(status: AudioStatus.loading));
-        await player.play(UrlSource(url));
+        final audioSource = AudioSource.uri(Uri.parse(url), headers: headers);
+        await player.setAudioSource(audioSource);
+        await player.play();
       }
     } catch (e) {
       log('AudioCubit play error: $e');
-      emit(state.copyWith(
-        status: AudioStatus.error,
-        errorMessage: 'حدث خطأ في تشغيل الصوت',
-      ));
+      emit(
+        state.copyWith(
+          status: AudioStatus.error,
+          errorMessage: 'حدث خطأ في تشغيل الصوت',
+        ),
+      );
     }
   }
 
@@ -130,15 +162,12 @@ class AudioCubit extends Cubit<AudioState> {
   }
 
   Future<void> resume() async {
-    await player.resume();
+    await player.play();
   }
 
   Future<void> stop() async {
     await player.stop();
-    emit(state.copyWith(
-      status: AudioStatus.idle,
-      position: Duration.zero,
-    ));
+    emit(state.copyWith(status: AudioStatus.idle, position: Duration.zero));
   }
 
   Future<void> seek(Duration position) async {
@@ -147,7 +176,9 @@ class AudioCubit extends Cubit<AudioState> {
 
   Future<void> seekToPercent(double percent) async {
     final duration = state.duration;
-    final position = Duration(milliseconds: (duration.inMilliseconds * percent).round());
+    final position = Duration(
+      milliseconds: (duration.inMilliseconds * percent).round(),
+    );
     await seek(position);
   }
 

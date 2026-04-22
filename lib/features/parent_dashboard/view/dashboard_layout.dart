@@ -28,10 +28,7 @@ class DashBoardLayout extends StatelessWidget {
           return Scaffold(
             backgroundColor: const Color(0xFF0F172A),
             body: Stack(
-              children: [
-                _buildPage(index),
-                const DashBoardBottomNavBar(),
-              ],
+              children: [_buildPage(index), const DashBoardBottomNavBar()],
             ),
           );
         },
@@ -55,15 +52,25 @@ class DashBoardLayout extends StatelessWidget {
   }
 }
 
-class ProfileSettingsScreenWrapper extends StatelessWidget {
+class ProfileSettingsScreenWrapper extends StatefulWidget {
   const ProfileSettingsScreenWrapper({super.key});
 
   @override
+  State<ProfileSettingsScreenWrapper> createState() =>
+      _ProfileSettingsScreenWrapperState();
+}
+
+class _ProfileSettingsScreenWrapperState
+    extends State<ProfileSettingsScreenWrapper> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<DashBoardSettingsCubit>().getProfile();
+    context.read<DashBoardSettingsCubit>().getSubscriptionStatus();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final settingsCubit = context.read<DashBoardSettingsCubit>();
-    settingsCubit.getProfile();
-    settingsCubit.getSubscriptionStatus();
-    
     return const ProfileSettingsScreen();
   }
 }
@@ -91,7 +98,7 @@ class _ReportsPagePlaceholderState extends State<ReportsPagePlaceholder> {
             child: CircularProgressIndicator(color: Color(0xFFFFD60A)),
           );
         }
-        
+
         if (state is ReportsError) {
           final loc = AppLocalizations.of(context);
           return Center(
@@ -144,10 +151,7 @@ class _ReportsPageContent extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               loc?.trackChildrenProgress ?? "Track your children's progress",
-              style: const TextStyle(
-                fontSize: 14,
-                color: Color(0xFF9CA3AF),
-              ),
+              style: const TextStyle(fontSize: 14, color: Color(0xFF9CA3AF)),
             ),
             const SizedBox(height: 24),
             if (reports.isEmpty)
@@ -158,21 +162,26 @@ class _ReportsPageContent extends StatelessWidget {
                 ),
               )
             else
-              ...reports.map((report) => Card(
-                margin: const EdgeInsets.only(bottom: 12),
-                color: Colors.white.withValues(alpha: 0.05),
-                child: ListTile(
-                  title: Text(
-                    report.title,
-                    style: const TextStyle(color: Colors.white),
+              ...reports.map(
+                (report) => Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  color: Colors.white.withValues(alpha: 0.05),
+                  child: ListTile(
+                    title: Text(
+                      report.title,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                    subtitle: Text(
+                      report.date,
+                      style: const TextStyle(color: Colors.white54),
+                    ),
+                    trailing: const Icon(
+                      Icons.arrow_back_ios,
+                      color: Colors.white54,
+                    ),
                   ),
-                  subtitle: Text(
-                    report.date,
-                    style: const TextStyle(color: Colors.white54),
-                  ),
-                  trailing: const Icon(Icons.arrow_back_ios, color: Colors.white54),
                 ),
-              )),
+              ),
           ],
         ),
       ),

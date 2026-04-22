@@ -1,10 +1,10 @@
- import 'package:flutter/material.dart';
- import 'package:flutter_bloc/flutter_bloc.dart';
- import 'package:flutter_screenutil/flutter_screenutil.dart';
- import 'package:layan_plus/core/theme/text_styles.dart';
- import 'package:layan_plus/core/lang/app_localizations.dart';
- import '../../view_model/dash_board_settings_cubit.dart';
- import '../../view_model/dash_board_settings_state.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:layan_plus/core/theme/text_styles.dart';
+import 'package:layan_plus/core/lang/app_localizations.dart';
+import '../../view_model/dash_board_settings_cubit.dart';
+import '../../view_model/dash_board_settings_state.dart';
 
 class SubscriptionPage extends StatefulWidget {
   const SubscriptionPage({super.key});
@@ -18,17 +18,18 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   void initState() {
     super.initState();
     final cubit = context.read<DashBoardSettingsCubit>();
-    cubit.getSubscriptionStatus();
+    cubit.getCurrentSubscription();
     cubit.getSubscriptionUsage();
   }
 
-   @override
-   Widget build(BuildContext context) {
-     return BlocBuilder<DashBoardSettingsCubit, DashBoardSettingsState>(
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<DashBoardSettingsCubit, DashBoardSettingsState>(
       builder: (context, state) {
         final cubit = context.read<DashBoardSettingsCubit>();
-        final isLoading = state is GetSubscriptionStatusLoadingState ||
-            state is GetSubscriptionUsageLoadingState;
+        final currentSubscription = cubit.getCurrentSubscriptionModel;
+        final usage = cubit.getSubscriptionUsageModel;
+        final isLoading = currentSubscription == null && usage == null;
 
         if (isLoading) {
           return SizedBox(
@@ -39,39 +40,132 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           );
         }
 
-        final status = cubit.getSubscriptionStatusModel;
-        final usage = cubit.getSubscriptionUsageModel;
+        final hasError =
+            state is GetSubscriptionStatusErrorState ||
+            state is GetSubscriptionUsageErrorState;
 
-         return Column(
-           children: [
-             _buildCurrentPlanCard(context, status, usage),
-             SizedBox(height: 20.h),
-             _buildUsageCard(context, usage),
-             SizedBox(height: 20.h),
-             _buildPaymentMethodCard(),
-             SizedBox(height: 20.h),
-             _buildDangerZoneCard(context),
-             SizedBox(height: 100.h),
-           ],
-         );
+        if (hasError) {
+          final loc = AppLocalizations.of(context)!;
+          return SizedBox(
+            height: 200.h,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    loc.errorOccurred,
+                    style: MainTextStyle.regularTextStyle(
+                      fontSize: 16,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  ElevatedButton(
+                    onPressed: () {
+                      cubit.getSubscriptionStatus();
+                      cubit.getSubscriptionUsage();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFFD60A),
+                      foregroundColor: Colors.black,
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 24.w,
+                        vertical: 12.h,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12.r),
+                      ),
+                    ),
+                    child: Text(
+                      loc.retry,
+                      style: MainTextStyle.boldTextStyle(fontSize: 14),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        return Column(
+          children: [
+            _buildCurrentPlanCard(context, currentSubscription, usage),
+            SizedBox(height: 20.h),
+            _buildUsageCard(context, usage),
+            SizedBox(height: 20.h),
+            _buildPaymentMethodCard(),
+            SizedBox(height: 20.h),
+            _buildDangerZoneCard(context),
+            SizedBox(height: 100.h),
+          ],
+        );
       },
     );
   }
 
-   Widget _buildCurrentPlanCard(BuildContext context, status, usage) {
-     final loc = AppLocalizations.of(context)!;
-     final isSubscribed = status?.isSubscribed ?? false;
-     final maxStories = status?.limits?.maxStoriesPerMonth;
-     final maxAudio = status?.limits?.maxAudioPlaysPerDay;
-     final upgradeMsg = status?.upgradeMessage?.ar;
+  Widget _buildCurrentPlanCard(
+    BuildContext context,
+    currentSubscription,
+    usage,
+  ) {
+    final loc = AppLocalizations.of(context)!;
 
-     return Container(
+    // Helper function to parse hex color
+    Color hexToColor(String? hex) {
+      if (hex == null) return const Color(0xFFFFD60A);
+
+      // Handle known color names
+      const colorNames = {
+        'gold': Color(0xFFFFD700),
+        'red': Color(0xFFFF0000),
+        'blue': Color(0xFF2196F3),
+        'green': Color(0xFF4CAF50),
+        'purple': Color(0xFF9C27B0),
+        'silver': Color(0xFFC0C0C0),
+      };
+      final lower = hex.toLowerCase().trim();
+      if (colorNames.containsKey(lower)) return colorNames[lower]!;
+
+      // Handle hex strings with or without #
+      try {
+        final buffer = StringBuffer();
+        final clean = hex.replaceFirst('#', '');
+        if (clean.length == 6) buffer.write('ff');
+        buffer.write(clean);
+        return Color(int.parse(buffer.toString(), radix: 16));
+      } catch (_) {
+        return const Color(0xFFFFD60A); // fallback
+      }
+    }
+
+    final isActive = currentSubscription?.isActive ?? false;
+    final isFreePlan = currentSubscription?.isFreePlan ?? false;
+    final planName =
+        currentSubscription?.plan?.name?.ar ??
+        currentSubscription?.plan?.name?.en ??
+        loc.currentPlan;
+    final isYearly = currentSubscription?.isYearly ?? false;
+    final planDescription = currentSubscription?.plan?.description?.ar;
+    final planColor = hexToColor(currentSubscription?.plan?.colorTheme);
+    final price = isYearly
+        ? currentSubscription?.plan?.priceYearly
+        : currentSubscription?.plan?.priceMonthly;
+    final currencySymbol = currentSubscription?.plan?.currencySymbol?.ar;
+
+    // For limits, we still use the usage model since it contains the limits
+    final maxStories = usage?.limits?.maxStoriesPerMonth;
+    final maxAudio = usage?.limits?.maxAudioPlaysPerDay;
+
+    return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1), width: 1),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.1),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
@@ -90,8 +184,8 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               height: 3.h,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: isSubscribed
-                      ? [const Color(0xFFFFD60A), const Color(0xFFFFA000)]
+                  colors: isActive
+                      ? [planColor, planColor.withValues(alpha: 0.7)]
                       : [Colors.grey.shade600, Colors.grey.shade400],
                 ),
                 borderRadius: const BorderRadius.only(
@@ -112,50 +206,89 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                         Text(
-                           loc.currentPlan,
-                           style: MainTextStyle.boldTextStyle(
-                             fontSize: 24,
-                             color: Colors.white,
-                           ),
-                         ),
-                         SizedBox(height: 4.h),
-                         Text(
-                           isSubscribed
-                               ? loc.subscribedToFamilyPlan
-                               : (upgradeMsg ?? loc.noActiveSubscription),
-                           style: MainTextStyle.regularTextStyle(
-                             fontSize: 14,
-                             color: const Color(0xFFCBD5E1),
-                           ),
-                         ),
+                        Row(
+                          children: [
+                            Text(
+                              planName,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 24,
+                                color: Colors.white,
+                              ),
+                            ),
+                            if (isFreePlan) ...[
+                              SizedBox(width: 8.w),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 8.w,
+                                  vertical: 2.h,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: const Color(
+                                    0xFF10B981,
+                                  ).withValues(alpha: 0.1),
+                                  borderRadius: BorderRadius.circular(12.r),
+                                  border: Border.all(
+                                    color: const Color(
+                                      0xFF10B981,
+                                    ).withValues(alpha: 0.3),
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Text(
+                                  'مجاني',
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 10,
+                                    color: const Color(0xFF10B981),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        SizedBox(height: 4.h),
+                        if (planDescription != null)
+                          Text(
+                            planDescription,
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 14,
+                              color: const Color(0xFFCBD5E1),
+                            ),
+                          ),
+                        if (price != null && currencySymbol != null)
+                          Text(
+                            '$price $currencySymbol ${isYearly ? loc.yearlyPlan : loc.monthlyPlan}',
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 12,
+                              color: const Color(0xFFFFD60A),
+                            ),
+                          ),
                       ],
                     ),
                   ),
                   Container(
                     padding: EdgeInsets.symmetric(
-                        horizontal: 12.w, vertical: 4.h),
+                      horizontal: 12.w,
+                      vertical: 4.h,
+                    ),
                     decoration: BoxDecoration(
-                      color: isSubscribed
-                          ? const Color(0xFFFFD60A).withValues(alpha: 0.1)
+                      color: isActive
+                          ? planColor.withValues(alpha: 0.1)
                           : Colors.grey.withValues(alpha: 0.1),
                       border: Border.all(
-                        color: isSubscribed
-                            ? const Color(0xFFFFD60A).withValues(alpha: 0.3)
+                        color: isActive
+                            ? planColor.withValues(alpha: 0.3)
                             : Colors.grey.withValues(alpha: 0.3),
                         width: 1,
                       ),
                       borderRadius: BorderRadius.circular(8.r),
                     ),
-                     child: Text(
-                       isSubscribed ? loc.activeStatus : loc.inactiveStatus,
-                       style: MainTextStyle.boldTextStyle(
-                         fontSize: 12,
-                         color: isSubscribed
-                             ? const Color(0xFFFFD60A)
-                             : Colors.grey,
-                       ),
-                     ),
+                    child: Text(
+                      isActive ? loc.activeStatus : loc.inactiveStatus,
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 12,
+                        color: isActive ? planColor : Colors.grey,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -170,24 +303,24 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                     if (maxStories != null)
-                       _buildLimitItem(
-                         icon: Icons.menu_book,
-                         label: loc.storiesPerMonth,
-                         value: '$maxStories',
-                       ),
-                     if (maxAudio != null)
-                       _buildLimitItem(
-                         icon: Icons.headphones,
-                         label: loc.audioPlaysPerDay,
-                         value: '$maxAudio',
-                       ),
-                     if (status?.limits?.maxChildren != null)
-                       _buildLimitItem(
-                         icon: Icons.child_care,
-                         label: loc.childrenCount,
-                         value: '${status!.limits!.maxChildren}',
-                       ),
+                    if (maxStories != null)
+                      _buildLimitItem(
+                        icon: Icons.menu_book,
+                        label: loc.storiesPerMonth,
+                        value: '$maxStories',
+                      ),
+                    if (maxAudio != null)
+                      _buildLimitItem(
+                        icon: Icons.headphones,
+                        label: loc.audioPlaysPerDay,
+                        value: '$maxAudio',
+                      ),
+                    if (usage?.limits?.maxChildren != null)
+                      _buildLimitItem(
+                        icon: Icons.child_care,
+                        label: loc.childrenCount,
+                        value: '${usage!.limits!.maxChildren}',
+                      ),
                   ],
                 ),
               ],
@@ -209,22 +342,22 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         SizedBox(height: 4.h),
         Text(
           value,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 18,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 18, color: Colors.white),
         ),
         Text(
           label,
-          style: MainTextStyle.regularTextStyle(fontSize: 10, color: const Color(0xFF94A3B8)),
+          style: MainTextStyle.regularTextStyle(
+            fontSize: 10,
+            color: const Color(0xFF94A3B8),
+          ),
         ),
       ],
     );
   }
 
-   Widget _buildUsageCard(BuildContext context, usage) {
-     final loc = AppLocalizations.of(context)!;
-     if (usage == null) return const SizedBox.shrink();
+  Widget _buildUsageCard(BuildContext context, usage) {
+    final loc = AppLocalizations.of(context)!;
+    if (usage == null) return const SizedBox.shrink();
 
     final storiesRead = usage.storiesReadThisMonth ?? 0;
     final maxStories = usage.limits?.maxStoriesPerMonth ?? 1;
@@ -239,7 +372,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1), width: 1),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.1),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
@@ -248,37 +384,37 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           ),
         ],
       ),
-       child: Column(
-         crossAxisAlignment: CrossAxisAlignment.start,
-         children: [
-           Text(
-             loc.currentUsage,
-             style: MainTextStyle.boldTextStyle(
-               fontSize: 20,
-               color: Colors.white,
-             ),
-           ),
-           SizedBox(height: 20.h),
-           _buildUsageBar(
-             icon: Icons.menu_book,
-             label: loc.storiesReadThisMonth,
-             current: storiesRead,
-             max: maxStories,
-           ),
-           SizedBox(height: 16.h),
-           _buildUsageBar(
-             icon: Icons.headphones,
-             label: loc.dailyAudioPlays,
-             current: audioPlays,
-             max: maxAudio,
-           ),
-           SizedBox(height: 16.h),
-           _buildUsageBar(
-             icon: Icons.child_care,
-             label: loc.childrenAdded,
-             current: childrenCount,
-             max: maxChildren,
-           ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            loc.currentUsage,
+            style: MainTextStyle.boldTextStyle(
+              fontSize: 20,
+              color: Colors.white,
+            ),
+          ),
+          SizedBox(height: 20.h),
+          _buildUsageBar(
+            icon: Icons.menu_book,
+            label: loc.storiesReadThisMonth,
+            current: storiesRead,
+            max: maxStories,
+          ),
+          SizedBox(height: 16.h),
+          _buildUsageBar(
+            icon: Icons.headphones,
+            label: loc.dailyAudioPlays,
+            current: audioPlays,
+            max: maxAudio,
+          ),
+          SizedBox(height: 16.h),
+          _buildUsageBar(
+            icon: Icons.child_care,
+            label: loc.childrenAdded,
+            current: childrenCount,
+            max: maxChildren,
+          ),
         ],
       ),
     );
@@ -311,7 +447,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 Text(
                   label,
                   style: MainTextStyle.regularTextStyle(
-                      fontSize: 12, color: const Color(0xFF94A3B8)),
+                    fontSize: 12,
+                    color: const Color(0xFF94A3B8),
+                  ),
                 ),
                 SizedBox(width: 6.w),
                 Icon(icon, color: const Color(0xFFFFD60A), size: 14.sp),
@@ -336,13 +474,17 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   }
 
   Widget _buildPaymentMethodCard() {
+    final loc = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1), width: 1),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.1),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
@@ -355,7 +497,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'طريقة الدفع',
+            loc.paymentMethod,
             style: MainTextStyle.boldTextStyle(
               fontSize: 20,
               color: Colors.white,
@@ -368,7 +510,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               color: Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(12.r),
               border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.05), width: 1),
+                color: Colors.white.withValues(alpha: 0.05),
+                width: 1,
+              ),
             ),
             child: Row(
               children: [
@@ -379,34 +523,41 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     color: Colors.white.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8.r),
                   ),
-                  child: Icon(Icons.credit_card,
-                      color: Colors.white.withValues(alpha: 0.8), size: 24.sp),
+                  child: Icon(
+                    Icons.credit_card,
+                    color: Colors.white.withValues(alpha: 0.8),
+                    size: 24.sp,
+                  ),
                 ),
                 SizedBox(width: 16.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                        Text(
-                          'Visa تنتهي بـ 4242',
-                          style: MainTextStyle.boldTextStyle(
-                              fontSize: 16,
-                              color: Colors.white),
+                      Text(
+                        'cardEndingWith', // TODO: Add localization key
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 16,
+                          color: Colors.white,
                         ),
-                        SizedBox(height: 2.h),
-                        Text(
-                          'تنتهي في 12/28',
-                          style: MainTextStyle.regularTextStyle(
-                              fontSize: 12, color: const Color(0xFF94A3B8)),
+                      ),
+                      SizedBox(height: 2.h),
+                      Text(
+                        'cardExpiresOn', // TODO: Add localization key
+                        style: MainTextStyle.regularTextStyle(
+                          fontSize: 12,
+                          color: const Color(0xFF94A3B8),
                         ),
+                      ),
                     ],
                   ),
                 ),
                 Text(
-                  'تحديث',
+                  'updateButton', // TODO: Add localization key
                   style: MainTextStyle.boldTextStyle(
-                      fontSize: 14,
-                      color: const Color(0xFFFFD60A)),
+                    fontSize: 14,
+                    color: const Color(0xFFFFD60A),
+                  ),
                 ),
               ],
             ),
@@ -416,15 +567,18 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     );
   }
 
-   Widget _buildDangerZoneCard(BuildContext context) {
-     final loc = AppLocalizations.of(context)!;
-     return Container(
+  Widget _buildDangerZoneCard(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return Container(
       width: double.infinity,
       padding: EdgeInsets.all(24.w),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.03),
         borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1), width: 1),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.1),
+          width: 1,
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.3),
@@ -436,34 +590,35 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-               Row(
-                 children: [
-                   const Icon(Icons.warning, color: Color(0xFFF87171), size: 20),
-                   SizedBox(width: 8.w),
-                   Text(
-                     loc.dangerZone,
-                     style: MainTextStyle.boldTextStyle(
-                         fontSize: 20,
-                         color: const Color(0xFFF87171)),
-                   ),
-                 ],
-               ),
-               SizedBox(height: 8.h),
-               Text(
-                 loc.cancelSubscriptionWarning,
-                 style: MainTextStyle.regularTextStyle(
-                     fontSize: 14,
-                     color: const Color(0xFFCBD5E1),
-                     height: 1.5),
-               ),
+          Row(
+            children: [
+              const Icon(Icons.warning, color: Color(0xFFF87171), size: 20),
+              SizedBox(width: 8.w),
+              Text(
+                loc.dangerZone,
+                style: MainTextStyle.boldTextStyle(
+                  fontSize: 20,
+                  color: const Color(0xFFF87171),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 8.h),
+          Text(
+            loc.cancelSubscriptionWarning,
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 14,
+              color: const Color(0xFFCBD5E1),
+              height: 1.5,
+            ),
+          ),
           SizedBox(height: 24.h),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor:
-                const Color(0xFFFF4D4F).withValues(alpha: 0.1),
+                backgroundColor: const Color(0xFFFF4D4F).withValues(alpha: 0.1),
                 foregroundColor: const Color(0xFFF87171),
                 padding: EdgeInsets.symmetric(vertical: 14.h),
                 shape: RoundedRectangleBorder(
@@ -475,10 +630,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                 ),
                 elevation: 0,
               ),
-               child: Text(
-                 loc.cancelSubscription,
-                 style: MainTextStyle.boldTextStyle(fontSize: 16),
-               ),
+              child: Text(
+                loc.cancelSubscription,
+                style: MainTextStyle.boldTextStyle(fontSize: 16),
+              ),
             ),
           ),
         ],

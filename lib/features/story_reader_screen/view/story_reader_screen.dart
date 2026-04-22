@@ -11,6 +11,8 @@ import 'package:layan_plus/core/utils/screen_capture_manager.dart';
 import 'package:layan_plus/core/theme/text_styles.dart';
 import 'package:layan_plus/core/theme/app_colors.dart';
 import 'package:layan_plus/core/widgets/subscription_required_screen.dart';
+import 'package:layan_plus/core/services/protected_image_loader.dart';
+import 'package:layan_plus/models/story_page_model.dart';
 import 'package:layan_plus/features/stories/models/get_stories_retrieve/get_stories_retrieve_model.dart';
 import 'package:layan_plus/features/stories/view_model/audio_cubit.dart';
 import 'package:layan_plus/features/stories/view_model/stories_cubit.dart';
@@ -44,7 +46,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     );
 
     ScreenCaptureService.disableCapture();
-    
+
     _storyReaderCubit.initialize().then((_) {
       if (_storyReaderCubit.state.status == StoryReaderStatus.ready) {
         Future.delayed(const Duration(seconds: 3), () {
@@ -94,7 +96,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
               backgroundColor: AppColors.storyBackground,
               body: SafeArea(
                 child: StreamBuilder<Duration>(
-                  stream: audioCubit.player.onPositionChanged,
+                  stream: audioCubit.player.positionStream,
                   builder: (context, snapshot) {
                     final position = snapshot.data ?? Duration.zero;
                     return Stack(
@@ -104,7 +106,12 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                             _buildTopBar(context, storyTitle, state, loc),
                             Expanded(
                               child: Padding(
-                                padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                                padding: const EdgeInsets.fromLTRB(
+                                  12,
+                                  0,
+                                  12,
+                                  8,
+                                ),
                                 child: state.status == StoryReaderStatus.loading
                                     ? Center(
                                         child: CircularProgressIndicator(
@@ -114,17 +121,27 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                                     : _buildFlipbook(state),
                               ),
                             ),
-                            _buildAudioFooter(position, audioCubit, audioUrl, state, loc),
+                            _buildAudioFooter(
+                              position,
+                              audioCubit,
+                              audioUrl,
+                              state,
+                              loc,
+                            ),
                             _buildProgressBar(state, loc),
                           ],
                         ),
                         if (state.showQuiz)
                           QuizOverlay(
                             onDismiss: () => _storyReaderCubit.hideQuiz(),
-                            question: loc?.whyDidProphetGoToCave ?? 'Why did the Prophet go to Hira Cave?',
+                            question:
+                                loc?.whyDidProphetGoToCave ??
+                                'Why did the Prophet go to Hira Cave?',
                             options: [
-                              loc?.forSleepingAndResting ?? 'For sleeping and rest',
-                              loc?.forContemplationAndPrayer ?? 'For contemplation and prayer',
+                              loc?.forSleepingAndResting ??
+                                  'For sleeping and rest',
+                              loc?.forContemplationAndPrayer ??
+                                  'For contemplation and prayer',
                               loc?.toHideFromRain ?? 'To hide from the rain',
                             ],
                             correctAnswerIndex: 1,
@@ -143,48 +160,130 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
 
   Widget _buildFlipbook(StoryReaderState state) {
     final spreads = state.spreads;
-    
-    final flipbookPages = spreads.asMap().entries.map((entry) {
-      final index = entry.key;
-      final spread = spreads[index];
-      final isLocked = state.isPageLocked(index * 2) || state.isPageLocked(index * 2 + 1);
-      return FlipbookPage(
-        widgetBuilder: (context) => StoryPageWidget(
-          page: spread,
-          isLocked: isLocked,
-          onLockedPressed: _navigateToSubscription,
-        ),
-        headerText: '${index * 2 + 1}',
-        footerText: '${state.totalPages}',
-      );
-    }).toList();
 
-    return RealisticFlipbook(
-      controller: _flipbookController,
-      pages: flipbookPages,
-      nPolygons: 14,
-      perspective: 2200,
-      ambient: 0.72,
-      gloss: 0.25,
-      flipDuration: const Duration(milliseconds: 800),
-      tapToFlip: true,
-      dragToFlip: true,
-      bookTopInsetRatio: 0.05,
-      bookBottomInsetRatio: 0.05,
-      bookSideInsetRatio: 0.03,
-      startPage: state.currentSpreadIndex,
-      onFlipRightStart: (pageIndex) {
-        _storyReaderCubit.goToSpread(pageIndex);
-        _storyReaderCubit.checkPageAccess(pageIndex * 2);
-      },
-      onFlipLeftStart: (pageIndex) {
-        _storyReaderCubit.goToSpread(pageIndex);
-        _storyReaderCubit.checkPageAccess(pageIndex * 2);
-      },
+    final flipbookPages = spreads
+        .asMap()
+        .entries
+        .map((entry) {
+          final index = entry.key;
+          final spread = spreads[index];
+          final isLocked =
+              state.isPageLocked(index * 2) ||
+              state.isPageLocked(index * 2 + 1);
+          return FlipbookPage(
+            widgetBuilder: (context) {
+              if (index == 0 && !isLocked) {
+                return _buildCoverSpread(spread);
+              }
+              return StoryPageWidget(
+                page: spread,
+                isLocked: isLocked,
+                onLockedPressed: _navigateToSubscription,
+              );
+            },
+            headerText: '${index * 2 + 1}',
+            footerText: '${state.totalPages}',
+          );
+        })
+        .toList(growable: false);
+
+    return RepaintBoundary(
+      child: RealisticFlipbook(
+        controller: _flipbookController,
+        pages: flipbookPages,
+        nPolygons: 12,
+        perspective: 2400,
+        ambient: 0.72,
+        gloss: 0.20,
+        flipDuration: const Duration(milliseconds: 650),
+        tapToFlip: true,
+        dragToFlip: true,
+        bookTopInsetRatio: 0.05,
+        bookBottomInsetRatio: 0.05,
+        bookSideInsetRatio: 0.03,
+        startPage: state.currentSpreadIndex,
+        onFlipRightStart: (pageIndex) {
+          _storyReaderCubit.goToSpread(pageIndex);
+          _storyReaderCubit.checkPageAccess(pageIndex * 2);
+          _preloadNextImages(pageIndex);
+        },
+        onFlipLeftStart: (pageIndex) {
+          _storyReaderCubit.goToSpread(pageIndex);
+          _storyReaderCubit.checkPageAccess(pageIndex * 2);
+        },
+      ),
     );
   }
 
-  Widget _buildTopBar(BuildContext context, String storyTitle, StoryReaderState state, AppLocalizations? loc) {
+  Widget _buildCoverSpread(StoryPageModel spread) {
+    return RepaintBoundary(
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [AppColors.storyCream, AppColors.storyCreamLight],
+          ),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final isWide = constraints.maxWidth > 600;
+            return Flex(
+              direction: isWide ? Axis.horizontal : Axis.vertical,
+              children: [
+                Expanded(
+                  flex: isWide ? 5 : 3,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: LazyLoadedImage(
+                      imageUrl: spread.imageUrl1,
+                      placeholderColor: AppColors.storyBeige,
+                    ),
+                  ),
+                ),
+                if (spread.imageUrl2.isNotEmpty &&
+                    spread.imageUrl2 != spread.imageUrl1)
+                  Expanded(
+                    flex: isWide ? 5 : 4,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child: LazyLoadedImage(
+                              imageUrl: spread.imageUrl2,
+                              placeholderColor: AppColors.storyBeige,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _preloadNextImages(int currentIndex) {
+    if (currentIndex + 1 < _storyReaderCubit.state.spreads.length) {
+      final nextSpread = _storyReaderCubit.state.spreads[currentIndex + 1];
+      ProtectedImageLoader().loadImage(nextSpread.imageUrl1).ignore();
+      if (nextSpread.imageUrl2 != nextSpread.imageUrl1) {
+        ProtectedImageLoader().loadImage(nextSpread.imageUrl2).ignore();
+      }
+    }
+  }
+
+  Widget _buildTopBar(
+    BuildContext context,
+    String storyTitle,
+    StoryReaderState state,
+    AppLocalizations? loc,
+  ) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
       child: Row(
@@ -223,7 +322,9 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
               borderRadius: BorderRadius.circular(20.r),
             ),
             child: Text(
-              state.totalPages == 0 ? '0 / 0' : '${state.currentPageIndex + 1} / ${state.totalPages}',
+              state.totalPages == 0
+                  ? '0 / 0'
+                  : '${state.currentPageIndex + 1} / ${state.totalPages}',
               style: MainTextStyle.mediumTextStyle(
                 fontSize: 13,
                 color: AppColors.white,
@@ -235,7 +336,13 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
     );
   }
 
-  Widget _buildAudioFooter(Duration position, AudioCubit audioCubit, String? audioUrl, StoryReaderState state, AppLocalizations? loc) {
+  Widget _buildAudioFooter(
+    Duration position,
+    AudioCubit audioCubit,
+    String? audioUrl,
+    StoryReaderState state,
+    AppLocalizations? loc,
+  ) {
     final isReadAloudEnabled = audioUrl != null && audioUrl.isNotEmpty;
     final isPlaying = state.isPlaying;
     final progress = state.audioProgress;
@@ -273,15 +380,15 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                           width: 40.w,
                           height: 22.h,
                           decoration: BoxDecoration(
-                            color: isPlaying 
+                            color: isPlaying
                                 ? AppColors.storyGold
                                 : AppColors.white.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(11.r),
                           ),
                           child: AnimatedAlign(
                             duration: const Duration(milliseconds: 200),
-                            alignment: isPlaying 
-                                ? Alignment.centerLeft 
+                            alignment: isPlaying
+                                ? Alignment.centerLeft
                                 : Alignment.centerRight,
                             child: Container(
                               width: 18.w,
@@ -300,10 +407,16 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                     _PlaybackControls(
                       isPlaying: isPlaying,
                       onPrevious: () => _storyReaderCubit.goToPreviousSpread(),
-                      onPlayPause: isReadAloudEnabled ? () => _storyReaderCubit.togglePlayPause() : null,
+                      onPlayPause: isReadAloudEnabled
+                          ? () => _storyReaderCubit.togglePlayPause()
+                          : null,
                       onNext: () => _storyReaderCubit.goToNextSpread(),
-                      onSeekBackward: isReadAloudEnabled ? () => _storyReaderCubit.seekBackward() : null,
-                      onSeekForward: isReadAloudEnabled ? () => _storyReaderCubit.seekForward() : null,
+                      onSeekBackward: isReadAloudEnabled
+                          ? () => _storyReaderCubit.seekBackward()
+                          : null,
+                      onSeekForward: isReadAloudEnabled
+                          ? () => _storyReaderCubit.seekForward()
+                          : null,
                     ),
                   ],
                 ),
@@ -324,12 +437,19 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                     Expanded(
                       child: _ProgressBar(
                         progress: progress,
-                        onChanged: isReadAloudEnabled ? (value) {
-                          final duration = state.totalAudioDuration;
-                          final newPosition = Duration(milliseconds: (duration.inMilliseconds * value).round());
-                          audioCubit.seek(newPosition);
-                          _storyReaderCubit.updatePageFromPosition(newPosition.inMilliseconds / 1000.0);
-                        } : null,
+                        onChanged: isReadAloudEnabled
+                            ? (value) {
+                                final duration = state.totalAudioDuration;
+                                final newPosition = Duration(
+                                  milliseconds:
+                                      (duration.inMilliseconds * value).round(),
+                                );
+                                audioCubit.seek(newPosition);
+                                _storyReaderCubit.updatePageFromPosition(
+                                  newPosition.inMilliseconds / 1000.0,
+                                );
+                              }
+                            : null,
                       ),
                     ),
                     SizedBox(width: 6.w),
@@ -361,8 +481,8 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
   }
 
   Widget _buildProgressBar(StoryReaderState state, AppLocalizations? loc) {
-    final progress = state.totalPages == 0 
-        ? 0.0 
+    final progress = state.totalPages == 0
+        ? 0.0
         : ((state.currentPageIndex + 1) / state.totalPages).clamp(0.0, 1.0);
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
@@ -467,8 +587,9 @@ class _PlaybackControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool hasAudioControls = onSeekBackward != null && onSeekForward != null;
-    
+    final bool hasAudioControls =
+        onSeekBackward != null && onSeekForward != null;
+
     return RepaintBoundary(
       child: Row(
         children: [
@@ -495,14 +616,16 @@ class _PlaybackControls extends StatelessWidget {
               width: 42.w,
               height: 42.h,
               decoration: BoxDecoration(
-                color: onPlayPause != null 
+                color: onPlayPause != null
                     ? const Color(0xFFFACC15)
                     : AppColors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(21.r),
                 boxShadow: onPlayPause != null
                     ? [
                         BoxShadow(
-                          color: const Color(0xFFFACC15).withValues(alpha: 0.35),
+                          color: const Color(
+                            0xFFFACC15,
+                          ).withValues(alpha: 0.35),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -512,7 +635,7 @@ class _PlaybackControls extends StatelessWidget {
               child: Icon(
                 isPlaying ? Icons.stop_rounded : Icons.play_arrow_rounded,
                 size: 24.sp,
-                color: onPlayPause != null 
+                color: onPlayPause != null
                     ? AppColors.textDark
                     : AppColors.white.withValues(alpha: 0.5),
               ),
