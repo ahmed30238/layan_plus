@@ -32,7 +32,8 @@ class WordGameGlassCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.05),
             borderRadius: borderRadius ?? BorderRadius.circular(24),
-            border: border ??
+            border:
+                border ??
                 Border.all(
                   color: Colors.white.withValues(alpha: 0.1),
                   width: 1,

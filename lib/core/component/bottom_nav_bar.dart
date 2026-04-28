@@ -10,31 +10,54 @@ import '../utils/responsive_helper.dart';
 class BottomNavBar extends StatelessWidget {
   final int currentIndex;
 
-  const BottomNavBar({
-    super.key,
-    required this.currentIndex,
-  });
+  const BottomNavBar({super.key, required this.currentIndex});
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<BottomNavCubit>();
 
     return Positioned(
-      bottom: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 32),
-      left: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32),
-      right: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 32),
+      bottom: ResponsiveHelper.getResponsiveValue(
+        context,
+        mobile: 24,
+        tablet: 32,
+      ),
+      left: ResponsiveHelper.getResponsiveValue(
+        context,
+        mobile: 16,
+        tablet: 32,
+      ),
+      right: ResponsiveHelper.getResponsiveValue(
+        context,
+        mobile: 16,
+        tablet: 32,
+      ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).r),
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveValue(
+            context,
+            mobile: 24,
+            tablet: 28,
+          ).r,
+        ),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
-            height: ResponsiveHelper.getResponsiveValue(context, mobile: 72, tablet: 80),
+            height: ResponsiveHelper.getResponsiveValue(
+              context,
+              mobile: 72,
+              tablet: 80,
+            ),
             decoration: BoxDecoration(
               color: const Color(0xFF0B1D45).withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).r),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(
+                ResponsiveHelper.getResponsiveValue(
+                  context,
+                  mobile: 24,
+                  tablet: 28,
+                ).r,
               ),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -73,7 +96,6 @@ class BottomNavBar extends StatelessWidget {
   }
 }
 
-
 class _NavItem extends StatelessWidget {
   final IconData icon;
   final bool isActive;
@@ -93,22 +115,35 @@ class _NavItem extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
-        padding: EdgeInsets.all(ResponsiveHelper.getResponsiveValue(context, mobile: 10, tablet: 14).w),
+        padding: EdgeInsets.all(
+          ResponsiveHelper.getResponsiveValue(
+            context,
+            mobile: 10,
+            tablet: 14,
+          ).w,
+        ),
         decoration: BoxDecoration(
           color: isActive
               ? const Color(0xFFFFC107).withValues(alpha: 0.2)
               : Colors.transparent,
-          borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveValue(context, mobile: 14, tablet: 18).r),
+          borderRadius: BorderRadius.circular(
+            ResponsiveHelper.getResponsiveValue(
+              context,
+              mobile: 14,
+              tablet: 18,
+            ).r,
+          ),
         ),
         child: Icon(
           icon,
-          size: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 28).sp,
-          color: isActive
-              ? const Color(0xFFFFC107)
-              : Colors.grey.shade400,
+          size: ResponsiveHelper.getResponsiveValue(
+            context,
+            mobile: 24,
+            tablet: 28,
+          ).sp,
+          color: isActive ? const Color(0xFFFFC107) : Colors.grey.shade400,
         ),
       ),
     );
   }
 }
-

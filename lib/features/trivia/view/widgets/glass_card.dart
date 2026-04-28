@@ -17,9 +17,7 @@ class GlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: BoxConstraints(
-        minHeight: 320.h,
-      ),
+      constraints: BoxConstraints(minHeight: 320.h),
       padding: padding ?? EdgeInsets.all(48.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(borderRadius ?? 24.r),

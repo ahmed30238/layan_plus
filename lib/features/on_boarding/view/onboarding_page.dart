@@ -72,7 +72,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 OnboardingScreenThree(
                   onStart: () {
                     // Mark onboarding as completed and navigate to main layout
-                    context.read<OnboardingCubit>().completeOnboarding().then((_) {
+                    context.read<OnboardingCubit>().completeOnboarding().then((
+                      _,
+                    ) {
                       if (mounted) {
                         context.go('/');
                       }

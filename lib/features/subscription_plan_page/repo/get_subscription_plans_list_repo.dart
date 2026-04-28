@@ -3,8 +3,10 @@ import 'dart:developer';
 import '../../../../core/network/end_points.dart';
 import '../../../../core/network/network_call.dart';
 import '../model/get_subscription_plans_list_model.dart';
+
 class SubscriptionsPlansList {
-  static Future<GetSubscriptionPlansListModel> getSubscriptionsPlansList() async {
+  static Future<GetSubscriptionPlansListModel>
+  getSubscriptionsPlansList() async {
     final response = await NetworkCall().get(
       path: EndPoints.getSubscriptionsPlansList,
     );

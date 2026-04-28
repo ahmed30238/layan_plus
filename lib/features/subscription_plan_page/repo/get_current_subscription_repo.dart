@@ -3,6 +3,7 @@ import 'dart:developer';
 import '../../../../core/network/end_points.dart';
 import '../../../../core/network/network_call.dart';
 import '../model/get_current_subscription_model.dart';
+
 class CurrentSubscriptionRepo {
   static Future<GetCurrentSubscriptionModel> getCurrentSubscription() async {
     final response = await NetworkCall().get(

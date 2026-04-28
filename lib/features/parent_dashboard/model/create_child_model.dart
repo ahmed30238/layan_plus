@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final createChildModel = createChildModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 

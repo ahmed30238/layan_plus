@@ -9,18 +9,17 @@ import 'package:layan_plus/features/auth/sign_up/view_model/parent_sign_up_state
 import '../model/parent_sign_up_model.dart';
 import '../repo/parent_sign_up_repo.dart';
 
-
 class ParentSignUpCubit extends Cubit<ParentSignUpState> {
   ParentSignUpCubit() : super(ParentSignUpInitialState());
 
   static ParentSignUpCubit get(BuildContext context) =>
       BlocProvider.of(context);
 
-
   final TextEditingController emailController = TextEditingController();
   final TextEditingController usernameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController passwordConfirmController = TextEditingController();
+  final TextEditingController passwordConfirmController =
+      TextEditingController();
   final TextEditingController firstNameController = TextEditingController();
   final TextEditingController lastNameController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -100,7 +99,8 @@ class ParentSignUpCubit extends Cubit<ParentSignUpState> {
 
     if (statusCode == 400) {
       if (responseData is Map) {
-        final msg = responseData['message'] ??
+        final msg =
+            responseData['message'] ??
             responseData['detail'] ??
             responseData['non_field_errors'];
         if (msg != null) {

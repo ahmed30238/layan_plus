@@ -7,7 +7,8 @@ class NetworkChecker {
   NetworkChecker(this.connectivityCubit);
 
   bool get isConnected => connectivityCubit.state is ConnectivityConnected;
-  bool get isDisconnected => connectivityCubit.state is ConnectivityDisconnected;
+  bool get isDisconnected =>
+      connectivityCubit.state is ConnectivityDisconnected;
 
   Future<bool> checkConnection() async {
     return await connectivityCubit.checkConnection();

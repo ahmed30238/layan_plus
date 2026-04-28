@@ -1,15 +1,13 @@
-// To parse this JSON data, do
-//
-//     final getSubscriptionStatusModel = getSubscriptionStatusModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'get_subscription_status_model.g.dart';
 
-GetSubscriptionStatusModel getSubscriptionStatusModelFromJson(String str) => GetSubscriptionStatusModel.fromJson(json.decode(str));
+GetSubscriptionStatusModel getSubscriptionStatusModelFromJson(String str) =>
+    GetSubscriptionStatusModel.fromJson(json.decode(str));
 
-String getSubscriptionStatusModelToJson(GetSubscriptionStatusModel data) => json.encode(data.toJson());
+String getSubscriptionStatusModelToJson(GetSubscriptionStatusModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetSubscriptionStatusModel {
@@ -29,7 +27,8 @@ class GetSubscriptionStatusModel {
     this.upgradeMessage,
   });
 
-  factory GetSubscriptionStatusModel.fromJson(Map<String, dynamic> json) => _$GetSubscriptionStatusModelFromJson(json);
+  factory GetSubscriptionStatusModel.fromJson(Map<String, dynamic> json) =>
+      _$GetSubscriptionStatusModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetSubscriptionStatusModelToJson(this);
 }
@@ -64,12 +63,10 @@ class UpgradeMessage {
   @JsonKey(name: "en")
   String? en;
 
-  UpgradeMessage({
-    this.ar,
-    this.en,
-  });
+  UpgradeMessage({this.ar, this.en});
 
-  factory UpgradeMessage.fromJson(Map<String, dynamic> json) => _$UpgradeMessageFromJson(json);
+  factory UpgradeMessage.fromJson(Map<String, dynamic> json) =>
+      _$UpgradeMessageFromJson(json);
 
   Map<String, dynamic> toJson() => _$UpgradeMessageToJson(this);
 }

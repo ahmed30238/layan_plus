@@ -3,9 +3,11 @@ import 'dart:convert';
 
 part 'track_audio_play_model.g.dart';
 
-TrackAudioPlayModel trackAudioPlayModelFromJson(String str) => TrackAudioPlayModel.fromJson(json.decode(str));
+TrackAudioPlayModel trackAudioPlayModelFromJson(String str) =>
+    TrackAudioPlayModel.fromJson(json.decode(str));
 
-String trackAudioPlayModelToJson(TrackAudioPlayModel data) => json.encode(data.toJson());
+String trackAudioPlayModelToJson(TrackAudioPlayModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class TrackAudioPlayModel {
@@ -14,12 +16,10 @@ class TrackAudioPlayModel {
   @JsonKey(name: "audio_plays_today")
   int? audioPlaysToday;
 
-  TrackAudioPlayModel({
-    this.success,
-    this.audioPlaysToday,
-  });
+  TrackAudioPlayModel({this.success, this.audioPlaysToday});
 
-  factory TrackAudioPlayModel.fromJson(Map<String, dynamic> json) => _$TrackAudioPlayModelFromJson(json);
+  factory TrackAudioPlayModel.fromJson(Map<String, dynamic> json) =>
+      _$TrackAudioPlayModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$TrackAudioPlayModelToJson(this);
 }

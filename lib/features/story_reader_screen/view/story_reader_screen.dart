@@ -1,5 +1,3 @@
-// lib/features/story_reader_screen/view/story_reader_screen.dart
-
 import 'dart:ui';
 
 import 'package:flutter/material.dart' hide Page;
@@ -82,7 +80,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
         // updates cubit state. The BlocListener then fires but the controller
         // is already at the right page → animateToPage is skipped by the guard.
         listenWhen: (prev, curr) =>
-        prev.currentPageIndex != curr.currentPageIndex,
+            prev.currentPageIndex != curr.currentPageIndex,
         listener: (context, state) {
           if (!_pageController.hasClients) return;
           final currentControllerPage =
@@ -98,7 +96,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
         // ── Skip rebuilds that are purely audio-position ticks ────────────
         // The audio footer has its own StreamBuilder for high-frequency updates.
         buildWhen: (prev, curr) =>
-        prev.status != curr.status ||
+            prev.status != curr.status ||
             prev.currentPageIndex != curr.currentPageIndex ||
             prev.totalPages != curr.totalPages ||
             prev.isPlaying != curr.isPlaying ||
@@ -109,8 +107,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
         builder: (context, state) {
           final loc = _loc;
           final storyModel = widget.storyModel;
-          final storyTitle =
-              storyModel?.title?.ar ?? (loc?.story ?? 'Story');
+          final storyTitle = storyModel?.title?.ar ?? (loc?.story ?? 'Story');
           final audioUrl = storyModel?.accentAudioFiles?.arEg?.url;
           final audioCubit = context.read<AudioCubit>();
           final direction = storyModel?.direction ?? 'ltr';
@@ -144,10 +141,8 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                         // ── Page area ───────────────────────────────────────
                         Expanded(
                           child: Padding(
-                            padding:
-                            const EdgeInsets.fromLTRB(12, 0, 12, 8),
-                            child:
-                            state.status == StoryReaderStatus.loading
+                            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                            child: state.status == StoryReaderStatus.loading
                                 ? _LoadingScreen(state: state, loc: loc)
                                 : _buildPageView(state),
                           ),
@@ -173,11 +168,11 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
                     if (state.showQuiz)
                       QuizOverlay(
                         onDismiss: () => _storyReaderCubit.hideQuiz(),
-                        question: loc?.whyDidProphetGoToCave ??
+                        question:
+                            loc?.whyDidProphetGoToCave ??
                             'Why did the Prophet go to Hira Cave?',
                         options: [
-                          loc?.forSleepingAndResting ??
-                              'For sleeping and rest',
+                          loc?.forSleepingAndResting ?? 'For sleeping and rest',
                           loc?.forContemplationAndPrayer ??
                               'For contemplation and prayer',
                           loc?.toHideFromRain ?? 'To hide from the rain',
@@ -260,8 +255,7 @@ class _StoryReaderScreenState extends State<StoryReaderScreen> {
 
     final spread = state.spreads[spreadIndex];
     // Even index → left page (imageUrl1); odd index → right page (imageUrl2).
-    final imageUrl =
-    pageIndex.isEven ? spread.imageUrl1 : spread.imageUrl2;
+    final imageUrl = pageIndex.isEven ? spread.imageUrl1 : spread.imageUrl2;
     final isLocked = state.isPageLocked(pageIndex);
 
     if (pageIndex == 0) {
@@ -349,8 +343,7 @@ class _TopBar extends StatelessWidget {
             ),
           ),
           Container(
-            padding:
-            EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
             decoration: BoxDecoration(
               color: AppColors.white.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20.r),
@@ -401,8 +394,7 @@ class _LoadingScreen extends StatelessWidget {
                   value: progress,
                   color: AppColors.storyGold,
                   strokeWidth: 5,
-                  backgroundColor:
-                  AppColors.white.withValues(alpha: 0.15),
+                  backgroundColor: AppColors.white.withValues(alpha: 0.15),
                 ),
               ),
               Icon(
@@ -496,15 +488,9 @@ class _NavButton extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.white.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(12.r),
-            border: Border.all(
-              color: AppColors.white.withValues(alpha: 0.15),
-            ),
+            border: Border.all(color: AppColors.white.withValues(alpha: 0.15)),
           ),
-          child: Icon(
-            icon,
-            size: 22.sp,
-            color: AppColors.white,
-          ),
+          child: Icon(icon, size: 22.sp, color: AppColors.white),
         ),
       ),
     );
@@ -525,8 +511,7 @@ class _ReadingProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final progress = state.totalPages == 0
         ? 0.0
-        : ((state.currentPageIndex + 1) / state.totalPages)
-        .clamp(0.0, 1.0);
+        : ((state.currentPageIndex + 1) / state.totalPages).clamp(0.0, 1.0);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
@@ -598,14 +583,11 @@ class _AudioFooter extends StatelessWidget {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
           child: Container(
-            padding:
-            EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             decoration: BoxDecoration(
               color: AppColors.white.withValues(alpha: 0.07),
               borderRadius: BorderRadius.circular(28.r),
-              border: Border.all(
-                color: AppColors.white.withValues(alpha: 0.1),
-              ),
+              border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -642,9 +624,7 @@ class _AudioFooter extends StatelessWidget {
                             child: Container(
                               width: 18.w,
                               height: 18.h,
-                              margin: EdgeInsets.symmetric(
-                                horizontal: 2.w,
-                              ),
+                              margin: EdgeInsets.symmetric(horizontal: 2.w),
                               decoration: BoxDecoration(
                                 color: AppColors.white,
                                 borderRadius: BorderRadius.circular(9.r),
@@ -679,11 +659,9 @@ class _AudioFooter extends StatelessWidget {
                   stream: audioCubit.player.positionStream,
                   builder: (context, snapshot) {
                     final position = snapshot.data ?? Duration.zero;
-                    final totalMs =
-                        state.totalAudioDuration.inMilliseconds;
+                    final totalMs = state.totalAudioDuration.inMilliseconds;
                     final progress = totalMs > 0
-                        ? (position.inMilliseconds / totalMs).clamp(
-                        0.0, 1.0)
+                        ? (position.inMilliseconds / totalMs).clamp(0.0, 1.0)
                         : 0.0;
 
                     return Row(
@@ -694,8 +672,7 @@ class _AudioFooter extends StatelessWidget {
                             _formatDuration(position),
                             style: MainTextStyle.regularTextStyle(
                               fontSize: 11,
-                              color: AppColors.white
-                                  .withValues(alpha: 0.55),
+                              color: AppColors.white.withValues(alpha: 0.55),
                             ),
                           ),
                         ),
@@ -705,15 +682,14 @@ class _AudioFooter extends StatelessWidget {
                             progress: progress,
                             onChanged: isReadAloudEnabled
                                 ? (value) {
-                              final newPos = Duration(
-                                milliseconds: (totalMs * value)
-                                    .round(),
-                              );
-                              audioCubit.seek(newPos);
-                              cubit.updatePageFromPosition(
-                                newPos.inMilliseconds / 1000.0,
-                              );
-                            }
+                                    final newPos = Duration(
+                                      milliseconds: (totalMs * value).round(),
+                                    );
+                                    audioCubit.seek(newPos);
+                                    cubit.updatePageFromPosition(
+                                      newPos.inMilliseconds / 1000.0,
+                                    );
+                                  }
                                 : null,
                           ),
                         ),
@@ -725,8 +701,7 @@ class _AudioFooter extends StatelessWidget {
                             textAlign: TextAlign.end,
                             style: MainTextStyle.regularTextStyle(
                               fontSize: 11,
-                              color: AppColors.white
-                                  .withValues(alpha: 0.55),
+                              color: AppColors.white.withValues(alpha: 0.55),
                             ),
                           ),
                         ),
@@ -789,15 +764,12 @@ class _ProgressBar extends StatelessWidget {
           SliderTheme(
             data: SliderThemeData(
               trackHeight: 4.h,
-              thumbShape:
-              RoundSliderThumbShape(enabledThumbRadius: 6.r),
-              overlayShape:
-              RoundSliderOverlayShape(overlayRadius: 12.r),
+              thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6.r),
+              overlayShape: RoundSliderOverlayShape(overlayRadius: 12.r),
               activeTrackColor: AppColors.transparent,
               inactiveTrackColor: AppColors.transparent,
               thumbColor: const Color(0xFFFACC15),
-              overlayColor:
-              const Color(0xFFFACC15).withValues(alpha: 0.2),
+              overlayColor: const Color(0xFFFACC15).withValues(alpha: 0.2),
             ),
             child: Slider(
               value: progress.clamp(0.0, 1.0),
@@ -835,8 +807,7 @@ class _PlaybackControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool hasAudio =
-        onSeekBackward != null && onSeekForward != null;
+    final bool hasAudio = onSeekBackward != null && onSeekForward != null;
 
     return RepaintBoundary(
       child: Row(
@@ -871,19 +842,18 @@ class _PlaybackControls extends StatelessWidget {
                 borderRadius: BorderRadius.circular(21.r),
                 boxShadow: onPlayPause != null
                     ? [
-                  BoxShadow(
-                    color: const Color(0xFFFACC15)
-                        .withValues(alpha: 0.35),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ]
+                        BoxShadow(
+                          color: const Color(
+                            0xFFFACC15,
+                          ).withValues(alpha: 0.35),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
                     : null,
               ),
               child: Icon(
-                isPlaying
-                    ? Icons.stop_rounded
-                    : Icons.play_arrow_rounded,
+                isPlaying ? Icons.stop_rounded : Icons.play_arrow_rounded,
                 size: 24.sp,
                 color: onPlayPause != null
                     ? AppColors.textDark

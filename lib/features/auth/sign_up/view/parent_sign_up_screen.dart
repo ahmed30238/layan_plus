@@ -101,7 +101,10 @@ class _ParentSignUpView extends StatelessWidget {
     if (state is ParentSignUpSuccessState) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)?.signupSuccessMessage ?? 'Account created successfully!'),
+          content: Text(
+            AppLocalizations.of(context)?.signupSuccessMessage ??
+                'Account created successfully!',
+          ),
           backgroundColor: Colors.green.shade700,
           behavior: SnackBarBehavior.floating,
           margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
@@ -271,17 +274,18 @@ class _SignUpCard extends StatelessWidget {
           ),
         ],
       ),
-      child: Icon(Icons.person_add, color: const Color(0xFFFFC107), size: 36.sp),
+      child: Icon(
+        Icons.person_add,
+        color: const Color(0xFFFFC107),
+        size: 36.sp,
+      ),
     );
   }
 
   Widget _buildTitle(AppLocalizations loc) {
     return Text(
       loc.signupTitle,
-      style: MainTextStyle.boldTextStyle(
-        fontSize: 30,
-        color: Colors.white,
-      ),
+      style: MainTextStyle.boldTextStyle(fontSize: 30, color: Colors.white),
     );
   }
 
@@ -300,13 +304,9 @@ class _SignUpCard extends StatelessWidget {
   Widget _buildNameFields(ParentSignUpCubit cubit, AppLocalizations loc) {
     return Row(
       children: [
-        Expanded(
-          child: _buildFirstNameField(cubit, loc),
-        ),
+        Expanded(child: _buildFirstNameField(cubit, loc)),
         SizedBox(width: 16.w),
-        Expanded(
-          child: _buildLastNameField(cubit, loc),
-        ),
+        Expanded(child: _buildLastNameField(cubit, loc)),
       ],
     );
   }
@@ -423,7 +423,10 @@ class _SignUpCard extends StatelessWidget {
   }
 
   Widget _buildPasswordField(
-      BuildContext context, ParentSignUpCubit cubit, AppLocalizations loc) {
+    BuildContext context,
+    ParentSignUpCubit cubit,
+    AppLocalizations loc,
+  ) {
     return BlocBuilder<ParentSignUpCubit, ParentSignUpState>(
       buildWhen: (_, s) => s is ChangePasswordVisibilityState,
       builder: (_, _) => Column(
@@ -466,7 +469,10 @@ class _SignUpCard extends StatelessWidget {
   }
 
   Widget _buildConfirmPasswordField(
-      BuildContext context, ParentSignUpCubit cubit, AppLocalizations loc) {
+    BuildContext context,
+    ParentSignUpCubit cubit,
+    AppLocalizations loc,
+  ) {
     return BlocBuilder<ParentSignUpCubit, ParentSignUpState>(
       buildWhen: (_, s) => s is ChangePasswordConfirmVisibilityState,
       builder: (_, _) => Column(
@@ -511,7 +517,10 @@ class _SignUpCard extends StatelessWidget {
   }
 
   Widget _buildSubmitButton(
-      ParentSignUpCubit cubit, BuildContext context, AppLocalizations loc) {
+    ParentSignUpCubit cubit,
+    BuildContext context,
+    AppLocalizations loc,
+  ) {
     return BlocBuilder<ParentSignUpCubit, ParentSignUpState>(
       buildWhen: (_, s) =>
           s is ParentSignUpLoadingState ||
@@ -526,7 +535,9 @@ class _SignUpCard extends StatelessWidget {
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFFFFC107),
               foregroundColor: const Color(0xFF051636),
-              disabledBackgroundColor: const Color(0xFFFFC107).withValues(alpha: 0.5),
+              disabledBackgroundColor: const Color(
+                0xFFFFC107,
+              ).withValues(alpha: 0.5),
               padding: EdgeInsets.symmetric(vertical: 16.h),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16.r),
@@ -545,9 +556,7 @@ class _SignUpCard extends StatelessWidget {
                   )
                 : Text(
                     loc.signupButton,
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 18,
-                    ),
+                    style: MainTextStyle.boldTextStyle(fontSize: 18),
                   ),
           ),
         );
@@ -556,7 +565,10 @@ class _SignUpCard extends StatelessWidget {
   }
 
   Widget _buildLoginLink(
-      ParentSignUpCubit cubit, BuildContext context, AppLocalizations loc) {
+    ParentSignUpCubit cubit,
+    BuildContext context,
+    AppLocalizations loc,
+  ) {
     return Container(
       width: double.infinity,
       margin: EdgeInsets.only(top: 16.h),

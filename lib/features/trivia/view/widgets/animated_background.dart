@@ -17,7 +17,7 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
   @override
   void initState() {
     super.initState();
-    
+
     _controller1 = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 7),
@@ -84,7 +84,9 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
           animation: _controller2,
           builder: (context, child) {
             return Positioned(
-              top: MediaQuery.of(context).size.height * 0.4 + (20 * _controller2.value).h,
+              top:
+                  MediaQuery.of(context).size.height * 0.4 +
+                  (20 * _controller2.value).h,
               left: -50.w - (20 * _controller2.value).w,
               child: Container(
                 width: 400.w,
@@ -109,7 +111,9 @@ class _AnimatedBackgroundState extends State<AnimatedBackground>
           builder: (context, child) {
             return Positioned(
               bottom: -100.h + (30 * _controller3.value).h,
-              right: MediaQuery.of(context).size.width * 0.2 - (30 * _controller3.value).w,
+              right:
+                  MediaQuery.of(context).size.width * 0.2 -
+                  (30 * _controller3.value).w,
               child: Container(
                 width: 600.w,
                 height: 600.w,

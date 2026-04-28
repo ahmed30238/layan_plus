@@ -25,11 +25,11 @@ class ResponsiveHelper {
       getDeviceType(context) == DeviceType.desktop;
 
   static double getResponsiveValue(
-      BuildContext context, {
-        required double mobile,
-        double? tablet,
-        double? desktop,
-      }) {
+    BuildContext context, {
+    required double mobile,
+    double? tablet,
+    double? desktop,
+  }) {
     final deviceType = getDeviceType(context);
 
     switch (deviceType) {

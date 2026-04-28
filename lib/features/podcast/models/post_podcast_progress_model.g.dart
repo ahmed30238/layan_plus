@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'post_podcast_progress_model.dart';
 
 // **************************************************************************

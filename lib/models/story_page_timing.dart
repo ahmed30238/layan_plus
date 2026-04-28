@@ -22,25 +22,27 @@ class StoryPageTiming {
 class PageTimingHelper {
   static List<StoryPageTiming> buildTimings(List<Page> pages) {
     final timings = <StoryPageTiming>[];
-    
+
     for (int i = 0; i < pages.length; i++) {
       final page = pages[i];
       final imageUrl = page.images?.ar ?? '';
-      
+
       if (imageUrl.isEmpty) continue;
-      
+
       final timing = page.accentTimings?.arEg;
       final audioStart = timing?.audioStart ?? 0.0;
       final audioEnd = timing?.audioEnd ?? 0.0;
-      
-      timings.add(StoryPageTiming(
-        pageIndex: i,
-        audioStart: audioStart,
-        audioEnd: audioEnd,
-        imageUrl: imageUrl,
-      ));
+
+      timings.add(
+        StoryPageTiming(
+          pageIndex: i,
+          audioStart: audioStart,
+          audioEnd: audioEnd,
+          imageUrl: imageUrl,
+        ),
+      );
     }
-    
+
     return timings;
   }
 
@@ -49,24 +51,24 @@ class PageTimingHelper {
     double position,
   ) {
     if (timings.isEmpty) return null;
-    
+
     StoryPageTiming? bestMatch;
-    
+
     for (final timing in timings) {
       if (timing.containsPosition(position)) {
-        if (bestMatch == null || 
-            (position - timing.audioStart).abs() < 
-            (position - bestMatch.audioStart).abs()) {
+        if (bestMatch == null ||
+            (position - timing.audioStart).abs() <
+                (position - bestMatch.audioStart).abs()) {
           bestMatch = timing;
         }
       }
     }
-    
+
     if (bestMatch != null) return bestMatch.pageIndex;
-    
+
     StoryPageTiming? closest;
     double closestDistance = double.infinity;
-    
+
     for (final timing in timings) {
       final distance = (position - timing.audioStart).abs();
       if (distance < closestDistance) {
@@ -74,7 +76,7 @@ class PageTimingHelper {
         closest = timing;
       }
     }
-    
+
     return closest?.pageIndex;
   }
 

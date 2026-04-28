@@ -1,15 +1,13 @@
-// To parse this JSON data, do
-//
-//     final getSubscriptionUsageModel = getSubscriptionUsageModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'get_subscription_usage_model.g.dart';
 
-GetSubscriptionUsageModel getSubscriptionUsageModelFromJson(String str) => GetSubscriptionUsageModel.fromJson(json.decode(str));
+GetSubscriptionUsageModel getSubscriptionUsageModelFromJson(String str) =>
+    GetSubscriptionUsageModel.fromJson(json.decode(str));
 
-String getSubscriptionUsageModelToJson(GetSubscriptionUsageModel data) => json.encode(data.toJson());
+String getSubscriptionUsageModelToJson(GetSubscriptionUsageModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetSubscriptionUsageModel {
@@ -38,7 +36,8 @@ class GetSubscriptionUsageModel {
     this.canPlayAudio,
   });
 
-  factory GetSubscriptionUsageModel.fromJson(Map<String, dynamic> json) => _$GetSubscriptionUsageModelFromJson(json);
+  factory GetSubscriptionUsageModel.fromJson(Map<String, dynamic> json) =>
+      _$GetSubscriptionUsageModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetSubscriptionUsageModelToJson(this);
 }
@@ -52,11 +51,7 @@ class Limits {
   @JsonKey(name: "max_audio_plays_per_day")
   int? maxAudioPlaysPerDay;
 
-  Limits({
-    this.maxChildren,
-    this.maxStoriesPerMonth,
-    this.maxAudioPlaysPerDay,
-  });
+  Limits({this.maxChildren, this.maxStoriesPerMonth, this.maxAudioPlaysPerDay});
 
   factory Limits.fromJson(Map<String, dynamic> json) => _$LimitsFromJson(json);
 

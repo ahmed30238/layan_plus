@@ -31,13 +31,15 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectivePadding = adjustForTablet && ResponsiveHelper.isTablet(context)
-        ? (padding != null 
-            ? _scalePadding(context, padding!) 
-            : Spacing.paddingAll(20))
+    final effectivePadding =
+        adjustForTablet && ResponsiveHelper.isTablet(context)
+        ? (padding != null
+              ? _scalePadding(context, padding!)
+              : Spacing.paddingAll(20))
         : padding ?? Spacing.paddingAll(16);
 
-    final effectiveBorderRadius = adjustForTablet && ResponsiveHelper.isTablet(context)
+    final effectiveBorderRadius =
+        adjustForTablet && ResponsiveHelper.isTablet(context)
         ? borderRadius * 1.3
         : borderRadius;
 
@@ -73,7 +75,10 @@ class GlassCard extends StatelessWidget {
     );
   }
 
-  EdgeInsetsGeometry _scalePadding(BuildContext context, EdgeInsetsGeometry padding) {
+  EdgeInsetsGeometry _scalePadding(
+    BuildContext context,
+    EdgeInsetsGeometry padding,
+  ) {
     if (padding is EdgeInsets) {
       return EdgeInsets.symmetric(
         horizontal: padding.horizontal * 1.3,

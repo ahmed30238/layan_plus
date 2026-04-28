@@ -6,9 +6,7 @@ import '../models/get_stories_free/get_stories_free_model.dart';
 
 class StoriesFreeRepo {
   static Future<List<GetStoriesFreeModel>> getStoriesFree() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getStoriesFree,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getStoriesFree);
 
     log('StoriesFree response: ${response?.data}');
 
@@ -19,7 +17,9 @@ class StoriesFreeRepo {
     }
 
     final model = data
-        .map((item) => GetStoriesFreeModel.fromJson(item as Map<String, dynamic>))
+        .map(
+          (item) => GetStoriesFreeModel.fromJson(item as Map<String, dynamic>),
+        )
         .toList();
 
     log('StoriesFree count: ${model.length}');

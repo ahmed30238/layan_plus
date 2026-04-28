@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final getSubscriptionPlanRetrieveModel = getSubscriptionPlanRetrieveModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
@@ -9,9 +5,13 @@ import '../../adventures_screen/adventures_models/get_adventures_stories_model.d
 
 part 'get_subscription_plan_retrieve_model.g.dart';
 
-GetSubscriptionPlanRetrieveModel getSubscriptionPlanRetrieveModelFromJson(String str) => GetSubscriptionPlanRetrieveModel.fromJson(json.decode(str));
+GetSubscriptionPlanRetrieveModel getSubscriptionPlanRetrieveModelFromJson(
+  String str,
+) => GetSubscriptionPlanRetrieveModel.fromJson(json.decode(str));
 
-String getSubscriptionPlanRetrieveModelToJson(GetSubscriptionPlanRetrieveModel data) => json.encode(data.toJson());
+String getSubscriptionPlanRetrieveModelToJson(
+  GetSubscriptionPlanRetrieveModel data,
+) => json.encode(data.toJson());
 
 @JsonSerializable()
 class GetSubscriptionPlanRetrieveModel {
@@ -55,9 +55,12 @@ class GetSubscriptionPlanRetrieveModel {
     this.colorTheme,
   });
 
-  factory GetSubscriptionPlanRetrieveModel.fromJson(Map<String, dynamic> json) => _$GetSubscriptionPlanRetrieveModelFromJson(json);
+  factory GetSubscriptionPlanRetrieveModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetSubscriptionPlanRetrieveModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetSubscriptionPlanRetrieveModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetSubscriptionPlanRetrieveModelToJson(this);
 }
 
 @JsonSerializable()
@@ -67,13 +70,10 @@ class CurrencySymbol {
   @JsonKey(name: "en")
   String? en;
 
-  CurrencySymbol({
-    this.ar,
-    this.en,
-  });
+  CurrencySymbol({this.ar, this.en});
 
-  factory CurrencySymbol.fromJson(Map<String, dynamic> json) => _$CurrencySymbolFromJson(json);
+  factory CurrencySymbol.fromJson(Map<String, dynamic> json) =>
+      _$CurrencySymbolFromJson(json);
 
   Map<String, dynamic> toJson() => _$CurrencySymbolToJson(this);
 }
-

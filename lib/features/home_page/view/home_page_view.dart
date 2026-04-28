@@ -16,7 +16,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isTablet = ResponsiveHelper.isTablet(context);
-    
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -48,9 +48,17 @@ class StoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardHeight = ResponsiveHelper.getResponsiveValue(context, mobile: 256, tablet: 320);
-    final borderRadius = ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 20);
-    
+    final cardHeight = ResponsiveHelper.getResponsiveValue(
+      context,
+      mobile: 256,
+      tablet: 320,
+    );
+    final borderRadius = ResponsiveHelper.getResponsiveValue(
+      context,
+      mobile: 16,
+      tablet: 20,
+    );
+
     return RepaintBoundary(
       child: Container(
         height: cardHeight.h,
@@ -58,7 +66,10 @@ class StoryCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(borderRadius.r),
           border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
           boxShadow: [
-            BoxShadow(color: AppColors.black.withValues(alpha: 0.3), blurRadius: 20),
+            BoxShadow(
+              color: AppColors.black.withValues(alpha: 0.3),
+              blurRadius: 20,
+            ),
           ],
         ),
         child: ClipRRect(
@@ -69,10 +80,14 @@ class StoryCard extends StatelessWidget {
                 child: CachedNetworkImage(
                   imageUrl: 'https://picsum.photos/400/300?random=forest',
                   fit: BoxFit.cover,
-                  placeholder: (context, url) => Container(color: AppColors.shimmer),
+                  placeholder: (context, url) =>
+                      Container(color: AppColors.shimmer),
                   errorWidget: (context, url, error) => Container(
                     color: AppColors.shimmer,
-                    child: Icon(Icons.image_not_supported, color: AppColors.white),
+                    child: Icon(
+                      Icons.image_not_supported,
+                      color: AppColors.white,
+                    ),
                   ),
                 ),
               ),
@@ -176,7 +191,9 @@ class StoryCard extends StatelessWidget {
                         shape: BoxShape.circle,
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFFFFC600).withValues(alpha: 0.4),
+                            color: const Color(
+                              0xFFFFC600,
+                            ).withValues(alpha: 0.4),
                             blurRadius: 15,
                           ),
                         ],

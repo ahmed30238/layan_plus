@@ -13,8 +13,9 @@ mixin ConnectivityMixin<T extends StatefulWidget> on State<T> {
   }
 
   bool get isConnected => _connectivityCubit.state is ConnectivityConnected;
-  
-  bool get isDisconnected => _connectivityCubit.state is ConnectivityDisconnected;
+
+  bool get isDisconnected =>
+      _connectivityCubit.state is ConnectivityDisconnected;
 
   Stream<ConnectivityState> get connectivityStream => _connectivityCubit.stream;
 
@@ -43,15 +44,13 @@ class ConnectivityWrapper extends StatelessWidget {
           return Stack(
             children: [
               child,
-              disconnectedWidget ?? 
-              const Positioned.fill(
-                child: ColoredBox(
-                  color: Color(0xFF051129),
-                  child: Center(
-                    child: CircularProgressIndicator(),
+              disconnectedWidget ??
+                  const Positioned.fill(
+                    child: ColoredBox(
+                      color: Color(0xFF051129),
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
                   ),
-                ),
-              ),
             ],
           );
         }

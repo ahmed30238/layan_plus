@@ -41,11 +41,7 @@ class Question extends Equatable {
   final String text;
   final int points;
 
-  const Question({
-    required this.id,
-    required this.text,
-    this.points = 10,
-  });
+  const Question({required this.id, required this.text, this.points = 10});
 
   @override
   List<Object?> get props => [id, text, points];
@@ -213,10 +209,7 @@ class GameCompleted extends WheelOfLuckState {
   final List<Player> players;
   final Player winner;
 
-  GameCompleted({
-    required this.players,
-    required this.winner,
-  });
+  GameCompleted({required this.players, required this.winner});
 
   @override
   List<Object?> get props => [players, winner];

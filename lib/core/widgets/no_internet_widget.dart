@@ -6,11 +6,7 @@ class NoInternetWidget extends StatelessWidget {
   final VoidCallback? onRetry;
   final String? message;
 
-  const NoInternetWidget({
-    super.key,
-    this.onRetry,
-    this.message,
-  });
+  const NoInternetWidget({super.key, this.onRetry, this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +17,7 @@ class NoInternetWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.wifi_off_rounded,
-              size: 80.w,
-              color: Colors.white54,
-            ),
+            Icon(Icons.wifi_off_rounded, size: 80.w, color: Colors.white54),
             SizedBox(height: 24.h),
             Text(
               message ?? (loc?.noInternet ?? 'No internet connection'),
@@ -38,11 +30,9 @@ class NoInternetWidget extends StatelessWidget {
             ),
             SizedBox(height: 8.h),
             Text(
-              loc?.pleaseCheckInternet ?? 'Please check your internet connection and try again.',
-              style: TextStyle(
-                fontSize: 14.sp,
-                color: Colors.white70,
-              ),
+              loc?.pleaseCheckInternet ??
+                  'Please check your internet connection and try again.',
+              style: TextStyle(fontSize: 14.sp, color: Colors.white70),
               textAlign: TextAlign.center,
             ),
             if (onRetry != null) ...[

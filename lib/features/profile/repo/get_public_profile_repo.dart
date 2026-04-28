@@ -7,9 +7,7 @@ import '../../../../../core/network/network_call.dart';
 
 class GetPublicProfileRepo {
   static Future<GetPublicProfileModel> getProfile() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getPublicProfile,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getPublicProfile);
 
     log('GetPublicProfileRepo response: ${response?.data}');
 

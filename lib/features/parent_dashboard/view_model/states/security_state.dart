@@ -26,7 +26,7 @@ class SecurityError extends SecurityState {
 class SecurityCubit extends Cubit<SecurityState> {
   ChangePasswordModel? _changePasswordModel;
   ChangePasswordModel? get changePasswordModel => _changePasswordModel;
-  
+
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
 
@@ -49,11 +49,15 @@ class SecurityCubit extends Cubit<SecurityState> {
       _errorMessage = parseDioError(e);
       emit(SecurityError(_errorMessage ?? 'Failed to change password'));
     } catch (e, stack) {
-      log('Unexpected error during changePassword', error: e, stackTrace: stack);
+      log(
+        'Unexpected error during changePassword',
+        error: e,
+        stackTrace: stack,
+      );
       emit(SecurityError('حدث خطأ غير متوقع'));
     }
   }
-  
+
   void resetState() {
     emit(SecurityInitial());
   }

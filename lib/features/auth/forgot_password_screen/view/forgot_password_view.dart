@@ -48,12 +48,22 @@ class ForgotPasswordScreen extends StatelessWidget {
             SafeArea(
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 16, tablet: 48).w,
+                  horizontal: ResponsiveHelper.getResponsiveValue(
+                    context,
+                    mobile: 16,
+                    tablet: 48,
+                  ).w,
                 ),
                 child: Column(
                   children: [
                     // Back button
-                    SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 20, tablet: 32).h),
+                    SizedBox(
+                      height: ResponsiveHelper.getResponsiveValue(
+                        context,
+                        mobile: 20,
+                        tablet: 32,
+                      ).h,
+                    ),
                     Align(
                       alignment: Alignment.centerRight,
                       child: GestureDetector(
@@ -135,10 +145,13 @@ class ForgotPasswordScreen extends StatelessWidget {
                                           padding: EdgeInsets.only(right: 4.w),
                                           child: Text(
                                             'البريد الإلكتروني',
-                                            style: MainTextStyle.mediumTextStyle(
-                                              fontSize: 14,
-                                              color: const Color(0xFFF3F4F6),
-                                            ),
+                                            style:
+                                                MainTextStyle.mediumTextStyle(
+                                                  fontSize: 14,
+                                                  color: const Color(
+                                                    0xFFF3F4F6,
+                                                  ),
+                                                ),
                                           ),
                                         ),
                                         SizedBox(height: 8.h),

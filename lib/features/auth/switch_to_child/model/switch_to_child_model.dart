@@ -28,7 +28,8 @@ class SwitchToChildModel {
     this.isDefaultChild,
   });
 
-  factory SwitchToChildModel.fromJson(Map<String, dynamic> json) => _$SwitchToChildModelFromJson(json);
+  factory SwitchToChildModel.fromJson(Map<String, dynamic> json) =>
+      _$SwitchToChildModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$SwitchToChildModelToJson(this);
 }
@@ -116,7 +117,8 @@ class Dashboard {
     this.goalMessage,
   });
 
-  factory Dashboard.fromJson(Map<String, dynamic> json) => _$DashboardFromJson(json);
+  factory Dashboard.fromJson(Map<String, dynamic> json) =>
+      _$DashboardFromJson(json);
 
   Map<String, dynamic> toJson() => _$DashboardToJson(this);
 }
@@ -128,12 +130,10 @@ class GoalMessage {
   @JsonKey(name: "en")
   String? en;
 
-  GoalMessage({
-    this.ar,
-    this.en,
-  });
+  GoalMessage({this.ar, this.en});
 
-  factory GoalMessage.fromJson(Map<String, dynamic> json) => _$GoalMessageFromJson(json);
+  factory GoalMessage.fromJson(Map<String, dynamic> json) =>
+      _$GoalMessageFromJson(json);
 
   Map<String, dynamic> toJson() => _$GoalMessageToJson(this);
 }

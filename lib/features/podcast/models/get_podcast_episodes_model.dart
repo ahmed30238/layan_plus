@@ -5,9 +5,13 @@ import '../../adventures_screen/adventures_models/get_adventures_stories_model.d
 
 part 'get_podcast_episodes_model.g.dart';
 
-List<GetPodcastEpisodesModel> getPodcastEpisodesModelFromJson(String str) => List<GetPodcastEpisodesModel>.from(json.decode(str).map((x) => GetPodcastEpisodesModel.fromJson(x)));
+List<GetPodcastEpisodesModel> getPodcastEpisodesModelFromJson(String str) =>
+    List<GetPodcastEpisodesModel>.from(
+      json.decode(str).map((x) => GetPodcastEpisodesModel.fromJson(x)),
+    );
 
-String getPodcastEpisodesModelToJson(List<GetPodcastEpisodesModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String getPodcastEpisodesModelToJson(List<GetPodcastEpisodesModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 @JsonSerializable()
 class GetPodcastEpisodesModel {
@@ -42,19 +46,18 @@ class GetPodcastEpisodesModel {
     this.createdAt,
   });
 
-  factory GetPodcastEpisodesModel.fromJson(Map<String, dynamic> json) => _$GetPodcastEpisodesModelFromJson(json);
+  factory GetPodcastEpisodesModel.fromJson(Map<String, dynamic> json) =>
+      _$GetPodcastEpisodesModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetPodcastEpisodesModelToJson(this);
 }
 
 enum PublishStatus {
   @JsonValue("PUBLISHED")
-  PUBLISHED
+  PUBLISHED,
 }
 
-final publishStatusValues = EnumValues({
-  "PUBLISHED": PublishStatus.PUBLISHED
-});
+final publishStatusValues = EnumValues({"PUBLISHED": PublishStatus.PUBLISHED});
 
 class EnumValues<T> {
   Map<String, T> map;

@@ -21,7 +21,10 @@ class AdventuresStoriesRepo {
     }
 
     final model = data
-        .map((item) => GetAdventuresStoriesModel.fromJson(item as Map<String, dynamic>))
+        .map(
+          (item) =>
+              GetAdventuresStoriesModel.fromJson(item as Map<String, dynamic>),
+        )
         .toList();
 
     log('AdventureStories count: ${model.length}');

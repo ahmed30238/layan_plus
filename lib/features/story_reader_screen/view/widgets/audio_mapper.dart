@@ -1,6 +1,3 @@
-// lib/features/story_reader_screen/view_model/audio_page_mapper.dart
-
-
 import '../../../../models/story_page_timing.dart';
 
 /// Pure utility that converts between audio timestamps (seconds) and
@@ -24,8 +21,8 @@ final class AudioPageMapper {
   final List<StoryPageTiming> _timings;
 
   AudioPageMapper(List<StoryPageTiming> timings)
-      : _timings = List<StoryPageTiming>.from(timings)
-    ..sort((a, b) => a.audioStart.compareTo(b.audioStart));
+    : _timings = List<StoryPageTiming>.from(timings)
+        ..sort((a, b) => a.audioStart.compareTo(b.audioStart));
 
   bool get isEmpty => _timings.isEmpty;
   bool get isNotEmpty => _timings.isNotEmpty;

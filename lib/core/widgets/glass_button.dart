@@ -30,7 +30,8 @@ class GlassButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveTextColor = textColor ?? (isActive ? AppColors.accent : AppColors.white);
+    final effectiveTextColor =
+        textColor ?? (isActive ? AppColors.accent : AppColors.white);
     return RepaintBoundary(
       child: GestureDetector(
         onTap: onTap,
@@ -41,14 +42,18 @@ class GlassButton extends StatelessWidget {
             child: Container(
               height: height,
               decoration: BoxDecoration(
-                color: backgroundColor ?? (isActive 
-                    ? AppColors.accent.withValues(alpha: 0.15)
-                    : AppColors.glassBackground),
+                color:
+                    backgroundColor ??
+                    (isActive
+                        ? AppColors.accent.withValues(alpha: 0.15)
+                        : AppColors.glassBackground),
                 borderRadius: BorderRadius.circular(borderRadius),
                 border: Border.all(
-                  color: borderColor ?? (isActive 
-                      ? AppColors.accent.withValues(alpha: 0.4)
-                      : AppColors.glassBorderLight),
+                  color:
+                      borderColor ??
+                      (isActive
+                          ? AppColors.accent.withValues(alpha: 0.4)
+                          : AppColors.glassBorderLight),
                   width: 1,
                 ),
               ),
@@ -56,11 +61,7 @@ class GlassButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (icon != null) ...[
-                    Icon(
-                      icon,
-                      color: effectiveTextColor,
-                      size: 24,
-                    ),
+                    Icon(icon, color: effectiveTextColor, size: 24),
                     SizedBox(width: 12.w),
                   ],
                   Text(

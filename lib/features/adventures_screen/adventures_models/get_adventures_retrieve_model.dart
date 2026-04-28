@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'get_adventures_stories_model.dart';
 part 'get_adventures_retrieve_model.g.dart';
 
-GetAdventuresRetrieveModel getAdventuresRetrieveModelFromJson(String str) => GetAdventuresRetrieveModel.fromJson(json.decode(str));
+GetAdventuresRetrieveModel getAdventuresRetrieveModelFromJson(String str) =>
+    GetAdventuresRetrieveModel.fromJson(json.decode(str));
 
-String getAdventuresRetrieveModelToJson(GetAdventuresRetrieveModel data) => json.encode(data.toJson());
+String getAdventuresRetrieveModelToJson(GetAdventuresRetrieveModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetAdventuresRetrieveModel {
@@ -52,7 +54,8 @@ class GetAdventuresRetrieveModel {
     this.completed,
   });
 
-  factory GetAdventuresRetrieveModel.fromJson(Map<String, dynamic> json) => _$GetAdventuresRetrieveModelFromJson(json);
+  factory GetAdventuresRetrieveModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAdventuresRetrieveModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetAdventuresRetrieveModelToJson(this);
 }

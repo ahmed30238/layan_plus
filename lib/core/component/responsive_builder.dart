@@ -3,15 +3,13 @@ import '../utils/responsive_helper.dart';
 
 class ResponsiveBuilder extends StatelessWidget {
   final Widget Function(
-      BuildContext context,
-      DeviceType deviceType,
-      Orientation orientation,
-      ) builder;
+    BuildContext context,
+    DeviceType deviceType,
+    Orientation orientation,
+  )
+  builder;
 
-  const ResponsiveBuilder({
-    super.key,
-    required this.builder,
-  });
+  const ResponsiveBuilder({super.key, required this.builder});
 
   @override
   Widget build(BuildContext context) {

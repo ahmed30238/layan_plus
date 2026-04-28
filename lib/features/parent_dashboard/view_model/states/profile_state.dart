@@ -38,7 +38,7 @@ class ProfileUpdateError extends ProfileState {
 class ProfileCubit extends Cubit<ProfileState> {
   GetProfileModel? _profile;
   GetProfileModel? get profile => _profile;
-  
+
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
 
@@ -86,7 +86,11 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(ProfileUpdateError(_errorMessage ?? 'Failed to update profile'));
         emit(ProfileLoaded(_profile!));
       } catch (e, stack) {
-        log('Unexpected error during updateProfile', error: e, stackTrace: stack);
+        log(
+          'Unexpected error during updateProfile',
+          error: e,
+          stackTrace: stack,
+        );
         emit(ProfileUpdateError('حدث خطأ غير متوقع'));
         emit(ProfileLoaded(_profile!));
       }

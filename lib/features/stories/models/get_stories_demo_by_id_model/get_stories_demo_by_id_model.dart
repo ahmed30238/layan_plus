@@ -5,9 +5,11 @@ import '../../../adventures_screen/adventures_models/get_adventures_stories_mode
 
 part 'get_stories_demo_by_id_model.g.dart';
 
-GetStoriesDemoByIdModel getStoriesDemoByIdModelFromJson(String str) => GetStoriesDemoByIdModel.fromJson(json.decode(str));
+GetStoriesDemoByIdModel getStoriesDemoByIdModelFromJson(String str) =>
+    GetStoriesDemoByIdModel.fromJson(json.decode(str));
 
-String getStoriesDemoByIdModelToJson(GetStoriesDemoByIdModel data) => json.encode(data.toJson());
+String getStoriesDemoByIdModelToJson(GetStoriesDemoByIdModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetStoriesDemoByIdModel {
@@ -96,7 +98,8 @@ class GetStoriesDemoByIdModel {
     this.createdAt,
   });
 
-  factory GetStoriesDemoByIdModel.fromJson(Map<String, dynamic> json) => _$GetStoriesDemoByIdModelFromJson(json);
+  factory GetStoriesDemoByIdModel.fromJson(Map<String, dynamic> json) =>
+      _$GetStoriesDemoByIdModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetStoriesDemoByIdModelToJson(this);
 }
@@ -106,11 +109,10 @@ class AccentAudioFiles {
   @JsonKey(name: "ar-eg")
   AccentAudioFilesArEg? arEg;
 
-  AccentAudioFiles({
-    this.arEg,
-  });
+  AccentAudioFiles({this.arEg});
 
-  factory AccentAudioFiles.fromJson(Map<String, dynamic> json) => _$AccentAudioFilesFromJson(json);
+  factory AccentAudioFiles.fromJson(Map<String, dynamic> json) =>
+      _$AccentAudioFilesFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccentAudioFilesToJson(this);
 }
@@ -122,12 +124,10 @@ class AccentAudioFilesArEg {
   @JsonKey(name: "accent_name")
   String? accentName;
 
-  AccentAudioFilesArEg({
-    this.url,
-    this.accentName,
-  });
+  AccentAudioFilesArEg({this.url, this.accentName});
 
-  factory AccentAudioFilesArEg.fromJson(Map<String, dynamic> json) => _$AccentAudioFilesArEgFromJson(json);
+  factory AccentAudioFilesArEg.fromJson(Map<String, dynamic> json) =>
+      _$AccentAudioFilesArEgFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccentAudioFilesArEgToJson(this);
 }
@@ -145,13 +145,7 @@ class Page {
   @JsonKey(name: "accent_timings")
   AccentTimings? accentTimings;
 
-  Page({
-    this.id,
-    this.pageNumber,
-    this.text,
-    this.images,
-    this.accentTimings,
-  });
+  Page({this.id, this.pageNumber, this.text, this.images, this.accentTimings});
 
   factory Page.fromJson(Map<String, dynamic> json) => _$PageFromJson(json);
 
@@ -163,11 +157,10 @@ class AccentTimings {
   @JsonKey(name: "ar-eg")
   AccentTimingsArEg? arEg;
 
-  AccentTimings({
-    this.arEg,
-  });
+  AccentTimings({this.arEg});
 
-  factory AccentTimings.fromJson(Map<String, dynamic> json) => _$AccentTimingsFromJson(json);
+  factory AccentTimings.fromJson(Map<String, dynamic> json) =>
+      _$AccentTimingsFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccentTimingsToJson(this);
 }
@@ -179,12 +172,10 @@ class AccentTimingsArEg {
   @JsonKey(name: "audio_start")
   double? audioStart;
 
-  AccentTimingsArEg({
-    this.audioEnd,
-    this.audioStart,
-  });
+  AccentTimingsArEg({this.audioEnd, this.audioStart});
 
-  factory AccentTimingsArEg.fromJson(Map<String, dynamic> json) => _$AccentTimingsArEgFromJson(json);
+  factory AccentTimingsArEg.fromJson(Map<String, dynamic> json) =>
+      _$AccentTimingsArEgFromJson(json);
 
   Map<String, dynamic> toJson() => _$AccentTimingsArEgToJson(this);
 }

@@ -5,6 +5,7 @@ import 'package:layan_plus/core/theme/text_styles.dart';
 
 import '../../view_model/quiz_cubit.dart';
 import 'glass_panel.dart';
+
 class ProphetCompetitionQuestionCard extends StatelessWidget {
   const ProphetCompetitionQuestionCard({super.key});
 

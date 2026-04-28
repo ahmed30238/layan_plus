@@ -1,15 +1,13 @@
-// To parse this JSON data, do
-//
-//     final updateProfileSettingsModel = updateProfileSettingsModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'update_profile_settings_model.g.dart';
 
-UpdateProfileSettingsModel updateProfileSettingsModelFromJson(String str) => UpdateProfileSettingsModel.fromJson(json.decode(str));
+UpdateProfileSettingsModel updateProfileSettingsModelFromJson(String str) =>
+    UpdateProfileSettingsModel.fromJson(json.decode(str));
 
-String updateProfileSettingsModelToJson(UpdateProfileSettingsModel data) => json.encode(data.toJson());
+String updateProfileSettingsModelToJson(UpdateProfileSettingsModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class UpdateProfileSettingsModel {
@@ -38,7 +36,8 @@ class UpdateProfileSettingsModel {
     this.notificationSettings,
   });
 
-  factory UpdateProfileSettingsModel.fromJson(Map<String, dynamic> json) => _$UpdateProfileSettingsModelFromJson(json);
+  factory UpdateProfileSettingsModel.fromJson(Map<String, dynamic> json) =>
+      _$UpdateProfileSettingsModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$UpdateProfileSettingsModelToJson(this);
 }
@@ -47,7 +46,8 @@ class UpdateProfileSettingsModel {
 class NotificationSettings {
   NotificationSettings();
 
-  factory NotificationSettings.fromJson(Map<String, dynamic> json) => _$NotificationSettingsFromJson(json);
+  factory NotificationSettings.fromJson(Map<String, dynamic> json) =>
+      _$NotificationSettingsFromJson(json);
 
   Map<String, dynamic> toJson() => _$NotificationSettingsToJson(this);
 }

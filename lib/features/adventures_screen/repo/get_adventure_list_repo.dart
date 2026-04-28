@@ -6,9 +6,7 @@ import '../adventures_models/get_adventures_list_model.dart';
 
 class AdventuresListRepo {
   static Future<GetAdventuresListModel> getAdventuresList() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getAdventureList,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getAdventureList);
 
     log('AdventuresList response: ${response?.data}');
 

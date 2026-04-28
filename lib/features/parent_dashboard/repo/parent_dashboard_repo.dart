@@ -30,23 +30,26 @@ class ParentDashboardRepo {
       if (usageResponse?.data != null) {
         final usageData = usageResponse!.data as Map<String, dynamic>;
         final usageModel = GetPublicSubscriptionUsageModel.fromJson(usageData);
-        
+
         if (usageModel.totals != null) {
           final totals = usageModel.totals!;
           completedStories = totals.totalStoriesRead ?? 0;
-          totalMinutes = totals.totalPagesRead != null ? (totals.totalPagesRead! * 2) : 0;
+          totalMinutes = totals.totalPagesRead != null
+              ? (totals.totalPagesRead! * 2)
+              : 0;
           totalHours = totalMinutes ~/ 60;
           bestStreakDays = totals.totalStreakDays ?? 0;
         }
-        
+
         if (usageModel.thisMonth != null) {
           newStoriesThisWeek = usageModel.thisMonth!.storiesRead ?? 0;
         }
-        
+
         if (usageModel.children != null && usageModel.children!.isNotEmpty) {
           int maxStreak = 0;
           for (var child in usageModel.children!) {
-            if (child.currentStreakDays != null && child.currentStreakDays! > maxStreak) {
+            if (child.currentStreakDays != null &&
+                child.currentStreakDays! > maxStreak) {
               maxStreak = child.currentStreakDays!;
             }
           }
@@ -57,7 +60,7 @@ class ParentDashboardRepo {
       if (childrenResponse?.data != null) {
         final childrenData = childrenResponse!.data as Map<String, dynamic>;
         final childrenModel = GetChildrenListModel.fromJson(childrenData);
-        
+
         if (childrenModel.results != null) {
           children = childrenModel.results!.map((child) {
             return ChildInfo(

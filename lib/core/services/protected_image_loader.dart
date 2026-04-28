@@ -3,11 +3,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:layan_plus/core/utils/token_util.dart';
 
-enum ImageLoadResult {
-  success,
-  subscriptionRequired,
-  error,
-}
+enum ImageLoadResult { success, subscriptionRequired, error }
 
 class ImageLoadResponse {
   final ImageLoadResult result;
@@ -21,7 +17,8 @@ class ImageLoadResponse {
   });
 
   bool get isSuccess => result == ImageLoadResult.success;
-  bool get isSubscriptionRequired => result == ImageLoadResult.subscriptionRequired;
+  bool get isSubscriptionRequired =>
+      result == ImageLoadResult.subscriptionRequired;
   bool get isError => result == ImageLoadResult.error;
 }
 
@@ -34,9 +31,9 @@ class ProtectedImageLoader {
   final LinkedHashMap<String, ImageLoadResponse> _cache;
 
   ProtectedImageLoader._()
-      : _dio = Dio(),
-        _maxCacheSize = 50,
-        _cache = LinkedHashMap<String, ImageLoadResponse>() {
+    : _dio = Dio(),
+      _maxCacheSize = 50,
+      _cache = LinkedHashMap<String, ImageLoadResponse>() {
     _configureDio();
   }
 
@@ -60,14 +57,11 @@ class ProtectedImageLoader {
 
     try {
       final token = TokenUtil.getTokenFromMemory();
-      
+
       final response = await _dio.get<List<int>>(
         url,
         options: Options(
-          headers: {
-            'Authorization': 'Bearer $token',
-            'Accept': 'image/*',
-          },
+          headers: {'Authorization': 'Bearer $token', 'Accept': 'image/*'},
           responseType: ResponseType.bytes,
         ),
       );
@@ -102,7 +96,7 @@ class ProtectedImageLoader {
         _addToCache(url, cachedResponse);
         return cachedResponse;
       }
-      
+
       return ImageLoadResponse(
         result: ImageLoadResult.error,
         errorMessage: e.message ?? 'Network error occurred',

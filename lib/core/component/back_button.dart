@@ -3,10 +3,9 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+
 class CustomBackButton extends StatelessWidget {
-  const CustomBackButton({
-    super.key,
-  });
+  const CustomBackButton({super.key});
 
   @override
   Widget build(BuildContext context) {

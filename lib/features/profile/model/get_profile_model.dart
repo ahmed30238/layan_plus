@@ -3,9 +3,11 @@ import 'dart:convert';
 
 part 'get_profile_model.g.dart';
 
-GetProfileModel getProfileModelFromJson(String str) => GetProfileModel.fromJson(json.decode(str));
+GetProfileModel getProfileModelFromJson(String str) =>
+    GetProfileModel.fromJson(json.decode(str));
 
-String getProfileModelToJson(GetProfileModel data) => json.encode(data.toJson());
+String getProfileModelToJson(GetProfileModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetProfileModel {
@@ -67,7 +69,8 @@ class GetProfileModel {
     this.lastLogin,
   });
 
-  factory GetProfileModel.fromJson(Map<String, dynamic> json) => _$GetProfileModelFromJson(json);
+  factory GetProfileModel.fromJson(Map<String, dynamic> json) =>
+      _$GetProfileModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetProfileModelToJson(this);
 }

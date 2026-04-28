@@ -10,7 +10,7 @@ class UserData {
   UserData._internal();
 
   User? _user;
-  
+
   User? get user => _user;
   String? get userName {
     final user = _user;
@@ -18,6 +18,7 @@ class UserData {
     final name = '${user.firstName ?? ''} ${user.lastName ?? ''}'.trim();
     return name.isNotEmpty ? name : user.username;
   }
+
   String? get userEmail => _user?.email;
   String? get userAvatar {
     final avatar = _user?.avatar;
@@ -38,8 +39,8 @@ class UserData {
     final data = GetStorage().read(StorageEnum.loginModel.name);
     if (data != null && data.isNotEmpty) {
       try {
-        final Map<String, dynamic> jsonData = data is String 
-            ? jsonDecode(data) 
+        final Map<String, dynamic> jsonData = data is String
+            ? jsonDecode(data)
             : Map<String, dynamic>.from(data);
         final loginModel = ParentLoginModel.fromJson(jsonData);
         _user = loginModel.user;

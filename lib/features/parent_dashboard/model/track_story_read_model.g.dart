@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'track_story_read_model.dart';
 
 // **************************************************************************

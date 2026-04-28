@@ -2,9 +2,11 @@ import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 part 'get_podcast_resume_model.g.dart';
 
-GetPodcastResumeModel getPodcastResumeModelFromJson(String str) => GetPodcastResumeModel.fromJson(json.decode(str));
+GetPodcastResumeModel getPodcastResumeModelFromJson(String str) =>
+    GetPodcastResumeModel.fromJson(json.decode(str));
 
-String getPodcastResumeModelToJson(GetPodcastResumeModel data) => json.encode(data.toJson());
+String getPodcastResumeModelToJson(GetPodcastResumeModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetPodcastResumeModel {
@@ -27,7 +29,8 @@ class GetPodcastResumeModel {
     this.durationSeconds,
   });
 
-  factory GetPodcastResumeModel.fromJson(Map<String, dynamic> json) => _$GetPodcastResumeModelFromJson(json);
+  factory GetPodcastResumeModel.fromJson(Map<String, dynamic> json) =>
+      _$GetPodcastResumeModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetPodcastResumeModelToJson(this);
 }
@@ -37,9 +40,7 @@ class Title {
   @JsonKey(name: "ar")
   String? ar;
 
-  Title({
-    this.ar,
-  });
+  Title({this.ar});
 
   factory Title.fromJson(Map<String, dynamic> json) => _$TitleFromJson(json);
 

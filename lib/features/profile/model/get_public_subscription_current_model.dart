@@ -3,9 +3,13 @@ import 'dart:convert';
 
 part 'get_public_subscription_current_model.g.dart';
 
-GetPublicSubscriptionCurrentModel getPublicSubscriptionCurrentModelFromJson(String str) => GetPublicSubscriptionCurrentModel.fromJson(json.decode(str));
+GetPublicSubscriptionCurrentModel getPublicSubscriptionCurrentModelFromJson(
+  String str,
+) => GetPublicSubscriptionCurrentModel.fromJson(json.decode(str));
 
-String getPublicSubscriptionCurrentModelToJson(GetPublicSubscriptionCurrentModel data) => json.encode(data.toJson());
+String getPublicSubscriptionCurrentModelToJson(
+  GetPublicSubscriptionCurrentModel data,
+) => json.encode(data.toJson());
 
 @JsonSerializable()
 class GetPublicSubscriptionCurrentModel {
@@ -46,9 +50,12 @@ class GetPublicSubscriptionCurrentModel {
     this.currencySymbol,
   });
 
-  factory GetPublicSubscriptionCurrentModel.fromJson(Map<String, dynamic> json) => _$GetPublicSubscriptionCurrentModelFromJson(json);
+  factory GetPublicSubscriptionCurrentModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetPublicSubscriptionCurrentModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetPublicSubscriptionCurrentModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetPublicSubscriptionCurrentModelToJson(this);
 }
 
 @JsonSerializable()
@@ -58,12 +65,10 @@ class CurrencySymbol {
   @JsonKey(name: "en")
   String? en;
 
-  CurrencySymbol({
-    this.ar,
-    this.en,
-  });
+  CurrencySymbol({this.ar, this.en});
 
-  factory CurrencySymbol.fromJson(Map<String, dynamic> json) => _$CurrencySymbolFromJson(json);
+  factory CurrencySymbol.fromJson(Map<String, dynamic> json) =>
+      _$CurrencySymbolFromJson(json);
 
   Map<String, dynamic> toJson() => _$CurrencySymbolToJson(this);
 }
@@ -79,12 +84,7 @@ class Plan {
   @JsonKey(name: "is_free")
   bool? isFree;
 
-  Plan({
-    this.id,
-    this.name,
-    this.status,
-    this.isFree,
-  });
+  Plan({this.id, this.name, this.status, this.isFree});
 
   factory Plan.fromJson(Map<String, dynamic> json) => _$PlanFromJson(json);
 

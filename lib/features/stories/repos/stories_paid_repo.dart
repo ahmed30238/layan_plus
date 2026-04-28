@@ -6,9 +6,7 @@ import '../models/get_stories_paid/get_stories_paid_model.dart';
 
 class StoriesPaidRepo {
   static Future<List<GetStoriesPaidModel>> getStoriesPaid() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getStoriesPaid,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getStoriesPaid);
 
     log('StoriesPaid response: ${response?.data}');
 
@@ -19,7 +17,9 @@ class StoriesPaidRepo {
     }
 
     final model = data
-        .map((item) => GetStoriesPaidModel.fromJson(item as Map<String, dynamic>))
+        .map(
+          (item) => GetStoriesPaidModel.fromJson(item as Map<String, dynamic>),
+        )
         .toList();
 
     log('StoriesPaid count: ${model.length}');

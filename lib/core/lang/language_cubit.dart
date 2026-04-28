@@ -7,8 +7,8 @@ class LanguageCubit extends Cubit<Locale> {
   final GetStorage _storage;
 
   LanguageCubit({GetStorage? storage})
-      : _storage = storage ?? GetStorage(),
-        super(const Locale('ar')) {
+    : _storage = storage ?? GetStorage(),
+      super(const Locale('ar')) {
     _loadSavedLanguage();
   }
 
@@ -21,7 +21,7 @@ class LanguageCubit extends Cubit<Locale> {
 
   Future<void> changeLanguage(String langCode) async {
     if (state.languageCode == langCode) return;
-    
+
     await _storage.write(StorageEnum.lang.name, langCode);
     emit(Locale(langCode));
   }

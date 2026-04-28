@@ -1,5 +1,3 @@
-// auth_interceptor.dart
-
 import 'package:dio/dio.dart';
 import '../utils/token_util.dart';
 import '../../features/auth/refresh_token/repo/refresh_token_repo.dart';
@@ -19,9 +17,9 @@ class AuthInterceptor extends Interceptor {
 
   @override
   Future<void> onError(
-      DioException err,
-      ErrorInterceptorHandler handler,
-      ) async {
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
     if (err.response?.statusCode == 401) {
       try {
         final refreshToken = TokenUtil.getRefreshTokenFromMemory();

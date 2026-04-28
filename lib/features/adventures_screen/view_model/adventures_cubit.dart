@@ -25,11 +25,7 @@ class AdventuresCubit extends Cubit<AdventuresState> {
       adventuresListModel = data;
       emit(AdventuresListSuccessState());
     } on DioException catch (e, stack) {
-      log(
-        'DioException during getAdventuresList',
-        error: e,
-        stackTrace: stack,
-      );
+      log('DioException during getAdventuresList', error: e, stackTrace: stack);
       adventuresListError = parseDioError(e);
       emit(AdventuresListErrorState());
     } catch (e, stack) {

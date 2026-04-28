@@ -5,9 +5,13 @@ import '../../../adventures_screen/adventures_models/get_adventures_stories_mode
 
 part 'get_stories_demo_model.g.dart';
 
-List<GetStoriesDemoModel> getStoriesDemoModelFromJson(String str) => List<GetStoriesDemoModel>.from(json.decode(str).map((x) => GetStoriesDemoModel.fromJson(x)));
+List<GetStoriesDemoModel> getStoriesDemoModelFromJson(String str) =>
+    List<GetStoriesDemoModel>.from(
+      json.decode(str).map((x) => GetStoriesDemoModel.fromJson(x)),
+    );
 
-String getStoriesDemoModelToJson(List<GetStoriesDemoModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String getStoriesDemoModelToJson(List<GetStoriesDemoModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 @JsonSerializable()
 class GetStoriesDemoModel {
@@ -90,8 +94,8 @@ class GetStoriesDemoModel {
     this.createdAt,
   });
 
-  factory GetStoriesDemoModel.fromJson(Map<String, dynamic> json) => _$GetStoriesDemoModelFromJson(json);
+  factory GetStoriesDemoModel.fromJson(Map<String, dynamic> json) =>
+      _$GetStoriesDemoModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetStoriesDemoModelToJson(this);
 }
-

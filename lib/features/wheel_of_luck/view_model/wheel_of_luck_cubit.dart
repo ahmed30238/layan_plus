@@ -7,26 +7,10 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
 
   // قائمة الأسئلة
   final List<Question> _questions = const [
-    Question(
-      id: '1',
-      text: 'كم عدد سور القرآن الكريم؟',
-      points: 10,
-    ),
-    Question(
-      id: '2',
-      text: 'ما هي أطول سورة في القرآن الكريم؟',
-      points: 10,
-    ),
-    Question(
-      id: '3',
-      text: 'كم عدد أركان الإسلام؟',
-      points: 10,
-    ),
-    Question(
-      id: '4',
-      text: 'من هو خاتم الأنبياء والمرسلين؟',
-      points: 10,
-    ),
+    Question(id: '1', text: 'كم عدد سور القرآن الكريم؟', points: 10),
+    Question(id: '2', text: 'ما هي أطول سورة في القرآن الكريم؟', points: 10),
+    Question(id: '3', text: 'كم عدد أركان الإسلام؟', points: 10),
+    Question(id: '4', text: 'من هو خاتم الأنبياء والمرسلين؟', points: 10),
   ];
 
   int _currentQuestionIndex = 0;
@@ -38,7 +22,7 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
   }) {
     final players = List.generate(
       playerNames.length,
-          (index) => Player(
+      (index) => Player(
         id: 'player_$index',
         name: playerNames[index],
         imageUrl: playerImages[index],
@@ -47,13 +31,15 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
       ),
     );
 
-    emit(WheelOfLuckLoaded(
-      players: players,
-      currentRound: 1,
-      totalRounds: 4,
-      currentPlayerIndex: 1, // ليلى
-      wheelRotation: 0.0,
-    ));
+    emit(
+      WheelOfLuckLoaded(
+        players: players,
+        currentRound: 1,
+        totalRounds: 4,
+        currentPlayerIndex: 1, // ليلى
+        wheelRotation: 0.0,
+      ),
+    );
   }
 
   /// بدء دوران العجلة
@@ -66,13 +52,15 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
     final randomAngle = random.nextDouble() * math.pi * 2;
     final targetRotation = math.pi * 8 + randomAngle;
 
-    emit(WheelSpinning(
-      players: currentState.players,
-      currentRound: currentState.currentRound,
-      totalRounds: currentState.totalRounds,
-      currentPlayerIndex: currentState.currentPlayerIndex,
-      targetRotation: targetRotation,
-    ));
+    emit(
+      WheelSpinning(
+        players: currentState.players,
+        currentRound: currentState.currentRound,
+        totalRounds: currentState.totalRounds,
+        currentPlayerIndex: currentState.currentPlayerIndex,
+        targetRotation: targetRotation,
+      ),
+    );
   }
 
   /// إيقاف العجلة وعرض السؤال
@@ -81,13 +69,15 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
     if (currentState is! WheelSpinning) return;
 
     // الانتقال لحالة التوقف أولاً
-    emit(WheelStopped(
-      players: currentState.players,
-      currentRound: currentState.currentRound,
-      totalRounds: currentState.totalRounds,
-      currentPlayerIndex: currentState.currentPlayerIndex,
-      wheelRotation: currentState.targetRotation,
-    ));
+    emit(
+      WheelStopped(
+        players: currentState.players,
+        currentRound: currentState.currentRound,
+        totalRounds: currentState.totalRounds,
+        currentPlayerIndex: currentState.currentPlayerIndex,
+        wheelRotation: currentState.targetRotation,
+      ),
+    );
 
     // ثم عرض السؤال
     _showQuestion();
@@ -101,14 +91,16 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
     // الحصول على السؤال الحالي
     final question = _questions[_currentQuestionIndex];
 
-    emit(QuestionShowing(
-      players: currentState.players,
-      currentQuestion: question,
-      currentRound: currentState.currentRound,
-      totalRounds: currentState.totalRounds,
-      currentPlayerIndex: currentState.currentPlayerIndex,
-      wheelRotation: currentState.wheelRotation,
-    ));
+    emit(
+      QuestionShowing(
+        players: currentState.players,
+        currentQuestion: question,
+        currentRound: currentState.currentRound,
+        totalRounds: currentState.totalRounds,
+        currentPlayerIndex: currentState.currentPlayerIndex,
+        wheelRotation: currentState.wheelRotation,
+      ),
+    );
   }
 
   /// عندما يختار المستخدم اللاعب الذي أجاب
@@ -117,8 +109,9 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
     if (currentState is! QuestionShowing) return;
 
     // إيجاد اللاعب المختار
-    final playerIndex =
-    currentState.players.indexWhere((p) => p.id == playerId);
+    final playerIndex = currentState.players.indexWhere(
+      (p) => p.id == playerId,
+    );
     if (playerIndex == -1) return;
 
     final selectedPlayer = currentState.players[playerIndex];
@@ -129,15 +122,17 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
       score: selectedPlayer.score + currentState.currentQuestion.points,
     );
 
-    emit(QuestionAnswered(
-      players: updatedPlayers,
-      answeredQuestion: currentState.currentQuestion,
-      answeringPlayer: updatedPlayers[playerIndex],
-      currentRound: currentState.currentRound,
-      totalRounds: currentState.totalRounds,
-      currentPlayerIndex: currentState.currentPlayerIndex,
-      wheelRotation: currentState.wheelRotation,
-    ));
+    emit(
+      QuestionAnswered(
+        players: updatedPlayers,
+        answeredQuestion: currentState.currentQuestion,
+        answeringPlayer: updatedPlayers[playerIndex],
+        currentRound: currentState.currentRound,
+        totalRounds: currentState.totalRounds,
+        currentPlayerIndex: currentState.currentPlayerIndex,
+        wheelRotation: currentState.wheelRotation,
+      ),
+    );
   }
 
   /// الانتقال للسؤال التالي
@@ -166,20 +161,24 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
 
     final updatedPlayers = currentState.players
         .asMap()
-        .map((index, player) => MapEntry(
-      index,
-      player.copyWith(isActive: index == nextPlayerIndex),
-    ))
+        .map(
+          (index, player) => MapEntry(
+            index,
+            player.copyWith(isActive: index == nextPlayerIndex),
+          ),
+        )
         .values
         .toList();
 
-    emit(WheelOfLuckLoaded(
-      players: updatedPlayers,
-      currentRound: nextRound,
-      totalRounds: currentState.totalRounds,
-      currentPlayerIndex: nextPlayerIndex,
-      wheelRotation: 0.0,
-    ));
+    emit(
+      WheelOfLuckLoaded(
+        players: updatedPlayers,
+        currentRound: nextRound,
+        totalRounds: currentState.totalRounds,
+        currentPlayerIndex: nextPlayerIndex,
+        wheelRotation: 0.0,
+      ),
+    );
   }
 
   /// إنهاء اللعبة وتحديد الفائز
@@ -187,10 +186,7 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
     // إيجاد الفائز (اللاعب صاحب أعلى نقاط)
     final winner = players.reduce((a, b) => a.score > b.score ? a : b);
 
-    emit(GameCompleted(
-      players: players,
-      winner: winner,
-    ));
+    emit(GameCompleted(players: players, winner: winner));
   }
 
   /// إعادة تشغيل اللعبة
@@ -201,23 +197,24 @@ class WheelOfLuckCubit extends Cubit<WheelOfLuckState> {
     if (currentState is GameCompleted) {
       final resetPlayers = currentState.players
           .asMap()
-          .map((index, player) => MapEntry(
-        index,
-        player.copyWith(
-          score: 0,
-          isActive: index == 1,
-        ),
-      ))
+          .map(
+            (index, player) => MapEntry(
+              index,
+              player.copyWith(score: 0, isActive: index == 1),
+            ),
+          )
           .values
           .toList();
 
-      emit(WheelOfLuckLoaded(
-        players: resetPlayers,
-        currentRound: 1,
-        totalRounds: 4,
-        currentPlayerIndex: 1,
-        wheelRotation: 0.0,
-      ));
+      emit(
+        WheelOfLuckLoaded(
+          players: resetPlayers,
+          currentRound: 1,
+          totalRounds: 4,
+          currentPlayerIndex: 1,
+          wheelRotation: 0.0,
+        ),
+      );
     }
   }
 

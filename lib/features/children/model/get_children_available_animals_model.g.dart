@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'get_children_available_animals_model.dart';
 
 // **************************************************************************

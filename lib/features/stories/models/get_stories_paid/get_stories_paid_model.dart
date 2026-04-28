@@ -3,9 +3,13 @@ import 'dart:convert';
 
 part 'get_stories_paid_model.g.dart';
 
-List<GetStoriesPaidModel> getStoriesPaidModelFromJson(String str) => List<GetStoriesPaidModel>.from(json.decode(str).map((x) => GetStoriesPaidModel.fromJson(x)));
+List<GetStoriesPaidModel> getStoriesPaidModelFromJson(String str) =>
+    List<GetStoriesPaidModel>.from(
+      json.decode(str).map((x) => GetStoriesPaidModel.fromJson(x)),
+    );
 
-String getStoriesPaidModelToJson(List<GetStoriesPaidModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String getStoriesPaidModelToJson(List<GetStoriesPaidModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 @JsonSerializable()
 class GetStoriesPaidModel {
@@ -28,7 +32,8 @@ class GetStoriesPaidModel {
     this.linkedAdventureId,
   });
 
-  factory GetStoriesPaidModel.fromJson(Map<String, dynamic> json) => _$GetStoriesPaidModelFromJson(json);
+  factory GetStoriesPaidModel.fromJson(Map<String, dynamic> json) =>
+      _$GetStoriesPaidModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetStoriesPaidModelToJson(this);
 }

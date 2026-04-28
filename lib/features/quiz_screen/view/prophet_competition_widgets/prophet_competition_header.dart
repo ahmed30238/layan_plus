@@ -28,14 +28,20 @@ class ProphetCompetitionHeader extends StatelessWidget {
           ),
           content: Text(
             'هل أنت متأكد من الخروج؟ سيتم فقدان تقدمك الحالي.',
-            style: MainTextStyle.regularTextStyle(fontSize: 16, color: AppColors.textGrey),
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 16,
+              color: AppColors.textGrey,
+            ),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
               child: Text(
                 'إلغاء',
-                style: MainTextStyle.regularTextStyle(fontSize: 16, color: AppColors.textGrey),
+                style: MainTextStyle.regularTextStyle(
+                  fontSize: 16,
+                  color: AppColors.textGrey,
+                ),
               ),
             ),
             ElevatedButton(

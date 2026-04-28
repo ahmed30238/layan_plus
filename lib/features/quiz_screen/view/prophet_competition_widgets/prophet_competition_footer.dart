@@ -23,12 +23,12 @@ class ProphetCompetitionFooter extends StatelessWidget {
           onPressed: !isAnswerSelected
               ? null
               : () {
-            if (canProceed) {
-              cubit.nextQuestion();
-            } else {
-              cubit.submitAnswer();
-            }
-          },
+                  if (canProceed) {
+                    cubit.nextQuestion();
+                  } else {
+                    cubit.submitAnswer();
+                  }
+                },
           style: ElevatedButton.styleFrom(
             backgroundColor: isAnswerSelected
                 ? Colors.white

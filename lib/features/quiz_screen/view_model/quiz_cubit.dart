@@ -68,7 +68,8 @@ class QuizCubit extends Cubit<QuizState> {
     if (_selectedAnswerIndex == null) return;
     if (_isAnswerSubmitted) return;
 
-    final isCorrect = _selectedAnswerIndex == currentQuestion.correctAnswerIndex;
+    final isCorrect =
+        _selectedAnswerIndex == currentQuestion.correctAnswerIndex;
 
     // تحديث النقاط والإحصائيات
     if (isCorrect) {

@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'get_public_subscription_usage_model.dart';
 
 // **************************************************************************

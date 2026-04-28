@@ -20,10 +20,7 @@ class LockedPageWidget extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            AppColors.primary,
-            AppColors.primaryDark,
-          ],
+          colors: [AppColors.primary, AppColors.primaryDark],
         ),
       ),
       child: SafeArea(
@@ -88,10 +85,7 @@ class LockedPageWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onSubscribePressed,
       child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: 32.w,
-          vertical: 16.h,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
         decoration: BoxDecoration(
           color: AppColors.accent,
           borderRadius: BorderRadius.circular(32.r),

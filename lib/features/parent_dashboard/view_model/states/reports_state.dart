@@ -25,7 +25,7 @@ class ReportData {
   final String date;
   final String? childName;
   final String type;
-  
+
   ReportData({
     required this.id,
     required this.title,
@@ -38,14 +38,14 @@ class ReportData {
 class ReportsCubit extends Cubit<ReportsState> {
   List<ReportData> _reports = [];
   List<ReportData> get reports => _reports;
-  
+
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
 
   ReportsCubit() : super(ReportsInitial()) {
     _loadMockReports();
   }
-  
+
   void _loadMockReports() {
     _reports = [
       ReportData(
@@ -78,7 +78,7 @@ class ReportsCubit extends Cubit<ReportsState> {
       emit(ReportsError('حدث خطأ غير متوقع'));
     }
   }
-  
+
   void refresh() {
     emit(ReportsLoaded(_reports));
   }

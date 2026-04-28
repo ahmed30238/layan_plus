@@ -12,7 +12,7 @@ class ProfileSelectionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // final isTablet = ResponsiveHelper.isTablet(context);
-    
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -88,17 +88,11 @@ class ProfileSelectionScreen extends StatelessWidget {
                             ProfileSelectionScreenHeader(),
                             32.ph,
 
-                            SizedBox(
-                              width: 250.w,
-                              child: const StudentCard(),
-                            ),
+                            SizedBox(width: 250.w, child: const StudentCard()),
                             24.ph,
 
                             // Parent Profile Card
-                            SizedBox(
-                              width: 250.w,
-                              child: const ParentCard(),
-                            ),
+                            SizedBox(width: 250.w, child: const ParentCard()),
                             32.ph,
                           ],
                         ),

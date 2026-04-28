@@ -55,7 +55,11 @@ class TriviaPage extends StatelessWidget {
                           final cubit = context.read<TriviaCubit>();
                           return Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                              horizontal: ResponsiveHelper.getResponsiveValue(
+                                context,
+                                mobile: 24,
+                                tablet: 48,
+                              ).w,
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -63,7 +67,13 @@ class TriviaPage extends StatelessWidget {
                                 // Points display
                                 _buildPointsDisplay(cubit.totalPoints),
 
-                                SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 48, tablet: 64).h),
+                                SizedBox(
+                                  height: ResponsiveHelper.getResponsiveValue(
+                                    context,
+                                    mobile: 48,
+                                    tablet: 64,
+                                  ).h,
+                                ),
 
                                 // Question card
                                 _buildQuestionCard(context, cubit),
@@ -108,7 +118,7 @@ class TriviaPage extends StatelessWidget {
                 ),
               ),
 
-              CustomBackButton()
+              CustomBackButton(),
             ],
           ),
         );
@@ -202,10 +212,7 @@ class TriviaPage extends StatelessWidget {
           // Question text
           Text(
             cubit.questionText,
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 26,
-              height: 1.5,
-            ),
+            style: MainTextStyle.boldTextStyle(fontSize: 26, height: 1.5),
             textAlign: TextAlign.center,
           ),
 
@@ -288,12 +295,7 @@ class TriviaPage extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: Text(
-            text,
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 16,
-            ),
-          ),
+          child: Text(text, style: MainTextStyle.boldTextStyle(fontSize: 16)),
         ),
       ),
     );

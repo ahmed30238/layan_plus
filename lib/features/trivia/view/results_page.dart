@@ -10,10 +10,7 @@ import 'package:layan_plus/features/trivia/view_model/trivia_cubit.dart';
 class ResultsPage extends StatelessWidget {
   final int totalPoints;
 
-  const ResultsPage({
-    super.key,
-    required this.totalPoints,
-  });
+  const ResultsPage({super.key, required this.totalPoints});
 
   @override
   Widget build(BuildContext context) {
@@ -95,10 +92,7 @@ class ResultsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildStar({
-    required double size,
-    required Color color,
-  }) {
+  Widget _buildStar({required double size, required Color color}) {
     return TweenAnimationBuilder<double>(
       duration: const Duration(seconds: 3),
       tween: Tween(begin: 0.8, end: 1.2),
@@ -115,10 +109,7 @@ class ResultsPage extends StatelessWidget {
                 color: color,
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow(
-                    color: color.withValues(alpha: 0.5),
-                    blurRadius: 4,
-                  ),
+                  BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 4),
                 ],
               ),
             ),
@@ -128,10 +119,7 @@ class ResultsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildFloatingStar({
-    required double size,
-    required Color color,
-  }) {
+  Widget _buildFloatingStar({required double size, required Color color}) {
     return TweenAnimationBuilder<double>(
       duration: const Duration(seconds: 4),
       tween: Tween(begin: -6.0, end: 6.0),
@@ -144,10 +132,7 @@ class ResultsPage extends StatelessWidget {
             child: Container(
               width: size,
               height: size,
-              decoration: BoxDecoration(
-                color: color,
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
             ),
           ),
         );
@@ -211,7 +196,10 @@ class ResultsPage extends StatelessWidget {
         children: [
           Text(
             'مجموع النقاط',
-            style: MainTextStyle.regularTextStyle(fontSize: 14, color: Colors.grey[300] ?? Colors.grey),
+            style: MainTextStyle.regularTextStyle(
+              fontSize: 14,
+              color: Colors.grey[300] ?? Colors.grey,
+            ),
           ),
           SizedBox(height: 12.h),
           Text(
@@ -250,7 +238,11 @@ class ResultsPage extends StatelessWidget {
             context.read<TriviaCubit>().resetQuiz();
             Navigator.pop(context);
           },
-          child: _buttonContent(Icons.replay_rounded, 'لعب مرة أخرى', dark: true),
+          child: _buttonContent(
+            Icons.replay_rounded,
+            'لعب مرة أخرى',
+            dark: true,
+          ),
         ),
         SizedBox(height: 16.h),
         TriviaGlassButton(
@@ -268,7 +260,11 @@ class ResultsPage extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(icon, size: 22.sp, color: dark ? AppColors.textDark : AppColors.white),
+        Icon(
+          icon,
+          size: 22.sp,
+          color: dark ? AppColors.textDark : AppColors.white,
+        ),
         SizedBox(width: 8.w),
         Text(
           text,
@@ -281,6 +277,7 @@ class ResultsPage extends StatelessWidget {
     );
   }
 }
+
 class TriviaGlassButton extends StatefulWidget {
   final VoidCallback onTap;
   final Widget child;
@@ -319,12 +316,12 @@ class _TriviaGlassButtonState extends State<TriviaGlassButton> {
             borderRadius: BorderRadius.circular(16.r),
             boxShadow: widget.isPrimary
                 ? [
-              BoxShadow(
-                color: AppColors.accent.withValues(alpha: 0.45),
-                blurRadius: 24,
-                offset: const Offset(0, 6),
-              ),
-            ]
+                    BoxShadow(
+                      color: AppColors.accent.withValues(alpha: 0.45),
+                      blurRadius: 24,
+                      offset: const Offset(0, 6),
+                    ),
+                  ]
                 : [],
           ),
           child: widget.isPrimary
@@ -342,10 +339,7 @@ class _TriviaGlassButtonState extends State<TriviaGlassButton> {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFFFFC107),
-            Color(0xFFFACC15),
-          ],
+          colors: [Color(0xFFFFC107), Color(0xFFFACC15)],
         ),
         borderRadius: BorderRadius.circular(16.r),
       ),

@@ -38,16 +38,11 @@ class StoryBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 8.w,
-        vertical: 4.h,
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
       decoration: BoxDecoration(
         color: _color.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(6.r),
-        border: Border.all(
-          color: _color.withValues(alpha: 0.3),
-        ),
+        border: Border.all(color: _color.withValues(alpha: 0.3)),
       ),
       child: Text(
         text,

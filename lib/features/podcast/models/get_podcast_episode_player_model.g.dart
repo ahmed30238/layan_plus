@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'get_podcast_episode_player_model.dart';
 
 // **************************************************************************

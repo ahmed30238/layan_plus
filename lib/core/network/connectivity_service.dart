@@ -13,7 +13,8 @@ class ConnectivityService {
   Stream<bool> get connectionStream {
     _connectionStreamController ??= StreamController<bool>.broadcast();
     _connectionStream = _connectivity.onConnectivityChanged.map((results) {
-      final isConnected = results.isNotEmpty &&
+      final isConnected =
+          results.isNotEmpty &&
           results.any((result) => result != ConnectivityResult.none);
       _connectionStreamController?.add(isConnected);
       return isConnected;

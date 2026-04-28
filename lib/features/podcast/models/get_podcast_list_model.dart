@@ -5,9 +5,11 @@ import '../../adventures_screen/adventures_models/get_adventures_stories_model.d
 
 part 'get_podcast_list_model.g.dart';
 
-GetPodcastListModel getPodcastListModelFromJson(String str) => GetPodcastListModel.fromJson(json.decode(str));
+GetPodcastListModel getPodcastListModelFromJson(String str) =>
+    GetPodcastListModel.fromJson(json.decode(str));
 
-String getPodcastListModelToJson(GetPodcastListModel data) => json.encode(data.toJson());
+String getPodcastListModelToJson(GetPodcastListModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetPodcastListModel {
@@ -20,14 +22,10 @@ class GetPodcastListModel {
   @JsonKey(name: "results")
   List<Result>? results;
 
-  GetPodcastListModel({
-    this.count,
-    this.next,
-    this.previous,
-    this.results,
-  });
+  GetPodcastListModel({this.count, this.next, this.previous, this.results});
 
-  factory GetPodcastListModel.fromJson(Map<String, dynamic> json) => _$GetPodcastListModelFromJson(json);
+  factory GetPodcastListModel.fromJson(Map<String, dynamic> json) =>
+      _$GetPodcastListModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetPodcastListModelToJson(this);
 }

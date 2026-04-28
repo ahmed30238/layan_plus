@@ -11,15 +11,14 @@ class MainTextStyle {
     double? letterSpacing,
     double? height,
     TextDecoration? decoration,
-  }) =>
-      _mainAppTextStyle().copyWith(
-        fontSize: fontSize.sp,
-        color: color,
-        fontWeight: FontWeight.w700,
-        letterSpacing: letterSpacing?.sp,
-        height: height,
-        decoration: decoration,
-      );
+  }) => _mainAppTextStyle().copyWith(
+    fontSize: fontSize.sp,
+    color: color,
+    fontWeight: FontWeight.w700,
+    letterSpacing: letterSpacing?.sp,
+    height: height,
+    decoration: decoration,
+  );
 
   static TextStyle mediumTextStyle({
     required double fontSize,
@@ -27,15 +26,14 @@ class MainTextStyle {
     double? letterSpacing,
     double? height,
     TextDecoration? decoration,
-  }) =>
-      _mainAppTextStyle().copyWith(
-        fontSize: fontSize.sp,
-        color: color,
-        fontWeight: FontWeight.w500,
-        letterSpacing: letterSpacing?.sp,
-        height: height,
-        decoration: decoration,
-      );
+  }) => _mainAppTextStyle().copyWith(
+    fontSize: fontSize.sp,
+    color: color,
+    fontWeight: FontWeight.w500,
+    letterSpacing: letterSpacing?.sp,
+    height: height,
+    decoration: decoration,
+  );
 
   static TextStyle regularTextStyle({
     required double fontSize,
@@ -43,15 +41,14 @@ class MainTextStyle {
     double? letterSpacing,
     double? height,
     TextDecoration? decoration,
-  }) =>
-      _mainAppTextStyle().copyWith(
-        fontSize: fontSize.sp,
-        color: color,
-        fontWeight: FontWeight.normal,
-        letterSpacing: letterSpacing?.sp,
-        height: height,
-        decoration: decoration,
-      );
+  }) => _mainAppTextStyle().copyWith(
+    fontSize: fontSize.sp,
+    color: color,
+    fontWeight: FontWeight.normal,
+    letterSpacing: letterSpacing?.sp,
+    height: height,
+    decoration: decoration,
+  );
 
   static TextStyle lightTextStyle({
     required double fontSize,
@@ -59,13 +56,12 @@ class MainTextStyle {
     double? letterSpacing,
     double? height,
     TextDecoration? decoration,
-  }) =>
-      _mainAppTextStyle().copyWith(
-        fontSize: fontSize.sp,
-        color: color,
-        fontWeight: FontWeight.w300,
-        letterSpacing: letterSpacing?.sp,
-        height: height,
-        decoration: decoration,
-      );
+  }) => _mainAppTextStyle().copyWith(
+    fontSize: fontSize.sp,
+    color: color,
+    fontWeight: FontWeight.w300,
+    letterSpacing: letterSpacing?.sp,
+    height: height,
+    decoration: decoration,
+  );
 }

@@ -5,7 +5,8 @@ import 'package:layan_plus/core/network/end_points.dart';
 import 'package:layan_plus/core/network/network_call.dart';
 
 class GetChildrenAvailableAnimalsRepo {
-  static Future<List<GetChildrenAvailableAnimalsModel>> getAvailableAnimals() async {
+  static Future<List<GetChildrenAvailableAnimalsModel>>
+  getAvailableAnimals() async {
     final response = await NetworkCall().get(
       path: EndPoints.getChildrenAvailableAnimals,
     );

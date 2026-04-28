@@ -5,7 +5,6 @@ import '../core/component/responsive_widget.dart';
 import '../core/utils/responsive_helper.dart';
 import '../core/utils/spacing.dart';
 
-
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -13,10 +12,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Responsive App',
-          style: TextStyle(fontSize: 18.sp),
-        ),
+        title: Text('Responsive App', style: TextStyle(fontSize: 18.sp)),
       ),
       body: ResponsiveBuilder(
         builder: (context, deviceType, orientation) {
@@ -119,10 +115,7 @@ class HomePage extends StatelessWidget {
             borderRadius: BorderRadius.circular(12.r),
           ),
           child: Center(
-            child: Text(
-              'Item ${index + 1}',
-              style: TextStyle(fontSize: 16.sp),
-            ),
+            child: Text('Item ${index + 1}', style: TextStyle(fontSize: 16.sp)),
           ),
         );
       },
@@ -210,20 +203,14 @@ class HomePage extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          'Display Large',
-          style: Theme.of(context).textTheme.displayLarge,
-        ),
+        Text('Display Large', style: Theme.of(context).textTheme.displayLarge),
         Spacing.verticalXS(),
         Text(
           'Headline Medium',
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         Spacing.verticalXS(),
-        Text(
-          'Title Large',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
+        Text('Title Large', style: Theme.of(context).textTheme.titleLarge),
         Spacing.verticalXS(),
         Text(
           'Body Medium - This is a longer text to demonstrate how body text scales responsively across different device sizes.',

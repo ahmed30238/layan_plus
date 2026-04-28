@@ -2,6 +2,7 @@ import 'dart:developer';
 import '../../../../core/network/end_points.dart';
 import '../../../../core/network/network_call.dart';
 import '../models/get_podcast_episodes_model.dart';
+
 class PodcastEpisodesRepo {
   static Future<List<GetPodcastEpisodesModel>> getPodcastEpisodes({
     required String podcastId,
@@ -19,7 +20,10 @@ class PodcastEpisodesRepo {
     }
 
     final model = data
-        .map((item) => GetPodcastEpisodesModel.fromJson(item as Map<String, dynamic>))
+        .map(
+          (item) =>
+              GetPodcastEpisodesModel.fromJson(item as Map<String, dynamic>),
+        )
         .toList();
 
     log('PodcastEpisodes count: ${model.length}');

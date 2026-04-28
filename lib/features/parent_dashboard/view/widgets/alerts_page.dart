@@ -31,37 +31,37 @@ class _AlertsSchedulePageContent extends StatelessWidget {
 
         final cubit = context.read<AlertsScheduleCubit>();
 
-         return SingleChildScrollView(
-           padding: EdgeInsets.symmetric(horizontal: 16.w),
-           child: Column(
-             children: [
-               SizedBox(height: 16.h),
-               _buildBedtimeSection(context, cubit),
-               SizedBox(height: 24.h),
-               _buildFamilyTimeSection(context, cubit),
-               SizedBox(height: 24.h),
-               Divider(
-                 color: Colors.white.withValues(alpha: 0.05),
-                 thickness: 1,
-               ),
-               SizedBox(height: 24.h),
-               _buildGeneralNotifications(context, cubit),
-               SizedBox(height: 60.h),
-             ],
-           ),
-         );
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            children: [
+              SizedBox(height: 16.h),
+              _buildBedtimeSection(context, cubit),
+              SizedBox(height: 24.h),
+              _buildFamilyTimeSection(context, cubit),
+              SizedBox(height: 24.h),
+              Divider(
+                color: Colors.white.withValues(alpha: 0.05),
+                thickness: 1,
+              ),
+              SizedBox(height: 24.h),
+              _buildGeneralNotifications(context, cubit),
+              SizedBox(height: 60.h),
+            ],
+          ),
+        );
       },
     );
   }
 
-   Widget _buildBedtimeSection(BuildContext context, AlertsScheduleCubit cubit) {
-     final loc = AppLocalizations.of(context)!;
-     return _buildGlassPanel(
-       child: Column(
-         children: [
-           Row(
-             mainAxisAlignment: MainAxisAlignment.end,
-             children: [
+  Widget _buildBedtimeSection(BuildContext context, AlertsScheduleCubit cubit) {
+    final loc = AppLocalizations.of(context)!;
+    return _buildGlassPanel(
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
               Text(
                 loc.bedtimeStoryAlert,
                 style: MainTextStyle.boldTextStyle(
@@ -96,7 +96,10 @@ class _AlertsSchedulePageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildFamilyTimeSection(BuildContext context, AlertsScheduleCubit cubit) {
+  Widget _buildFamilyTimeSection(
+    BuildContext context,
+    AlertsScheduleCubit cubit,
+  ) {
     final loc = AppLocalizations.of(context)!;
     return _buildGlassPanel(
       child: Column(
@@ -138,17 +141,17 @@ class _AlertsSchedulePageContent extends StatelessWidget {
     );
   }
 
-  Widget _buildGeneralNotifications(BuildContext context, AlertsScheduleCubit cubit) {
+  Widget _buildGeneralNotifications(
+    BuildContext context,
+    AlertsScheduleCubit cubit,
+  ) {
     final loc = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
           loc.generalNotifications,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 18,
-            color: Colors.white,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 18, color: Colors.white),
         ),
         SizedBox(height: 24.h),
         _buildNotificationItem(

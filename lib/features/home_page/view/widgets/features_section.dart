@@ -79,9 +79,7 @@ class FeaturesSection extends StatelessWidget {
                 return SizedBox(
                   height: 220.h,
                   child: const Center(
-                    child: CircularProgressIndicator(
-                      color: Color(0xFFFFC600),
-                    ),
+                    child: CircularProgressIndicator(color: Color(0xFFFFC600)),
                   ),
                 );
               }
@@ -139,7 +137,10 @@ class FeaturesSection extends StatelessWidget {
     );
   }
 
-  Widget _buildTrendingCard(BuildContext context, GetStoriesFeaturedModel story) {
+  Widget _buildTrendingCard(
+    BuildContext context,
+    GetStoriesFeaturedModel story,
+  ) {
     final title = story.title?.ar ?? 'قصة';
     final imageUrl = story.imageUrl ?? '';
     final pageCount = story.pageCount ?? 0;

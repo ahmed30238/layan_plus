@@ -1,15 +1,13 @@
-// To parse this JSON data, do
-//
-//     final childDashBoardModel = childDashBoardModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'child_dash_board_model.g.dart';
 
-ChildDashBoardModel childDashBoardModelFromJson(String str) => ChildDashBoardModel.fromJson(json.decode(str));
+ChildDashBoardModel childDashBoardModelFromJson(String str) =>
+    ChildDashBoardModel.fromJson(json.decode(str));
 
-String childDashBoardModelToJson(ChildDashBoardModel data) => json.encode(data.toJson());
+String childDashBoardModelToJson(ChildDashBoardModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class ChildDashBoardModel {
@@ -56,7 +54,8 @@ class ChildDashBoardModel {
     this.goalMessage,
   });
 
-  factory ChildDashBoardModel.fromJson(Map<String, dynamic> json) => _$ChildDashBoardModelFromJson(json);
+  factory ChildDashBoardModel.fromJson(Map<String, dynamic> json) =>
+      _$ChildDashBoardModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ChildDashBoardModelToJson(this);
 }

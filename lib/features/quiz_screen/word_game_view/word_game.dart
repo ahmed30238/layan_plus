@@ -23,7 +23,10 @@ class WordGameView extends StatelessWidget {
               gradient: RadialGradient(
                 center: Alignment.topRight,
                 radius: 1.5,
-                colors: [AppColors.primaryBlue.withValues(alpha: 0.8), AppColors.primaryDark],
+                colors: [
+                  AppColors.primaryBlue.withValues(alpha: 0.8),
+                  AppColors.primaryDark,
+                ],
               ),
             ),
           ),
@@ -202,10 +205,11 @@ class WordGameView extends StatelessWidget {
                                             const TextSpan(text: 'صل بين: '),
                                             TextSpan(
                                               text: cubit.getCurrentWord(),
-                                              style: MainTextStyle.boldTextStyle(
-                                                fontSize: 24,
-                                                color: AppColors.accent,
-                                              ),
+                                              style:
+                                                  MainTextStyle.boldTextStyle(
+                                                    fontSize: 24,
+                                                    color: AppColors.accent,
+                                                  ),
                                             ),
                                           ],
                                         ),
@@ -229,21 +233,23 @@ class WordGameView extends StatelessWidget {
                                               child: cubit.isAnswerRevealed
                                                   ? Text(
                                                       cubit.getCurrentAnswer(),
-                                                      style: MainTextStyle.boldTextStyle(
-                                                        fontSize: 20,
-                                                        color: Colors.white,
-                                                      ),
+                                                      style:
+                                                          MainTextStyle.boldTextStyle(
+                                                            fontSize: 20,
+                                                            color: Colors.white,
+                                                          ),
                                                     )
                                                   : Text(
                                                       '؟؟؟',
-                                                      style: MainTextStyle.boldTextStyle(
-                                                        fontSize: 20,
-                                                        color: Colors.white
-                                                            .withValues(
-                                                              alpha: 0.4,
-                                                            ),
-                                                        letterSpacing: 4,
-                                                      ),
+                                                      style:
+                                                          MainTextStyle.boldTextStyle(
+                                                            fontSize: 20,
+                                                            color: Colors.white
+                                                                .withValues(
+                                                                  alpha: 0.4,
+                                                                ),
+                                                            letterSpacing: 4,
+                                                          ),
                                                     ),
                                             ),
                                           ),
@@ -256,10 +262,11 @@ class WordGameView extends StatelessWidget {
                                               isActive: true,
                                               child: Text(
                                                 cubit.getCurrentWord(),
-                                                style: MainTextStyle.boldTextStyle(
-                                                  fontSize: 20,
-                                                  color: Colors.white,
-                                                ),
+                                                style:
+                                                    MainTextStyle.boldTextStyle(
+                                                      fontSize: 20,
+                                                      color: Colors.white,
+                                                    ),
                                               ),
                                             ),
                                           ),

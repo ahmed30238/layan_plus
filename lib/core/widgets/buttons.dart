@@ -28,9 +28,17 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveHeight = ResponsiveHelper.getResponsiveValue(context, mobile: height, tablet: height * 1.15);
-    final effectiveRadius = ResponsiveHelper.getResponsiveValue(context, mobile: borderRadius, tablet: borderRadius * 1.2);
-    
+    final effectiveHeight = ResponsiveHelper.getResponsiveValue(
+      context,
+      mobile: height,
+      tablet: height * 1.15,
+    );
+    final effectiveRadius = ResponsiveHelper.getResponsiveValue(
+      context,
+      mobile: borderRadius,
+      tablet: borderRadius * 1.2,
+    );
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -40,7 +48,9 @@ class PrimaryButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(effectiveRadius.r),
           boxShadow: [
             BoxShadow(
-              color: (backgroundColor ?? AppColors.accent).withValues(alpha: 0.3),
+              color: (backgroundColor ?? AppColors.accent).withValues(
+                alpha: 0.3,
+              ),
               blurRadius: 25,
               offset: const Offset(0, 4),
             ),
@@ -50,11 +60,7 @@ class PrimaryButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              Icon(
-                icon,
-                size: 20,
-                color: iconColor ?? AppColors.primary,
-              ),
+              Icon(icon, size: 20, color: iconColor ?? AppColors.primary),
               const SizedBox(width: 8),
             ],
             Text(
@@ -111,11 +117,7 @@ class SecondaryButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             if (icon != null) ...[
-              Icon(
-                icon,
-                size: 20,
-                color: iconColor ?? Colors.white,
-              ),
+              Icon(icon, size: 20, color: iconColor ?? Colors.white),
               const SizedBox(width: 8),
             ],
             Text(

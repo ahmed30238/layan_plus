@@ -10,10 +10,7 @@ class PostPodcastProgressRepo {
     required int currentTime,
     required bool completed,
   }) async {
-    final map = {
-      "current_time": currentTime,
-      "completed": completed,
-    };
+    final map = {"current_time": currentTime, "completed": completed};
 
     final response = await NetworkCall().post(
       path: EndPoints.postPodcastProgress(episodeId: episodeId),

@@ -3,9 +3,11 @@ import 'dart:convert';
 
 part 'get_podcast_episode_player_model.g.dart';
 
-GetPodcastEpisodePlayerModel getPodcastEpisodePlayerModelFromJson(String str) => GetPodcastEpisodePlayerModel.fromJson(json.decode(str));
+GetPodcastEpisodePlayerModel getPodcastEpisodePlayerModelFromJson(String str) =>
+    GetPodcastEpisodePlayerModel.fromJson(json.decode(str));
 
-String getPodcastEpisodePlayerModelToJson(GetPodcastEpisodePlayerModel data) => json.encode(data.toJson());
+String getPodcastEpisodePlayerModelToJson(GetPodcastEpisodePlayerModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetPodcastEpisodePlayerModel {
@@ -28,7 +30,8 @@ class GetPodcastEpisodePlayerModel {
     this.durationSeconds,
   });
 
-  factory GetPodcastEpisodePlayerModel.fromJson(Map<String, dynamic> json) => _$GetPodcastEpisodePlayerModelFromJson(json);
+  factory GetPodcastEpisodePlayerModel.fromJson(Map<String, dynamic> json) =>
+      _$GetPodcastEpisodePlayerModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetPodcastEpisodePlayerModelToJson(this);
 }
@@ -38,9 +41,7 @@ class Title {
   @JsonKey(name: "ar")
   String? ar;
 
-  Title({
-    this.ar,
-  });
+  Title({this.ar});
 
   factory Title.fromJson(Map<String, dynamic> json) => _$TitleFromJson(json);
 

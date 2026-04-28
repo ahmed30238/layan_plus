@@ -1,15 +1,17 @@
-// To parse this JSON data, do
-//
-//     final getChildrenAvailableAnimalsModel = getChildrenAvailableAnimalsModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'get_children_available_animals_model.g.dart';
 
-List<GetChildrenAvailableAnimalsModel> getChildrenAvailableAnimalsModelFromJson(String str) => List<GetChildrenAvailableAnimalsModel>.from(json.decode(str).map((x) => GetChildrenAvailableAnimalsModel.fromJson(x)));
+List<GetChildrenAvailableAnimalsModel> getChildrenAvailableAnimalsModelFromJson(
+  String str,
+) => List<GetChildrenAvailableAnimalsModel>.from(
+  json.decode(str).map((x) => GetChildrenAvailableAnimalsModel.fromJson(x)),
+);
 
-String getChildrenAvailableAnimalsModelToJson(List<GetChildrenAvailableAnimalsModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String getChildrenAvailableAnimalsModelToJson(
+  List<GetChildrenAvailableAnimalsModel> data,
+) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 @JsonSerializable()
 class GetChildrenAvailableAnimalsModel {
@@ -32,7 +34,10 @@ class GetChildrenAvailableAnimalsModel {
     this.isAvailable,
   });
 
-  factory GetChildrenAvailableAnimalsModel.fromJson(Map<String, dynamic> json) => _$GetChildrenAvailableAnimalsModelFromJson(json);
+  factory GetChildrenAvailableAnimalsModel.fromJson(
+    Map<String, dynamic> json,
+  ) => _$GetChildrenAvailableAnimalsModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetChildrenAvailableAnimalsModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetChildrenAvailableAnimalsModelToJson(this);
 }

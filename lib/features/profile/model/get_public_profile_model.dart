@@ -3,9 +3,11 @@ import 'dart:convert';
 
 part 'get_public_profile_model.g.dart';
 
-GetPublicProfileModel getPublicProfileModelFromJson(String str) => GetPublicProfileModel.fromJson(json.decode(str));
+GetPublicProfileModel getPublicProfileModelFromJson(String str) =>
+    GetPublicProfileModel.fromJson(json.decode(str));
 
-String getPublicProfileModelToJson(GetPublicProfileModel data) => json.encode(data.toJson());
+String getPublicProfileModelToJson(GetPublicProfileModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetPublicProfileModel {
@@ -52,7 +54,8 @@ class GetPublicProfileModel {
     this.dateJoined,
   });
 
-  factory GetPublicProfileModel.fromJson(Map<String, dynamic> json) => _$GetPublicProfileModelFromJson(json);
+  factory GetPublicProfileModel.fromJson(Map<String, dynamic> json) =>
+      _$GetPublicProfileModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetPublicProfileModelToJson(this);
 }
@@ -68,14 +71,10 @@ class Currency {
   @JsonKey(name: "symbol")
   String? symbol;
 
-  Currency({
-    this.id,
-    this.code,
-    this.name,
-    this.symbol,
-  });
+  Currency({this.id, this.code, this.name, this.symbol});
 
-  factory Currency.fromJson(Map<String, dynamic> json) => _$CurrencyFromJson(json);
+  factory Currency.fromJson(Map<String, dynamic> json) =>
+      _$CurrencyFromJson(json);
 
   Map<String, dynamic> toJson() => _$CurrencyToJson(this);
 }

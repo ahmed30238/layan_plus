@@ -3,7 +3,8 @@ import 'dart:convert';
 
 part 'login_model.g.dart';
 
-ParentLoginModel loginModelFromJson(String str) => ParentLoginModel.fromJson(json.decode(str));
+ParentLoginModel loginModelFromJson(String str) =>
+    ParentLoginModel.fromJson(json.decode(str));
 
 String loginModelToJson(ParentLoginModel data) => json.encode(data.toJson());
 
@@ -34,7 +35,8 @@ class ParentLoginModel {
     return User.fromJson(json as Map<String, dynamic>);
   }
 
-  factory ParentLoginModel.fromJson(Map<String, dynamic> json) => _$ParentLoginModelFromJson(json);
+  factory ParentLoginModel.fromJson(Map<String, dynamic> json) =>
+      _$ParentLoginModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ParentLoginModelToJson(this);
 }

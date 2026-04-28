@@ -4,9 +4,11 @@ import '../../../adventures_screen/adventures_models/get_adventures_stories_mode
 
 part 'get_stories_list_model.g.dart';
 
-GetStoriesListModel getStoriesListModelFromJson(String str) => GetStoriesListModel.fromJson(json.decode(str));
+GetStoriesListModel getStoriesListModelFromJson(String str) =>
+    GetStoriesListModel.fromJson(json.decode(str));
 
-String getStoriesListModelToJson(GetStoriesListModel data) => json.encode(data.toJson());
+String getStoriesListModelToJson(GetStoriesListModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetStoriesListModel {
@@ -19,14 +21,10 @@ class GetStoriesListModel {
   @JsonKey(name: "results")
   List<Result>? results;
 
-  GetStoriesListModel({
-    this.count,
-    this.next,
-    this.previous,
-    this.results,
-  });
+  GetStoriesListModel({this.count, this.next, this.previous, this.results});
 
-  factory GetStoriesListModel.fromJson(Map<String, dynamic> json) => _$GetStoriesListModelFromJson(json);
+  factory GetStoriesListModel.fromJson(Map<String, dynamic> json) =>
+      _$GetStoriesListModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetStoriesListModelToJson(this);
 }
@@ -121,34 +119,32 @@ enum CreationStatus {
   @JsonValue("reviewed")
   REVIEWED,
   @JsonValue("uploaded")
-  UPLOADED
+  UPLOADED,
 }
 
 final creationStatusValues = EnumValues({
   "reviewed": CreationStatus.REVIEWED,
-  "uploaded": CreationStatus.UPLOADED
+  "uploaded": CreationStatus.UPLOADED,
 });
 
 enum PublishStatus {
   @JsonValue("COMING_SOON")
   COMING_SOON,
   @JsonValue("PUBLISHED")
-  PUBLISHED
+  PUBLISHED,
 }
 
 final publishStatusValues = EnumValues({
   "COMING_SOON": PublishStatus.COMING_SOON,
-  "PUBLISHED": PublishStatus.PUBLISHED
+  "PUBLISHED": PublishStatus.PUBLISHED,
 });
 
 enum Type {
   @JsonValue("audio")
-  AUDIO
+  AUDIO,
 }
 
-final typeValues = EnumValues({
-  "audio": Type.AUDIO
-});
+final typeValues = EnumValues({"audio": Type.AUDIO});
 
 class EnumValues<T> {
   Map<String, T> map;

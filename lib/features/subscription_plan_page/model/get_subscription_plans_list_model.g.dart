@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'get_subscription_plans_list_model.dart';
 
 // **************************************************************************

@@ -8,9 +8,7 @@ import 'package:layan_plus/features/profile/model/child_dash_board_model.dart';
 class ChildDashboardRepo {
   static Future<ChildDashBoardModel> getChildDashboard() async {
     try {
-      final response = await NetworkCall().get(
-        path: EndPoints.childDashBoard,
-      );
+      final response = await NetworkCall().get(path: EndPoints.childDashBoard);
 
       log('ChildDashboard response: ${response?.data}');
 

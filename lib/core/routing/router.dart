@@ -90,20 +90,16 @@ final router = GoRouter(
         final storiesCubit = extra?['storiesCubit'] as StoriesCubit?;
         final storyModel = extra?['storyModel'] as GetStoriesRetrieveModel?;
         final audioCubit = extra?['audioCubit'] as AudioCubit?;
-        
+
         return MultiBlocProvider(
           providers: [
             BlocProvider.value(
-              value: audioCubit ?? AudioCubit()..initialize(),
+              value: audioCubit ?? AudioCubit()
+                ..initialize(),
             ),
-            BlocProvider.value(
-              value: storiesCubit ?? StoriesCubit(),
-            ),
+            BlocProvider.value(value: storiesCubit ?? StoriesCubit()),
           ],
-          child: StoryReaderScreen(
-            storyId: storyId,
-            storyModel: storyModel,
-          ),
+          child: StoryReaderScreen(storyId: storyId, storyModel: storyModel),
         );
       },
     ),

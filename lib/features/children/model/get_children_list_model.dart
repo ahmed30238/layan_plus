@@ -1,15 +1,13 @@
-// To parse this JSON data, do
-//
-//     final getChildrenListModel = getChildrenListModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'get_children_list_model.g.dart';
 
-GetChildrenListModel getChildrenListModelFromJson(String str) => GetChildrenListModel.fromJson(json.decode(str));
+GetChildrenListModel getChildrenListModelFromJson(String str) =>
+    GetChildrenListModel.fromJson(json.decode(str));
 
-String getChildrenListModelToJson(GetChildrenListModel data) => json.encode(data.toJson());
+String getChildrenListModelToJson(GetChildrenListModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetChildrenListModel {
@@ -22,14 +20,10 @@ class GetChildrenListModel {
   @JsonKey(name: "results")
   List<Result>? results;
 
-  GetChildrenListModel({
-    this.count,
-    this.next,
-    this.previous,
-    this.results,
-  });
+  GetChildrenListModel({this.count, this.next, this.previous, this.results});
 
-  factory GetChildrenListModel.fromJson(Map<String, dynamic> json) => _$GetChildrenListModelFromJson(json);
+  factory GetChildrenListModel.fromJson(Map<String, dynamic> json) =>
+      _$GetChildrenListModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetChildrenListModelToJson(this);
 }

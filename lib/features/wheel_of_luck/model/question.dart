@@ -3,9 +3,5 @@ class Question {
   final String text;
   final int points;
 
-  Question({
-    required this.id,
-    required this.text,
-    this.points = 10,
-  });
+  Question({required this.id, required this.text, this.points = 10});
 }

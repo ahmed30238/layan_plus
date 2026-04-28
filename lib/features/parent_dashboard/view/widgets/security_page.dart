@@ -16,10 +16,10 @@ class ChangePasswordScreen extends StatefulWidget {
 class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     with SingleTickerProviderStateMixin {
   final TextEditingController _currentPasswordController =
-  TextEditingController();
+      TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
   final TextEditingController _confirmPasswordController =
-  TextEditingController();
+      TextEditingController();
 
   late AnimationController _animationController;
   late Animation<double> _fadeAnimation;
@@ -58,8 +58,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
           content: Text(loc.fillAllFields),
           backgroundColor: Colors.orange,
           behavior: SnackBarBehavior.floating,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
         ),
       );
       return;
@@ -71,8 +72,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
           content: Text(loc.passwordsDoNotMatch),
           backgroundColor: Colors.red,
           behavior: SnackBarBehavior.floating,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
         ),
       );
       return;
@@ -81,7 +83,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     context.read<DashBoardSettingsCubit>().changePassword(
       oldPassword: oldPassword,
       newPassword: newPassword,
-      newPasswordConfirm: confirmPassword
+      newPasswordConfirm: confirmPassword,
     );
   }
 
@@ -125,15 +127,18 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                 color: const Color(0xFF6B7280),
               ),
               border: InputBorder.none,
-              contentPadding:
-              EdgeInsets.symmetric(horizontal: 20.w, vertical: 16.h),
+              contentPadding: EdgeInsets.symmetric(
+                horizontal: 20.w,
+                vertical: 16.h,
+              ),
               suffixIcon: Padding(
                 padding: EdgeInsets.only(left: 16.w),
-                child:
-                Icon(icon, color: const Color(0xFF9CA3AF), size: 20.sp),
+                child: Icon(icon, color: const Color(0xFF9CA3AF), size: 20.sp),
               ),
-              suffixIconConstraints:
-              BoxConstraints(minWidth: 40.w, minHeight: 20.h),
+              suffixIconConstraints: BoxConstraints(
+                minWidth: 40.w,
+                minHeight: 20.h,
+              ),
             ),
           ),
         ),
@@ -141,31 +146,39 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
     );
   }
 
-   @override
-   Widget build(BuildContext context) {
-     final loc = AppLocalizations.of(context)!;
-     return BlocListener<DashBoardSettingsCubit, DashBoardSettingsState>(
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    return BlocListener<DashBoardSettingsCubit, DashBoardSettingsState>(
       listener: (context, state) {
         if (state is ChangePasswordSuccessState) {
-          final message =
-              context.read<DashBoardSettingsCubit>().changePasswordModel?.message;
+          final message = context
+              .read<DashBoardSettingsCubit>()
+              .changePasswordModel
+              ?.message;
           _currentPasswordController.clear();
           _newPasswordController.clear();
           _confirmPasswordController.clear();
           final loc = AppLocalizations.of(context);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(message ?? loc?.passwordChangedSuccessfully ?? 'Password changed successfully'),
+              content: Text(
+                message ??
+                    loc?.passwordChangedSuccessfully ??
+                    'Password changed successfully',
+              ),
               backgroundColor: const Color(0xFF10B981),
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r)),
+                borderRadius: BorderRadius.circular(12.r),
+              ),
             ),
           );
         }
         if (state is ChangePasswordErrorState) {
-          final error =
-              context.read<DashBoardSettingsCubit>().changePasswordError;
+          final error = context
+              .read<DashBoardSettingsCubit>()
+              .changePasswordError;
           final loc = AppLocalizations.of(context);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -173,7 +186,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12.r)),
+                borderRadius: BorderRadius.circular(12.r),
+              ),
             ),
           );
         }
@@ -195,7 +209,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                       Container(
                         width: double.infinity,
                         padding: EdgeInsets.symmetric(
-                            horizontal: 24.w, vertical: 32.h),
+                          horizontal: 24.w,
+                          vertical: 32.h,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFF1E294F).withValues(alpha: 0.6),
                           borderRadius: BorderRadius.circular(24.r),
@@ -211,47 +227,47 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                             ),
                           ],
                         ),
-                         child: Column(
-                           crossAxisAlignment: CrossAxisAlignment.end,
-                           children: [
-                             Text(
-                               loc.changePasswordTitle,
-                               style: MainTextStyle.boldTextStyle(
-                                 fontSize: 24,
-                                 color: Colors.white,
-                               ),
-                             ),
-                             SizedBox(height: 8.h),
-                             Text(
-                               loc.changePasswordDescription,
-                               style: MainTextStyle.regularTextStyle(
-                                 fontSize: 14,
-                                 color: const Color(0xFFD1D5DB),
-                                 height: 1.5,
-                               ),
-                               textAlign: TextAlign.right,
-                             ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              loc.changePasswordTitle,
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 24,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(height: 8.h),
+                            Text(
+                              loc.changePasswordDescription,
+                              style: MainTextStyle.regularTextStyle(
+                                fontSize: 14,
+                                color: const Color(0xFFD1D5DB),
+                                height: 1.5,
+                              ),
+                              textAlign: TextAlign.right,
+                            ),
                             SizedBox(height: 32.h),
-                             _buildGlassInput(
-                               controller: _currentPasswordController,
-                               label: loc.currentPasswordLabel,
-                               placeholder: '••••••••',
-                               icon: Icons.lock,
-                             ),
+                            _buildGlassInput(
+                              controller: _currentPasswordController,
+                              label: loc.currentPasswordLabel,
+                              placeholder: '••••••••',
+                              icon: Icons.lock,
+                            ),
                             SizedBox(height: 24.h),
-                             _buildGlassInput(
-                               controller: _newPasswordController,
-                               label: loc.newPasswordLabel,
-                               placeholder: '••••••••',
-                               icon: Icons.vpn_key,
-                             ),
+                            _buildGlassInput(
+                              controller: _newPasswordController,
+                              label: loc.newPasswordLabel,
+                              placeholder: '••••••••',
+                              icon: Icons.vpn_key,
+                            ),
                             SizedBox(height: 24.h),
-                             _buildGlassInput(
-                               controller: _confirmPasswordController,
-                               label: loc.confirmPasswordLabel,
-                               placeholder: '••••••••',
-                               icon: Icons.check_circle_outline,
-                             ),
+                            _buildGlassInput(
+                              controller: _confirmPasswordController,
+                              label: loc.confirmPasswordLabel,
+                              placeholder: '••••••••',
+                              icon: Icons.check_circle_outline,
+                            ),
                             SizedBox(height: 48.h),
                             Align(
                               alignment: Alignment.centerLeft,
@@ -261,39 +277,48 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                                     : () => _handleSubmit(context),
                                 child: Container(
                                   padding: EdgeInsets.symmetric(
-                                      horizontal: 32.w, vertical: 12.h),
+                                    horizontal: 32.w,
+                                    vertical: 12.h,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: isLoading
-                                        ? const Color(0xFFFFD700)
-                                        .withValues(alpha: 0.6)
+                                        ? const Color(
+                                            0xFFFFD700,
+                                          ).withValues(alpha: 0.6)
                                         : const Color(0xFFFFD700),
                                     borderRadius: BorderRadius.circular(16.r),
                                   ),
                                   child: isLoading
                                       ? SizedBox(
-                                    width: 20.w,
-                                    height: 20.h,
-                                    child: const CircularProgressIndicator(
-                                      color: Color(0xFF0B1638),
-                                      strokeWidth: 2,
-                                    ),
-                                  )
+                                          width: 20.w,
+                                          height: 20.h,
+                                          child:
+                                              const CircularProgressIndicator(
+                                                color: Color(0xFF0B1638),
+                                                strokeWidth: 2,
+                                              ),
+                                        )
                                       : Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                       Text(
-                                         loc.updatePasswordButton,
-                                         style: MainTextStyle.boldTextStyle(
-                                           fontSize: 16,
-                                           color: const Color(0xFF0B1638),
-                                         ),
-                                       ),
-                                      SizedBox(width: 8.w),
-                                      Icon(Icons.arrow_back,
-                                          size: 16.sp,
-                                          color: const Color(0xFF0B1638)),
-                                    ],
-                                  ),
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              loc.updatePasswordButton,
+                                              style:
+                                                  MainTextStyle.boldTextStyle(
+                                                    fontSize: 16,
+                                                    color: const Color(
+                                                      0xFF0B1638,
+                                                    ),
+                                                  ),
+                                            ),
+                                            SizedBox(width: 8.w),
+                                            Icon(
+                                              Icons.arrow_back,
+                                              size: 16.sp,
+                                              color: const Color(0xFF0B1638),
+                                            ),
+                                          ],
+                                        ),
                                 ),
                               ),
                             ),
@@ -306,8 +331,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen>
                           width: 120.w,
                           height: 6.h,
                           decoration: BoxDecoration(
-                            color:
-                            const Color(0xFF9CA3AF).withValues(alpha: 0.4),
+                            color: const Color(
+                              0xFF9CA3AF,
+                            ).withValues(alpha: 0.4),
                             borderRadius: BorderRadius.circular(3.r),
                           ),
                         ),

@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'get_podcast_list_model.dart';
 
 // **************************************************************************

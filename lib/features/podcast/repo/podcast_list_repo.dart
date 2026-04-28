@@ -6,9 +6,7 @@ import '../models/get_podcast_list_model.dart';
 
 class PodcastListRepo {
   static Future<GetPodcastListModel> getPodcastList() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getPodcastList,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getPodcastList);
 
     log('PodcastList response: ${response?.data}');
 

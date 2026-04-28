@@ -3,9 +3,11 @@ import 'dart:convert';
 
 part 'post_podcast_progress_model.g.dart';
 
-PostPodcastProgressModel postPodcastProgressModelFromJson(String str) => PostPodcastProgressModel.fromJson(json.decode(str));
+PostPodcastProgressModel postPodcastProgressModelFromJson(String str) =>
+    PostPodcastProgressModel.fromJson(json.decode(str));
 
-String postPodcastProgressModelToJson(PostPodcastProgressModel data) => json.encode(data.toJson());
+String postPodcastProgressModelToJson(PostPodcastProgressModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class PostPodcastProgressModel {
@@ -37,7 +39,8 @@ class PostPodcastProgressModel {
     this.completedAt,
   });
 
-  factory PostPodcastProgressModel.fromJson(Map<String, dynamic> json) => _$PostPodcastProgressModelFromJson(json);
+  factory PostPodcastProgressModel.fromJson(Map<String, dynamic> json) =>
+      _$PostPodcastProgressModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PostPodcastProgressModelToJson(this);
 }

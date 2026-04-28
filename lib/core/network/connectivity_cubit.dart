@@ -8,21 +8,25 @@ class ConnectivityCubit extends Cubit<ConnectivityState> {
   StreamSubscription<bool>? _subscription;
 
   ConnectivityCubit({ConnectivityService? connectivityService})
-      : _connectivityService = connectivityService ?? ConnectivityService(),
-        super(const ConnectivityInitial()) {
+    : _connectivityService = connectivityService ?? ConnectivityService(),
+      super(const ConnectivityInitial()) {
     _init();
   }
 
   Future<void> _init() async {
     final isConnected = await _connectivityService.isConnected;
-    emit(isConnected
-        ? const ConnectivityConnected()
-        : const ConnectivityDisconnected());
+    emit(
+      isConnected
+          ? const ConnectivityConnected()
+          : const ConnectivityDisconnected(),
+    );
 
     _subscription = _connectivityService.connectionStream.listen((isConnected) {
-      emit(isConnected
-          ? const ConnectivityConnected()
-          : const ConnectivityDisconnected());
+      emit(
+        isConnected
+            ? const ConnectivityConnected()
+            : const ConnectivityDisconnected(),
+      );
     });
   }
 

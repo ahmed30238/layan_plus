@@ -6,9 +6,7 @@ import '../model/get_profile_model.dart';
 
 class GetProfileRepo {
   static Future<GetProfileModel> getProfile() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getProfile,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getProfile);
 
     log('GetProfile response: ${response?.data}');
 

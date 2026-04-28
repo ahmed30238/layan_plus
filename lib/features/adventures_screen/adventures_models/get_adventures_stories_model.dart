@@ -1,15 +1,15 @@
-// To parse this JSON data, do
-//
-//     final getAdventuresStoriesModel = getAdventuresStoriesModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
 part 'get_adventures_stories_model.g.dart';
 
-List<GetAdventuresStoriesModel> getAdventuresStoriesModelFromJson(String str) => List<GetAdventuresStoriesModel>.from(json.decode(str).map((x) => GetAdventuresStoriesModel.fromJson(x)));
+List<GetAdventuresStoriesModel> getAdventuresStoriesModelFromJson(String str) =>
+    List<GetAdventuresStoriesModel>.from(
+      json.decode(str).map((x) => GetAdventuresStoriesModel.fromJson(x)),
+    );
 
-String getAdventuresStoriesModelToJson(List<GetAdventuresStoriesModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String getAdventuresStoriesModelToJson(List<GetAdventuresStoriesModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 @JsonSerializable()
 class GetAdventuresStoriesModel {
@@ -92,7 +92,8 @@ class GetAdventuresStoriesModel {
     this.createdAt,
   });
 
-  factory GetAdventuresStoriesModel.fromJson(Map<String, dynamic> json) => _$GetAdventuresStoriesModelFromJson(json);
+  factory GetAdventuresStoriesModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAdventuresStoriesModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetAdventuresStoriesModelToJson(this);
 }
@@ -102,11 +103,10 @@ class Description {
   @JsonKey(name: "ar")
   String? ar;
 
-  Description({
-    this.ar,
-  });
+  Description({this.ar});
 
-  factory Description.fromJson(Map<String, dynamic> json) => _$DescriptionFromJson(json);
+  factory Description.fromJson(Map<String, dynamic> json) =>
+      _$DescriptionFromJson(json);
 
   Map<String, dynamic> toJson() => _$DescriptionToJson(this);
 }

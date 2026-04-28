@@ -6,9 +6,7 @@ import '../models/get_stories_list/get_stories_list_model.dart';
 
 class StoriesListRepo {
   static Future<GetStoriesListModel> getStoriesList() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.getStoriesList,
-    );
+    final response = await NetworkCall().get(path: EndPoints.getStoriesList);
 
     log('StoriesList response: ${response?.data}');
 

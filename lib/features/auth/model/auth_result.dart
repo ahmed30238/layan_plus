@@ -8,12 +8,7 @@ enum AuthStepType {
   subscriptionRequired,
 }
 
-enum AuthStatus {
-  success,
-  invalidCredentials,
-  requiresAdditionalStep,
-  error,
-}
+enum AuthStatus { success, invalidCredentials, requiresAdditionalStep, error }
 
 class AuthResult {
   final AuthStatus status;
@@ -34,43 +29,41 @@ class AuthResult {
     this.verificationType,
   });
 
-  factory AuthResult.success(ParentLoginModel data) => AuthResult(
-        status: AuthStatus.success,
-        loginData: data,
-      );
+  factory AuthResult.success(ParentLoginModel data) =>
+      AuthResult(status: AuthStatus.success, loginData: data);
 
   factory AuthResult.requiresOtp({String? phone, String? type}) => AuthResult(
-        status: AuthStatus.requiresAdditionalStep,
-        nextStep: AuthStepType.otpVerification,
-        nextStepData: phone,
-        verificationType: type,
-      );
+    status: AuthStatus.requiresAdditionalStep,
+    nextStep: AuthStepType.otpVerification,
+    nextStepData: phone,
+    verificationType: type,
+  );
 
   factory AuthResult.requiresEmailVerification() => AuthResult(
-        status: AuthStatus.requiresAdditionalStep,
-        nextStep: AuthStepType.emailVerification,
-      );
+    status: AuthStatus.requiresAdditionalStep,
+    nextStep: AuthStepType.emailVerification,
+  );
 
   factory AuthResult.requiresProfileSelection({int? childId}) => AuthResult(
-        status: AuthStatus.requiresAdditionalStep,
-        nextStep: AuthStepType.profileSelection,
-        childId: childId,
-      );
+    status: AuthStatus.requiresAdditionalStep,
+    nextStep: AuthStepType.profileSelection,
+    childId: childId,
+  );
 
   factory AuthResult.requiresSubscription() => AuthResult(
-        status: AuthStatus.requiresAdditionalStep,
-        nextStep: AuthStepType.subscriptionRequired,
-      );
+    status: AuthStatus.requiresAdditionalStep,
+    nextStep: AuthStepType.subscriptionRequired,
+  );
 
   factory AuthResult.invalidCredentials({String? message}) => AuthResult(
-        status: AuthStatus.invalidCredentials,
-        message: message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
-      );
+    status: AuthStatus.invalidCredentials,
+    message: message ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+  );
 
   factory AuthResult.error({String? message}) => AuthResult(
-        status: AuthStatus.error,
-        message: message ?? 'حدث خطأ غير متوقع',
-      );
+    status: AuthStatus.error,
+    message: message ?? 'حدث خطأ غير متوقع',
+  );
 
   static AuthResult fromApiResponse(Map<String, dynamic>? data) {
     if (data == null) {
@@ -81,15 +74,17 @@ class AuthResult {
     final message = data['message'] as String?;
     final detail = data['detail'] as String?;
     final nonFieldErrors = data['non_field_errors'];
-    final requiresVerification = data['requires_verification'] as bool? ?? false;
+    final requiresVerification =
+        data['requires_verification'] as bool? ?? false;
     final verificationType = data['verification_type'] as String?;
     final phone = data['phone'] as String?;
     final childId = data['default_child_id'] as int?;
-    final requiresSubscription = data['requires_subscription'] as bool? ?? false;
+    final requiresSubscription =
+        data['requires_subscription'] as bool? ?? false;
 
     if (access != null && access.isNotEmpty) {
       final loginData = ParentLoginModel.fromJson(data);
-      
+
       if (requiresVerification) {
         if (verificationType == 'otp') {
           return AuthResult.requiresOtp(phone: phone, type: verificationType);
@@ -117,11 +112,15 @@ class AuthResult {
     }
 
     if (errorMsg != null) {
-      if (errorMsg.contains('مستخدم') || errorMsg.contains('كلمة المرور') || errorMsg.contains('credentials')) {
+      if (errorMsg.contains('مستخدم') ||
+          errorMsg.contains('كلمة المرور') ||
+          errorMsg.contains('credentials')) {
         return AuthResult.invalidCredentials(message: errorMsg);
       }
     }
 
-    return AuthResult.invalidCredentials(message: errorMsg ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة');
+    return AuthResult.invalidCredentials(
+      message: errorMsg ?? 'البريد الإلكتروني أو كلمة المرور غير صحيحة',
+    );
   }
 }

@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final parentSignUpModel = parentSignUpModelFromJson(jsonString);
-
 import 'package:json_annotation/json_annotation.dart';
 import 'dart:convert';
 
@@ -9,9 +5,11 @@ import '../../login/model/login_model.dart';
 
 part 'parent_sign_up_model.g.dart';
 
-ParentSignUpModel parentSignUpModelFromJson(String str) => ParentSignUpModel.fromJson(json.decode(str));
+ParentSignUpModel parentSignUpModelFromJson(String str) =>
+    ParentSignUpModel.fromJson(json.decode(str));
 
-String parentSignUpModelToJson(ParentSignUpModel data) => json.encode(data.toJson());
+String parentSignUpModelToJson(ParentSignUpModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class ParentSignUpModel {
@@ -34,7 +32,8 @@ class ParentSignUpModel {
     this.defaultChildId,
   });
 
-  factory ParentSignUpModel.fromJson(Map<String, dynamic> json) => _$ParentSignUpModelFromJson(json);
+  factory ParentSignUpModel.fromJson(Map<String, dynamic> json) =>
+      _$ParentSignUpModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$ParentSignUpModelToJson(this);
 }

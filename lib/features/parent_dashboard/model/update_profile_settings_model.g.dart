@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'update_profile_settings_model.dart';
 
 // **************************************************************************

@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'child_dash_board_model.dart';
 
 // **************************************************************************

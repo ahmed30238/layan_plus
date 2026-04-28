@@ -10,6 +10,7 @@ class NetworkConfig {
   static const Duration retryInitialDelay = Duration(seconds: 1);
   static const Duration retryMaxDelay = Duration(seconds: 5);
 }
+
 class Constants {
   Constants._();
   static const String phoneArgKey = 'phone_num';

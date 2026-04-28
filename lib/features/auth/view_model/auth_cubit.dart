@@ -5,9 +5,9 @@ enum AuthStatus { initial, authenticated, unauthenticated }
 
 class AuthState {
   final AuthStatus status;
-  
+
   const AuthState({this.status = AuthStatus.initial});
-  
+
   bool get isAuthenticated => status == AuthStatus.authenticated;
 }
 
@@ -17,7 +17,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> checkAuthStatus() async {
     await UserData().load();
     final isLoggedIn = UserData().isLoggedIn;
-    
+
     if (isLoggedIn) {
       emit(const AuthState(status: AuthStatus.authenticated));
     } else {

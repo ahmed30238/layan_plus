@@ -96,12 +96,22 @@ class _QuizQuestionView extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: ResponsiveHelper.getResponsiveValue(context, mobile: 24, tablet: 48).w,
+                      horizontal: ResponsiveHelper.getResponsiveValue(
+                        context,
+                        mobile: 24,
+                        tablet: 48,
+                      ).w,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SizedBox(height: ResponsiveHelper.getResponsiveValue(context, mobile: 40, tablet: 56).h),
+                        SizedBox(
+                          height: ResponsiveHelper.getResponsiveValue(
+                            context,
+                            mobile: 40,
+                            tablet: 56,
+                          ).h,
+                        ),
                         // Question card
                         BlocBuilder<QuizCubit, QuizState>(
                           builder: (context, state) {
@@ -201,19 +211,20 @@ class _QuizResultView extends StatelessWidget {
                           // Total score
                           Text(
                             '${cubit.score}',
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 64,
-                              color: const Color(0xFFFACC15),
-                            ).copyWith(
-                              shadows: [
-                                Shadow(
-                                  color: const Color(
-                                    0xFFFACC15,
-                                  ).withValues(alpha: 0.5),
-                                  blurRadius: 20.r,
+                            style:
+                                MainTextStyle.boldTextStyle(
+                                  fontSize: 64,
+                                  color: const Color(0xFFFACC15),
+                                ).copyWith(
+                                  shadows: [
+                                    Shadow(
+                                      color: const Color(
+                                        0xFFFACC15,
+                                      ).withValues(alpha: 0.5),
+                                      blurRadius: 20.r,
+                                    ),
+                                  ],
                                 ),
-                              ],
-                            ),
                           ),
 
                           Text(
@@ -383,10 +394,7 @@ class _QuizResultView extends StatelessWidget {
         ),
         Text(
           value,
-          style: MainTextStyle.boldTextStyle(
-            fontSize: 20,
-            color: color,
-          ),
+          style: MainTextStyle.boldTextStyle(fontSize: 20, color: color),
         ),
       ],
     );

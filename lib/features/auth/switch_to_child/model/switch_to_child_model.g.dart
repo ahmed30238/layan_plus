@@ -1,5 +1,3 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
-
 part of 'switch_to_child_model.dart';
 
 // **************************************************************************

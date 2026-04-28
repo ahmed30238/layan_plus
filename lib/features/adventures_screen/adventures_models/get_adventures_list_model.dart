@@ -4,9 +4,11 @@ import 'get_adventures_stories_model.dart';
 
 part 'get_adventures_list_model.g.dart';
 
-GetAdventuresListModel getAdventuresListModelFromJson(String str) => GetAdventuresListModel.fromJson(json.decode(str));
+GetAdventuresListModel getAdventuresListModelFromJson(String str) =>
+    GetAdventuresListModel.fromJson(json.decode(str));
 
-String getAdventuresListModelToJson(GetAdventuresListModel data) => json.encode(data.toJson());
+String getAdventuresListModelToJson(GetAdventuresListModel data) =>
+    json.encode(data.toJson());
 
 @JsonSerializable()
 class GetAdventuresListModel {
@@ -19,14 +21,10 @@ class GetAdventuresListModel {
   @JsonKey(name: "results")
   List<Result>? results;
 
-  GetAdventuresListModel({
-    this.count,
-    this.next,
-    this.previous,
-    this.results,
-  });
+  GetAdventuresListModel({this.count, this.next, this.previous, this.results});
 
-  factory GetAdventuresListModel.fromJson(Map<String, dynamic> json) => _$GetAdventuresListModelFromJson(json);
+  factory GetAdventuresListModel.fromJson(Map<String, dynamic> json) =>
+      _$GetAdventuresListModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$GetAdventuresListModelToJson(this);
 }
@@ -80,4 +78,3 @@ class Result {
 
   Map<String, dynamic> toJson() => _$ResultToJson(this);
 }
-

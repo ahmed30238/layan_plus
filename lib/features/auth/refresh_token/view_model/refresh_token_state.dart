@@ -1,5 +1,3 @@
-// refresh_token_state.dart
-
 part of 'refresh_token_cubit.dart';
 
 abstract class RefreshTokenState {}

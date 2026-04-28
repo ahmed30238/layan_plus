@@ -51,13 +51,7 @@ class ChildInfo {
   @JsonKey(name: "is_active")
   bool? isActive;
 
-  ChildInfo({
-    this.id,
-    this.name,
-    this.avatar,
-    this.displayName,
-    this.isActive,
-  });
+  ChildInfo({this.id, this.name, this.avatar, this.displayName, this.isActive});
 
   factory ChildInfo.fromJson(Map<String, dynamic> json) =>
       _$ChildInfoFromJson(json);

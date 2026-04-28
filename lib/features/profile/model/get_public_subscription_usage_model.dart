@@ -3,9 +3,13 @@ import 'dart:convert';
 
 part 'get_public_subscription_usage_model.g.dart';
 
-GetPublicSubscriptionUsageModel getPublicSubscriptionUsageModelFromJson(String str) => GetPublicSubscriptionUsageModel.fromJson(json.decode(str));
+GetPublicSubscriptionUsageModel getPublicSubscriptionUsageModelFromJson(
+  String str,
+) => GetPublicSubscriptionUsageModel.fromJson(json.decode(str));
 
-String getPublicSubscriptionUsageModelToJson(GetPublicSubscriptionUsageModel data) => json.encode(data.toJson());
+String getPublicSubscriptionUsageModelToJson(
+  GetPublicSubscriptionUsageModel data,
+) => json.encode(data.toJson());
 
 @JsonSerializable()
 class GetPublicSubscriptionUsageModel {
@@ -43,9 +47,11 @@ class GetPublicSubscriptionUsageModel {
     this.totals,
   });
 
-  factory GetPublicSubscriptionUsageModel.fromJson(Map<String, dynamic> json) => _$GetPublicSubscriptionUsageModelFromJson(json);
+  factory GetPublicSubscriptionUsageModel.fromJson(Map<String, dynamic> json) =>
+      _$GetPublicSubscriptionUsageModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$GetPublicSubscriptionUsageModelToJson(this);
+  Map<String, dynamic> toJson() =>
+      _$GetPublicSubscriptionUsageModelToJson(this);
 }
 
 @JsonSerializable()
@@ -99,12 +105,10 @@ class ThisMonth {
   @JsonKey(name: "audio_plays")
   int? audioPlays;
 
-  ThisMonth({
-    this.storiesRead,
-    this.audioPlays,
-  });
+  ThisMonth({this.storiesRead, this.audioPlays});
 
-  factory ThisMonth.fromJson(Map<String, dynamic> json) => _$ThisMonthFromJson(json);
+  factory ThisMonth.fromJson(Map<String, dynamic> json) =>
+      _$ThisMonthFromJson(json);
 
   Map<String, dynamic> toJson() => _$ThisMonthToJson(this);
 }

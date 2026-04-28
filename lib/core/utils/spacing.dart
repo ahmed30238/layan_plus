@@ -1,4 +1,3 @@
-// lib/core/utils/spacing.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -27,10 +26,7 @@ class Spacing {
   static EdgeInsets paddingSymmetric({
     double horizontal = 0,
     double vertical = 0,
-  }) => EdgeInsets.symmetric(
-    horizontal: horizontal.w,
-    vertical: vertical.h,
-  );
+  }) => EdgeInsets.symmetric(horizontal: horizontal.w, vertical: vertical.h);
 
   static EdgeInsets paddingOnly({
     double left = 0,

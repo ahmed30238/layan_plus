@@ -41,16 +41,21 @@ class ChildrenCubit extends Cubit<ChildrenState> {
     emit(state.copyWith(status: ChildrenStatus.loading));
 
     try {
-      final animals = await GetChildrenAvailableAnimalsRepo.getAvailableAnimals();
-      emit(state.copyWith(
-        status: ChildrenStatus.loaded,
-        availableAnimals: animals,
-      ));
+      final animals =
+          await GetChildrenAvailableAnimalsRepo.getAvailableAnimals();
+      emit(
+        state.copyWith(
+          status: ChildrenStatus.loaded,
+          availableAnimals: animals,
+        ),
+      );
     } catch (e) {
-      emit(state.copyWith(
-        status: ChildrenStatus.error,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(
+          status: ChildrenStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 
@@ -59,15 +64,14 @@ class ChildrenCubit extends Cubit<ChildrenState> {
 
     try {
       final child = await CreateChildRepo.createChild(body);
-      emit(state.copyWith(
-        status: ChildrenStatus.loaded,
-        createdChild: child,
-      ));
+      emit(state.copyWith(status: ChildrenStatus.loaded, createdChild: child));
     } catch (e) {
-      emit(state.copyWith(
-        status: ChildrenStatus.error,
-        errorMessage: e.toString(),
-      ));
+      emit(
+        state.copyWith(
+          status: ChildrenStatus.error,
+          errorMessage: e.toString(),
+        ),
+      );
     }
   }
 }

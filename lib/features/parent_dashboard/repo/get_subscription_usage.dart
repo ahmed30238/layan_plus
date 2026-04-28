@@ -6,9 +6,7 @@ import '../model/get_subscription_usage_model.dart';
 
 class GetSubscriptionUsageRepo {
   static Future<GetSubscriptionUsageModel> getSubscriptionUsage() async {
-    final response = await NetworkCall().get(
-      path: EndPoints.subscriptionUsage,
-    );
+    final response = await NetworkCall().get(path: EndPoints.subscriptionUsage);
 
     log('GetSubscriptionUsage response: ${response?.data}');
 
