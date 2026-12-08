@@ -21,7 +21,7 @@ void main() async {
   );
   await CacheHelper.init();
   await TokenUtil.loadTokenToMemory();
-  log("this is access token ${TokenUtil.getTokenFromMemory()}");
+  
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
